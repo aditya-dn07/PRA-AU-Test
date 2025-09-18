@@ -1,0 +1,134 @@
+"use client";
+
+import Image from "next/image";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+
+export default function FeaturedProperties() {
+  const rightSectionRef = useRef(null);
+  const isRightSectionInView = useInView(rightSectionRef, { once: true, margin: "-100px" });
+
+  const sections = [
+    {
+      id: 1,
+      title: "Living Rooms",
+      image: "/homepage/featuredproperties/livingroom.webp",
+      description: "High End Property Development in Christchurch redefines modern living with elegant townhouses boasting spacious layouts, soaring ceilings, and sun-drenched interiors. Premium finishes, custom shelving, and designer furnishings elevate sophistication, crafting stylish, luxurious homes that feel open, inviting, and effortlessly refined."
+    },
+    {
+      id: 2,
+      title: "Bedrooms",
+      image: "/homepage/featuredproperties/bedroom.webp",
+      description: "Experience peace with High End Property Developers, crafting bedrooms with spacious layouts, premium finishes, and abundant natural light. Blending classic elegance with modern comfort, our designs offer low-maintenance luxury— perfect for those seeking high-end property development that redefines sophisticated living."
+    },
+    {
+      id: 3,
+      title: "Kitchens",
+      image: "/homepage/featuredproperties/kitchen.webp",
+      description: "Experience high-end living with a leading Property Developer in Christchurch! We design residential properties with premium kitchens that perfectly blend modern elegance and everyday practicality—ideal for hosting vibrant gatherings or creating cosy family meals."
+    },
+    {
+      id: 4,
+      title: "Bathrooms",
+      image: "/homepage/featuredproperties/bathroom.webp",
+      description: "Indulge in luxury with our meticulously designed bathrooms featuring premium fixtures, elegant finishes, and spa-like amenities. Our Property Developers in Christchurch create serene retreats that combine functionality with sophisticated design, offering the perfect sanctuary for relaxation and rejuvenation."
+    }
+  ];
+
+  return (
+    <section className="relative min-h-screen bg-white py-16 px-8">
+      <div className="max-w-full">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
+          {/* Left Side - 65% */}
+          <div className="lg:w-[65%] flex flex-col gap-12 order-2 lg:order-1">
+            {sections.map((section) => (
+              <div key={section.id} className="flex flex-col md:flex-row gap-8 relative">
+                {/* Desktop: Image first, then text */}
+                {/* Mobile: Text first, then image */}
+                
+                {/* Image - 60% on desktop, full width on mobile */}
+                <div className="w-full md:w-[60%] relative h-64 md:h-96 overflow-hidden group order-2 md:order-1">
+                  <Image
+                    src={section.image}
+                    alt={section.title}
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                </div>
+                
+                {/* Vertical Divider Line - Hidden on mobile */}
+                <div className="hidden md:block absolute left-[60%] top-0 bottom-0 w-px bg-gray-300"></div>
+                
+                {/* Text - 40% on desktop, full width on mobile */}
+                <div className="w-full md:w-[40%] flex flex-col justify-center order-1 md:order-2">
+                  <h3 className="text-3xl md:text-4xl font-bold text-[#ffcb05] mb-4 urw-bold">
+                    {section.title}
+                  </h3>
+                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-lg">
+                    {section.description}
+                  </p>
+                </div>
+                
+                {/* Horizontal Divider Line - Only on mobile */}
+                <div className="block md:hidden w-full h-px bg-gray-300 mt-8"></div>
+              </div>
+            ))}
+          </div>
+
+          {/* Right Side - 35% */}
+          <div className="lg:w-[35%] order-1 lg:order-2">
+            <div ref={rightSectionRef} className="max-w-lg sticky top-8">
+              {/* Small Title */}
+              <motion.div 
+                className="mb-6"
+                initial={{ opacity: 0, y: 50 }}
+                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                transition={{ duration: 0.6, delay: 0 }}
+              >
+                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+                  Featured Properties
+                  <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
+                </h3>
+              </motion.div>
+
+              {/* Main Heading */}
+              <motion.h2 
+                className="text-4xl md:text-6xl font-bold mb-6 text-zinc-700 urw-bold leading-tight"
+                initial={{ opacity: 0, y: 50 }}
+                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                Step Inside Your Future Home
+              </motion.h2>
+
+              {/* Descriptive Text */}
+              <motion.p 
+                className="text-lg text-gray-700 mb-8 leading-relaxed sentient-light"
+                initial={{ opacity: 0, y: 50 }}
+                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
+                Discover modern luxury on Cashel Street – five beautifully designed units, featuring sleek aesthetics and versatile layouts in Christchurch&apos;s vibrant CBD.
+              </motion.p>
+
+              {/* Property Image */}
+              <motion.div 
+                className="relative h-80 md:h-80 rounded-lg overflow-hidden shadow-lg"
+                initial={{ opacity: 0, y: 50 }}
+                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+              >
+                <Image
+                  src="/homepage/featuredproperties/house1.webp"
+                  alt="Featured Property on Cashel Street"
+                  fill
+                  className="object-cover"
+                />
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

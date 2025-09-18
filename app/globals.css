@@ -10,12 +10,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-sentient: var(--font-sentient);
+  --font-urw-gothic: var(--font-urw-gothic);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #000000;
   }
 }
 
@@ -23,4 +25,137 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom text selection colors */
+::selection {
+  background-color: #ffcb05;
+  color: white;
+}
+
+::-moz-selection {
+  background-color: #ffcb05;
+  color: white;
+}
+
+/* Sentient Font Utility Classes */
+.sentient-extralight {
+  font-family: var(--font-sentient);
+  font-weight: 200;
+  font-style: normal;
+}
+
+.sentient-extralight-italic {
+  font-family: var(--font-sentient);
+  font-weight: 200;
+  font-style: italic;
+}
+
+.sentient-light {
+  font-family: var(--font-sentient);
+  font-weight: 300;
+  font-style: normal;
+}
+
+.sentient-light-italic {
+  font-family: var(--font-sentient);
+  font-weight: 300;
+  font-style: italic;
+}
+
+.sentient-regular {
+  font-family: var(--font-sentient);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.sentient-italic {
+  font-family: var(--font-sentient);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.sentient-medium {
+  font-family: var(--font-sentient);
+  font-weight: 500;
+  font-style: normal;
+}
+
+.sentient-medium-italic {
+  font-family: var(--font-sentient);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.sentient-bold {
+  font-family: var(--font-sentient);
+  font-weight: 700;
+  font-style: normal;
+}
+
+.sentient-bold-italic {
+  font-family: var(--font-sentient);
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* URWGothic Font Utility Classes */
+.urw-book {
+  font-family: var(--font-urw-gothic);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.urw-book-oblique {
+  font-family: var(--font-urw-gothic);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.urw-demi {
+  font-family: var(--font-urw-gothic);
+  font-weight: 600;
+  font-style: normal;
+}
+
+.urw-demi-oblique {
+  font-family: var(--font-urw-gothic);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Alternative naming convention for URWGothic */
+.urw-regular {
+  font-family: var(--font-urw-gothic);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.urw-bold {
+  font-family: var(--font-urw-gothic);
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Arrow slide animations for Call Us button */
+@keyframes slideOut {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }

@@ -1,0 +1,15 @@
+{
+  "properties": [
+    {
+      "id": 1,
+      "title": "60 Division Street, Riccarton",
+      "image": "/properties/listings/60-Division-Street-Riccarton.webp",
+      "status": "for-sale",
+      "specs": {
+        "beds": "2",
+        "baths": "1.5",
+        "carparks": "0-1"
+      }
+    }
+  ]
+}

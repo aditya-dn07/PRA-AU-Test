@@ -1,0 +1,90 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
+export default function Welcome() {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <>
+      <section 
+        className="relative min-h-screen flex flex-col md:flex-row py-16 overflow-hidden"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {/* Left Half - Text Content */}
+        <div className={`flex-1 flex items-center justify-center bg-white px-8 order-1 md:order-1 transition-all duration-1000 ease-out ${
+          isHovered 
+            ? 'md:opacity-100 md:translate-x-0' 
+            : 'md:opacity-0 md:translate-x-[-100px]'
+        }`}>
+          <div className="max-w-xl">
+            {/* Small Title */}
+            <div className="mb-6">
+              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+                Welcome to PRA Developments
+                <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
+              </h3>
+            </div>
+
+            {/* Main Heading */}
+            <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
+              Find a Home that Elevates Your Lifestyle
+            </h2>
+
+            {/* Paragraphs */}
+            <div className="space-y-6 text-gray-700">
+              <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
+                At PRA Developments, we&apos;re more than just builders—we're dream-makers. As a <span className="sentient-medium-italic">Property Developer in Christchurch</span>, we turn your vision into reality, crafting homes that are more than just structures—they're the heart of your story. From concept to completion, we create spaces where memories are made and futures take shape.
+              </p>
+              <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
+                With the expertise of our <span className="sentient-medium-italic">Property Developers Christchurch</span>, you're not just buying a house; you're investing in a lifestyle. Experience the perfect blend of city convenience and natural beauty, local markets, friendly neighbourhoods, and tranquil parks. Choose PRA Developments for a home that promises happiness, stability, endless possibilities, <span className="sentient-medium">high-quality finishes, and low-maintenance living.</span> Welcome to your dream home!
+              </p>
+            </div>
+
+            {/* Explore More Button */}
+            <div className="mt-8 mb-8 md:mb-0">
+              <button className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase">
+                Explore More
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Vertical Divider Line - Hidden on mobile */}
+        <div className="hidden md:block absolute left-1/2 top-10 bottom-10 w-px transform bg-gray-300 -translate-x-1/2"></div>
+
+        {/* Right Half - Images */}
+        <div className={`flex-1 flex items-center justify-center px-8 order-2 md:order-2 transition-all duration-1000 ease-out delay-300 ${
+          isHovered 
+            ? 'md:opacity-100 md:translate-x-0' 
+            : 'md:opacity-0 md:translate-x-[100px]'
+        }`}>
+          <div className="max-w-xl w-full space-y-6">
+            {/* First Image */}
+            <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
+              <Image
+                src="/homepage/welcome/house1.webp"
+                alt="Beautiful Home 1"
+                fill
+                className="object-cover"
+              />
+            </div>
+            
+            {/* Second Image */}
+            <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
+              <Image
+                src="/homepage/welcome/house2.webp"
+                alt="Beautiful Home 2"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </>
+  );
+}
