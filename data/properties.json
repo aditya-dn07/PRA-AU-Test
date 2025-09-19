@@ -14,7 +14,7 @@
     {
       "id": 2,
       "title": "12 Rotherham Street, Riccarton",
-      "image": "/portfolio/listings/12-Rotherham-Street-Riccarton.webp",
+      "image": "/properties/listings/12-Rotherham-Street-Riccarton.webp",
       "status": "sold-out",
       "specs": {
         "beds": "2",
@@ -25,7 +25,7 @@
     {
       "id": 3,
       "title": "490 Cashel Street, Linwood",
-      "image": "/portfolio/listings/490-Cashel-Street-Linwood.webp",
+      "image": "/properties/listings/490-Cashel-Street-Linwood.webp",
       "status": "sold-out",
       "specs": {
         "beds": "2-3",
@@ -36,7 +36,7 @@
     {
       "id": 4,
       "title": "5 Holmes Hanover Lane, Halswell",
-      "image": "/portfolio/listings/5-Holmes-Hanover-Lane-Halswell.webp",
+      "image": "/properties/listings/5-Holmes-Hanover-Lane-Halswell.webp",
       "status": "sold-out",
       "specs": {
         "beds": "4",
@@ -47,7 +47,7 @@
     {
       "id": 5,
       "title": "7 Holmes Hanover Lane, Halswell",
-      "image": "/portfolio/listings/7-Holmes-Hanover-Lane-Halswell.webp",
+      "image": "/properties/listings/7-Holmes-Hanover-Lane-Halswell.webp",
       "status": "sold-out",
       "specs": {
         "beds": "4",
@@ -58,7 +58,7 @@
     {
       "id": 6,
       "title": "3 Holmes Hanover Lane, Halswell",
-      "image": "/portfolio/listings/3-Holmes-Hanover-Lane-Halswell.webp",
+      "image": "/properties/listings/3-Holmes-Hanover-Lane-Halswell.webp",
       "status": "sold-out",
       "specs": {
         "beds": "4",

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import propertiesData from "@/data/properties.json";
 
 export default function Properties() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -17,58 +18,8 @@ export default function Properties() {
   // Hover state for explore button
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
-  const properties = [
-    {
-      id: 1,
-      title: "60 Division Street, Riccarton",
-      image: "/homepage/properties/house1.webp",
-      specs: {
-        beds: "2",
-        baths: "1.5",
-        carparks: "0-1"
-      }
-    },
-    {
-      id: 2,
-      title: "490 Cashel Street, Linwood",
-      image: "/homepage/properties/house2.webp",
-      specs: {
-        beds: "2-3",
-        baths: "1.5-2.5",
-        carparks: "0-1"
-      }
-    },
-    {
-      id: 3,
-      title: "60 Division Street, Riccarton",
-      image: "/homepage/properties/house1.webp",
-      specs: {
-        beds: "2",
-        baths: "1.5",
-        carparks: "0-1"
-      }
-    },
-    {
-      id: 4,
-      title: "4490 Cashel Street, Linwood",
-      image: "/homepage/properties/house2.webp",
-      specs: {
-        beds: "2-3",
-        baths: "1.5-2.5",
-        carparks: "0-1"
-      }
-    },
-    {
-      id: 5,
-      title: "560 Division Street, Riccarton",
-      image: "/homepage/properties/house1.webp",
-      specs: {
-        beds: "2",
-        baths: "1.5",
-        carparks: "0-1"
-      }
-    },
-  ];
+  // Filter properties with status 'for-sale'
+  const properties = propertiesData.properties.filter(property => property.status === 'for-sale');
 
   // Calculate total slides based on screen size
   const [isMobile, setIsMobile] = useState(false);
@@ -90,6 +41,9 @@ export default function Properties() {
 
   const itemsPerSlide = isMobile ? 1 : 3;
   const totalSlides = Math.ceil(properties.length / itemsPerSlide);
+  
+  // Show navigation arrows only if there are more than 3 properties
+  const showNavigation = properties.length > 3;
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -138,7 +92,7 @@ export default function Properties() {
   };
 
   return (
-    <section ref={ref} className="relative h-auto md:min-h-screen bg-white py-16 px-8">
+    <section id="properties-section" ref={ref} className="relative h-auto md:min-h-screen bg-white py-16 px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="mb-16">
@@ -245,43 +199,45 @@ export default function Properties() {
             ))}
           </div>
 
-          {/* Arrow Navigation */}
-          <div className="flex justify-center items-center space-x-4">
-            {/* Previous Button */}
-            <button
-              onClick={prevSlide}
-              className="flex items-center justify-center w-12 h-12 bg-white border-2 border-gray-300 rounded-full hover:border-gray-900 hover:bg-[#ffcb05] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-              disabled={currentSlide === 0}
-            >
-              <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
+          {/* Arrow Navigation - Only show if there are more than 3 properties */}
+          {showNavigation && (
+            <div className="flex justify-center items-center space-x-4">
+              {/* Previous Button */}
+              <button
+                onClick={prevSlide}
+                className="flex items-center justify-center w-12 h-12 bg-white border-2 border-gray-300 rounded-full hover:border-gray-900 hover:bg-[#ffcb05] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={currentSlide === 0}
+              >
+                <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
 
-            {/* Navigation Dots */}
-            <div className="flex space-x-2">
-              {Array.from({ length: totalSlides }).map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentSlide(index)}
-                  className={`w-3 h-3 rounded-full transition-colors ${
-                    index === currentSlide ? 'bg-gray-900' : 'bg-gray-300'
-                  }`}
-                />
-              ))}
+              {/* Navigation Dots */}
+              <div className="flex space-x-2">
+                {Array.from({ length: totalSlides }).map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentSlide(index)}
+                    className={`w-3 h-3 rounded-full transition-colors ${
+                      index === currentSlide ? 'bg-gray-900' : 'bg-gray-300'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {/* Next Button */}
+              <button
+                onClick={nextSlide}
+                className="flex items-center justify-center w-12 h-12 bg-white border-2 border-gray-300 rounded-full hover:border-gray-900 hover:bg-[#ffcb05] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={currentSlide === totalSlides - 1}
+              >
+                <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
-
-            {/* Next Button */}
-            <button
-              onClick={nextSlide}
-              className="flex items-center justify-center w-12 h-12 bg-white border-2 border-gray-300 rounded-full hover:border-gray-900 hover:bg-[#ffcb05] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-              disabled={currentSlide === totalSlides - 1}
-            >
-              <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+          )}
         </div>
       </div>
     </section>

@@ -175,14 +175,17 @@ export default function Navbar() {
               onMouseEnter={handleResourcesMouseEnter}
               onMouseLeave={handleResourcesMouseLeave}
             >
-              <div className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer">
+              <Link 
+                href="/resources" 
+                className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer block"
+              >
                 <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                   RESOURCES
                 </span>
                 <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
                   RESOURCES
                 </span>
-              </div>
+              </Link>
               
               {/* Resources Dropdown Menu */}
               {isResourcesDropdownOpen && (
