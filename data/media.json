@@ -1,0 +1,11 @@
+{
+  "mediaItems": [
+    {
+      "id": 1,
+      "title": "Latest News Article",
+      "image": "/media/listings/media1.webp",
+      "link": "https://www.oneroof.co.nz/news/christchurch-uni-student-23-busy-building-a-multimillion-dollar-property-empire-47303",
+      "description": "Read our latest news and updates"
+    }
+  ]
+}

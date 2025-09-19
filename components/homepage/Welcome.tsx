@@ -36,10 +36,10 @@ export default function Welcome() {
             {/* Paragraphs */}
             <div className="space-y-6 text-gray-700">
               <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
-                At PRA Developments, we&apos;re more than just builders—we're dream-makers. As a <span className="sentient-medium-italic">Property Developer in Christchurch</span>, we turn your vision into reality, crafting homes that are more than just structures—they're the heart of your story. From concept to completion, we create spaces where memories are made and futures take shape.
+                At PRA Developments, we&apos;re more than just builders—we&apos;re dream-makers. As a <span className="sentient-medium-italic">Property Developer in Christchurch</span>, we turn your vision into reality, crafting homes that are more than just structures—they&apos;re the heart of your story. From concept to completion, we create spaces where memories are made and futures take shape.
               </p>
               <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
-                With the expertise of our <span className="sentient-medium-italic">Property Developers Christchurch</span>, you're not just buying a house; you're investing in a lifestyle. Experience the perfect blend of city convenience and natural beauty, local markets, friendly neighbourhoods, and tranquil parks. Choose PRA Developments for a home that promises happiness, stability, endless possibilities, <span className="sentient-medium">high-quality finishes, and low-maintenance living.</span> Welcome to your dream home!
+                With the expertise of our <span className="sentient-medium-italic">Property Developers Christchurch</span>, you&apos;re not just buying a house; you&apos;re investing in a lifestyle. Experience the perfect blend of city convenience and natural beauty, local markets, friendly neighbourhoods, and tranquil parks. Choose PRA Developments for a home that promises happiness, stability, endless possibilities, <span className="sentient-medium">high-quality finishes, and low-maintenance living.</span> Welcome to your dream home!
               </p>
             </div>
 

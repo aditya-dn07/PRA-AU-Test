@@ -1,7 +1,78 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
 export default function Navbar() {
+  const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
+  const [isResourcesDropdownOpen, setIsResourcesDropdownOpen] = useState(false);
+  const [is3DWalkthroughOpen, setIs3DWalkthroughOpen] = useState(false);
+  const [aboutDropdownTimeout, setAboutDropdownTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [resourcesDropdownTimeout, setResourcesDropdownTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [walkthroughTimeout, setWalkthroughTimeout] = useState<NodeJS.Timeout | null>(null);
+
+  const handleAboutMouseEnter = () => {
+    if (aboutDropdownTimeout) {
+      clearTimeout(aboutDropdownTimeout);
+      setAboutDropdownTimeout(null);
+    }
+    setIsAboutDropdownOpen(true);
+  };
+
+  const handleAboutMouseLeave = () => {
+    const timeout = setTimeout(() => {
+      setIsAboutDropdownOpen(false);
+    }, 150); // Small delay to allow moving to dropdown
+    setAboutDropdownTimeout(timeout);
+  };
+
+  const handleResourcesMouseEnter = () => {
+    if (resourcesDropdownTimeout) {
+      clearTimeout(resourcesDropdownTimeout);
+      setResourcesDropdownTimeout(null);
+    }
+    setIsResourcesDropdownOpen(true);
+  };
+
+  const handleResourcesMouseLeave = () => {
+    const timeout = setTimeout(() => {
+      setIsResourcesDropdownOpen(false);
+      setIs3DWalkthroughOpen(false); // Close nested dropdown too
+    }, 150);
+    setResourcesDropdownTimeout(timeout);
+  };
+
+  const handleWalkthroughMouseEnter = () => {
+    if (walkthroughTimeout) {
+      clearTimeout(walkthroughTimeout);
+      setWalkthroughTimeout(null);
+    }
+    setIs3DWalkthroughOpen(true);
+  };
+
+  const handleWalkthroughMouseLeave = () => {
+    const timeout = setTimeout(() => {
+      setIs3DWalkthroughOpen(false);
+    }, 150);
+    setWalkthroughTimeout(timeout);
+  };
+
+  // Cleanup timeouts on unmount
+  useEffect(() => {
+    return () => {
+      if (aboutDropdownTimeout) {
+        clearTimeout(aboutDropdownTimeout);
+      }
+      if (resourcesDropdownTimeout) {
+        clearTimeout(resourcesDropdownTimeout);
+      }
+      if (walkthroughTimeout) {
+        clearTimeout(walkthroughTimeout);
+      }
+    };
+  }, [aboutDropdownTimeout, resourcesDropdownTimeout, walkthroughTimeout]);
+
   return (
     <nav className="bg-white border-b border-gray-200">
       <div className="w-full px-4 sm:px-6 lg:px-8">
@@ -29,14 +100,51 @@ export default function Navbar() {
                 HOME
               </span>
             </Link>
-            <Link href="/about" className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase">
-              <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                ABOUT US
-              </span>
-              <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                ABOUT US
-              </span>
-            </Link>
+            {/* About Us Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={handleAboutMouseEnter}
+              onMouseLeave={handleAboutMouseLeave}
+            >
+              <div className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer">
+                <span className="block transition-transform duration-300 group-hover:-translate-y-full">
+                  ABOUT US
+                </span>
+                <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+                  ABOUT US
+                </span>
+              </div>
+              
+              {/* Dropdown Menu */}
+              {isAboutDropdownOpen && (
+                <div 
+                  className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50 urw-bold"
+                  onMouseEnter={handleAboutMouseEnter}
+                  onMouseLeave={handleAboutMouseLeave}
+                >
+                  <div className="py-2">
+                    <Link 
+                      href="/about" 
+                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                    >
+                      Our Story
+                    </Link>
+                    <Link 
+                      href="/meet-the-team" 
+                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                    >
+                      Meet the Team
+                    </Link>
+                    <Link 
+                      href="/media" 
+                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                    >
+                      Media
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
             <Link href="/properties" className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase">
               <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                 PROPERTIES
@@ -61,14 +169,92 @@ export default function Navbar() {
                 WORK WITH US
               </span>
             </Link>
-            <Link href="/resources" className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase">
-              <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                RESOURCES
-              </span>
-              <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                RESOURCES
-              </span>
-            </Link>
+            {/* Resources Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={handleResourcesMouseEnter}
+              onMouseLeave={handleResourcesMouseLeave}
+            >
+              <div className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer">
+                <span className="block transition-transform duration-300 group-hover:-translate-y-full">
+                  RESOURCES
+                </span>
+                <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+                  RESOURCES
+                </span>
+              </div>
+              
+              {/* Resources Dropdown Menu */}
+              {isResourcesDropdownOpen && (
+                <div 
+                  className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50 urw-bold"
+                  onMouseEnter={handleResourcesMouseEnter}
+                  onMouseLeave={handleResourcesMouseLeave}
+                >
+                  <div className="py-2">
+                    <Link 
+                      href="/how-we-build" 
+                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                    >
+                      How We Build
+                    </Link>
+                    <Link 
+                      href="/sell-your-land" 
+                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                    >
+                      Sell Your Land
+                    </Link>
+                    <Link 
+                      href="/blogs" 
+                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                    >
+                      Blogs
+                    </Link>
+                    {/* 3D Walkthrough with nested dropdown */}
+                    <div 
+                      className="relative"
+                      onMouseEnter={handleWalkthroughMouseEnter}
+                      onMouseLeave={handleWalkthroughMouseLeave}
+                    >
+                      <div className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200 cursor-pointer">
+                        3D Walkthrough
+                        <svg className="inline-block ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                      
+                      {/* Nested Dropdown for 3D Walkthrough */}
+                      {is3DWalkthroughOpen && (
+                        <div 
+                          className="absolute top-0 left-full ml-1 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50"
+                          onMouseEnter={handleWalkthroughMouseEnter}
+                          onMouseLeave={handleWalkthroughMouseLeave}
+                        >
+                          <div className="py-2">
+                            <Link 
+                              href="https://my.matterport.com/show/?m=yVPBMRAT1pq" 
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                            >
+                              2 Bed Unit
+                            </Link>
+                            <Link 
+                              href="https://my.matterport.com/show/?m=anh1aChEsKx" 
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                            >
+                              3 Bed Unit
+                            </Link>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Right Side - Call Us Button and Hamburger */}

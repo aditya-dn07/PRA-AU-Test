@@ -10,7 +10,10 @@ import propertiesData from "@/data/properties.json";
 import Footer from "@/components/Footer";
 
 export default function PropertiesPage() {
-  const [properties, setProperties] = useState(propertiesData.properties);
+  const [allProperties, setAllProperties] = useState(propertiesData.properties);
+  const [properties, setProperties] = useState(
+    propertiesData.properties.filter(property => property.status === 'for-sale')
+  );
   const [isMobile, setIsMobile] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const ref = useRef(null);

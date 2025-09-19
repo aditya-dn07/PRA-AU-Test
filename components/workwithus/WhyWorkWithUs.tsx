@@ -1,0 +1,122 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+
+export default function WhyWorkWithUs() {
+
+  const benefits = [
+    {
+      icon: "/workwithus/whyworkwithus/icon1.svg",
+      title: "Transparent Communication",
+      
+    },
+    {
+      icon: "/workwithus/whyworkwithus/icon2.svg", 
+      title: "Fair Compensation",
+    },
+    {
+      icon: "/workwithus/whyworkwithus/icon3.svg",
+      title: "Timely Project Completion",
+    }
+  ];
+
+  return (
+    <>
+      <section className="relative min-h-screen flex flex-col md:flex-row py-16 overflow-hidden">
+        {/* Left Half - Text Content */}
+        <div className="flex-1 flex items-center justify-center bg-white px-8 order-1 md:order-1">
+          <div className="max-w-xl">
+            {/* Small Title */}
+            <motion.div 
+              className="mb-6"
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+                Why Work With Us
+                <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
+              </h3>
+            </motion.div>
+
+            {/* Main Heading */}
+            <motion.h2 
+              className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold"
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Embrace a work culture that thrives on teamwork, innovation, and inclusivity.
+            </motion.h2>
+
+            {/* Paragraphs */}
+            <motion.div 
+              className="space-y-6 text-zinc-700 mb-8"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
+              Collaborating with us means partnering with a team dedicated to excellence in every aspect of real estate development. Our commitment to providing premium quality results, while building strong partnerships, ensures a mutually beneficial relationship to everyone involved. We prioritise:
+              </p>
+            </motion.div>
+
+             {/* Benefits List */}
+             <motion.div 
+               className="grid grid-cols-1 md:grid-cols-3 gap-4"
+               initial={{ opacity: 0, y: 50 }}
+               animate={{ opacity: 1, y: 0 }}
+               transition={{ duration: 0.6, delay: 0.8 }}
+             >
+               {benefits.map((benefit, index) => (
+                 <motion.div 
+                   key={index} 
+                   className="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300"
+                   initial={{ opacity: 0, y: 50 }}
+                   animate={{ opacity: 1, y: 0 }}
+                   transition={{ duration: 0.6, delay: 1.0 + (index * 0.1) }}
+                 >
+                   <div className="w-16 h-16 bg-[#ffcb05] rounded-full flex items-center justify-center mb-4">
+                     <Image
+                       src={benefit.icon}
+                       alt={benefit.title}
+                       width={32}
+                       height={32}
+                       className="w-8 h-8"
+                     />
+                   </div>
+                   <h4 className="text-lg font-semibold text-gray-900 urw-bold">
+                     {benefit.title}
+                   </h4>
+                 </motion.div>
+               ))}
+             </motion.div>
+          </div>
+        </div>
+
+        {/* Vertical Divider Line - Hidden on mobile */}
+        <div className="hidden md:block absolute left-1/2 top-10 bottom-10 w-px transform bg-gray-300 -translate-x-1/2"></div>
+
+        {/* Right Half - Image */}
+        <div className="flex-1 flex items-center justify-center px-8 order-2 md:order-2">
+          <div className="max-w-xl w-full">
+            <motion.div 
+              className="relative h-[300px] md:h-[500px] rounded-lg overflow-hidden mt-10 md:mt-0 md:-ml-10"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              <Image
+                src="/workwithus/whyworkwithus/image.webp"
+                alt="Team Working Together"
+                fill
+                className="object-cover"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -3,6 +3,9 @@
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import WhyWorkWithUs from "@/components/workwithus/WhyWorkWithUs";
+import BecomeContractor from "@/components/workwithus/BecomeContractor";
+import RaisingTheBar from "@/components/workwithus/RaisingTheBar";
 
 export default function WorkWithUsPage() {
   return (
@@ -39,18 +42,14 @@ export default function WorkWithUsPage() {
         </div>
       </section>
 
-      {/* Content Section */}
-      <section className="relative h-auto bg-white py-16 px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center">
-            <h2 className="text-2xl md:text-4xl urw-bold tracking-widest mb-8">Join Our Team</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              We&apos;re always looking for talented individuals to join our growing team. 
-              Explore opportunities to work with us and be part of our exciting projects.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Why Work With Us Section */}
+      <WhyWorkWithUs />
+
+      {/* Become Contractor Section */}
+      <BecomeContractor />
+
+      {/* Raising The Bar Section */}
+      <RaisingTheBar />
       
       <Footer />
     </>

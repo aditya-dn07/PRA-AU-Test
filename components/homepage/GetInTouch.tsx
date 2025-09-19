@@ -226,7 +226,7 @@ const GetInTouch: React.FC = () => {
 
               {/* Description */}
               <motion.p 
-                className="text-gray-600 leading-relaxed text-lg"
+                className="text-zinc-700 leading-relaxed text-lg md:text-[22px]"
                 initial={{ opacity: 0, y: 50 }}
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.4 }}

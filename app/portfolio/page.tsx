@@ -6,11 +6,14 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import portfolioData from "@/data/portfolio.json";
+import propertiesData from "@/data/properties.json";
 import Footer from "@/components/Footer";
 
 export default function PortfolioPage() {
-  const [properties, setProperties] = useState(portfolioData.properties);
+  const [allProperties, setAllProperties] = useState(propertiesData.properties);
+  const [properties, setProperties] = useState(
+    propertiesData.properties.filter(property => property.status === 'sold-out')
+  );
   const [isMobile, setIsMobile] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const ref = useRef(null);
