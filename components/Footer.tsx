@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 
 const Footer = () => {
@@ -72,10 +73,10 @@ const Footer = () => {
                 <span className="relative z-10">Resources</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
               </a>
-              <a href="#" className="text-lg md:text-xl block relative group">
+              <Link href="/contact-us" className="text-lg md:text-xl block relative group">
                 <span className="relative z-10">Contact Us</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-              </a>
+              </Link>
             </div>
           </div>
 

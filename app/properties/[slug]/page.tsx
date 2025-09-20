@@ -1,0 +1,97 @@
+"use client";
+
+import Navbar from "@/components/Navbar";
+import Link from "next/link";
+import { use } from "react";
+import propertiesData from "@/data/properties.json";
+import Footer from "@/components/Footer";
+import { notFound } from "next/navigation";
+import Section1 from "@/components/properties/Section1";
+import AboutProperty from "@/components/properties/AboutProperty";
+import Townhouse from "@/components/properties/Townhouse";
+import Neighborhood from "@/components/properties/Neighborhood";
+import Distances from "@/components/properties/Distances";
+import Process from "@/components/properties/Process";
+import GetInTouch from "@/components/homepage/GetInTouch";
+import Inquire from "@/components/properties/Inquire";
+
+export default function PropertyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const resolvedParams = use(params);
+
+  // Find property by slug synchronously
+  const slug = resolvedParams.slug;
+  const property = propertiesData.properties.find(p => {
+    const propertySlug = p.title.toLowerCase().replace(/\s+/g, '-').replace(/,/g, '');
+    return propertySlug === slug;
+  });
+
+  // If property not found, show 404
+  if (!property) {
+    notFound();
+  }
+
+  return (
+    <>
+      <Navbar />
+      
+      {/* Banner Section */}
+      <section 
+        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('/properties/banner-bg.jpg')"
+        }}
+      >
+        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl urw-bold text-white text-center px-4">
+            {property.title}
+          </h1>
+        </div>
+        
+        {/* Bottom Section with Divider and Breadcrumb */}
+        <div className="absolute bottom-0 left-0 right-0 pb-8">
+          {/* Divider Line */}
+          <div className="w-full h-[1px] bg-white/30 mb-6"></div>
+          
+          {/* Breadcrumb */}
+          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
+            <Link href="/" className="block relative group">
+              <span className="relative z-10">Home</span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+            <span className="text-gray-300">/</span>
+            <Link href="/properties" className="block relative group">
+              <span className="relative z-10">Properties</span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+            <span className="text-gray-300">/</span>
+            <span className="text-gray-300">{property.title}</span>
+          </nav>
+        </div>
+      </section>
+
+      {/* Section1 Component */}
+      <Section1 property={property} />
+      
+      {/* AboutProperty Component */}
+      <AboutProperty property={property} />
+
+      {/* Townhouse Component */}
+      <Townhouse />
+
+      {/* Neighborhood Component */}
+      <Neighborhood property={property} />
+
+      {/* Distances Component */}
+      <Distances property={property} />
+
+      {/* Process Component */}
+      <Process />
+
+      <GetInTouch />
+
+      <Inquire />
+
+      <Footer />
+    </>
+  );
+}

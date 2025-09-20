@@ -3,11 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import Sidebar from "./Sidebar";
 
 export default function Navbar() {
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
   const [isResourcesDropdownOpen, setIsResourcesDropdownOpen] = useState(false);
   const [is3DWalkthroughOpen, setIs3DWalkthroughOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
   const [aboutDropdownTimeout, setAboutDropdownTimeout] = useState<NodeJS.Timeout | null>(null);
   const [resourcesDropdownTimeout, setResourcesDropdownTimeout] = useState<NodeJS.Timeout | null>(null);
   const [walkthroughTimeout, setWalkthroughTimeout] = useState<NodeJS.Timeout | null>(null);
@@ -58,6 +61,23 @@ export default function Navbar() {
     setWalkthroughTimeout(timeout);
   };
 
+  // Handle sidebar toggle with animation
+  const handleSidebarToggle = () => {
+    if (!isSidebarOpen) {
+      setIsSidebarOpen(true);
+      // Small delay to ensure DOM is ready before starting animation
+      setTimeout(() => {
+        setIsAnimating(true);
+      }, 10);
+    } else {
+      setIsAnimating(false);
+      // Wait for animation to complete before hiding
+      setTimeout(() => {
+        setIsSidebarOpen(false);
+      }, 800); // Match animation duration
+    }
+  };
+
   // Cleanup timeouts on unmount
   useEffect(() => {
     return () => {
@@ -73,7 +93,82 @@ export default function Navbar() {
     };
   }, [aboutDropdownTimeout, resourcesDropdownTimeout, walkthroughTimeout]);
 
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (isSidebarOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isSidebarOpen]);
+
   return (
+    <>
+      {/* Sidebar Overlay */}
+      {isSidebarOpen && (
+        <div 
+          className={`fixed inset-0 bg-black/50 z-[9998] transition-opacity duration-500 ${
+            isAnimating ? 'opacity-100' : 'opacity-0'
+          }`}
+          onClick={handleSidebarToggle}
+        />
+      )}
+      
+      {/* Sidebar */}
+      {isSidebarOpen && (
+        <div className="fixed inset-0 z-[9999] overflow-hidden">
+          {/* Animated Background Circle */}
+          <div 
+            className={`absolute top-0 left-1/2 bg-[#8C7368] transition-all duration-800 ease-out ${
+              isAnimating 
+                ? 'w-screen h-screen rounded-none' 
+                : 'w-0 h-0 rounded-full'
+            }`}
+            style={{
+              transform: isAnimating 
+                ? 'translateX(-50%) translateY(0%)' 
+                : 'translateX(-50%) translateY(-50%)',
+              transformOrigin: 'center top'
+            }}
+          />
+          
+          {/* Sidebar Content */}
+          <div 
+            className={`absolute inset-0 transition-opacity duration-500 ${
+              isAnimating ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{
+              transitionDelay: isAnimating ? '400ms' : '0ms'
+            }}
+          >
+            <div className={`transition-transform duration-500 ${
+              isAnimating ? 'translate-y-0' : '-translate-y-full'
+            }`}>
+              <Sidebar />
+            </div>
+          </div>
+          
+          {/* Close button */}
+          <button
+            onClick={handleSidebarToggle}
+            className={`absolute top-4 right-4 text-white hover:text-gray-300 transition-all duration-300 z-[10000] ${
+              isAnimating ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
+            }`}
+            style={{
+              transitionDelay: isAnimating ? '600ms' : '0ms'
+            }}
+          >
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      )}
+
     <nav className="bg-white border-b border-gray-200">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -271,7 +366,10 @@ export default function Navbar() {
             </button>
 
             {/* Hamburger Menu */}
-            <button className="text-black hover:text-gray-600 transition-colors">
+            <button 
+              onClick={handleSidebarToggle}
+              className="text-black hover:text-gray-600 transition-colors"
+            >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16" />
               </svg>
@@ -280,5 +378,6 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+    </>
   );
 }

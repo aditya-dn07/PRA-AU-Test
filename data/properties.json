@@ -9,7 +9,141 @@
         "beds": "2",
         "baths": "1.5",
         "carparks": "0-1"
-      }
+      },
+      "about" : "Nestled in the heart of Riccarton, 60 Division Street offers the perfect balance of convenience and comfort. These townhouses provide easy access to shopping centers, schools, public transport, and more. Whether it’s a quick commute or a leisurely day out, everything you need is right at your doorstep. Designed for modern living, these homes feature low-maintenance finishes, spacious interiors, and thoughtful layouts. With quality fittings, two or three bedrooms, fully tiled bathrooms, and private patios, these townhouses are built to offer both style and practicality. Off-street parking and ample storage complete the package, making them an ideal choice for families or investors. Christchurch is a city of transformation, offering a thriving economy and a vibrant lifestyle. Now is the perfect time to secure your spot in this sought-after suburb and enjoy the benefits of a brand-new, low-maintenance home in Riccarton.",
+      "neighborhoodimage" : "/properties/listings/60-division-street-riccarton/neighborhood.webp",
+      "neighborhoodtext" : "Known for its convenience and variety, the neighbourhood around 60 Division Street in Riccarton, Christchurch is lively and vibrant. It is close to the Westfield Riccarton Mall, offering residents a variety of shopping and dining options. The area is rich in amenities, including historical landmarks like Riccarton House and Bush, and recreational facilities such as Hagley Park and Jellie Park Recreation Centre. A close proximity to Christchurch Central City, efficient public transport links, and nearby educational institutions make it an attractive location for both residents and visitors.",
+      "Restaurants": [
+        { "name": "Rogues of Rotherham", "distance_km": 0.2 },
+        { "name": "Sasuke Riccarton - Izakaya Dining", "distance_km": 0.5 },
+        { "name": "La Porchetta Riccarton", "distance_km": 0.2 },
+        { "name": "Velvet Burger", "distance_km": 0.2 },
+        { "name": "Fox Riccarton", "distance_km": 0.5 }
+      ],
+      "Shopping": [
+        { "name": "Westfield Riccarton Mall", "distance_km": 0.2 },
+        { "name": "Riccarton Road Shopping", "distance_km": 0.3 },
+        { "name": "Pak'nSave", "distance_km": 1.2 }
+      ],
+      "Landmarks": [
+        { "name": "Riccarton House and Bush", "distance_km": 0.5 },
+        { "name": "Hagley Park", "distance_km": 1.8 },
+        { "name": "Christchurch Botanic Gardens", "distance_km": 2.5 }
+      ],
+      "RecreationalActivities": [
+        { "name": "Hoyts Cinema at Westfield Riccarton", "distance_km": 0.2 },
+        { "name": "Jellie Park Recreation and Sports Centre", "distance_km": 3.5 },
+        { "name": "Hagley Golf Course", "distance_km": 2.2 }
+      ],
+      "CityLinksAndTransportation": [
+        { "name": "Christchurch Central City", "distance_km": 3.5 },
+        { "name": "Christchurch Railway Station", "distance_km": 1.5 },
+        { "name": "Christchurch International Airport", "distance_km": 7.0 }
+      ],
+      "units": [
+        {
+          "name": "Unit 1 - 2 beds, 1.5 bath",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 0,
+          "floorArea": 77.5,
+          "price": 610000
+        },
+        {
+          "name": "Unit 2 - 2 beds, 1.5 bath",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 0,
+          "floorArea": 77.5,
+          "price": 610000
+        },
+        {
+          "name": "Unit 3 - 2 beds, 1.5 bath",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 0,
+          "floorArea": 77.5,
+          "price": 610000
+        },
+        {
+          "name": "Unit 4 - 2 beds, 1.5 bath",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 0,
+          "floorArea": 77.5,
+          "price": 600000
+        },
+        {
+          "name": "Unit 5 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 77.5,
+          "price": 630000
+        },
+        {
+          "name": "Unit 6 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 77.5,
+          "price": 630000
+        },
+        {
+          "name": "Unit 7 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 77.5,
+          "price": 630000
+        },
+        {
+          "name": "Unit 8 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 77.5,
+          "price": 650000
+        },
+        {
+          "name": "Unit 9 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 77.5,
+          "price": 630000
+        },
+        {
+          "name": "Unit 10 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 77.5,
+          "price": 630000
+        },
+        {
+          "name": "Unit 11 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 77.5,
+          "price": 630000
+        }
+      ],
+      "images": [
+        "/properties/listings/60-division-street-riccarton/1.webp",
+        "/properties/listings/60-division-street-riccarton/2.webp",
+        "/properties/listings/60-division-street-riccarton/3.webp",
+        "/properties/listings/60-division-street-riccarton/4.webp",
+        "/properties/listings/60-division-street-riccarton/5.webp",
+        "/properties/listings/60-division-street-riccarton/6.webp",
+        "/properties/listings/60-division-street-riccarton/7.webp",
+        "/properties/listings/60-division-street-riccarton/8.webp",
+        "/properties/listings/60-division-street-riccarton/9.webp",
+        "/properties/listings/60-division-street-riccarton/10.webp",
+        "/properties/listings/60-division-street-riccarton/11.webp",
+        "/properties/listings/60-division-street-riccarton/12.webp"
+      ]
     },
     {
       "id": 2,
@@ -20,7 +154,25 @@
         "beds": "2",
         "baths": "1",
         "carparks": "1"
-      }
+      },
+      "units": [
+        {
+          "name": "Unit 1 - 2 beds, 1 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1,
+          "carpark": 1,
+          "floorArea": 85.0,
+          "price": 580000
+        },
+        {
+          "name": "Unit 2 - 2 beds, 1 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1,
+          "carpark": 1,
+          "floorArea": 82.5,
+          "price": 575000
+        }
+      ]
     },
     {
       "id": 3,
@@ -31,7 +183,33 @@
         "beds": "2-3",
         "baths": "1.5-2.5",
         "carparks": "0-1"
-      }
+      },
+      "units": [
+        {
+          "name": "Unit 1 - 2 beds, 1.5 bath",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 0,
+          "floorArea": 95.0,
+          "price": 650000
+        },
+        {
+          "name": "Unit 2 - 3 beds, 2.5 bath, 1 carpark",
+          "bedroom": 3,
+          "bathroom": 2.5,
+          "carpark": 1,
+          "floorArea": 110.0,
+          "price": 720000
+        },
+        {
+          "name": "Unit 3 - 2 beds, 1.5 bath, 1 carpark",
+          "bedroom": 2,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 90.0,
+          "price": 680000
+        }
+      ]
     },
     {
       "id": 4,
@@ -42,7 +220,25 @@
         "beds": "4",
         "baths": "1.5",
         "carparks": "1"
-      }
+      },
+      "units": [
+        {
+          "name": "Unit 1 - 4 beds, 1.5 bath, 1 carpark",
+          "bedroom": 4,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 125.0,
+          "price": 850000
+        },
+        {
+          "name": "Unit 2 - 4 beds, 1.5 bath, 1 carpark",
+          "bedroom": 4,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 120.0,
+          "price": 820000
+        }
+      ]
     },
     {
       "id": 5,
@@ -53,7 +249,25 @@
         "beds": "4",
         "baths": "1.5",
         "carparks": "1"
-      }
+      },
+      "units": [
+        {
+          "name": "Unit 1 - 4 beds, 1.5 bath, 1 carpark",
+          "bedroom": 4,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 130.0,
+          "price": 870000
+        },
+        {
+          "name": "Unit 2 - 4 beds, 1.5 bath, 1 carpark",
+          "bedroom": 4,
+          "bathroom": 1.5,
+          "carpark": 1,
+          "floorArea": 128.0,
+          "price": 860000
+        }
+      ]
     },
     {
       "id": 6,
@@ -64,7 +278,25 @@
         "beds": "4",
         "baths": "2.5",
         "carparks": "1"
-      }
+      },
+      "units": [
+        {
+          "name": "Unit 1 - 4 beds, 2.5 bath, 1 carpark",
+          "bedroom": 4,
+          "bathroom": 2.5,
+          "carpark": 1,
+          "floorArea": 135.0,
+          "price": 920000
+        },
+        {
+          "name": "Unit 2 - 4 beds, 2.5 bath, 1 carpark",
+          "bedroom": 4,
+          "bathroom": 2.5,
+          "carpark": 1,
+          "floorArea": 140.0,
+          "price": 950000
+        }
+      ]
     }
   ]
 }
