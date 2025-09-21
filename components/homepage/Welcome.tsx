@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function Welcome() {
@@ -44,11 +45,13 @@ export default function Welcome() {
             </div>
 
             {/* Explore More Button */}
-            <div className="mt-8 mb-8 md:mb-0">
-              <button className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase">
-                Explore More
-              </button>
-            </div>
+            <Link href="/properties">
+              <div className="mt-8 mb-8 md:mb-0">
+                <button className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase">
+                  Explore More
+                </button>
+              </div>
+            </Link>
           </div>
         </div>
 

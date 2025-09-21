@@ -9,7 +9,7 @@ export default function Neighborhood() {
   const isInView = useInView(ref, { once: true, margin: "0px 0px -200px 0px" });
 
   return (
-    <section ref={ref} className="relative min-h-screen bg-white py-16 px-8">
+    <section ref={ref} className="relative h-auto md:h-screen bg-white py-16 px-8">
       <div className="max-w-6xl mx-auto text-center">
         {/* Main Title with Background Image */}
         <motion.div 
@@ -18,7 +18,7 @@ export default function Neighborhood() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.8, delay: 0 }}
         >
-          <h1 className="text-5xl md:text-8xl lg:text-9xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
+          <h1 className="text-4xl md:text-8xl lg:text-9xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
             <span 
               className="inline-block"
               style={{

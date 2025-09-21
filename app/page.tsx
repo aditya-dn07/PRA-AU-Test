@@ -23,7 +23,7 @@ export default function Home() {
       <Properties />
       <FeaturedProperties />
       <ContactUs />
-      {/* <Neighborhood /> */}
+      <Neighborhood />
       <WhyChooseUs />
       <Marquee />
       <AboutUs />

@@ -134,7 +134,7 @@ const LatestBlogs: React.FC = () => {
                       fill
                       className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-black bg-opacity-40" />
+                    <div className="absolute inset-0 bg-black/20 bg-opacity-40" />
                     <div className="absolute bottom-6 left-6 right-6">
                       <h3 className="text-white text-lg font-semibold leading-tight urw-bold">
                         {card.title}
