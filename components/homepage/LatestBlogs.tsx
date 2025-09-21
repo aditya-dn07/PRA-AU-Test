@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import blogsData from "../../data/blogs.json";
 
 interface BlogCard {
   id: number;
@@ -11,27 +13,18 @@ interface BlogCard {
 
 const LatestBlogs: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  const blogCards: BlogCard[] = [
-    {
-      id: 1,
-      title: "Exploring the Best Properties to Buy in Christchurch",
-      image: "/homepage/neighborhood/1.webp",
-    },
-    {
-      id: 2,
-      title: "Advantages of Buying Your Next Property with PRA Developments",
-      image: "/homepage/neighborhood/2.webp",
-    },
-    {
-      id: 3,
-      title: "Unlocking Urban Bliss: A Guide to Finding Your Ideal Townhouse in Christchurch",
-      image: "/homepage/neighborhood/3.webp",
-    },
-  ];
+  const [blogCards, setBlogCards] = useState<BlogCard[]>([]);
+  const router = useRouter();
 
   useEffect(() => {
-    // Mobile detection is handled by CSS classes, no need for state
+    // Fetch blog data from JSON and extract latest blogs
+    const latestBlogs = blogsData.blogs.map((blog) => ({
+      id: blog.id,
+      title: blog.title,
+      image: blog.image,
+    }));
+    
+    setBlogCards(latestBlogs);
   }, []);
 
   const nextCard = () => {
@@ -40,6 +33,10 @@ const LatestBlogs: React.FC = () => {
 
   const prevCard = () => {
     setCurrentIndex((prev) => (prev - 1 + blogCards.length) % blogCards.length);
+  };
+
+  const handleCardClick = (blogId: number) => {
+    router.push(`/blogs/${blogId}`);
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -60,6 +57,24 @@ const LatestBlogs: React.FC = () => {
     document.addEventListener("touchend", handleTouchEnd, { once: true });
   };
 
+  // Show loading state if no blogs are loaded yet
+  if (blogCards.length === 0) {
+    return (
+      <section className="py-16 px-4 md:h-screen bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
+              Our Latest Blogs
+            </h2>
+          </div>
+          <div className="flex justify-center items-center h-64">
+            <div className="text-gray-500">Loading blogs...</div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-16 px-4 md:h-screen bg-white">
       <div className="max-w-7xl mx-auto">
@@ -76,6 +91,7 @@ const LatestBlogs: React.FC = () => {
             <div
               key={card.id}
               className="relative h-80 md:h-[500px] overflow-hidden group cursor-pointer"
+              onClick={() => handleCardClick(card.id)}
             >
               <Image
                 src={card.image}
@@ -83,7 +99,7 @@ const LatestBlogs: React.FC = () => {
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black bg-opacity-40" />
+              <div className="absolute inset-0 bg-black/20 bg-opacity-40" />
               <div className="absolute bottom-6 left-6 right-6">
                 <h3 className="text-white text-2xl font-semibold leading-tight urw-bold">
                   {card.title}
@@ -108,7 +124,10 @@ const LatestBlogs: React.FC = () => {
                   key={card.id}
                   className="w-full flex-shrink-0 px-4"
                 >
-                  <div className="relative h-96 overflow-hidden">
+                  <div 
+                    className="relative h-96 overflow-hidden cursor-pointer"
+                    onClick={() => handleCardClick(card.id)}
+                  >
                     <Image
                       src={card.image}
                       alt={card.title}

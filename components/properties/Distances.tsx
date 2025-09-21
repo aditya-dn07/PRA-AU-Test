@@ -25,6 +25,18 @@ interface DistancesProps {
 }
 
 export default function Distances({ property }: DistancesProps) {
+  // Check if property has any distance-related data
+  const hasDistanceData = property.Restaurants?.length || 
+                        property.Shopping?.length || 
+                        property.Landmarks?.length || 
+                        property.RecreationalActivities?.length || 
+                        property.CityLinksAndTransportation?.length;
+
+  // If no distance data exists, don't render the component
+  if (!hasDistanceData) {
+    return null;
+  }
+
   // Group entries by category
   const categoryCards = [
     {

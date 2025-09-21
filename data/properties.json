@@ -155,23 +155,61 @@
         "baths": "1",
         "carparks": "1"
       },
+      "about" : "This new townhouse development in Riccarton offers a perfect balance between convenience and comfort. With a central location, you will have easy access to a range of amenities and services, including shopping centres, schools, and public transportation. Whether you’re looking for a quick commute to work or a fun day out with family and friends, you’ll find everything you need close by. This new townhouse development in Riccarton offers a perfect balance between convenience and comfort. With a central location, you will have easy access to a range of amenities and services, including shopping centres, schools, and public transportation. Whether you’re looking for a quick commute to work or a fun day out with family and friends, you’ll find everything you need close by. The townhouses themselves are designed with modern living in mind, with low-maintenance finishes, spacious interiors, and ample storage. Quality fittings and appliances, two or three spacious bedrooms, fully tiled bathroom, with living space opening out onto a private patio. You simply cannot go wrong with this. Including off-street parking, this townhouse has all the space you need to relax, entertain and feel at home. Christchurch has been through some massive changes in the past few years, which is why we believe it’s a place of transformation where change and innovation have been embraced. Creating a strong economy, a vibrant to visit and an amazing place to live. So, if you’re looking for a new home that combines practicality and style, this PRA development in Riccarton is a perfect choice. Don’t miss this opportunity to secure a brand-new, low-maintenance townhouse in one of Christchurch’s most sought-after suburbs.",
+      "neighborhoodimage" : "/properties/listings/12-rotherham-street-riccarton/neighborhood.webp",
+      "neighborhoodtext" : "Known for its convenience and variety, the neighbourhood around 12 Rotherham Street in Riccarton, Christchurch is lively and vibrant. It is close to the Westfield Riccarton Mall, offering residents a variety of shopping and dining options. The area is rich in amenities, including historical landmarks like Riccarton House and Bush, and recreational facilities such as Hagley Park and Jellie Park Recreation Centre. A close proximity to Christchurch Central City, efficient public transport links, and nearby educational institutions make it an attractive location for both residents and visitors.",
+      "Restaurants": [
+        { "name": "Rogues of Rotherham", "distance_km": 0.2 },
+        { "name": "Sasuke Riccarton - Izakaya Dining", "distance_km": 0.5 },
+        { "name": "La Porchetta Riccarton", "distance_km": 0.2 },
+        { "name": "Velvet Burger", "distance_km": 0.2 },
+        { "name": "Fox Riccarton", "distance_km": 0.5 }
+      ],
+      "Shopping": [
+        { "name": "Westfield Riccarton Mall", "distance_km": 0.2 },
+        { "name": "Riccarton Road Shopping", "distance_km": 0.3 },
+        { "name": "Pak'nSave", "distance_km": 1.2 }
+      ],
+      "Landmarks": [
+        { "name": "Riccarton House and Bush", "distance_km": 0.5 },
+        { "name": "Hagley Park", "distance_km": 1.8 },
+        { "name": "Christchurch Botanic Gardens", "distance_km": 2.5 }
+      ],
+      "RecreationalActivities": [
+        { "name": "Hoyts Cinema at Westfield Riccarton", "distance_km": 0.2 },
+        { "name": "Jellie Park Recreation and Sports Centre", "distance_km": 3.5 },
+        { "name": "Hagley Golf Course", "distance_km": 2.2 }
+      ],
+      "CityLinksAndTransportation": [
+        { "name": "Christchurch Central City", "distance_km": 3.5 },
+        { "name": "Christchurch Railway Station", "distance_km": 1.5 },
+        { "name": "Christchurch International Airport", "distance_km": 7.0 }
+      ],
       "units": [
         {
           "name": "Unit 1 - 2 beds, 1 bath, 1 carpark",
           "bedroom": 2,
           "bathroom": 1,
           "carpark": 1,
-          "floorArea": 85.0,
-          "price": 580000
-        },
-        {
-          "name": "Unit 2 - 2 beds, 1 bath, 1 carpark",
-          "bedroom": 2,
-          "bathroom": 1,
-          "carpark": 1,
-          "floorArea": 82.5,
-          "price": 575000
+          "floorArea": 80,
+          "price": 0
         }
+      ],
+      "images": [
+        "/properties/listings/12-rotherham-street-riccarton/1.webp",
+        "/properties/listings/12-rotherham-street-riccarton/2.webp",
+        "/properties/listings/12-rotherham-street-riccarton/3.webp",
+        "/properties/listings/12-rotherham-street-riccarton/4.jpeg",
+        "/properties/listings/12-rotherham-street-riccarton/5.webp",
+        "/properties/listings/12-rotherham-street-riccarton/6.webp",
+        "/properties/listings/12-rotherham-street-riccarton/7.webp",
+        "/properties/listings/12-rotherham-street-riccarton/8.webp",
+        "/properties/listings/12-rotherham-street-riccarton/9.jpg",
+        "/properties/listings/12-rotherham-street-riccarton/10.webp",
+        "/properties/listings/12-rotherham-street-riccarton/11.webp",
+        "/properties/listings/12-rotherham-street-riccarton/12.webp",
+        "/properties/listings/12-rotherham-street-riccarton/13.webp",
+        "/properties/listings/12-rotherham-street-riccarton/14.webp"
       ]
     },
     {
@@ -184,31 +222,63 @@
         "baths": "1.5-2.5",
         "carparks": "0-1"
       },
+      "about" : "This exclusive property listing located on Cashel Street,close to the heart of Christchurch’s CBD, features a collection of five meticulously designed units. Each unit is a testament to modern living, offering options of three and two-bedroom layouts to cater to a variety of living situations. The architectural design emphasizes contemporary aesthetics, ensuring each home is not only functional but also visually appealing. High-quality materials have been selected with care to ensure durability, comfort, and a touch of luxury, making each unit an ideal space for those who appreciate finer details. Residents will benefit from the convenience of open car parking spaces, a feature that adds significant value in such a sought-after location. The proximity to the CBD means that entertainment, dining, and shopping options are just a stone’s throw away, providing an ideal balance between peaceful residential living and the vibrant city life. This property is perfect for those seeking a modern, high-quality living space in one of Christchurch’s most desirable areas. Whether you’re a professional looking to be close to the urban core or a small family seeking a comfortable and stylish home, this listing on Cashel Street offers an unparalleled opportunity to enjoy the best of both worlds.",
+      "neighborhoodimage" : "/properties/listings/490-cashel-street-linwood/neighborhood.jpeg",
+      "neighborhoodtext" : "Known for its convenience and diversity, the area around 490-492 Cashel Street in Linwood, Christchurch is vibrant and dynamic. This lively neighbourhood offers a dynamic mix of local shops, trendy cafes, and diverse dining options, creating a bustling atmosphere. The popular Eastgate Mall adds to the convenience, making it a hub of activity and community life. Nearby, local cafes like The Good Home and The Coffee Emporium provide cosy spots for a casual bite or a leisurely coffee. With parks and recreational areas just a stone’s throw away, Cashel Street offers a perfect blend of convenience and community.",
+      "Restaurants": [
+        { "name": "The Good Home", "distance_km": 1.5 },
+        { "name": "Ramen Ya", "distance_km": 1.3 },
+        { "name": "Bellyful", "distance_km": 1.2 },
+        { "name": "Siam Thai", "distance_km": 1.6 },
+        { "name": "The Little High Eatery", "distance_km": 1.8 }
+      ],
+      "Shopping": [
+        { "name": "Eastgate Shopping Centre", "distance_km": 1.2 },
+        { "name": "Linwood Mall", "distance_km": 0.7 },
+        { "name": "The Palms Shopping Centre", "distance_km": 2.5 }
+      ],
+      "Landmarks": [
+        { "name": "Linwood Park", "distance_km": 1.5 },
+        { "name": "Hagley Park", "distance_km": 3.5 },
+        { "name": "Botanic Gardens", "distance_km": 4.0 },
+        { "name": "Christchurch Art Gallery", "distance_km": 3.5 }
+      ],
+      "RecreationalActivities": [
+        { "name": "Waltham Pool", "distance_km": 0.55 },
+        { "name": "South Library", "distance_km": 0.8 },
+        { "name": "Eastgate Bowling Club", "distance_km": 1.5 },
+        { "name": "Christchurch Adventure Park", "distance_km": 8.0 },
+        { "name": "Jellie Park Recreation and Sports Centre", "distance_km": 8.0 }
+      ],
+      "CityLinksAndTransportation": [
+        { "name": "Linwood Avenue Bus Stop", "distance_km": 0.3 },
+        { "name": "Christchurch CBD", "distance_km": 3.0 },
+        { "name": "Christchurch Railway Station", "distance_km": 4.0 },
+        { "name": "Christchurch International Airport", "distance_km": 12.0 }
+      ],
       "units": [
         {
-          "name": "Unit 1 - 2 beds, 1.5 bath",
-          "bedroom": 2,
-          "bathroom": 1.5,
+          "name": "Unit 1",
+          "bedroom": 0,
+          "bathroom": 0,
           "carpark": 0,
-          "floorArea": 95.0,
-          "price": 650000
-        },
-        {
-          "name": "Unit 2 - 3 beds, 2.5 bath, 1 carpark",
-          "bedroom": 3,
-          "bathroom": 2.5,
-          "carpark": 1,
-          "floorArea": 110.0,
-          "price": 720000
-        },
-        {
-          "name": "Unit 3 - 2 beds, 1.5 bath, 1 carpark",
-          "bedroom": 2,
-          "bathroom": 1.5,
-          "carpark": 1,
-          "floorArea": 90.0,
-          "price": 680000
+          "floorArea": 0,
+          "price": 0
         }
+      ],
+      "images": [
+        "/properties/listings/490-cashel-street-linwood/1.webp",
+        "/properties/listings/490-cashel-street-linwood/2.webp",
+        "/properties/listings/490-cashel-street-linwood/3.webp",
+        "/properties/listings/490-cashel-street-linwood/4.webp",
+        "/properties/listings/490-cashel-street-linwood/5.webp",
+        "/properties/listings/490-cashel-street-linwood/6.webp",
+        "/properties/listings/490-cashel-street-linwood/7.webp",
+        "/properties/listings/490-cashel-street-linwood/8.webp",
+        "/properties/listings/490-cashel-street-linwood/9.webp",
+        "/properties/listings/490-cashel-street-linwood/10.webp",
+        "/properties/listings/490-cashel-street-linwood/11.webp",
+        "/properties/listings/490-cashel-street-linwood/12.webp"
       ]
     },
     {
@@ -223,21 +293,36 @@
       },
       "units": [
         {
-          "name": "Unit 1 - 4 beds, 1.5 bath, 1 carpark",
+          "name": "Unit",
           "bedroom": 4,
           "bathroom": 1.5,
           "carpark": 1,
-          "floorArea": 125.0,
-          "price": 850000
-        },
-        {
-          "name": "Unit 2 - 4 beds, 1.5 bath, 1 carpark",
-          "bedroom": 4,
-          "bathroom": 1.5,
-          "carpark": 1,
-          "floorArea": 120.0,
-          "price": 820000
+          "floorArea": 153.0,
+          "price": 0
         }
+      ],
+      "images": [
+        "/properties/listings/5-holmes-hanover-lane-halswell/1.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/2.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/3.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/4.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/5.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/6.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/7.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/8.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/9.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/10.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/11.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/12.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/13.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/14.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/15.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/16.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/17.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/18.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/19.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/20.webp",
+        "/properties/listings/5-holmes-hanover-lane-halswell/21.webp"
       ]
     },
     {
@@ -252,21 +337,36 @@
       },
       "units": [
         {
-          "name": "Unit 1 - 4 beds, 1.5 bath, 1 carpark",
+          "name": "Unit",
           "bedroom": 4,
           "bathroom": 1.5,
           "carpark": 1,
-          "floorArea": 130.0,
-          "price": 870000
-        },
-        {
-          "name": "Unit 2 - 4 beds, 1.5 bath, 1 carpark",
-          "bedroom": 4,
-          "bathroom": 1.5,
-          "carpark": 1,
-          "floorArea": 128.0,
-          "price": 860000
+          "floorArea": 153,
+          "price": 0
         }
+      ],
+      "images": [
+        "/properties/listings/7-holmes-hanover-lane-halswell/1.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/2.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/3.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/4.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/5.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/6.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/7.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/8.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/9.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/10.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/11.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/12.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/13.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/14.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/15.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/16.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/17.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/18.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/19.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/20.webp",
+        "/properties/listings/7-holmes-hanover-lane-halswell/21.webp"
       ]
     },
     {
@@ -285,17 +385,24 @@
           "bedroom": 4,
           "bathroom": 2.5,
           "carpark": 1,
-          "floorArea": 135.0,
-          "price": 920000
-        },
-        {
-          "name": "Unit 2 - 4 beds, 2.5 bath, 1 carpark",
-          "bedroom": 4,
-          "bathroom": 2.5,
-          "carpark": 1,
-          "floorArea": 140.0,
-          "price": 950000
+          "floorArea": 160,
+          "price": 0
         }
+      ],
+      "images": [
+        "/properties/listings/3-holmes-hanover-lane-halswell/1.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/2.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/3.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/4.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/5.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/6.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/7.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/8.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/9.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/10.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/11.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/12.webp",
+        "/properties/listings/3-holmes-hanover-lane-halswell/13.webp"
       ]
     }
   ]
