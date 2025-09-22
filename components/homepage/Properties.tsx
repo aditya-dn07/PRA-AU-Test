@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import propertiesData from "@/data/properties.json";
+import Link from "next/link";
 
 export default function Properties() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -160,12 +161,12 @@ export default function Properties() {
                                 : 'opacity-0 scale-75'
                             }`}
                           >
-                            <a 
+                            <Link
                               href={`/properties/${property.title.toLowerCase().replace(/\s+/g, '-').replace(/,/g, '')}`}
                               className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
                             >
                               Explore
-                            </a>
+                            </Link>
                           </div>
                         )}
                       </div>

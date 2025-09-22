@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import Sidebar from "../Sidebar";
 
 export default function Hero() {
@@ -313,7 +314,16 @@ export default function Hero() {
       {/* Main Content */}
       <div className="relative z-10 flex-1 flex items-center justify-center text-center text-white px-4 max-w-4xl mx-auto">
         <div>
-          <h1 className="text-5xl md:text-9xl font-bold mt-6 urw-bold">
+          <motion.h1 
+            className="text-5xl md:text-9xl font-bold mt-6 urw-bold"
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ 
+              duration: 1.2, 
+              ease: "easeOut",
+              delay: 0.5 
+            }}
+          >
             A New Standard of Living{" "}
             <button 
               onClick={() => {
@@ -339,7 +349,7 @@ export default function Hero() {
               {/* Button text */}
               <span className="relative z-20" style={{ fontSize: '1.5rem' }}>Explore Now</span>
             </button>
-          </h1>
+          </motion.h1>
         </div>
       </div>
     </section>

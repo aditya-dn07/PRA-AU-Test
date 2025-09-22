@@ -7,6 +7,7 @@ import ContactUs from "@/components/homepage/ContactUs";
 import BenefitsInvestment from "@/components/footer-pages/BenifitsInvestment";
 import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
+import LivingInCC from "@/components/footer-pages/LivingInCC";
 
 export default function OffThePlanPropertiesPage() {
   return (
@@ -22,8 +23,15 @@ export default function OffThePlanPropertiesPage() {
       />
       <Properties />
       <ContactUs />
+      <LivingInCC 
+        smallHeading="LIVING IN CHRISTCHURCH"
+        mainHeading="Where Urban Charm Meets Natural Beauty"
+        bodyText="Christchurch offers an unparalleled lifestyle for residents and investors alike. The city’s vibrant culture, modern amenities, and idyllic landscapes create a unique blend that captivates all who visit. Investment Properties in Christchurch is more than just owning real estate; it’s about securing a piece of thriving, scenic paradise in a premium location. Christchurch’s revitalised central city, with its contemporary architecture and dynamic culture, features homes with high-quality finishes and sustainable designs that align with eco-friendly values. With its lush parks, stunning coastline, and dynamic urban environment, Christchurch presents the perfect backdrop for profitable investment opportunities and a premium life."
+        imageSrc="/footer/livingincc/investment.webp"
+        imageAlt="Christchurch landscape"
+      />
       <BenefitsInvestment />
-      <FAQ />
+      <FAQ page="investment" />
       <GetInTouch />
       <Footer />
     </div>

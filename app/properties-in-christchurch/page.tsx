@@ -7,6 +7,7 @@ import ContactUs from "@/components/homepage/ContactUs";
 import BenefitsProperties from "@/components/footer-pages/BenifitsProperties";
 import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
+import LivingInCC from "@/components/footer-pages/LivingInCC";
 
 export default function OffThePlanPropertiesPage() {
   return (
@@ -22,8 +23,15 @@ export default function OffThePlanPropertiesPage() {
       />
       <Properties />
       <ContactUs />
+      <LivingInCC 
+        smallHeading="LIVING IN CHRISTCHURCH"
+        mainHeading="Discover the Pulse of the Community"
+        bodyText="Situated on the east coast of New Zealand's South Island, our Christchurch Properties for Sale invites you to embrace a vibrant and dynamic lifestyle in premium locations. Imagine living in a neighbourhood alive with energy, where charming cafes, unique boutiques, and inspiring art galleries line the streets, creating a strong sense of culture and community. Picture yourself strolling through serene parks, a focus on sustainability, diving into lively markets, and enjoying the excitement of local festivals. With welcoming locals and endless activities for both relaxation and adventure, Christchurch is a place where you can truly feel at home."
+        imageSrc="/footer/livingincc/townhouse.webp"
+        imageAlt="Christchurch landscape"
+      />
       <BenefitsProperties />
-      <FAQ />
+      <FAQ page="properties" />
       <GetInTouch />
       <Footer />
     </div>

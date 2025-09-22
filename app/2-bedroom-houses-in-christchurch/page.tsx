@@ -7,6 +7,7 @@ import ContactUs from "@/components/homepage/ContactUs";
 import Benefits2Bedroom from "@/components/footer-pages/Benifit2Bedroom";
 import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
+import LivingInCC from "@/components/footer-pages/LivingInCC";
 
 export default function OffThePlanPropertiesPage() {
   return (
@@ -22,8 +23,13 @@ export default function OffThePlanPropertiesPage() {
       />
       <Properties />
       <ContactUs />
+      <LivingInCC 
+        smallHeading="LIVING IN CHRISTCHURCH"
+        mainHeading="Find Your Sanctuary: Welcome to Vibrant Living"
+        bodyText="Step into our delightful 2-Bedroom Townhouses for Sale in Christchurch, a city brimming with warmth and character. Located in a vibrant and friendly area, this home offers a wonderful mix of comfort and accessibility. Experience roomy, bright interiors that are perfect for unwinding or entertaining friends. With premium finishes and minimal upkeep, you can enjoy the luxury and convenience of your new residence. The lively neighbourhood enhances your daily life, with friendly faces and local amenities just a short walk away. Enjoy the best of both worlds—a peaceful retreat in a bustling city, making every day in Christchurch a joyful one."
+      />
       <Benefits2Bedroom />
-      <FAQ />
+      <FAQ page="2-bedroom" />
       <GetInTouch />
       <Footer />
     </div>

@@ -139,7 +139,7 @@ const Footer = () => {
 
         {/* Large Logo */}
         <div className="text-center md:-mt-24">
-          <div className="text-8xl md:text-[500px]">
+          <div className="text-8xl md:text-[500px] select-none">
             pra
           </div>
         </div>

@@ -23,7 +23,7 @@ export default function OffThePlanPropertiesPage() {
       <Properties />
       <ContactUs />
       <Benefits />
-      <FAQ />
+      <FAQ page="off-the-plan" />
       <GetInTouch />
       <Footer />
     </div>

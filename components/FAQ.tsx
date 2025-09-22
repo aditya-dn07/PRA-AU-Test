@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import faqData from "../data/faq.json";
 
 interface FAQItem {
   id: number;
@@ -10,41 +11,22 @@ interface FAQItem {
   answer: string;
 }
 
-const FAQ: React.FC = () => {
+interface FAQProps {
+  page?: keyof typeof faqData;
+  customTitle?: string;
+  customQuestions?: FAQItem[];
+}
+
+const FAQ: React.FC<FAQProps> = ({ 
+  page = "general", 
+  customTitle, 
+  customQuestions 
+}) => {
   const [expandedItem, setExpandedItem] = useState<number | null>(null);
 
-  const faqItems: FAQItem[] = [
-    {
-      id: 1,
-      question: "What is the process of buying a home with PRA Developments' Property Developers in Christchurch?",
-      answer: "Buying a home with us is quite simple. Start by exploring the properties available on our website. When you find the perfect home that you are interested in, get in touch with us or our sales team to learn more about our existing and upcoming projects. Once you’ve selected a property, draft a sales agreement with our team. Have your solicitor review the agreement and recommend any necessary conditions. After fulfilling any additional requirements like finance or insurance, your solicitor will confirm the contract as unconditional. Submit the agreed deposit, and upon confirmation, you’ll be given the keys. A pre-settlement inspection can be arranged within three days of settlement.",
-    },
-    {
-      id: 2,
-      question: "How do PRA Developments build their properties?",
-      answer: "As High End Property Developers, we at PRA Developments are dedicated to constructing properties that showcase modern designs, high-quality materials, and innovative techniques. Our thorough process ensures that each home is built to be both durable and stylish, incorporating energy-efficient solutions and smart technology. From the initial concept to the final details, we prioritise excellence and precision, creating homes that elevate your lifestyle.",
-    },
-    {
-      id: 3,
-      question: "How is PRA Developments different from other Property Developers in Christchurch?",
-      answer: "PRA Developments stands out in Christchurch for its focus on contemporary design and sustainable building practices. We emphasise high-quality materials and energy-efficient solutions, aiming to create long term value for homeowners. Our developments often feature innovative layouts and modern amenities, catering to diverse needs. We also help guide our clients through every step of the process to ensure satisfaction.",
-    },
-    {
-      id: 4,
-      question: "How do PRA Developments' High End Property Developers keep the properties weather-tight?",
-      answer: "To keep our homes weather-tight, our developers use high-quality, weather-resistant materials and advanced construction techniques. This includes installing effective insulation, weather-resistant membranes, and high-performance windows and doors. We ensure proper sealing and ventilation to prevent moisture ingress and thermal loss, creating a comfortable and energy-efficient living environment regardless of weather conditions.",
-    },
-    {
-      id: 5,
-      question: "What are the rental potentials of properties at PRA Developments?",
-      answer: "With a rising population and high demand, rental properties in Christchurch offer great potential for investors. Factors like being near amenities, schools, and transportation can further boost rental yields. In popular neighbourhoods, rental returns are competitive, making it a lucrative market for investors seeking consistent income and property value growth.",
-    },
-    {
-      id: 6,
-      question: "What are the current real estate trends according to property developers in Christchurch?",
-      answer: "Currently, Christchurch’s real estate market is experiencing steady demand with a focus on sustainable and modern properties. There’s a notable interest in new builds and eco-friendly homes. Urban areas are seeing growth in high-density housing, while suburban areas are appealing for families seeking more space. Overall, property values are stable, with a trend towards both luxury and affordable housing options.",
-    },
-  ];
+  // Get FAQ data based on page or use custom questions
+  const faqItems: FAQItem[] = customQuestions || faqData[page]?.questions || faqData.general.questions;
+  const title = customTitle || faqData[page]?.title || faqData.general.title;
 
   const toggleExpanded = (id: number) => {
     setExpandedItem(expandedItem === id ? null : id);
@@ -67,7 +49,7 @@ const FAQ: React.FC = () => {
               }}
             >
               <h2 className="text-4xl md:text-6xl font-bold md:mb-8 text-zinc-700 urw-bold">
-                Frequently Asked Questions
+                {title}
               </h2>
             </motion.div>
           </div>
@@ -131,3 +113,26 @@ const FAQ: React.FC = () => {
 };
 
 export default FAQ;
+
+
+// custom faq example
+
+// import FAQ from "@/components/FAQ";
+
+// const customQuestions = [
+//   {
+//     id: 1,
+//     question: "What makes your townhouses special?",
+//     answer: "Our townhouses feature modern design, energy efficiency, and premium finishes."
+//   },
+//   {
+//     id: 2,
+//     question: "Are pets allowed?",
+//     answer: "Yes, we welcome pets in our townhouse developments."
+//   }
+// ];
+
+// <FAQ 
+//   customTitle="Townhouse FAQs" 
+//   customQuestions={customQuestions} 
+// />

@@ -7,6 +7,7 @@ import ContactUs from "@/components/homepage/ContactUs";
 import BenefitsNewBuild from "@/components/footer-pages/BenifitsNewBuild";
 import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
+import LivingInCC from "@/components/footer-pages/LivingInCC";
 
 export default function OffThePlanPropertiesPage() {
   return (
@@ -22,8 +23,13 @@ export default function OffThePlanPropertiesPage() {
       />
       <Properties />
       <ContactUs />
+      <LivingInCC 
+        smallHeading="LIVING IN CHRISTCHURCH"
+        mainHeading="Where Quality of Life Meets Serenity"
+        bodyText="Situated amongst lush green spaces and bustling cafes, Christchurch offers a harmonious blend of urban convenience and natural beauty. Tree-lined streets and well-maintained parks provide a serene backdrop to a thriving community filled with boutique shops, gourmet cafes, and  cultural hotspots. Whether you’re seeking peace in nearby parks or exploring vibrant local markets, Christchurch’s neighbourhood provides a welcoming atmosphere for all, making it an ideal place to live. So come experience the charm of this vibrant city with our Townhouses for Sale in Christchurch."
+      />
       <BenefitsNewBuild />
-      <FAQ />
+      <FAQ page="new-builds" />
       <GetInTouch />
       <Footer />
     </div>

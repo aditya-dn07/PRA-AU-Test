@@ -358,7 +358,9 @@ export default function Navbar() {
           {/* Right Side - Call Us Button and Hamburger */}
           <div className="flex items-center space-x-4">
             {/* Call Us Button */}
-            <button className="hidden bg-yellow-400 text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em]">
+            <button
+              onClick={() => window.open('tel:+64272696357', '_self')}
+              className="hidden bg-yellow-400 text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em]">
               <span>CALL US</span>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:translate-x-2 group-hover:opacity-0 group-hover:animate-[slideIn_0.3s_ease-in-out_0.3s_forwards]">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />

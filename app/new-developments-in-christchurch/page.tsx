@@ -7,6 +7,7 @@ import ContactUs from "@/components/homepage/ContactUs";
 import BenefitsNewDevelopments from "@/components/footer-pages/BenifitsNewDevelopments";
 import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
+import LivingInCC from "@/components/footer-pages/LivingInCC";
 
 export default function OffThePlanPropertiesPage() {
   return (
@@ -22,8 +23,15 @@ export default function OffThePlanPropertiesPage() {
       />
       <Properties />
       <ContactUs />
+      <LivingInCC 
+        smallHeading="LIVING IN CHRISTCHURCH"
+        mainHeading="Discover the Beat of Community Living"
+        bodyText="Immerse yourself in the beauty of our exceptional Christchurch New Developments for Sale. Picture yourself surrounded by breathtaking rolling hills, sandy beaches, and lush green parks every day. Our properties offer more than just a home—they offer a connection to a vibrant, welcoming community where people from all walks of life come together. Experience a warm, welcoming atmosphere that celebrates both tradition and contemporary style, where you’ll feel right at home in a neighbourhood where everyone brings their own story. Find not just a home, but a place where you truly belong."
+        imageSrc="/footer/livingincc/newdevelopment.webp"
+        imageAlt="Christchurch landscape"
+      />
       <BenefitsNewDevelopments />
-      <FAQ />
+      <FAQ page="new-developments" />
       <GetInTouch />
       <Footer />
     </div>

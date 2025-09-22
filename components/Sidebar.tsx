@@ -80,7 +80,9 @@ const Sidebar = () => {
               RESOURCES
             </Link>
             <Link 
-              href="/australia" 
+              href="https://pradevelopments.com.au/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="block text-white text-4xl md:text-6xl font-light hover:text-gray-200 transition-colors urw-bold"
               onMouseEnter={() => {
                 setHoveredLink('australia');
