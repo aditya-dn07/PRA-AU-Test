@@ -137,6 +137,12 @@ body {
   font-style: normal;
 }
 
+/* Logo styles */
+.navbar-logo {
+  display: block;
+  image-rendering: auto;
+}
+
 /* Arrow slide animations for Call Us button */
 @keyframes slideOut {
   0% {
