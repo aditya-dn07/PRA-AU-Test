@@ -1,6 +1,7 @@
 import Hero from "../components/homepage/Hero";
 import Welcome from "../components/homepage/Welcome";
 import AboutUs from "../components/homepage/AboutUs";
+import Highlights from "../components/homepage/Highlights";
 import WhyChooseUs from "../components/homepage/WhyChooseUs";
 import Neighborhood from "../components/homepage/Neighborhood";
 import CostValueInterest from "../components/homepage/CostValueInterest";
@@ -26,6 +27,7 @@ export default function Home() {
       <Neighborhood />
       <WhyChooseUs />
       <Marquee />
+      <Highlights />
       <AboutUs />
       <Testimonials />
       <LatestBlogs />

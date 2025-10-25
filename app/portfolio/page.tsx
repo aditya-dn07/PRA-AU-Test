@@ -12,7 +12,9 @@ import Footer from "@/components/Footer";
 export default function PortfolioPage() {
   const [allProperties, setAllProperties] = useState(propertiesData.properties);
   const [properties, setProperties] = useState(
-    propertiesData.properties.filter(property => property.status === 'sold-out')
+    propertiesData.properties.filter(
+      (property) => property.status === "sold-out"
+    )
   );
   const [isMobile, setIsMobile] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
@@ -25,8 +27,8 @@ export default function PortfolioPage() {
       setIsMobile(window.innerWidth < 768); // md breakpoint
     };
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   // Hover handlers for explore button
@@ -43,12 +45,12 @@ export default function PortfolioPage() {
   return (
     <>
       <Navbar />
-      
+
       {/* Banner Section */}
-      <section 
+      <section
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/portfolio/banner-bg.webp')"
+          backgroundImage: "url('/portfolio/banner-bg.webp')",
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
@@ -56,12 +58,12 @@ export default function PortfolioPage() {
             Portfolio
           </h1>
         </div>
-        
+
         {/* Bottom Section with Divider and Breadcrumb */}
         <div className="absolute bottom-0 left-0 right-0 pb-8">
           {/* Divider Line */}
           <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-          
+
           {/* Breadcrumb */}
           <nav className="flex items-center justify-center space-x-2 text-white text-sm">
             <Link href="/" className="block relative group">
@@ -77,19 +79,20 @@ export default function PortfolioPage() {
       {/* Properties Section */}
       <section ref={ref} className="relative h-auto bg-white py-16 px-8">
         <div className="max-w-7xl mx-auto">
-
           {/* Properties Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {properties.map((property, index) => (
-              <motion.div 
-                key={property.id} 
+              <motion.div
+                key={property.id}
                 className="bg-white rounded-lg overflow-hidden shadow-sm relative group"
                 initial={{ opacity: 0, y: 100 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }}
-                transition={{ 
-                  duration: 0.6, 
+                animate={
+                  isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }
+                }
+                transition={{
+                  duration: 0.6,
                   delay: index * 0.1,
-                  ease: "easeOut"
+                  ease: "easeOut",
                 }}
                 onMouseEnter={() => handleMouseEnter(property.id)}
                 onMouseLeave={handleMouseLeave}
@@ -103,23 +106,30 @@ export default function PortfolioPage() {
                     className="object-cover"
                   />
                   {/* Status Badge */}
-                  <div className={`absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold ${
-                    property.status === 'for-sale' ? 'bg-green-600' : 'bg-red-600'
-                  }`}>
-                    {property.status === 'for-sale' ? 'For Sale' : 'Sold Out'}
+                  <div
+                    className={`absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold ${
+                      property.status === "for-sale"
+                        ? "bg-green-600"
+                        : "bg-red-600"
+                    }`}
+                  >
+                    {property.status === "for-sale" ? "For Sale" : "Sold Out"}
                   </div>
-                  
+
                   {/* Explore Button - Desktop Only */}
                   {!isMobile && (
-                    <div 
+                    <div
                       className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-                        hoveredCard === property.id 
-                          ? 'opacity-100 scale-100' 
-                          : 'opacity-0 scale-75'
+                        hoveredCard === property.id
+                          ? "opacity-100 scale-100"
+                          : "opacity-0 scale-75"
                       }`}
                     >
-                      <a 
-                        href={`/properties/${property.title.toLowerCase().replace(/\s+/g, '-').replace(/,/g, '')}`}
+                      <a
+                        href={`/properties/${property.title
+                          .toLowerCase()
+                          .replace(/\s+/g, "-")
+                          .replace(/,/g, "")}`}
                         className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
                       >
                         Explore
@@ -139,13 +149,20 @@ export default function PortfolioPage() {
                   <div className="bg-white border border-zinc-200 rounded-full px-4 py-2 inline-block urw-bold">
                     <div className="flex items-center space-x-4 text-sm text-zinc-700">
                       <span>
-                        Bed <span className="font-bold">{property.specs.beds}</span>
+                        Bed{" "}
+                        <span className="font-bold">{property.specs.beds}</span>
                       </span>
                       <span>
-                        Bath <span className="font-bold">{property.specs.baths}</span>
+                        Bath{" "}
+                        <span className="font-bold">
+                          {property.specs.baths}
+                        </span>
                       </span>
                       <span>
-                        Carpark <span className="font-bold">{property.specs.carparks}</span>
+                        Carpark{" "}
+                        <span className="font-bold">
+                          {property.specs.carparks}
+                        </span>
                       </span>
                     </div>
                   </div>
