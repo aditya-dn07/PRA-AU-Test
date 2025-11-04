@@ -10,8 +10,7 @@ import propertiesData from "@/data/properties.json";
 import Footer from "@/components/Footer";
 
 export default function PortfolioPage() {
-  const [allProperties, setAllProperties] = useState(propertiesData.properties);
-  const [properties, setProperties] = useState(
+  const [properties] = useState(
     propertiesData.properties.filter(
       (property) => property.status === "sold-out"
     )

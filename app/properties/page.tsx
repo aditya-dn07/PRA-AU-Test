@@ -10,13 +10,12 @@ import propertiesData from "@/data/properties.json";
 import Footer from "@/components/Footer";
 
 export default function PropertiesPage() {
-  const [allProperties, setAllProperties] = useState(propertiesData.properties);
-  const [properties, setProperties] = useState(
+  const [properties] = useState(
     propertiesData.properties.filter(
       (property) => property.status === "for-sale"
     )
   );
-  const [portfolioProperties, setPortfolioProperties] = useState(
+  const [portfolioProperties] = useState(
     propertiesData.properties.filter(
       (property) => property.status === "sold-out"
     )

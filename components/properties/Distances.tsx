@@ -2,14 +2,6 @@
 
 import { motion } from "framer-motion";
 
-interface DistanceCard {
-  id: number;
-  title: string;
-  distance: string;
-  image: string;
-  description: string;
-}
-
 interface Property {
   id: number;
   title: string;

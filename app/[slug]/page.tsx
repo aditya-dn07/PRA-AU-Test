@@ -11,13 +11,63 @@ import LivingInCC from "@/components/footer-pages/LivingInCC";
 import WhyBuy from "@/components/footer-pages/WhyBuy";
 import seoPages from "@/data/SEOpages.json";
 import { notFound } from "next/navigation";
+import faqData from "@/data/faq.json";
+
+type Banner = {
+  title: string;
+  heading: string;
+};
+
+type WhyBuyCard = {
+  title: string;
+  description: string;
+  imageSrc: string;
+  imageAlt: string;
+};
+
+type WhyBuySection = {
+  heading: string;
+  subHeading?: string;
+  introText?: string;
+  cards?: Array<WhyBuyCard>;
+};
+
+type BoldVision = {
+  heading: string;
+  text: string;
+};
+
+type LivingInCC = {
+  smallHeading: string;
+  mainHeading: string;
+  bodyText: string;
+  imageSrc: string;
+  imageAlt: string;
+};
+
+type FAQSection = {
+  page: keyof typeof faqData;
+};
+
+type SEOPage = {
+  pageSlug: string;
+  banner: Banner;
+  whyBuy?: WhyBuySection;
+  boldVision: BoldVision;
+  livingInCC: LivingInCC;
+  faq: FAQSection;
+};
+
+type SEOPages = {
+  pages: Array<SEOPage>;
+};
 
 type PageParams = {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
 };
 
 export function generateStaticParams() {
-  const pages = (seoPages as any).pages as
+  const pages = (seoPages as SEOPages).pages as
     | Array<{ pageSlug: string }>
     | undefined;
   if (!pages || pages.length === 0) return [];
@@ -25,9 +75,9 @@ export function generateStaticParams() {
 }
 
 export default async function SEOSlugPage({ params }: PageParams) {
-  const { slug } = await params;
-  const pages = (seoPages as any).pages as Array<any> | undefined;
-  const content = pages?.find((p) => p.pageSlug === slug);
+  const { slug } = params;
+  const pages = (seoPages as SEOPages).pages;
+  const content = pages.find((p) => p.pageSlug === slug);
   if (!content) {
     notFound();
   }
@@ -51,16 +101,13 @@ export default async function SEOSlugPage({ params }: PageParams) {
       />
       <BenefitsProperties />
       <WhyBuy
-        heading={
-          (content as any)?.whyBuy?.heading ??
-          `Why Buy ${content.banner.heading}`
-        }
+        heading={content.whyBuy?.heading ?? `Why Buy ${content.banner.heading}`}
         subHeading={
-          (content as any)?.whyBuy?.subHeading ??
+          content.whyBuy?.subHeading ??
           `Smart reasons to choose ${content.banner.heading}`
         }
-        introText={(content as any)?.whyBuy?.introText}
-        cards={(content as any)?.whyBuy?.cards}
+        introText={content.whyBuy?.introText}
+        cards={content.whyBuy?.cards}
       />
       <FAQ page={content.faq.page} />
       <GetInTouch />
