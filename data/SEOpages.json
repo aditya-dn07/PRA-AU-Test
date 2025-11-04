@@ -1,0 +1,480 @@
+{
+  "pages": [
+    {
+      "pageSlug": "properties-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Properties for Sale in Christchurch"
+      },
+      "whyBuy": {
+        "heading": "Why Buy Properties for Sale in Christchurch",
+        "subHeading": "Discover thoughtfully designed homes in sought-after Christchurch locations, combining modern comfort with day-to-day convenience. Enjoy easy access to parks, shops, schools and transport while living in homes built for warmth, efficiency and low maintenance. Whether you’re a first-home buyer or upgrading, our properties are crafted to elevate your lifestyle with quality finishes and spaces made for real life."
+      },
+      "boldVision": {
+        "heading": "Discover Your Dream Home in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Properties in Christchurch offer a unique blend of modern living and natural beauty. Located between the breathtaking Southern Alps and the pristine coastline, these homes provide serene views and vibrant community atmosphere in a premium location. PRA Developments seamlessly combines contemporary amenities with elements of local heritage, catering to a range of tastes with diverse architectural styles and budget-friendly options. This mix makes owning a home in Christchurch particularly rewarding, whether you’re a first-time buyer or an experienced homeowner."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, our Christchurch Properties for Sale invites you to embrace a vibrant and dynamic lifestyle in premium locations. Imagine living in a neighbourhood alive with energy, where charming cafes, unique boutiques, and inspiring art galleries line the streets, creating a strong sense of culture and community. Picture yourself strolling through serene parks, a focus on sustainability, diving into lively markets, and enjoying the excitement of local festivals. With welcoming locals and endless activities for both relaxation and adventure, Christchurch is a place where you can truly feel at home.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "townhouses-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Townhouses in Christchurch"
+      },
+      "whyBuy": {
+        "heading": "Why Buy New Townhouses in Christchurch",
+        "subHeading": "Our townhouses are designed for low-maintenance, lock-and-leave living without compromise. Positioned in vibrant neighbourhoods close to retail, hospitality and transport, they pair contemporary architecture with energy‑efficient specifications, private outdoor areas and secure parking—ideal for busy professionals, first‑home buyers and rightsizers seeking value and style."
+      },
+      "boldVision": {
+        "heading": "Smart, Low‑Maintenance Townhouse Living in Prime Christchurch Locations",
+        "text": "Explore a curated range of contemporary townhouses designed for modern, low‑maintenance lifestyles. Enjoy architecturally considered layouts with open‑plan living, private courtyards, secure parking, and energy‑efficient specifications. Positioned close to transport, retail, hospitality, and parks, these lock‑and‑leave homes suit first‑home buyers, busy professionals, and rightsizers seeking excellent value without compromising on design or comfort."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "new-build-homes-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "New Build Homes in Christchurch"
+      },
+      "whyBuy": {
+        "heading": "Why Buy New Build Homes in Christchurch",
+        "subHeading": "Choose a warmer, drier and quieter home built to today’s standards with double glazing, efficient heating and quality finishes. New builds offer lower running costs, robust warranties and minimal maintenance—perfect for families and buyers who want turn‑key convenience in great school zones with excellent transport links and amenities."
+      },
+      "boldVision": {
+        "heading": "Healthy, Efficient New‑Build Homes Built to Today’s Standards",
+        "text": "Choose a warmer, drier, quieter home with modern construction, double glazing, efficient heating, and quality finishes. New‑builds deliver lower running costs, robust warranties, and minimal maintenance—ideal for families and buyers seeking turn‑key convenience. Our Christchurch locations offer excellent school zones, transport links, and community amenities for long‑term liveability."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "investment-properties-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Investment Properties in Christchurch"
+      },
+      "whyBuy": {
+        "heading": "Why Buy Investment Properties in Christchurch",
+        "subHeading": "Target high-demand suburbs with strong tenant appeal and practical layouts. Our properties focus on durability and low maintenance to help reduce ownership costs while maximising rental desirability and occupancy. Build a resilient portfolio with well-located homes designed for steady performance and long-term value."
+      },
+      "boldVision": {
+        "heading": "High‑Demand Investment Properties with Strong Rental Appeal",
+        "text": "Access thoughtfully planned homes in suburbs with proven tenant demand, proximity to employment hubs, and excellent transport. New‑build specifications enhance durability and reduce maintenance, while considered layouts maximise rental appeal and occupancy. Whether you’re building a portfolio or making a first purchase, explore well‑located properties designed for steady performance and long‑term value."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "new-developments-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "New Developments in Christchurch"
+      },
+      "whyBuy": {
+        "heading": "Why Buy in New Christchurch Developments",
+        "subHeading": "Experience cohesive neighbourhoods that balance architecture, green space and everyday convenience. Our master‑planned projects prioritise walkability, quality materials and thoughtful staging—creating places that feel established from day one and offer options for different budgets and life stages."
+      },
+      "boldVision": {
+        "heading": "Master‑Planned Christchurch Developments with Community at Heart",
+        "text": "Discover cohesive neighbourhoods that balance architecture, green space, and connectivity. Our projects prioritise pedestrian‑friendly streets, practical amenities, and enduring materials—creating environments that feel established from day one. With considered staging and design, each development delivers choice for a range of budgets and life stages without compromising quality."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "2-bedroom-houses-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "2 Bedroom Houses in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover 2 Bedroom Houses in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "3-bedroom-houses-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "3 Bedroom Houses in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover 3 Bedroom Houses in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "off-the-plan-properties-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Off the Plan Properties in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Off the Plan Properties in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "properties-in-addington",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Properties in Addington"
+      },
+      "boldVision": {
+        "heading": "Discover Properties in Addington: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "properties-in-cbd",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Properties in CBD"
+      },
+      "boldVision": {
+        "heading": "Discover Properties in CBD: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "properties-in-city-centre",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Properties in City Centre"
+      },
+      "boldVision": {
+        "heading": "Discover Properties in City Centre: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "properties-in-merivale",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Properties in Merivale"
+      },
+      "boldVision": {
+        "heading": "Discover Properties in Merivale: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "properties-in-riccarton",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Properties in Riccarton"
+      },
+      "boldVision": {
+        "heading": "Discover Properties in Riccarton: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "properties-in-st-albans",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Properties in St Albans"
+      },
+      "boldVision": {
+        "heading": "Discover Properties in St Albans: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "home-developers-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Home Developers in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Home Developers in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "house-developers-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "House Developers in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover House Developers in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "property-developers-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Property Developers in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Property Developers in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "residential-property-developers-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Residential Property Developers in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Residential Property Developers in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "townhouse-developers-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Townhouse Developers in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Townhouse Developers in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "residential-developments-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Residential Developments in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Residential Developments in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "property-developments-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Property Developments in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Property Developments in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "house-developments-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "House Developments in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover House Developments in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "townhouse-developments-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Townhouse Developments in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Townhouse Developments in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    },
+    {
+      "pageSlug": "home-developments-in-christchurch",
+      "banner": {
+        "title": "A New Standard of Living",
+        "heading": "Home Developments in Christchurch"
+      },
+      "boldVision": {
+        "heading": "Discover Home Developments in Christchurch: Where Modern Comfort Meets Luxurious Living",
+        "text": "Our Christchurch offerings blend modern living with natural beauty. Enjoy serene views, vibrant communities, and premium locations. PRA Developments combines contemporary amenities with local heritage across diverse styles and budgets—ideal for first-time buyers and seasoned homeowners alike."
+      },
+      "livingInCC": {
+        "smallHeading": "LIVING IN CHRISTCHURCH",
+        "mainHeading": "Discover the Pulse of the Community",
+        "bodyText": "Situated on the east coast of New Zealand's South Island, explore a vibrant lifestyle in premium locations—cafes, boutiques, galleries, parks, markets, and festivals create a rich sense of culture and community.",
+        "imageSrc": "/footer/livingincc/townhouse.webp",
+        "imageAlt": "Christchurch landscape"
+      },
+      "faq": { "page": "properties" }
+    }
+  ]
+}
