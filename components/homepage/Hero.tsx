@@ -223,7 +223,7 @@ export default function Hero() {
             alt="PRA Developments Logo"
             width={500}
             height={60}
-            className="h-16 w-auto"
+            className="h-10 md:h-16 w-auto"
           />
         </div>
 
@@ -378,7 +378,7 @@ export default function Hero() {
         <div className="relative z-10 flex-1 flex items-center justify-center text-center text-white px-4 max-w-4xl mx-auto">
           <div>
             <motion.h1
-              className="text-5xl md:text-9xl font-bold mt-6 urw-bold"
+              className="text-5xl md:text-9xl font-bold mt-6 urw-bold flex items-center justify-center gap-4 flex-wrap"
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -387,7 +387,7 @@ export default function Hero() {
                 delay: 0.5,
               }}
             >
-              A New Standard of Living{" "}
+              The PRA Standard
               <button
                 onClick={() => {
                   const propertiesSection =
@@ -396,7 +396,7 @@ export default function Hero() {
                     propertiesSection.scrollIntoView({ behavior: "smooth" });
                   }
                 }}
-                className="relative overflow-hidden rounded-full mt-8 md:mt-0 px-14 py-8 hover:scale-105 transition-all duration-300 urw-bold text-2xl md:text-4xl text-white border-2 border-white"
+                className="relative overflow-hidden rounded-full px-14 py-8 hover:scale-105 transition-all duration-300 urw-bold text-2xl md:text-4xl text-white border-2 border-white inline-flex items-center justify-center"
               >
                 {/* YouTube Video Background */}
                 <div className="absolute inset-0 z-0 overflow-hidden">

@@ -14,7 +14,7 @@ const Sidebar = () => {
           alt="PRA Developments Logo"
           width={120}
           height={60}
-          className="h-16 w-auto"
+          className="h-8 md:h-16 w-auto"
         />
       </div>
 
