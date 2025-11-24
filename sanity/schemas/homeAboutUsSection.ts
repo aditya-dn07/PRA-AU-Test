@@ -1,0 +1,48 @@
+import { defineType } from "sanity";
+
+export default defineType({
+  name: "homeAboutUsSection",
+  title: "Home About Us Section",
+  type: "document",
+  fields: [
+    {
+      name: "title",
+      title: "Section Title",
+      type: "string",
+    },
+    {
+      name: "subtitle",
+      title: "Subtitle",
+      type: "text",
+    },
+    {
+      name: "description",
+      title: "Description",
+      type: "text",
+    },
+    {
+      name: "images",
+      title: "Images",
+      type: "array",
+      of: [
+        {
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+        },
+      ],
+    },
+    {
+      name: "ctaText",
+      title: "CTA Button Text",
+      type: "string",
+    },
+    {
+      name: "ctaLink",
+      title: "CTA Button Link",
+      type: "string",
+    },
+  ],
+});
+

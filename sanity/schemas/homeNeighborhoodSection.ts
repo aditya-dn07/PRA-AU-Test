@@ -1,0 +1,50 @@
+import { defineType } from "sanity";
+
+export default defineType({
+  name: "homeNeighborhoodSection",
+  title: "Home Neighborhood Section",
+  type: "document",
+  fields: [
+    {
+      name: "title",
+      title: "Section Title",
+      type: "string",
+    },
+    {
+      name: "subtitle",
+      title: "Subtitle",
+      type: "text",
+    },
+    {
+      name: "neighborhoods",
+      title: "Neighborhoods",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            {
+              name: "name",
+              title: "Neighborhood Name",
+              type: "string",
+            },
+            {
+              name: "image",
+              title: "Image",
+              type: "image",
+              options: {
+                hotspot: true,
+              },
+            },
+            {
+              name: "description",
+              title: "Description",
+              type: "text",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+});
+
