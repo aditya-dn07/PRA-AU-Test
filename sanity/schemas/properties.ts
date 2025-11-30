@@ -1,15 +1,15 @@
 import { defineType } from "sanity";
 
 export default defineType({
-  name: "propertiesIn",
-  title: "Properties In",
+  name: "seoAndOtherPages",
+  title: "SEO and Other Pages",
   type: "document",
   fields: [
     {
       name: "slug",
       title: "Slug",
       type: "slug",
-      description: "The URL slug for this property page (e.g., 'off-the-plan-properties-in-christchurch')",
+      description: "The URL slug for this page (e.g., 'properties-in-christchurch')",
       options: {
         source: "bannerSection.heading",
         maxLength: 96,
@@ -65,7 +65,7 @@ export default defineType({
           name: "heading",
           title: "Banner Heading",
           type: "string",
-          description: "The main heading (e.g., 'Off the Plan Properties for Sale in Christchurch')",
+          description: "The main heading (e.g., 'Properties for Sale in Christchurch')",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -75,7 +75,7 @@ export default defineType({
           options: {
             hotspot: true,
           },
-          validation: (Rule) => Rule.required(),
+          description: "Optional background image. If not provided, default banner image will be used.",
         },
       ],
     },
@@ -99,10 +99,110 @@ export default defineType({
       ],
     },
     {
+      name: "propertiesSection",
+      title: "Properties Section",
+      type: "object",
+      fields: [
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          description: "The small uppercase heading (e.g., 'Properties')",
+          initialValue: "Properties",
+        },
+        {
+          name: "mainHeading",
+          title: "Main Heading",
+          type: "string",
+          description: "The main heading (e.g., 'Explore Our Properties')",
+          initialValue: "Explore Our Properties",
+        },
+      ],
+    },
+    {
+      name: "contactUsSection",
+      title: "Contact Us Section",
+      type: "object",
+      fields: [
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          description: "The small uppercase heading (e.g., 'Contact Us')",
+          initialValue: "Contact Us",
+        },
+        {
+          name: "heading",
+          title: "Main Heading",
+          type: "string",
+          description: "The main heading text",
+          initialValue: "Contact us today to schedule a viewing and take the first step towards your dream house.",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "email",
+          title: "Email Address",
+          type: "string",
+          description: "Contact email address",
+          initialValue: "paiman@pradevelopments.co.nz",
+          validation: (Rule) => Rule.email(),
+        },
+        {
+          name: "phone",
+          title: "Phone Number",
+          type: "string",
+          description: "Contact phone number",
+          initialValue: "+64 27 269 6357",
+        },
+        {
+          name: "images",
+          title: "Contact Images",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "image",
+                  title: "Image",
+                  type: "image",
+                  options: {
+                    hotspot: true,
+                  },
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "direction",
+                  title: "Direction Label",
+                  type: "string",
+                  description: "Direction label (e.g., 'EAST', 'WEST', 'NORTH', 'SOUTH')",
+                  options: {
+                    list: [
+                      { title: "East", value: "EAST" },
+                      { title: "West", value: "WEST" },
+                      { title: "North", value: "NORTH" },
+                      { title: "South", value: "SOUTH" },
+                    ],
+                  },
+                  validation: (Rule) => Rule.required(),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "direction",
+                  media: "image",
+                },
+              },
+            },
+          ],
+          validation: (Rule) => Rule.required().min(1),
+        },
+      ],
+    },
+    {
       name: "livingInCCSection",
       title: "Living In Christchurch Section",
       type: "object",
-      description: "Optional section for townhouses and similar pages",
       fields: [
         {
           name: "smallHeading",
@@ -110,6 +210,7 @@ export default defineType({
           type: "string",
           description: "The small uppercase heading (e.g., 'LIVING IN CHRISTCHURCH')",
           initialValue: "LIVING IN CHRISTCHURCH",
+          validation: (Rule) => Rule.required(),
         },
         {
           name: "mainHeading",
@@ -126,13 +227,11 @@ export default defineType({
           validation: (Rule) => Rule.required(),
         },
         {
-          name: "image",
-          title: "Image",
-          type: "image",
-          options: {
-            hotspot: true,
-          },
-          description: "Optional image. If not provided, Google Maps will be shown",
+          name: "imageSrc",
+          title: "Image Source",
+          type: "string",
+          description: "Image path (e.g., '/footer/livingincc/townhouse.webp')",
+          validation: (Rule) => Rule.required(),
         },
         {
           name: "imageAlt",
@@ -144,65 +243,39 @@ export default defineType({
       ],
     },
     {
-      name: "benefitsSection",
-      title: "Benefits Section",
+      name: "whyBuySection",
+      title: "Why Buy Section",
       type: "object",
       fields: [
         {
-          name: "smallHeading",
-          title: "Small Heading",
-          type: "string",
-          description: "Optional small heading (for BenefitsTownhouses style, e.g., 'Our Strengths & Commitments')",
-        },
-        {
           name: "heading",
-          title: "Main Heading",
+          title: "Heading",
           type: "string",
-          description: "The main heading for the benefits section",
-          validation: (Rule) => Rule.required(),
+          description: "The main heading (e.g., 'Why Buy Properties for Sale in Christchurch')",
         },
         {
-          name: "benefits",
-          title: "Benefits",
+          name: "subHeading",
+          title: "Sub Heading",
+          type: "string",
+          description: "Optional sub heading text",
+        },
+        {
+          name: "introText",
+          title: "Intro Text",
+          type: "text",
+          description: "Optional introductory text",
+        },
+        {
+          name: "cards",
+          title: "Why Buy Cards",
           type: "array",
           of: [
             {
               type: "object",
               fields: [
                 {
-                  name: "iconType",
-                  title: "Icon Type",
-                  type: "string",
-                  options: {
-                    list: [
-                      { title: "Image", value: "image" },
-                      { title: "Inline SVG", value: "inline" },
-                    ],
-                    layout: "radio",
-                  },
-                  initialValue: "image",
-                  validation: (Rule) => Rule.required(),
-                },
-                {
-                  name: "icon",
-                  title: "Icon Image",
-                  type: "image",
-                  options: {
-                    hotspot: true,
-                  },
-                  hidden: ({ parent }) => parent?.iconType !== "image",
-                  validation: (Rule) =>
-                    Rule.custom((value, context) => {
-                      const parent = context.parent as { iconType?: string };
-                      if (parent?.iconType === "image" && !value) {
-                        return "Icon image is required when icon type is 'Image'";
-                      }
-                      return true;
-                    }),
-                },
-                {
                   name: "title",
-                  title: "Title",
+                  title: "Card Title",
                   type: "string",
                   validation: (Rule) => Rule.required(),
                 },
@@ -212,17 +285,29 @@ export default defineType({
                   type: "text",
                   validation: (Rule) => Rule.required(),
                 },
+                {
+                  name: "imageSrc",
+                  title: "Image Source",
+                  type: "string",
+                  description: "Image path (e.g., '/footer/livingincc/townhouse.webp')",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "imageAlt",
+                  title: "Image Alt Text",
+                  type: "string",
+                  description: "Alt text for the image",
+                },
               ],
               preview: {
                 select: {
                   title: "title",
                   subtitle: "description",
-                  media: "icon",
                 },
               },
             },
           ],
-          validation: (Rule) => Rule.required().min(1),
+          description: "Optional custom cards. If not provided, default cards will be used.",
         },
       ],
     },
@@ -249,7 +334,7 @@ export default defineType({
           name: "pageIdentifier",
           title: "FAQ Page Identifier",
           type: "string",
-          description: "The FAQ page identifier (e.g., 'off-the-plan', 'townhouse', 'general') used to fetch FAQ data from faq.json",
+          description: "The FAQ page identifier (e.g., 'properties', 'townhouse', 'general', 'off-the-plan', 'new-builds', '2-bedroom', 'investment', 'new-developments') used to fetch FAQ data from faq.json",
           initialValue: "general",
           hidden: ({ parent }) => parent?.faqType !== "predefined",
           validation: (Rule) =>
@@ -265,7 +350,7 @@ export default defineType({
           name: "customTitle",
           title: "Custom FAQ Title",
           type: "string",
-          description: "Custom title for the FAQ section (e.g., 'Townhouse FAQs')",
+          description: "Custom title for the FAQ section (e.g., 'Frequently Asked Questions')",
           hidden: ({ parent }) => parent?.faqType !== "custom",
           validation: (Rule) =>
             Rule.custom((value, context) => {
@@ -329,15 +414,14 @@ export default defineType({
     select: {
       title: "bannerSection.heading",
       subtitle: "slug.current",
-      media: "bannerSection.backgroundImage",
+      media: "livingInCCSection.imageSrc",
     },
     prepare({ title, subtitle, media }) {
       return {
-        title: title || "Untitled Property Page",
+        title: title || "Untitled Page",
         subtitle: subtitle ? `/${subtitle}` : "No slug",
-        media,
+        media: undefined,
       };
     },
   },
 });
-

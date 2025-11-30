@@ -594,12 +594,12 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
-      // Properties In → Multiple Property Pages
+      // SEO and Other Pages → Multiple SEO Pages
       Sapi.divider(),
       Sapi.listItem()
-        .title("Properties In")
-        .schemaType("propertiesIn")
-        .child(Sapi.documentTypeList("propertiesIn").title("Properties In Pages")),
+        .title("SEO and Other Pages")
+        .schemaType("seoAndOtherPages")
+        .child(Sapi.documentTypeList("seoAndOtherPages").title("SEO and Other Pages")),
 
       // Properties → Individual Property Pages
       Sapi.divider(),

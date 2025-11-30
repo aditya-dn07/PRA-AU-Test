@@ -47,7 +47,7 @@ import blogsBannerSection from "./blogsBannerSection";
 import resourcesSEOSettings from "./resourcesSEOSettings";
 import resourcesBannerSection from "./resourcesBannerSection";
 import resourcesContentSection from "./resourcesContentSection";
-import properties from "./properties";
+import seoAndOtherPages from "./properties";
 import property from "./property";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -99,6 +99,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   resourcesSEOSettings,
   resourcesBannerSection,
   resourcesContentSection,
-  properties,
+  seoAndOtherPages,
   property,
 ];
