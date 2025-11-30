@@ -169,9 +169,9 @@ const Footer = () => {
 
           {/* Right Side - Legal Links */}
           <div className="flex space-x-4 text-sm">
-            <a href="#" className="text-white hover:text-gray-300 transition-colors">ACCESSIBILITY</a>
-            <a href="#" className="text-white hover:text-gray-300 transition-colors">LEGAL</a>
-            <a href="#" className="text-white hover:text-gray-300 transition-colors">PRIVACY POLICY</a>
+            <Link href="/accessibility" className="text-white hover:text-gray-300 transition-colors">ACCESSIBILITY</Link>
+            <Link href="/legal" className="text-white hover:text-gray-300 transition-colors">LEGAL</Link>
+            <Link href="/privacy-policy" className="text-white hover:text-gray-300 transition-colors">PRIVACY POLICY</Link>
           </div>
         </div>
 

@@ -1,5 +1,7 @@
 import { SchemaTypeDefinition } from "sanity";
 import siteSettings from "./siteSettings";
+import headerSettings from "./headerSettings";
+import footerSettings from "./footerSettings";
 import homeSEOSettings from "./homeSEOSettings";
 import homeHeroSection from "./homeHeroSection";
 import homeWelcomeSection from "./homeWelcomeSection";
@@ -47,11 +49,22 @@ import blogsBannerSection from "./blogsBannerSection";
 import resourcesSEOSettings from "./resourcesSEOSettings";
 import resourcesBannerSection from "./resourcesBannerSection";
 import resourcesContentSection from "./resourcesContentSection";
+import accessibilitySEOSettings from "./accessibilitySEOSettings";
+import accessibilityBannerSection from "./accessibilityBannerSection";
+import accessibilityContentSection from "./accessibilityContentSection";
+import legalSEOSettings from "./legalSEOSettings";
+import legalBannerSection from "./legalBannerSection";
+import legalContentSection from "./legalContentSection";
+import privacyPolicySEOSettings from "./privacyPolicySEOSettings";
+import privacyPolicyBannerSection from "./privacyPolicyBannerSection";
+import privacyPolicyContentSection from "./privacyPolicyContentSection";
 import seoAndOtherPages from "./properties";
 import property from "./property";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
+  headerSettings,
+  footerSettings,
   homeSEOSettings,
   homeHeroSection,
   homeWelcomeSection,
@@ -99,6 +112,15 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   resourcesSEOSettings,
   resourcesBannerSection,
   resourcesContentSection,
+  accessibilitySEOSettings,
+  accessibilityBannerSection,
+  accessibilityContentSection,
+  legalSEOSettings,
+  legalBannerSection,
+  legalContentSection,
+  privacyPolicySEOSettings,
+  privacyPolicyBannerSection,
+  privacyPolicyContentSection,
   seoAndOtherPages,
   property,
 ];

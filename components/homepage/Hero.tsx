@@ -2,81 +2,206 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import Sidebar from "../Sidebar";
+import {
+  getHeaderSettings,
+  HeaderSettingsData,
+  DropdownItem,
+  SubDropdownItem,
+} from "@/lib/header-settings";
 
 export default function Hero() {
-  const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
-  const [isResourcesDropdownOpen, setIsResourcesDropdownOpen] = useState(false);
-  const [isNestedDropdownOpen, setIsNestedDropdownOpen] = useState(false);
+  const [headerSettings, setHeaderSettings] =
+    useState<HeaderSettingsData | null>(null);
+  const [openDropdownIndex, setOpenDropdownIndex] = useState<number | null>(
+    null
+  );
+  const [openSubDropdownKey, setOpenSubDropdownKey] = useState<string | null>(
+    null
+  );
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [buttonPosition, setButtonPosition] = useState({ top: 0, left: 0 });
-  const [resourcesButtonPosition, setResourcesButtonPosition] = useState({
-    top: 0,
-    left: 0,
-  });
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const resourcesDropdownRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const resourcesButtonRef = useRef<HTMLButtonElement>(null);
+  const [buttonPositions, setButtonPositions] = useState<{
+    [key: number]: { top: number; left: number };
+  }>({});
+  const dropdownRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
+  const buttonRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
   const nestedDropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Calculate button position when opening dropdown
-  const handleDropdownToggle = () => {
-    if (!isAboutDropdownOpen && buttonRef.current) {
-      const rect = buttonRef.current.getBoundingClientRect();
-      setButtonPosition({
-        top: rect.bottom + window.scrollY + 8, // 8px gap below button
-        left: rect.left + window.scrollX,
-      });
-    }
-    setIsAboutDropdownOpen(!isAboutDropdownOpen);
+  // Fetch header settings on mount
+  useEffect(() => {
+    const fetchHeaderSettings = async () => {
+      try {
+        const settings = await getHeaderSettings();
+        setHeaderSettings(settings);
+      } catch (error) {
+        console.error("Failed to fetch header settings:", error);
+      }
+    };
+    fetchHeaderSettings();
+  }, []);
+
+  // Fallback values (current hardcoded data)
+  const defaultSettings: HeaderSettingsData = useMemo(
+    () => ({
+      logo: undefined,
+      logoAlt: "PRA Developments Logo",
+      navigationLinks: [
+        {
+          label: "HOME",
+          url: "/",
+          hasDropdown: false,
+        },
+        {
+          label: "ABOUT US",
+          url: "",
+          hasDropdown: true,
+          dropdownItems: [
+            {
+              label: "Our Story",
+              url: "/about",
+              isExternal: false,
+              hasSubDropdown: false,
+            },
+            {
+              label: "Meet the Team",
+              url: "/meet-the-team",
+              isExternal: false,
+              hasSubDropdown: false,
+            },
+            {
+              label: "Media",
+              url: "/media",
+              isExternal: false,
+              hasSubDropdown: false,
+            },
+          ],
+        },
+        {
+          label: "PROPERTIES",
+          url: "/properties",
+          hasDropdown: false,
+        },
+        {
+          label: "PORTFOLIO",
+          url: "/portfolio",
+          hasDropdown: false,
+        },
+        {
+          label: "WORK WITH US",
+          url: "/work-with-us",
+          hasDropdown: false,
+        },
+        {
+          label: "RESOURCES",
+          url: "/resources",
+          hasDropdown: true,
+          dropdownItems: [
+            {
+              label: "How We Build",
+              url: "/how-we-build",
+              isExternal: false,
+              hasSubDropdown: false,
+            },
+            {
+              label: "Sell Your Land",
+              url: "/sell-your-land",
+              isExternal: false,
+              hasSubDropdown: false,
+            },
+            {
+              label: "Blogs",
+              url: "/blogs",
+              isExternal: false,
+              hasSubDropdown: false,
+            },
+            {
+              label: "3D Walkthrough",
+              url: "/resources",
+              isExternal: false,
+              hasSubDropdown: true,
+              subDropdownItems: [
+                {
+                  label: "2 Bed Unit",
+                  url: "https://my.matterport.com/show/?m=yVPBMRAT1pq",
+                  isExternal: true,
+                },
+                {
+                  label: "3 Bed Unit",
+                  url: "https://my.matterport.com/show/?m=anh1aChEsKx",
+                  isExternal: true,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      callUsButton: {
+        enabled: true,
+        label: "CALL US",
+        phoneNumber: "+64272696357",
+      },
+    }),
+    []
+  );
+
+  const settings = headerSettings || defaultSettings;
+  const navigationLinks = settings.navigationLinks || [];
+  const callUsButton = settings.callUsButton || {
+    enabled: true,
+    label: "CALL US",
+    phoneNumber: "+64272696357",
   };
 
-  // Calculate Resources button position when opening dropdown
-  const handleResourcesDropdownToggle = () => {
-    if (!isResourcesDropdownOpen && resourcesButtonRef.current) {
-      const rect = resourcesButtonRef.current.getBoundingClientRect();
-      setResourcesButtonPosition({
-        top: rect.bottom + window.scrollY + 8, // 8px gap below button
-        left: rect.left + window.scrollX,
-      });
+  // Calculate button position when opening dropdown
+  const handleDropdownToggle = (index: number) => {
+    if (openDropdownIndex !== index && buttonRefs.current[index]) {
+      const rect = buttonRefs.current[index]!.getBoundingClientRect();
+      setButtonPositions((prev) => ({
+        ...prev,
+        [index]: {
+          top: rect.bottom + window.scrollY + 8,
+          left: rect.left + window.scrollX,
+        },
+      }));
     }
-    setIsResourcesDropdownOpen(!isResourcesDropdownOpen);
+    setOpenDropdownIndex(openDropdownIndex === index ? null : index);
   };
 
   // Handle nested dropdown with delay
-  const handleNestedDropdownEnter = () => {
+  const handleNestedDropdownEnter = (
+    parentIndex: number,
+    itemIndex: number
+  ) => {
+    const key = `${parentIndex}-${itemIndex}`;
     if (nestedDropdownTimeoutRef.current) {
       clearTimeout(nestedDropdownTimeoutRef.current);
       nestedDropdownTimeoutRef.current = null;
     }
-    setIsNestedDropdownOpen(true);
+    setOpenSubDropdownKey(key);
   };
 
   const handleNestedDropdownLeave = () => {
     nestedDropdownTimeoutRef.current = setTimeout(() => {
-      setIsNestedDropdownOpen(false);
-    }, 200); // 200ms delay
+      setOpenSubDropdownKey(null);
+    }, 200);
   };
 
   // Handle sidebar toggle with animation
   const handleSidebarToggle = () => {
     if (!isSidebarOpen) {
       setIsSidebarOpen(true);
-      // Small delay to ensure DOM is ready before starting animation
       setTimeout(() => {
         setIsAnimating(true);
       }, 10);
     } else {
       setIsAnimating(false);
-      // Wait for animation to complete before hiding
       setTimeout(() => {
         setIsSidebarOpen(false);
-      }, 800); // Match animation duration
+      }, 800);
     }
   };
 
@@ -84,25 +209,21 @@ export default function Hero() {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
+        openDropdownIndex !== null &&
+        dropdownRefs.current[openDropdownIndex]
       ) {
-        setIsAboutDropdownOpen(false);
-      }
-      if (
-        resourcesDropdownRef.current &&
-        !resourcesDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsResourcesDropdownOpen(false);
-        setIsNestedDropdownOpen(false);
-        if (nestedDropdownTimeoutRef.current) {
-          clearTimeout(nestedDropdownTimeoutRef.current);
-          nestedDropdownTimeoutRef.current = null;
+        if (
+          !dropdownRefs.current[openDropdownIndex]!.contains(
+            event.target as Node
+          )
+        ) {
+          setOpenDropdownIndex(null);
+          setOpenSubDropdownKey(null);
         }
       }
     };
 
-    if (isAboutDropdownOpen || isResourcesDropdownOpen) {
+    if (openDropdownIndex !== null) {
       document.addEventListener("mousedown", handleClickOutside);
     }
 
@@ -112,7 +233,7 @@ export default function Hero() {
         clearTimeout(nestedDropdownTimeoutRef.current);
       }
     };
-  }, [isAboutDropdownOpen, isResourcesDropdownOpen]);
+  }, [openDropdownIndex]);
 
   // Prevent body scroll when sidebar is open
   useEffect(() => {
@@ -126,6 +247,16 @@ export default function Hero() {
       document.body.style.overflow = "unset";
     };
   }, [isSidebarOpen]);
+
+  // Find the dropdown link and sub-dropdown item
+  const getOpenDropdownData = () => {
+    if (openDropdownIndex === null) return null;
+    const link = navigationLinks[openDropdownIndex];
+    if (!link || !link.hasDropdown || !link.dropdownItems) return null;
+    return { link, index: openDropdownIndex };
+  };
+
+  const openDropdownData = getOpenDropdownData();
 
   return (
     <>
@@ -256,119 +387,92 @@ export default function Hero() {
 
                 {/* Page Links */}
                 <div className="hidden md:flex text-xs items-center uppercase space-x-14">
-                  <Link
-                    href="/"
-                    className="group relative overflow-hidden text-white urw-bold tracking-widest"
-                  >
-                    <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                      Home
-                    </span>
-                    <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                      Home
-                    </span>
-                  </Link>
-                  <div className="relative group" ref={dropdownRef}>
-                    <button
-                      onClick={handleDropdownToggle}
-                      ref={buttonRef}
-                      className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase"
-                    >
-                      <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                        About Us
-                      </span>
-                      <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                        About Us
-                      </span>
-                    </button>
-                  </div>
-                  <Link
-                    href="/properties"
-                    className="group relative overflow-hidden text-white urw-bold tracking-widest"
-                  >
-                    <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                      Properties
-                    </span>
-                    <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                      Properties
-                    </span>
-                  </Link>
-                  <Link
-                    href="/portfolio"
-                    className="group relative overflow-hidden text-white urw-bold tracking-widest"
-                  >
-                    <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                      Portfolio
-                    </span>
-                    <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                      Portfolio
-                    </span>
-                  </Link>
-                  <Link
-                    href="/work-with-us"
-                    className="group relative overflow-hidden text-white urw-bold tracking-widest"
-                  >
-                    <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                      Work With Us
-                    </span>
-                    <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                      Work With Us
-                    </span>
-                  </Link>
-                  <div className="relative group">
-                    <button
-                      onClick={handleResourcesDropdownToggle}
-                      ref={resourcesButtonRef}
-                      className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase"
-                    >
-                      <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                        Resources
-                      </span>
-                      <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
-                        Resources
-                      </span>
-                    </button>
-                  </div>
+                  {navigationLinks.map((link, index) => {
+                    if (
+                      link.hasDropdown &&
+                      link.dropdownItems &&
+                      link.dropdownItems.length > 0
+                    ) {
+                      return (
+                        <div key={index} className="relative group">
+                          <button
+                            onClick={() => handleDropdownToggle(index)}
+                            ref={(el) => {
+                              buttonRefs.current[index] = el;
+                            }}
+                            className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase"
+                          >
+                            <span className="block transition-transform duration-300 group-hover:-translate-y-full">
+                              {link.label}
+                            </span>
+                            <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+                              {link.label}
+                            </span>
+                          </button>
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <Link
+                        key={index}
+                        href={link.url}
+                        className="group relative overflow-hidden text-white urw-bold tracking-widest"
+                      >
+                        <span className="block transition-transform duration-300 group-hover:-translate-y-full">
+                          {link.label}
+                        </span>
+                        <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+                          {link.label}
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
 
                 {/* Call Us Button */}
-                <div className="flex items-center">
-                  <button
-                    onClick={() => window.open("tel:+64272696357", "_self")}
-                    className="bg-white text-black px-6 py-4 uppercase rounded-full font-semibold text-xs hover:bg-yellow-400 transition-colors urw-bold tracking-[0.2em] group flex items-center gap-2"
-                  >
-                    <span>Call Us</span>
-                    <div className="relative overflow-hidden">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth="2"
-                        stroke="currentColor"
-                        className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:-translate-x-full"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                        />
-                      </svg>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth="2"
-                        stroke="currentColor"
-                        className="w-4 h-4 text-white absolute inset-0 transition-all duration-300 translate-x-full group-hover:translate-x-0"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                        />
-                      </svg>
-                    </div>
-                  </button>
-                </div>
+                {callUsButton.enabled && callUsButton.phoneNumber && (
+                  <div className="flex items-center">
+                    <button
+                      onClick={() =>
+                        window.open(`tel:${callUsButton.phoneNumber}`, "_self")
+                      }
+                      className="bg-white text-black px-6 py-4 uppercase rounded-full font-semibold text-xs hover:bg-yellow-400 transition-colors urw-bold tracking-[0.2em] group flex items-center gap-2"
+                    >
+                      <span>{callUsButton.label || "Call Us"}</span>
+                      <div className="relative overflow-hidden">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth="2"
+                          stroke="currentColor"
+                          className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:-translate-x-full"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                          />
+                        </svg>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth="2"
+                          stroke="currentColor"
+                          className="w-4 h-4 text-white absolute inset-0 transition-all duration-300 translate-x-full group-hover:translate-x-0"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -419,117 +523,108 @@ export default function Hero() {
           </div>
         </div>
       </section>
-      {isAboutDropdownOpen &&
+
+      {/* Dropdown Portal */}
+      {openDropdownData &&
+        buttonPositions[openDropdownData.index] &&
         createPortal(
           <div
-            ref={dropdownRef}
+            ref={(el) => {
+              dropdownRefs.current[openDropdownData.index] = el;
+            }}
             className="fixed w-48 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg border border-white/20 z-[9999]"
             style={{
-              top: `${buttonPosition.top}px`,
-              left: `${buttonPosition.left}px`,
+              top: `${buttonPositions[openDropdownData.index].top}px`,
+              left: `${buttonPositions[openDropdownData.index].left}px`,
             }}
           >
             <div className="py-2">
-              <Link
-                href="/about"
-                className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                onClick={() => setIsAboutDropdownOpen(false)}
-              >
-                Our Story
-              </Link>
-              <Link
-                href="/meet-the-team"
-                className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                onClick={() => setIsAboutDropdownOpen(false)}
-              >
-                Meet the Team
-              </Link>
-              <Link
-                href="/media"
-                className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                onClick={() => setIsAboutDropdownOpen(false)}
-              >
-                Media
-              </Link>
-            </div>
-          </div>,
-          document.body
-        )}
-      {isResourcesDropdownOpen &&
-        createPortal(
-          <div
-            ref={resourcesDropdownRef}
-            className="fixed w-48 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg border border-white/20 z-[9999]"
-            style={{
-              top: `${resourcesButtonPosition.top}px`,
-              left: `${resourcesButtonPosition.left}px`,
-            }}
-          >
-            <div className="py-2">
-              <Link
-                href="/how-we-build"
-                className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                onClick={() => setIsResourcesDropdownOpen(false)}
-              >
-                How We Build
-              </Link>
-              <Link
-                href="/sell-your-land"
-                className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                onClick={() => setIsResourcesDropdownOpen(false)}
-              >
-                Sell Your Land
-              </Link>
-              <Link
-                href="/blogs"
-                className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                onClick={() => setIsResourcesDropdownOpen(false)}
-              >
-                Blogs
-              </Link>
-              <div
-                className="relative group"
-                onMouseEnter={handleNestedDropdownEnter}
-                onMouseLeave={handleNestedDropdownLeave}
-              >
-                <div className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold cursor-pointer">
-                  3D Walkthrough
-                </div>
-                {isNestedDropdownOpen && (
-                  <div
-                    className="absolute left-full top-0 ml-1 w-40 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg border border-white/20 z-[10000]"
-                    onMouseEnter={handleNestedDropdownEnter}
-                    onMouseLeave={handleNestedDropdownLeave}
-                  >
-                    <div className="py-2">
-                      <Link
-                        href="https://my.matterport.com/show/?m=yVPBMRAT1pq"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                        onClick={() => {
-                          setIsResourcesDropdownOpen(false);
-                          setIsNestedDropdownOpen(false);
-                        }}
+              {openDropdownData.link.dropdownItems!.map(
+                (item: DropdownItem, itemIndex: number) => {
+                  if (
+                    item.hasSubDropdown &&
+                    item.subDropdownItems &&
+                    item.subDropdownItems.length > 0
+                  ) {
+                    const subKey = `${openDropdownData.index}-${itemIndex}`;
+                    const isSubDropdownOpen = openSubDropdownKey === subKey;
+                    return (
+                      <div
+                        key={itemIndex}
+                        className="relative group"
+                        onMouseEnter={() =>
+                          handleNestedDropdownEnter(
+                            openDropdownData.index,
+                            itemIndex
+                          )
+                        }
+                        onMouseLeave={handleNestedDropdownLeave}
                       >
-                        2 Bed Unit
-                      </Link>
-                      <Link
-                        href="https://my.matterport.com/show/?m=anh1aChEsKx"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
-                        onClick={() => {
-                          setIsResourcesDropdownOpen(false);
-                          setIsNestedDropdownOpen(false);
-                        }}
-                      >
-                        3 Bed Unit
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
+                        <div className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold cursor-pointer">
+                          {item.label}
+                        </div>
+                        {isSubDropdownOpen && (
+                          <div
+                            className="absolute left-full top-0 ml-1 w-40 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg border border-white/20 z-[10000]"
+                            onMouseEnter={() =>
+                              handleNestedDropdownEnter(
+                                openDropdownData.index,
+                                itemIndex
+                              )
+                            }
+                            onMouseLeave={handleNestedDropdownLeave}
+                          >
+                            <div className="py-2">
+                              {item.subDropdownItems!.map(
+                                (
+                                  subItem: SubDropdownItem,
+                                  subIndex: number
+                                ) => (
+                                  <Link
+                                    key={subIndex}
+                                    href={subItem.url}
+                                    target={
+                                      subItem.isExternal ? "_blank" : undefined
+                                    }
+                                    rel={
+                                      subItem.isExternal
+                                        ? "noopener noreferrer"
+                                        : undefined
+                                    }
+                                    className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
+                                    onClick={() => {
+                                      setOpenDropdownIndex(null);
+                                      setOpenSubDropdownKey(null);
+                                    }}
+                                  >
+                                    {subItem.label}
+                                  </Link>
+                                )
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={itemIndex}
+                      href={item.url}
+                      target={item.isExternal ? "_blank" : undefined}
+                      rel={item.isExternal ? "noopener noreferrer" : undefined}
+                      className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
+                      onClick={() => {
+                        setOpenDropdownIndex(null);
+                        setOpenSubDropdownKey(null);
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+              )}
             </div>
           </div>,
           document.body

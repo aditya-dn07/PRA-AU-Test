@@ -9,9 +9,7 @@ export const structure = (Sapi: StructureBuilder) =>
         .id("siteSEOSettings")
         .title("Site SEO Settings")
         .child(
-          Sapi.document()
-            .schemaType("siteSettings")
-            .documentId("siteSettings")
+          Sapi.document().schemaType("siteSettings").documentId("siteSettings")
         ),
 
       // Global SEO Settings - Commented out until schema is created
@@ -25,36 +23,27 @@ export const structure = (Sapi: StructureBuilder) =>
       //       .documentId("globalSEOSettings")
       //   ),
 
-      // Header & Navigation Settings - Commented out until schema is created
-      // Sapi.divider(),
-      // Sapi.listItem()
-      //   .id("headerNavigation")
-      //   .title("Header & Navigation")
-      //   .child(
-      //     Sapi.list()
-      //       .title("Header & Navigation Settings")
-      //       .items([
-      //         Sapi.listItem()
-      //           .id("headerSettings")
-      //           .title("Header Settings")
-      //           .child(
-      //             Sapi.document()
-      //               .schemaType("headerSettings")
-      //               .documentId("headerSettings")
-      //           ),
-      //       ])
-      //   ),
+      // Header & Navigation Settings
+      Sapi.divider(),
+      Sapi.listItem()
+        .id("headerSettings")
+        .title("Header & Navigation Settings")
+        .child(
+          Sapi.document()
+            .schemaType("headerSettings")
+            .documentId("headerSettings")
+        ),
 
-      // Footer Settings - Commented out until schema is created
-      // Sapi.divider(),
-      // Sapi.listItem()
-      //   .id("footerSettings")
-      //   .title("Footer Settings")
-      //   .child(
-      //     Sapi.document()
-      //       .schemaType("footerSettings")
-      //       .documentId("footerSettings")
-      //   ),
+      // Footer Settings
+      Sapi.divider(),
+      Sapi.listItem()
+        .id("footerSettings")
+        .title("Footer Settings")
+        .child(
+          Sapi.document()
+            .schemaType("footerSettings")
+            .documentId("footerSettings")
+        ),
 
       Sapi.divider(),
 
@@ -594,12 +583,131 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
+      // Accessibility Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Accessibility Page")
+        .child(
+          Sapi.list()
+            .title("Accessibility Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("accessibilitySEOSettings")
+                    .documentId("accessibilitySEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("accessibilityBannerSection")
+                    .documentId("accessibilityBannerSection")
+                ),
+
+              // Content Section
+              Sapi.listItem()
+                .title("Content Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("accessibilityContentSection")
+                    .documentId("accessibilityContentSection")
+                ),
+            ])
+        ),
+
+      // Legal Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Legal Page")
+        .child(
+          Sapi.list()
+            .title("Legal Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("legalSEOSettings")
+                    .documentId("legalSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("legalBannerSection")
+                    .documentId("legalBannerSection")
+                ),
+
+              // Content Section
+              Sapi.listItem()
+                .title("Content Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("legalContentSection")
+                    .documentId("legalContentSection")
+                ),
+            ])
+        ),
+
+      // Privacy Policy Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Privacy Policy Page")
+        .child(
+          Sapi.list()
+            .title("Privacy Policy Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("privacyPolicySEOSettings")
+                    .documentId("privacyPolicySEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("privacyPolicyBannerSection")
+                    .documentId("privacyPolicyBannerSection")
+                ),
+
+              // Content Section
+              Sapi.listItem()
+                .title("Content Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("privacyPolicyContentSection")
+                    .documentId("privacyPolicyContentSection")
+                ),
+            ])
+        ),
+
       // SEO and Other Pages → Multiple SEO Pages
       Sapi.divider(),
       Sapi.listItem()
         .title("SEO and Other Pages")
         .schemaType("seoAndOtherPages")
-        .child(Sapi.documentTypeList("seoAndOtherPages").title("SEO and Other Pages")),
+        .child(
+          Sapi.documentTypeList("seoAndOtherPages").title("SEO and Other Pages")
+        ),
 
       // Properties → Individual Property Pages
       Sapi.divider(),
@@ -676,4 +784,3 @@ export const structure = (Sapi: StructureBuilder) =>
       //   .schemaType("blog")
       //   .child(Sapi.documentTypeList("blog").title("Blog Posts")),
     ]);
-

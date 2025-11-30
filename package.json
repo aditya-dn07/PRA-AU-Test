@@ -19,7 +19,9 @@
     "seed:about-us": "tsx scripts/seed-about-us-section.ts",
     "seed:testimonials": "tsx scripts/seed-testimonials-section.ts",
     "seed:faq": "tsx scripts/seed-faq-section.ts",
-    "seed:get-in-touch": "tsx scripts/seed-get-in-touch-section.ts"
+    "seed:get-in-touch": "tsx scripts/seed-get-in-touch-section.ts",
+    "seed:header": "tsx scripts/seed-header-settings.ts",
+    "seed:footer": "tsx scripts/seed-footer-settings.ts"
   },
   "dependencies": {
     "@sanity/client": "^7.13.0",
