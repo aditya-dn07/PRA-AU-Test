@@ -1,0 +1,603 @@
+import { defineType } from "sanity";
+
+export default defineType({
+  name: "property",
+  title: "Property",
+  type: "document",
+  fields: [
+    {
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      description: "The URL slug for this property page (auto-generated from title)",
+      options: {
+        source: "title",
+        maxLength: 96,
+      },
+      validation: (Rule) => Rule.required(),
+    },
+    {
+      name: "seoSettings",
+      title: "SEO Settings",
+      type: "object",
+      fields: [
+        {
+          name: "title",
+          title: "Page Title",
+          type: "string",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "description",
+          title: "Meta Description",
+          type: "text",
+          validation: (Rule) => Rule.required().max(160),
+        },
+        {
+          name: "keywords",
+          title: "Keywords",
+          type: "array",
+          of: [{ type: "string" }],
+        },
+        {
+          name: "ogImage",
+          title: "Open Graph Image",
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+        },
+      ],
+    },
+    {
+      name: "bannerSection",
+      title: "Banner Section",
+      type: "object",
+      fields: [
+        {
+          name: "title",
+          title: "Property Title",
+          type: "string",
+          description: "The property title displayed in the banner",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "backgroundImage",
+          title: "Background Image",
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+          validation: (Rule) => Rule.required(),
+        },
+      ],
+    },
+    {
+      name: "propertyDetails",
+      title: "Property Details",
+      type: "object",
+      fields: [
+        {
+          name: "status",
+          title: "Status",
+          type: "string",
+          options: {
+            list: [
+              { title: "For Sale", value: "for-sale" },
+              { title: "Sold Out", value: "sold-out" },
+            ],
+          },
+          initialValue: "for-sale",
+        },
+        {
+          name: "mainImage",
+          title: "Main Image",
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "images",
+          title: "Additional Images",
+          type: "array",
+          of: [
+            {
+              type: "image",
+              options: {
+                hotspot: true,
+              },
+            },
+          ],
+          description: "Gallery images for the property",
+        },
+        {
+          name: "specs",
+          title: "Property Specifications",
+          type: "object",
+          fields: [
+            {
+              name: "beds",
+              title: "Beds",
+              type: "string",
+              description: "e.g., '2', '2-3'",
+            },
+            {
+              name: "baths",
+              title: "Baths",
+              type: "string",
+              description: "e.g., '1.5', '2'",
+            },
+            {
+              name: "carparks",
+              title: "Carparks",
+              type: "string",
+              description: "e.g., '0-1', '1'",
+            },
+          ],
+        },
+        {
+          name: "units",
+          title: "Units",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "name",
+                  title: "Unit Name",
+                  type: "string",
+                  description: "e.g., 'Unit 1 - 2 beds, 1.5 bath'",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "bedroom",
+                  title: "Bedrooms",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+                {
+                  name: "bathroom",
+                  title: "Bathrooms",
+                  type: "number",
+                  description: "Can be decimal (e.g., 1.5)",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+                {
+                  name: "carpark",
+                  title: "Carparks",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+                {
+                  name: "floorArea",
+                  title: "Floor Area (m²)",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+                {
+                  name: "price",
+                  title: "Price (NZD)",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "name",
+                  subtitle: "price",
+                  bedroom: "bedroom",
+                  bathroom: "bathroom",
+                },
+                prepare({ title, subtitle, bedroom, bathroom }) {
+                  return {
+                    title: title || "Untitled Unit",
+                    subtitle: `$${subtitle?.toLocaleString()} | ${bedroom} bed, ${bathroom} bath`,
+                  };
+                },
+              },
+            },
+          ],
+          validation: (Rule) => Rule.required().min(1),
+        },
+      ],
+    },
+    {
+      name: "aboutSection",
+      title: "About Property Section",
+      type: "object",
+      fields: [
+        {
+          name: "about",
+          title: "About Text",
+          type: "text",
+          description: "Description about the property",
+        },
+      ],
+    },
+    {
+      name: "townhouseFeaturesSection",
+      title: "Townhouse Features Section",
+      type: "object",
+      fields: [
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          initialValue: "Townhouse Features",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "description",
+          title: "Description",
+          type: "text",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "features",
+          title: "Features",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "icon",
+                  title: "Icon",
+                  type: "image",
+                  options: {
+                    hotspot: true,
+                  },
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "title",
+                  title: "Title",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                  validation: (Rule) => Rule.required(),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "title",
+                  subtitle: "description",
+                  media: "icon",
+                },
+              },
+            },
+          ],
+          validation: (Rule) => Rule.required().min(1),
+        },
+      ],
+    },
+    {
+      name: "neighborhoodSection",
+      title: "Neighborhood Section",
+      type: "object",
+      fields: [
+        {
+          name: "image",
+          title: "Neighborhood Image",
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+        },
+        {
+          name: "text",
+          title: "Neighborhood Text",
+          type: "text",
+          description: "Description about the neighborhood",
+        },
+      ],
+    },
+    {
+      name: "distancesSection",
+      title: "Distances Section",
+      type: "object",
+      fields: [
+        {
+          name: "restaurants",
+          title: "Restaurants",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "name",
+                  title: "Name",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "distance_km",
+                  title: "Distance (km)",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "name",
+                  subtitle: "distance_km",
+                },
+                prepare({ title, subtitle }) {
+                  return {
+                    title: title || "Untitled",
+                    subtitle: `${subtitle}km`,
+                  };
+                },
+              },
+            },
+          ],
+        },
+        {
+          name: "shopping",
+          title: "Shopping",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "name",
+                  title: "Name",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "distance_km",
+                  title: "Distance (km)",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "name",
+                  subtitle: "distance_km",
+                },
+                prepare({ title, subtitle }) {
+                  return {
+                    title: title || "Untitled",
+                    subtitle: `${subtitle}km`,
+                  };
+                },
+              },
+            },
+          ],
+        },
+        {
+          name: "landmarks",
+          title: "Landmarks",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "name",
+                  title: "Name",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "distance_km",
+                  title: "Distance (km)",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "name",
+                  subtitle: "distance_km",
+                },
+                prepare({ title, subtitle }) {
+                  return {
+                    title: title || "Untitled",
+                    subtitle: `${subtitle}km`,
+                  };
+                },
+              },
+            },
+          ],
+        },
+        {
+          name: "recreationalActivities",
+          title: "Recreational Activities",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "name",
+                  title: "Name",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "distance_km",
+                  title: "Distance (km)",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "name",
+                  subtitle: "distance_km",
+                },
+                prepare({ title, subtitle }) {
+                  return {
+                    title: title || "Untitled",
+                    subtitle: `${subtitle}km`,
+                  };
+                },
+              },
+            },
+          ],
+        },
+        {
+          name: "cityLinksAndTransportation",
+          title: "City Links and Transportation",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "name",
+                  title: "Name",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "distance_km",
+                  title: "Distance (km)",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "name",
+                  subtitle: "distance_km",
+                },
+                prepare({ title, subtitle }) {
+                  return {
+                    title: title || "Untitled",
+                    subtitle: `${subtitle}km`,
+                  };
+                },
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "processSection",
+      title: "Sales Process Section",
+      type: "object",
+      fields: [
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          initialValue: "Our Streamlined Sales Process",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "steps",
+          title: "Process Steps",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "id",
+                  title: "Step ID",
+                  type: "number",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "title",
+                  title: "Step Title",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "iconType",
+                  title: "Icon Type",
+                  type: "string",
+                  options: {
+                    list: [
+                      { title: "Image", value: "image" },
+                      { title: "SVG Code", value: "svg" },
+                    ],
+                    layout: "radio",
+                  },
+                  initialValue: "image",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "icon",
+                  title: "Icon Image",
+                  type: "image",
+                  options: {
+                    hotspot: true,
+                  },
+                  hidden: ({ parent }) => parent?.iconType !== "image",
+                  validation: (Rule) =>
+                    Rule.custom((value, context) => {
+                      const parent = context.parent as { iconType?: string };
+                      if (parent?.iconType === "image" && !value) {
+                        return "Icon image is required when icon type is 'Image'";
+                      }
+                      return true;
+                    }),
+                },
+                {
+                  name: "svgCode",
+                  title: "SVG Code",
+                  type: "text",
+                  description: "Paste SVG code here",
+                  hidden: ({ parent }) => parent?.iconType !== "svg",
+                  validation: (Rule) =>
+                    Rule.custom((value, context) => {
+                      const parent = context.parent as { iconType?: string };
+                      if (parent?.iconType === "svg" && !value) {
+                        return "SVG code is required when icon type is 'SVG'";
+                      }
+                      return true;
+                    }),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "title",
+                  subtitle: "description",
+                  media: "icon",
+                },
+              },
+            },
+          ],
+          validation: (Rule) => Rule.required().min(1),
+        },
+      ],
+    },
+  ],
+  preview: {
+    select: {
+      title: "bannerSection.title",
+      subtitle: "slug.current",
+      media: "propertyDetails.mainImage",
+    },
+    prepare({ title, subtitle, media }) {
+      return {
+        title: title || "Untitled Property",
+        subtitle: subtitle ? `/${subtitle}` : "No slug",
+        media,
+      };
+    },
+  },
+});
+

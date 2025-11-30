@@ -555,6 +555,59 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
+      // Resources Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Resources Page")
+        .child(
+          Sapi.list()
+            .title("Resources Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("resourcesSEOSettings")
+                    .documentId("resourcesSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("resourcesBannerSection")
+                    .documentId("resourcesBannerSection")
+                ),
+
+              // Content Section
+              Sapi.listItem()
+                .title("Content Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("resourcesContentSection")
+                    .documentId("resourcesContentSection")
+                ),
+            ])
+        ),
+
+      // Properties In → Multiple Property Pages
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Properties In")
+        .schemaType("propertiesIn")
+        .child(Sapi.documentTypeList("propertiesIn").title("Properties In Pages")),
+
+      // Properties → Individual Property Pages
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Properties")
+        .schemaType("property")
+        .child(Sapi.documentTypeList("property").title("Property Pages")),
+
       // FAQ Page → Sections - Commented out until schemas are created
       // Sapi.divider(),
       // Sapi.listItem()
