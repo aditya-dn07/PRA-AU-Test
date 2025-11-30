@@ -38,12 +38,18 @@ export default defineType({
       ],
     },
     {
-      name: "image",
-      title: "Section Image",
-      type: "image",
-      options: {
-        hotspot: true,
-      },
+      name: "images",
+      title: "Carousel Images",
+      type: "array",
+      of: [
+        {
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+        },
+      ],
+      description: "Images used in the left-side carousel of the Contact Us section.",
     },
   ],
 });

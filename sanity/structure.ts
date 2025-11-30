@@ -210,11 +210,215 @@ export const structure = (Sapi: StructureBuilder) =>
       //   .title("Accommodation Page")
       //   .child(...),
 
-      // About Page → Sections - Commented out until schemas are created
-      // Sapi.divider(),
-      // Sapi.listItem()
-      //   .title("About Page")
-      //   .child(...),
+      // About Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("About Page")
+        .child(
+          Sapi.list()
+            .title("About Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutSEOSettings")
+                    .documentId("aboutSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutBannerSection")
+                    .documentId("aboutBannerSection")
+                ),
+
+              // Two Image Section
+              Sapi.listItem()
+                .title("Two Image Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutTwoImageSection")
+                    .documentId("aboutTwoImageSection")
+                ),
+
+              // Content Section
+              Sapi.listItem()
+                .title("Content Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutContentSection")
+                    .documentId("aboutContentSection")
+                ),
+
+              // Premium Developments Section
+              Sapi.listItem()
+                .title("Premium Developments Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutPremiumDevelopmentsSection")
+                    .documentId("aboutPremiumDevelopmentsSection")
+                ),
+
+              // Testimonials Section
+              Sapi.listItem()
+                .title("Testimonials Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutTestimonialsSection")
+                    .documentId("aboutTestimonialsSection")
+                ),
+
+              // CTA Section
+              Sapi.listItem()
+                .title("CTA Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutCTASection")
+                    .documentId("aboutCTASection")
+                ),
+            ])
+        ),
+
+      // Meet The Team Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Meet The Team Page")
+        .child(
+          Sapi.list()
+            .title("Meet The Team Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("teamSEOSettings")
+                    .documentId("teamSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("teamBannerSection")
+                    .documentId("teamBannerSection")
+                ),
+
+              // Executive Team Section
+              Sapi.listItem()
+                .title("Executive Team Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("teamExecutiveTeamSection")
+                    .documentId("teamExecutiveTeamSection")
+                ),
+            ])
+        ),
+
+      // Media Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Media Page")
+        .child(
+          Sapi.list()
+            .title("Media Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("mediaSEOSettings")
+                    .documentId("mediaSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("mediaBannerSection")
+                    .documentId("mediaBannerSection")
+                ),
+
+              // Media Cards Section
+              Sapi.listItem()
+                .title("Media Cards Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("mediaCardsSection")
+                    .documentId("mediaCardsSection")
+                ),
+            ])
+        ),
+
+      // Work With Us Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Work With Us Page")
+        .child(
+          Sapi.list()
+            .title("Work With Us Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("workWithUsSEOSettings")
+                    .documentId("workWithUsSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("workWithUsBannerSection")
+                    .documentId("workWithUsBannerSection")
+                ),
+
+              // Why Work With Us Section
+              Sapi.listItem()
+                .title("Why Work With Us Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("workWithUsWhyWorkWithUsSection")
+                    .documentId("workWithUsWhyWorkWithUsSection")
+                ),
+
+              // Become Contractor Section
+              Sapi.listItem()
+                .title("Become Contractor Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("workWithUsBecomeContractorSection")
+                    .documentId("workWithUsBecomeContractorSection")
+                ),
+
+              // Raising The Bar Section
+              Sapi.listItem()
+                .title("Raising The Bar Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("workWithUsRaisingTheBarSection")
+                    .documentId("workWithUsRaisingTheBarSection")
+                ),
+            ])
+        ),
 
       // FAQ Page → Sections - Commented out until schemas are created
       // Sapi.divider(),

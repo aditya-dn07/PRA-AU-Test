@@ -63,7 +63,7 @@ type SEOPages = {
 };
 
 type PageParams = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
@@ -75,7 +75,7 @@ export function generateStaticParams() {
 }
 
 export default async function SEOSlugPage({ params }: PageParams) {
-  const { slug } = params;
+  const { slug } = await params;
   const pages = (seoPages as SEOPages).pages;
   const content = pages.find((p) => p.pageSlug === slug);
   if (!content) {

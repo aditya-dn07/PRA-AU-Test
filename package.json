@@ -6,7 +6,20 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:hero": "tsx scripts/seed-hero-section.ts",
+    "seed:welcome": "tsx scripts/seed-welcome-section.ts",
+    "seed:cost-value-interest": "tsx scripts/seed-cost-value-interest-section.ts",
+    "seed:properties": "tsx scripts/seed-properties-section.ts",
+    "seed:featured-properties": "tsx scripts/seed-featured-properties-section.ts",
+    "seed:contact-us": "tsx scripts/seed-contact-us-section.ts",
+    "seed:neighborhood": "tsx scripts/seed-neighborhood-section.ts",
+    "seed:why-choose-us": "tsx scripts/seed-why-choose-us-section.ts",
+    "seed:marquee": "tsx scripts/seed-marquee-section.ts",
+    "seed:about-us": "tsx scripts/seed-about-us-section.ts",
+    "seed:testimonials": "tsx scripts/seed-testimonials-section.ts",
+    "seed:faq": "tsx scripts/seed-faq-section.ts",
+    "seed:get-in-touch": "tsx scripts/seed-get-in-touch-section.ts"
   },
   "dependencies": {
     "@sanity/client": "^7.13.0",
@@ -30,6 +43,8 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.3",
     "tailwindcss": "^4",
+    "tsx": "^4.20.6",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@10.23.0+sha512.21c4e5698002ade97e4efe8b8b4a89a8de3c85a37919f957e7a0f30f38fbc5bbdd05980ffe29179b2fb6e6e691242e098d945d1601772cad0fef5fb6411e2a4b"
 }

@@ -15,6 +15,24 @@ import homeTestimonialsSection from "./homeTestimonialsSection";
 import homeLatestBlogsSection from "./homeLatestBlogsSection";
 import homeFAQSection from "./homeFAQSection";
 import homeGetInTouchSection from "./homeGetInTouchSection";
+import aboutSEOSettings from "./aboutSEOSettings";
+import aboutBannerSection from "./aboutBannerSection";
+import aboutTwoImageSection from "./aboutTwoImageSection";
+import aboutContentSection from "./aboutContentSection";
+import aboutPremiumDevelopmentsSection from "./aboutPremiumDevelopmentsSection";
+import aboutTestimonialsSection from "./aboutTestimonialsSection";
+import aboutCTASection from "./aboutCTASection";
+import teamSEOSettings from "./teamSEOSettings";
+import teamBannerSection from "./teamBannerSection";
+import teamExecutiveTeamSection from "./teamExecutiveTeamSection";
+import mediaSEOSettings from "./mediaSEOSettings";
+import mediaBannerSection from "./mediaBannerSection";
+import mediaCardsSection from "./mediaCardsSection";
+import workWithUsSEOSettings from "./workWithUsSEOSettings";
+import workWithUsBannerSection from "./workWithUsBannerSection";
+import workWithUsWhyWorkWithUsSection from "./workWithUsWhyWorkWithUsSection";
+import workWithUsBecomeContractorSection from "./workWithUsBecomeContractorSection";
+import workWithUsRaisingTheBarSection from "./workWithUsRaisingTheBarSection";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
@@ -33,4 +51,22 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   homeLatestBlogsSection,
   homeFAQSection,
   homeGetInTouchSection,
+  aboutSEOSettings,
+  aboutBannerSection,
+  aboutTwoImageSection,
+  aboutContentSection,
+  aboutPremiumDevelopmentsSection,
+  aboutTestimonialsSection,
+  aboutCTASection,
+  teamSEOSettings,
+  teamBannerSection,
+  teamExecutiveTeamSection,
+  mediaSEOSettings,
+  mediaBannerSection,
+  mediaCardsSection,
+  workWithUsSEOSettings,
+  workWithUsBannerSection,
+  workWithUsWhyWorkWithUsSection,
+  workWithUsBecomeContractorSection,
+  workWithUsRaisingTheBarSection,
 ];
