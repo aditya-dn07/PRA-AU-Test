@@ -420,6 +420,141 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
+      // How We Build Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("How We Build Page")
+        .child(
+          Sapi.list()
+            .title("How We Build Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("howWeBuildSEOSettings")
+                    .documentId("howWeBuildSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("howWeBuildBannerSection")
+                    .documentId("howWeBuildBannerSection")
+                ),
+
+              // Building Process Section
+              Sapi.listItem()
+                .title("Building Process Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("howWeBuildBuildingProcessSection")
+                    .documentId("howWeBuildBuildingProcessSection")
+                ),
+
+              // Phases Section
+              Sapi.listItem()
+                .title("Phases Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("howWeBuildPhasesSection")
+                    .documentId("howWeBuildPhasesSection")
+                ),
+            ])
+        ),
+
+      // Sell Your Land Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Sell Your Land Page")
+        .child(
+          Sapi.list()
+            .title("Sell Your Land Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("sellYourLandSEOSettings")
+                    .documentId("sellYourLandSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("sellYourLandBannerSection")
+                    .documentId("sellYourLandBannerSection")
+                ),
+
+              // Main Content Section
+              Sapi.listItem()
+                .title("Main Content Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("sellYourLandMainContentSection")
+                    .documentId("sellYourLandMainContentSection")
+                ),
+
+              // How It Works Section
+              Sapi.listItem()
+                .title("How It Works Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("sellYourLandHowItWorksSection")
+                    .documentId("sellYourLandHowItWorksSection")
+                ),
+
+              // Contact Form Section
+              Sapi.listItem()
+                .title("Contact Form Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("sellYourLandContactFormSection")
+                    .documentId("sellYourLandContactFormSection")
+                ),
+            ])
+        ),
+
+      // Blogs Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Blogs Page")
+        .child(
+          Sapi.list()
+            .title("Blogs Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("blogsSEOSettings")
+                    .documentId("blogsSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("blogsBannerSection")
+                    .documentId("blogsBannerSection")
+                ),
+            ])
+        ),
+
       // FAQ Page → Sections - Commented out until schemas are created
       // Sapi.divider(),
       // Sapi.listItem()

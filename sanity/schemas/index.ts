@@ -33,6 +33,17 @@ import workWithUsBannerSection from "./workWithUsBannerSection";
 import workWithUsWhyWorkWithUsSection from "./workWithUsWhyWorkWithUsSection";
 import workWithUsBecomeContractorSection from "./workWithUsBecomeContractorSection";
 import workWithUsRaisingTheBarSection from "./workWithUsRaisingTheBarSection";
+import howWeBuildSEOSettings from "./howWeBuildSEOSettings";
+import howWeBuildBannerSection from "./howWeBuildBannerSection";
+import howWeBuildBuildingProcessSection from "./howWeBuildBuildingProcessSection";
+import howWeBuildPhasesSection from "./howWeBuildPhasesSection";
+import sellYourLandSEOSettings from "./sellYourLandSEOSettings";
+import sellYourLandBannerSection from "./sellYourLandBannerSection";
+import sellYourLandMainContentSection from "./sellYourLandMainContentSection";
+import sellYourLandHowItWorksSection from "./sellYourLandHowItWorksSection";
+import sellYourLandContactFormSection from "./sellYourLandContactFormSection";
+import blogsSEOSettings from "./blogsSEOSettings";
+import blogsBannerSection from "./blogsBannerSection";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
@@ -69,4 +80,15 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   workWithUsWhyWorkWithUsSection,
   workWithUsBecomeContractorSection,
   workWithUsRaisingTheBarSection,
+  howWeBuildSEOSettings,
+  howWeBuildBannerSection,
+  howWeBuildBuildingProcessSection,
+  howWeBuildPhasesSection,
+  sellYourLandSEOSettings,
+  sellYourLandBannerSection,
+  sellYourLandMainContentSection,
+  sellYourLandHowItWorksSection,
+  sellYourLandContactFormSection,
+  blogsSEOSettings,
+  blogsBannerSection,
 ];
