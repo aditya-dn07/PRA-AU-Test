@@ -10,14 +10,21 @@ import {
   AccessibilityPageData,
 } from "@/lib/accessibility-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getPageSEOSettings } from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function AccessibilityPage() {
   const [pageData, setPageData] = useState<AccessibilityPageData | null>(null);
+  const [seoSettings, setSeoSettings] = useState<any>(null);
 
   useEffect(() => {
     async function fetchData() {
-      const data = await getAccessibilityPageData();
+      const [data, seoData] = await Promise.all([
+        getAccessibilityPageData(),
+        getPageSEOSettings("accessibilitySEOSettings"),
+      ]);
       setPageData(data);
+      setSeoSettings(seoData);
     }
     fetchData();
   }, []);
@@ -91,6 +98,7 @@ export default function AccessibilityPage() {
 
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
 
       {/* Banner Section */}

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "../components/homepage/Hero";
 import Welcome from "../components/homepage/Welcome";
 import AboutUs from "../components/homepage/AboutUs";
@@ -13,10 +14,27 @@ import LatestBlogs from "../components/homepage/LatestBlogs";
 import FAQ from "../components/FAQ";
 import GetInTouch from "../components/homepage/GetInTouch";
 import Footer from "../components/Footer";
+import {
+  getPageSEOSettings,
+  convertSEOSettingsToMetadata,
+} from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
-export default function Home() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seoSettings = await getPageSEOSettings("homeSEOSettings");
+  return convertSEOSettingsToMetadata(
+    seoSettings,
+    "Property Developers in Christchurch | PRA Developments",
+    "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia."
+  );
+}
+
+export default async function Home() {
+  const seoSettings = await getPageSEOSettings("homeSEOSettings");
+
   return (
     <div className="sentient-light">
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Hero />
       <Welcome />
       <CostValueInterest />

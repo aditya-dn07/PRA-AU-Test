@@ -10,14 +10,21 @@ import {
   PrivacyPolicyPageData,
 } from "@/lib/privacy-policy-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getPageSEOSettings } from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function PrivacyPolicyPage() {
   const [pageData, setPageData] = useState<PrivacyPolicyPageData | null>(null);
+  const [seoSettings, setSeoSettings] = useState<any>(null);
 
   useEffect(() => {
     async function fetchData() {
-      const data = await getPrivacyPolicyPageData();
+      const [data, seoData] = await Promise.all([
+        getPrivacyPolicyPageData(),
+        getPageSEOSettings("privacyPolicySEOSettings"),
+      ]);
       setPageData(data);
+      setSeoSettings(seoData);
     }
     fetchData();
   }, []);
@@ -183,6 +190,7 @@ export default function PrivacyPolicyPage() {
 
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
 
       {/* Banner Section */}

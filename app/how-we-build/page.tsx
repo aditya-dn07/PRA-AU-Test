@@ -13,6 +13,8 @@ import {
   type HowWeBuildPhase,
 } from "@/lib/how-we-build-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getPageSEOSettings } from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function HowWeBuildPage() {
   const [activePhase, setActivePhase] = useState(1);
@@ -22,12 +24,17 @@ export default function HowWeBuildPage() {
   const testimonialsRef = useRef<HTMLElement | null>(null);
   const footerRef = useRef<HTMLElement | null>(null);
   const [data, setData] = useState<HowWeBuildPageData | null>(null);
+  const [seoSettings, setSeoSettings] = useState<any>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const pageData = await getHowWeBuildPageData();
+        const [pageData, seoData] = await Promise.all([
+          getHowWeBuildPageData(),
+          getPageSEOSettings("howWeBuildSEOSettings"),
+        ]);
         setData(pageData);
+        setSeoSettings(seoData);
       } catch (error) {
         console.error("Failed to fetch How We Build page data:", error);
       }
@@ -215,6 +222,7 @@ export default function HowWeBuildPage() {
   };
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
       
       {/* Banner Section */}

@@ -10,14 +10,21 @@ import {
   LegalPageData,
 } from "@/lib/legal-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getPageSEOSettings } from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function LegalPage() {
   const [pageData, setPageData] = useState<LegalPageData | null>(null);
+  const [seoSettings, setSeoSettings] = useState<any>(null);
 
   useEffect(() => {
     async function fetchData() {
-      const data = await getLegalPageData();
+      const [data, seoData] = await Promise.all([
+        getLegalPageData(),
+        getPageSEOSettings("legalSEOSettings"),
+      ]);
       setPageData(data);
+      setSeoSettings(seoData);
     }
     fetchData();
   }, []);
@@ -98,6 +105,7 @@ export default function LegalPage() {
 
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
 
       {/* Banner Section */}

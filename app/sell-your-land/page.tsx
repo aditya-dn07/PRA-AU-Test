@@ -17,6 +17,8 @@ import {
   type SellYourLandPageData,
 } from "@/lib/sell-your-land-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getPageSEOSettings } from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function SellYourLandPage() {
   const sectionRef = useRef(null);
@@ -27,12 +29,17 @@ export default function SellYourLandPage() {
   const contactFormInView = useInView(contactFormRef, { once: true, margin: "-100px" });
 
   const [data, setData] = useState<SellYourLandPageData | null>(null);
+  const [seoSettings, setSeoSettings] = useState<any>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const pageData = await getSellYourLandPageData();
+        const [pageData, seoData] = await Promise.all([
+          getSellYourLandPageData(),
+          getPageSEOSettings("sellYourLandSEOSettings"),
+        ]);
         setData(pageData);
+        setSeoSettings(seoData);
       } catch (error) {
         console.error("Failed to fetch Sell Your Land page data:", error);
       }
@@ -114,6 +121,7 @@ export default function SellYourLandPage() {
 
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
       
       {/* Banner Section */}

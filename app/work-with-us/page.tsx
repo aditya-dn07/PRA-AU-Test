@@ -13,15 +13,22 @@ import {
   type WorkWithUsPageData,
 } from "@/lib/work-with-us-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getPageSEOSettings } from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function WorkWithUsPage() {
   const [data, setData] = useState<WorkWithUsPageData | null>(null);
+  const [seoSettings, setSeoSettings] = useState<any>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const pageData = await getWorkWithUsPageData();
+        const [pageData, seoData] = await Promise.all([
+          getWorkWithUsPageData(),
+          getPageSEOSettings("workWithUsSEOSettings"),
+        ]);
         setData(pageData);
+        setSeoSettings(seoData);
       } catch (error) {
         console.error("Failed to fetch Work With Us page data:", error);
       }
@@ -39,6 +46,7 @@ export default function WorkWithUsPage() {
 
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
       
       {/* Banner Section */}

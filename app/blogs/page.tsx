@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,8 +6,27 @@ import Footer from "@/components/Footer";
 import { getAllBlogs } from "@/lib/blogs";
 import { getBlogsPageData, type BlogsBannerSection } from "@/lib/blogs-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import {
+  getPageSEOSettings,
+  convertSEOSettingsToMetadata,
+} from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const seoSettings = await getPageSEOSettings("blogsSEOSettings");
+  return convertSEOSettingsToMetadata(
+    seoSettings,
+    "Blogs | PRA Developments",
+    "Read our latest blogs about real estate development, property investment, and more."
+  );
+}
 
 export default async function BlogsPage() {
+  const [blogCards, pageData, seoSettings] = await Promise.all([
+    getAllBlogs(),
+    getBlogsPageData(),
+    getPageSEOSettings("blogsSEOSettings"),
+  ]);
   const [blogCards, pageData] = await Promise.all([
     getAllBlogs(),
     getBlogsPageData(),
@@ -21,6 +41,7 @@ export default async function BlogsPage() {
 
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
       
       {/* Banner Section */}

@@ -11,21 +11,28 @@ import {
   type ResourceCard,
 } from "@/lib/resources-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getPageSEOSettings } from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function ResourcesPage() {
   const [data, setData] = useState<{
     bannerSection: ResourcesBannerSection | null;
     contentSection: ResourcesContentSection | null;
   } | null>(null);
+  const [seoSettings, setSeoSettings] = useState<any>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const pageData = await getResourcesPageData();
+        const [pageData, seoData] = await Promise.all([
+          getResourcesPageData(),
+          getPageSEOSettings("resourcesSEOSettings"),
+        ]);
         setData({
           bannerSection: pageData?.bannerSection || null,
           contentSection: pageData?.contentSection || null,
         });
+        setSeoSettings(seoData);
       } catch (error) {
         console.error("Failed to fetch Resources page data:", error);
       }
@@ -128,6 +135,7 @@ export default function ResourcesPage() {
 
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
       
       {/* Banner Section */}
