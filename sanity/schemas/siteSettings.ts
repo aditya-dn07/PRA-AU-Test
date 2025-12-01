@@ -1,59 +1,77 @@
-import { defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 
 export default defineType({
   name: "siteSettings",
   title: "Site SEO Settings",
   type: "document",
   fields: [
-    {
+    defineField({
       name: "title",
       title: "Site Title",
       type: "string",
       validation: (Rule) => Rule.required(),
-    },
-    {
+    }),
+    defineField({
       name: "description",
       title: "Site Description",
       type: "text",
       validation: (Rule) => Rule.required(),
-    },
-    {
+    }),
+    defineField({
       name: "keywords",
       title: "Keywords",
       type: "array",
       of: [{ type: "string" }],
-    },
-    {
+    }),
+    defineField({
       name: "ogImage",
       title: "Open Graph Image",
       type: "image",
       options: {
         hotspot: true,
       },
-    },
-    {
+    }),
+    defineField({
       name: "rawHeader",
-      title: "Raw Header",
-      description: "GTM Header Script/HTML (Language- HTML, Script)",
-      type: "text",
-      rows: 10,
-    },
-    {
+      title: "Raw Head Injection (HTML)",
+      type: "code",
+      options: {
+        language: "html",
+        withFilename: false,
+        theme: "monokai",
+        languageAlternatives: [
+          { title: "HTML", value: "html" },
+          { title: "JavaScript", value: "javascript" },
+        ],
+      },
+      description:
+        "Raw HTML inserted as-is into <head> on every page. Use carefully.",
+    }),
+    defineField({
       name: "gtmBodyScript",
       title: "GTM Body Script/HTML",
-      description: "GTM Body Script/HTML (Language- HTML, No Script)",
-      type: "text",
-      rows: 10,
-    },
-    {
+      type: "code",
+      options: {
+        language: "html",
+        withFilename: false,
+        theme: "monokai",
+        languageAlternatives: [
+          { title: "HTML", value: "html" },
+          { title: "JavaScript", value: "javascript" },
+        ],
+      },
+      description:
+        "Paste the Google Tag Manager <noscript> for the <body> (full <noscript> block)",
+    }),
+    defineField({
       name: "siteIcon",
       title: "Site Icon",
       type: "image",
       options: {
         hotspot: true,
       },
-    },
-    {
+    }),
+    defineField({
       name: "searchEngineVisibility",
       title: "Search engine visibility",
       description:
@@ -79,14 +97,19 @@ export default defineType({
           },
         ],
       },
-    },
-    {
+    }),
+    defineField({
       name: "structuredData",
       title: "Structured Data (JSON-LD)",
-      description: "JSON-LD structured data for LocalBusiness schema",
-      type: "text",
-      rows: 15,
-    },
+      type: "code",
+      options: {
+        language: "json",
+        withFilename: false,
+        theme: "monokai",
+      },
+      description:
+        "JSON-LD structured data for LocalBusiness schema or other schema types",
+    }),
   ],
 });
 

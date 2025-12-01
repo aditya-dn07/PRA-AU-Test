@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import { getSiteSettings } from "@/lib/site-settings";
+import { getSanityImageUrl } from "@/lib/sanity-image";
+import HeadScripts from "@/components/SEO/HeadScripts";
+import BodyScripts from "@/components/SEO/BodyScripts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -97,32 +101,100 @@ const urwGothic = localFont({
   variable: "--font-urw-gothic",
 });
 
-export const metadata: Metadata = {
-  title: "Property Developers in Christchurch | PRA Developments",
-  description: "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake.",
-  icons: {
-    icon: [
+export async function generateMetadata(): Promise<Metadata> {
+  const siteSettings = await getSiteSettings();
+
+  // Default values
+  const defaultTitle = "Property Developers in Christchurch | PRA Developments";
+  const defaultDescription =
+    "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake.";
+
+  const title = siteSettings?.title || defaultTitle;
+  const description = siteSettings?.description || defaultDescription;
+  const keywords = siteSettings?.keywords || [];
+  const ogImageUrl = siteSettings?.ogImage
+    ? getSanityImageUrl(siteSettings.ogImage)
+    : undefined;
+  const siteIconUrl = siteSettings?.siteIcon
+    ? getSanityImageUrl(siteSettings.siteIcon)
+    : undefined;
+
+  // Build icons array
+  const icons: Metadata["icons"] = {};
+  if (siteIconUrl) {
+    icons.icon = [{ url: siteIconUrl }];
+    icons.apple = [{ url: siteIconUrl }];
+  } else {
+    // Fallback to default favicons
+    icons.icon = [
       { url: "/favicon/favicon-pra-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon/favicon-pra-180x180.png", sizes: "180x180", type: "image/png" },
       { url: "/favicon/favicon-pra-192x192.png", sizes: "192x192", type: "image/png" },
       { url: "/favicon/favicon-pra-270x270.png", sizes: "270x270", type: "image/png" },
-    ],
-    apple: [
+    ];
+    icons.apple = [
       { url: "/favicon/favicon-pra-180x180.png", sizes: "180x180", type: "image/png" },
-    ],
-  },
-};
+    ];
+  }
 
-export default function RootLayout({
+  // Get base URL for Open Graph
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+
+  return {
+    title,
+    description,
+    keywords: keywords.length > 0 ? keywords.join(", ") : undefined,
+    robots: siteSettings?.searchEngineVisibility
+      ? {
+          index: siteSettings.searchEngineVisibility.includes("index"),
+          follow: siteSettings.searchEngineVisibility.includes("follow"),
+        }
+      : undefined,
+    openGraph: {
+      title,
+      description,
+      images: ogImageUrl
+        ? [
+            {
+              url: ogImageUrl,
+              alt: siteSettings.ogImage?.alt || title,
+            },
+          ]
+        : undefined,
+      url: baseUrl,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ogImageUrl ? [ogImageUrl] : undefined,
+    },
+    icons,
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteSettings = await getSiteSettings();
+  const structuredData = siteSettings?.structuredData
+    ? JSON.parse(siteSettings.structuredData)
+    : null;
+
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${sentient.variable} ${urwGothic.variable} antialiased`}
       >
+        <HeadScripts
+          rawHeader={siteSettings?.rawHeader}
+          structuredData={structuredData}
+        />
+        <BodyScripts gtmBodyScript={siteSettings?.gtmBodyScript} />
         {children}
       </body>
     </html>
