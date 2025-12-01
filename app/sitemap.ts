@@ -10,7 +10,7 @@ const baseUrl = "https://pradevelopments.co.nz";
 async function getAllPropertySlugs(): Promise<string[]> {
   try {
     // Try to fetch from Sanity first
-    const sanityProperties = await client.fetch<Array<{ slug: { current: string } }>>(
+    const sanityProperties = await client.fetch<Array<{ slug: string }>>(
       `*[_type == "property" && defined(slug.current)]{
         "slug": slug.current
       }`
