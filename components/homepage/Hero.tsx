@@ -370,8 +370,12 @@ export default function Hero() {
         {/* Logo */}
         <div className="relative z-10 flex justify-center pt-8">
           <Image
-            src="/main-logo.png"
-            alt="PRA Developments Logo"
+            src={
+              settings.logo
+                ? getSanityImageUrl(settings.logo)
+                : "/main-logo.png"
+            }
+            alt={settings.logoAlt || "PRA Developments Logo"}
             width={500}
             height={60}
             className="h-10 md:h-16 w-auto"
