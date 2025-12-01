@@ -253,15 +253,6 @@ export const structure = (Sapi: StructureBuilder) =>
                     .schemaType("aboutPremiumDevelopmentsSection")
                     .documentId("aboutPremiumDevelopmentsSection")
                 ),
-
-              // CTA Section
-              Sapi.listItem()
-                .title("CTA Section")
-                .child(
-                  Sapi.document()
-                    .schemaType("aboutCTASection")
-                    .documentId("aboutCTASection")
-                ),
             ])
         ),
 
