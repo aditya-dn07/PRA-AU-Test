@@ -5,9 +5,18 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Testimonials from "@/components/Testimonials";
 import NewsLetter from "@/components/NewsLetter";
+import {
+  getSellYourLandPageData,
+  type SellYourLandBannerSection,
+  type SellYourLandHowItWorksSection,
+  type SellYourLandMainContentSection,
+  type SellYourLandContactFormSection,
+  type SellYourLandPageData,
+} from "@/lib/sell-your-land-page";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function SellYourLandPage() {
   const sectionRef = useRef(null);
@@ -17,6 +26,92 @@ export default function SellYourLandPage() {
   const howItWorksInView = useInView(howItWorksRef, { once: true, margin: "-100px" });
   const contactFormInView = useInView(contactFormRef, { once: true, margin: "-100px" });
 
+  const [data, setData] = useState<SellYourLandPageData | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const pageData = await getSellYourLandPageData();
+        setData(pageData);
+      } catch (error) {
+        console.error("Failed to fetch Sell Your Land page data:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const banner: SellYourLandBannerSection | null | undefined = data?.bannerSection;
+  const bannerTitle = banner?.title || "Sell Your Land";
+  const breadcrumbLabel = banner?.breadcrumbLabel || "Sell Your Land";
+  const bannerBackground =
+    (banner?.backgroundImage && getSanityImageUrl(banner.backgroundImage)) ||
+    "/sellyourland/banner-bg.webp";
+
+  const mainContent: SellYourLandMainContentSection | null | undefined =
+    data?.mainContentSection;
+  const mainHeading = mainContent?.heading || "Sell Your Land to Us";
+  const mainDescription =
+    mainContent?.description ||
+    "Are you looking to sell your land? Look no further! At PRA Developments we are actively seeking land for sale and would love to discuss opportunities with you. Reach out to us and start the conversation today.";
+  const email = mainContent?.email || "paiman@pradevelopments.co.nz";
+  const phone = mainContent?.phone || "+64 27 269 6357";
+  const mainImageSrc =
+    (mainContent?.image && getSanityImageUrl(mainContent.image)) ||
+    "/sellyourland/section1.webp";
+
+  const howItWorks: SellYourLandHowItWorksSection | null | undefined =
+    data?.howItWorksSection;
+  const howItWorksTitle = howItWorks?.sectionTitle || "How It Works";
+
+  const fallbackSteps = [
+    {
+      icon: "/sellyourland/svg1.svg",
+      title: "Submit Your Information",
+      description: "Share the basic details about your land, such as location and size.",
+    },
+    {
+      icon: "/sellyourland/svg2.svg",
+      title: "Evaluation",
+      description: "We will assess your land based on market trends and other factors.",
+    },
+    {
+      icon: "/sellyourland/svg3.svg",
+      title: "Receive Our Offer",
+      description:
+        "We will present you with a fair, no-obligation offer for your land.",
+    },
+    {
+      icon: "/sellyourland/svg4.svg",
+      title: "Closing",
+      description:
+        "If you accept our offer, we will handle the paperwork for a smooth closing process.",
+    },
+  ];
+
+  const steps =
+    howItWorks?.steps && howItWorks.steps.length
+      ? howItWorks.steps.map((step, index) => {
+          const fallback = fallbackSteps[index] || fallbackSteps[0];
+          const iconSrc =
+            (step.icon && getSanityImageUrl(step.icon)) || (fallback as any).icon;
+
+          return {
+            icon: iconSrc,
+            title: step.title || fallback.title,
+            description: step.description || fallback.description,
+          };
+        })
+      : fallbackSteps;
+
+  const contactForm: SellYourLandContactFormSection | null | undefined =
+    data?.contactFormSection;
+  const contactFormTitle =
+    contactForm?.formTitle || "Why Wait? Contact Us Today!";
+  const contactFormImageSrc =
+    (contactForm?.image && getSanityImageUrl(contactForm.image)) ||
+    "/sellyourland/section2.webp";
+
   return (
     <>
       <Navbar />
@@ -25,12 +120,12 @@ export default function SellYourLandPage() {
       <section 
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/sellyourland/banner-bg.webp')"
+          backgroundImage: `url('${bannerBackground}')`
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
           <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            Sell Your Land
+            {bannerTitle}
           </h1>
         </div>
         
@@ -46,7 +141,7 @@ export default function SellYourLandPage() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
             </Link>
             <span className="text-gray-300">/</span>
-            <span>Sell Your Land</span>
+            <span>{breadcrumbLabel}</span>
           </nav>
         </div>
       </section>
@@ -64,12 +159,12 @@ export default function SellYourLandPage() {
             >
               {/* Main Heading */}
               <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
-                Sell Your Land to Us
+                {mainHeading}
               </h2>
               
               {/* Description */}
               <p className="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light">
-                Are you looking to sell your land? Look no further! At PRA Developments we are actively seeking land for sale and would love to discuss opportunities with you. Reach out to us and start the conversation today.
+                {mainDescription}
               </p>
               
               {/* Contact Information */}
@@ -82,10 +177,10 @@ export default function SellYourLandPage() {
                     </svg>
                   </div>
                   <a 
-                    href="mailto:paiman@pradevelopments.co.nz" 
+                    href={`mailto:${email}`} 
                     className="text-lg md:text-xl text-zinc-700 hover:text-black transition-colors urw-bold"
                   >
-                    paiman@pradevelopments.co.nz
+                    {email}
                   </a>
                 </div>
                 
@@ -97,10 +192,10 @@ export default function SellYourLandPage() {
                     </svg>
                   </div>
                   <a 
-                    href="tel:+64272696357" 
+                    href={`tel:${phone.replace(/\s+/g, "")}`} 
                     className="text-lg md:text-xl text-zinc-700 hover:text-black transition-colors urw-bold"
                   >
-                    +64 27 269 6357
+                    {phone}
                   </a>
                 </div>
               </div>
@@ -114,7 +209,7 @@ export default function SellYourLandPage() {
               className="relative h-[300px] md:h-[450px] overflow-hidden rounded-lg shadow-lg"
             >
               <Image
-                src="/sellyourland/section1.webp"
+                src={mainImageSrc}
                 alt="Modern residential development by PRA Developments"
                 fill
                 className="object-cover"
@@ -135,7 +230,7 @@ export default function SellYourLandPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
-              How It Works
+              {howItWorksTitle}
             </h2>
           </motion.div>
 
@@ -144,109 +239,41 @@ export default function SellYourLandPage() {
             
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
-              {/* Step 1: Submit Your Information */}
-              <motion.div
-                initial={{ y: 50, opacity: 0 }}
-                animate={howItWorksInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-                className="text-center"
-              >
-                <div className="relative mb-6">
-                  <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Image
-                      src="/sellyourland/svg1.svg"
-                      alt="Submit Information Icon"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 filter brightness-0 invert"
-                    />
+              {steps.map((step, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ y: 50, opacity: 0 }}
+                  animate={
+                    howItWorksInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 50, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 0.8,
+                    ease: "easeOut",
+                    delay: 0.1 * (index + 1),
+                  }}
+                  className="text-center"
+                >
+                  <div className="relative mb-6">
+                    <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Image
+                        src={step.icon}
+                        alt={step.title}
+                        width={48}
+                        height={48}
+                        className="w-12 h-12 filter brightness-0 invert"
+                      />
+                    </div>
                   </div>
-                </div>
-                <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
-                  Submit Your Information
-                </h3>
-                <p className="text-lg md:text-xl text-zinc-600 sentient-light">
-                  Share the basic details about your land, such as location and size.
-                </p>
-              </motion.div>
-
-              {/* Step 2: Evaluation */}
-              <motion.div
-                initial={{ y: 50, opacity: 0 }}
-                animate={howItWorksInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-                className="text-center"
-              >
-                <div className="relative mb-6">
-                  <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Image
-                      src="/sellyourland/svg2.svg"
-                      alt="Evaluation Icon"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 filter brightness-0 invert"
-                    />
-                  </div>
-                </div>
-                <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
-                  Evaluation
-                </h3>
-                <p className="text-lg md:text-xl text-zinc-600 sentient-light">
-                  We will assess your land based on market trends and other factors.
-                </p>
-              </motion.div>
-
-              {/* Step 3: Receive Our Offer */}
-              <motion.div
-                initial={{ y: 50, opacity: 0 }}
-                animate={howItWorksInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-                className="text-center"
-              >
-                <div className="relative mb-6">
-                  <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Image
-                      src="/sellyourland/svg3.svg"
-                      alt="Receive Offer Icon"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 filter brightness-0 invert"
-                    />
-                  </div>
-                </div>
-                <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
-                  Receive Our Offer
-                </h3>
-                <p className="text-lg md:text-xl text-zinc-600 sentient-light">
-                  We will present you with a fair, no-obligation offer for your land.
-                </p>
-              </motion.div>
-
-              {/* Step 4: Closing */}
-              <motion.div
-                initial={{ y: 50, opacity: 0 }}
-                animate={howItWorksInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-                className="text-center"
-              >
-                <div className="relative mb-6">
-                  <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Image
-                      src="/sellyourland/svg4.svg"
-                      alt="Closing Icon"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 filter brightness-0 invert"
-                    />
-                  </div>
-                </div>
-                <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
-                  Closing
-                </h3>
-                <p className="text-lg md:text-xl text-zinc-600 sentient-light">
-                  If you accept our offer, we will handle the paperwork for a smooth closing process.
-                </p>
-              </motion.div>
+                  <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
+                    {step.title}
+                  </h3>
+                  <p className="text-lg md:text-xl text-zinc-600 sentient-light">
+                    {step.description}
+                  </p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
@@ -264,7 +291,7 @@ export default function SellYourLandPage() {
               className="relative h-[300px] md:h-[500px] overflow-hidden"
             >
               <Image
-                src="/sellyourland/section2.webp"
+                src={contactFormImageSrc}
                 alt="Modern residential development by PRA Developments"
                 fill
                 className="object-cover"
@@ -280,7 +307,7 @@ export default function SellYourLandPage() {
             >
               {/* Form Title */}
               <h2 className="text-xl md:text-2xl font-bold text-zinc-700 urw-bold leading-tight mb-8">
-                Why Wait? Contact Us Today!
+                {contactFormTitle}
               </h2>
               
               {/* Contact Form */}

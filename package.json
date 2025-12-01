@@ -29,6 +29,8 @@
     "seed:team-page": "tsx scripts/seed-team-page.ts",
     "seed:media-page": "tsx scripts/seed-media-page.ts",
     "seed:work-with-us-page": "tsx scripts/seed-work-with-us-page.ts",
+    "seed:how-we-build-page": "tsx scripts/seed-how-we-build-page.ts",
+    "seed:sell-your-land-page": "tsx scripts/seed-sell-your-land-page.ts",
     "seed:how-we-build-page": "tsx scripts/seed-how-we-build-page.ts"
   },
   "dependencies": {
