@@ -2,10 +2,24 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import type { WorkWithUsRaisingTheBarSection } from "@/lib/work-with-us-page";
 
-const RaisingTheBar: React.FC = () => {
+interface RaisingTheBarProps {
+  data?: WorkWithUsRaisingTheBarSection | null;
+}
+
+const RaisingTheBar: React.FC<RaisingTheBarProps> = ({ data }) => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  const heading =
+    data?.heading ||
+    "Raising the bar in construction through trusted relationships";
+  const description =
+    data?.description ||
+    "Our team at PRA Developments believes in having partnerships with contractors and customers which is built on trust. Our vision is to create a more thriving landscape, ensuring attention to detail, and catering to the needs of both our clients and contractors.";
+  const email = data?.email || "paiman@pradevelopments.co.nz";
+  const phone = data?.phone || "+64 27 269 6357";
 
   return (
     <section ref={sectionRef} className="py-16 px-4 bg-[#f6f1ea]">
@@ -17,7 +31,7 @@ const RaisingTheBar: React.FC = () => {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Raising the bar in construction through trusted relationships
+          {heading}
         </motion.h2>
 
         {/* Description Paragraph */}
@@ -27,7 +41,7 @@ const RaisingTheBar: React.FC = () => {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          Our team at PRA Developments believes in having partnerships with contractors and customers which is built on trust. Our vision is to create a more thriving landscape, ensuring attention to detail, and catering to the needs of both our clients and contractors.
+          {description}
         </motion.p>
 
         {/* Contact Information */}
@@ -55,7 +69,7 @@ const RaisingTheBar: React.FC = () => {
                </svg>
              </div>
              <span className="text-lg text-zinc-700 urw-bold group-hover:text-zinc-800 transition-colors duration-300">
-               paiman@pradevelopments.co.nz
+               {email}
              </span>
            </div>
 
@@ -77,7 +91,7 @@ const RaisingTheBar: React.FC = () => {
                </svg>
              </div>
              <span className="text-lg text-zinc-700 urw-bold group-hover:text-zinc-800 transition-colors duration-300">
-               +64 27 269 6357
+               {phone}
              </span>
            </div>
         </motion.div>

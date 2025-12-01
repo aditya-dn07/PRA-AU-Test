@@ -2,24 +2,63 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { getSanityImageUrl } from "@/lib/sanity-image";
+import type { WorkWithUsWhyWorkWithUsSection } from "@/lib/work-with-us-page";
 
-export default function WhyWorkWithUs() {
+interface WhyWorkWithUsProps {
+  data?: WorkWithUsWhyWorkWithUsSection | null;
+}
 
-  const benefits = [
+export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
+  const smallTitle = data?.smallTitle || "Why Work With Us";
+  const mainHeading =
+    data?.mainHeading ||
+    "Embrace a work culture that thrives on teamwork, innovation, and inclusivity.";
+  const description =
+    data?.description ||
+    "Collaborating with us means partnering with a team dedicated to excellence in every aspect of real estate development. Our commitment to providing premium quality results, while building strong partnerships, ensures a mutually beneficial relationship to everyone involved. We prioritise:";
+
+  const sanityBenefits = data?.benefits?.length ? data.benefits : undefined;
+
+  const fallbackBenefits = [
     {
       icon: "/workwithus/whyworkwithus/icon1.svg",
       title: "Transparent Communication",
-      
     },
     {
-      icon: "/workwithus/whyworkwithus/icon2.svg", 
+      icon: "/workwithus/whyworkwithus/icon2.svg",
       title: "Fair Compensation",
     },
     {
       icon: "/workwithus/whyworkwithus/icon3.svg",
       title: "Timely Project Completion",
-    }
+    },
   ];
+
+  const benefits = sanityBenefits || fallbackBenefits;
+
+  const getBenefitIconSrc = (benefit: (typeof benefits)[number], index: number) => {
+    const icon: any = (benefit as any).icon;
+
+    // If icon is a Sanity image object, try to build URL from it
+    if (icon && typeof icon === "object" && (icon.asset?.url || icon.asset?._ref)) {
+      const sanitySrc = getSanityImageUrl(icon);
+      if (sanitySrc) {
+        return sanitySrc;
+      }
+    }
+
+    // Otherwise fall back to the original static icon path
+    if (typeof (benefit as any).icon === "string") {
+      return (benefit as any).icon;
+    }
+
+    return fallbackBenefits[index]?.icon || "/workwithus/whyworkwithus/icon1.svg";
+  };
+
+  const rightImageSrc =
+    (data?.image && getSanityImageUrl(data.image)) ||
+    "/workwithus/whyworkwithus/image.webp";
 
   return (
     <>
@@ -35,7 +74,7 @@ export default function WhyWorkWithUs() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
-                Why Work With Us
+                {smallTitle}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
               </h3>
             </motion.div>
@@ -47,7 +86,7 @@ export default function WhyWorkWithUs() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              Embrace a work culture that thrives on teamwork, innovation, and inclusivity.
+              {mainHeading}
             </motion.h2>
 
             {/* Paragraphs */}
@@ -58,7 +97,7 @@ export default function WhyWorkWithUs() {
               transition={{ duration: 0.6, delay: 0.6 }}
             >
               <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
-              Collaborating with us means partnering with a team dedicated to excellence in every aspect of real estate development. Our commitment to providing premium quality results, while building strong partnerships, ensures a mutually beneficial relationship to everyone involved. We prioritise:
+                {description}
               </p>
             </motion.div>
 
@@ -79,7 +118,7 @@ export default function WhyWorkWithUs() {
                  >
                    <div className="w-16 h-16 bg-[#ffcb05] rounded-full flex items-center justify-center mb-4">
                      <Image
-                       src={benefit.icon}
+                       src={getBenefitIconSrc(benefit as any, index)}
                        alt={benefit.title}
                        width={32}
                        height={32}
@@ -108,7 +147,7 @@ export default function WhyWorkWithUs() {
               transition={{ duration: 0.8, delay: 0.3 }}
             >
               <Image
-                src="/workwithus/whyworkwithus/image.webp"
+                src={rightImageSrc}
                 alt="Team Working Together"
                 fill
                 className="object-cover"

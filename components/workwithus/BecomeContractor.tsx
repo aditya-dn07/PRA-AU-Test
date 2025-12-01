@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import type { WorkWithUsBecomeContractorSection } from "@/lib/work-with-us-page";
 
 interface ContractorFormData {
   companyName: string;
@@ -18,7 +19,11 @@ interface ContractorFormData {
   additionalNotes: string;
 }
 
-const BecomeContractor: React.FC = () => {
+interface BecomeContractorProps {
+  data?: WorkWithUsBecomeContractorSection | null;
+}
+
+const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
   const [formData, setFormData] = useState<ContractorFormData>({
     companyName: "",
     trade: "",
@@ -35,6 +40,12 @@ const BecomeContractor: React.FC = () => {
 
   const rightSectionRef = useRef(null);
   const isRightSectionInView = useInView(rightSectionRef, { once: true, margin: "-100px" });
+
+  const heading = data?.title || "Become a Contractor";
+  const description =
+    data?.description ||
+    "At PRA Developments we are continuously looking for dedicated and skilled builders and contractors to help us bring our visions to life. So, if you are a construction professional committed to excellence and quality, we invite you to register your company's interest with us. Please take a moment to complete the form below, and our team will get back to you soon.";
+  const buttonText = data?.callToActionButtonText || "CALL NOW";
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -253,7 +264,7 @@ const BecomeContractor: React.FC = () => {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                Become a Contractor
+                {heading}
               </motion.h2>
 
               {/* Description */}
@@ -263,7 +274,7 @@ const BecomeContractor: React.FC = () => {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                At PRA Developments we are continuously looking for dedicated and skilled builders and contractors to help us bring our visions to life. So, if you are a construction professional committed to excellence and quality, we invite you to register your company&apos;s interest with us. Please take a moment to complete the form below, and our team will get back to you soon.
+                {description}
               </motion.p>
 
               {/* Call Now Button */}
@@ -273,7 +284,7 @@ const BecomeContractor: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.6 }}
               >
                 <button className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-200 urw-bold tracking-[0.1em] uppercase">
-                  CALL NOW
+                  {buttonText}
                 </button>
               </motion.div>
             </div>
