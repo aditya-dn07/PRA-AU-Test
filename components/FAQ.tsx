@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import faqData from "../data/faq.json";
+import { getFAQSection, FAQSectionData } from "@/lib/faq-section";
 
 interface FAQItem {
   id: number;
@@ -23,10 +24,67 @@ const FAQ: React.FC<FAQProps> = ({
   customQuestions 
 }) => {
   const [expandedItem, setExpandedItem] = useState<number | null>(null);
+  const [faqSection, setFAQSection] = useState<FAQSectionData | null>(null);
 
-  // Get FAQ data based on page or use custom questions
-  const faqItems: FAQItem[] = customQuestions || faqData[page]?.questions || faqData.general.questions;
-  const title = customTitle || faqData[page]?.title || faqData.general.title;
+  // Fetch FAQ section data from Sanity
+  useEffect(() => {
+    const fetchFAQSection = async () => {
+      try {
+        const data = await getFAQSection();
+        setFAQSection(data);
+      } catch (error) {
+        console.error("Failed to fetch FAQ section:", error);
+      }
+    };
+    fetchFAQSection();
+  }, []);
+
+  // Determine which FAQs to display
+  const getFAQItems = (): FAQItem[] => {
+    // If customQuestions prop is provided, use it (for backward compatibility)
+    if (customQuestions) {
+      return customQuestions;
+    }
+
+    // If Sanity data exists
+    if (faqSection) {
+      // If showAllFAQs is true, use all FAQs from general section
+      if (faqSection.showAllFAQs) {
+        return faqData.general.questions;
+      }
+      
+      // If customFAQs exist, map them with IDs
+      if (faqSection.customFAQs && faqSection.customFAQs.length > 0) {
+        return faqSection.customFAQs.map((faq, index) => ({
+          id: index + 1,
+          question: faq.question,
+          answer: faq.answer,
+        }));
+      }
+    }
+
+    // Fallback to page-based or general FAQs
+    return faqData[page]?.questions || faqData.general.questions;
+  };
+
+  // Determine title
+  const getTitle = (): string => {
+    // If customTitle prop is provided, use it (for backward compatibility)
+    if (customTitle) {
+      return customTitle;
+    }
+
+    // If Sanity data exists and has title
+    if (faqSection?.title) {
+      return faqSection.title;
+    }
+
+    // Fallback to page-based or general title
+    return faqData[page]?.title || faqData.general.title;
+  };
+
+  const faqItems: FAQItem[] = getFAQItems();
+  const title = getTitle();
 
   const toggleExpanded = (id: number) => {
     setExpandedItem(expandedItem === id ? null : id);

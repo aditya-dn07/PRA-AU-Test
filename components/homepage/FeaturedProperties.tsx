@@ -2,13 +2,33 @@
 
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import {
+  getFeaturedPropertiesSection,
+  FeaturedPropertiesSectionData,
+} from "@/lib/featured-properties-section";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function FeaturedProperties() {
   const rightSectionRef = useRef(null);
   const isRightSectionInView = useInView(rightSectionRef, { once: true, margin: "-100px" });
+  const [featuredPropertiesSection, setFeaturedPropertiesSection] =
+    useState<FeaturedPropertiesSectionData | null>(null);
 
-  const sections = [
+  useEffect(() => {
+    const fetchFeaturedPropertiesSection = async () => {
+      try {
+        const data = await getFeaturedPropertiesSection();
+        setFeaturedPropertiesSection(data);
+      } catch (error) {
+        console.error("Failed to fetch featured properties section:", error);
+      }
+    };
+    fetchFeaturedPropertiesSection();
+  }, []);
+
+  // Fallback sections if Sanity data is not available
+  const defaultSections = [
     {
       id: 1,
       title: "Living Rooms",
@@ -34,6 +54,17 @@ export default function FeaturedProperties() {
       description: "Indulge in luxury with our meticulously designed bathrooms featuring premium fixtures, elegant finishes, and spa-like amenities. Our Property Developers in Christchurch create serene retreats that combine functionality with sophisticated design, offering the perfect sanctuary for relaxation and rejuvenation."
     }
   ];
+
+  const sections = featuredPropertiesSection?.sections && featuredPropertiesSection.sections.length > 0
+    ? featuredPropertiesSection.sections.map((section, index) => ({
+        id: index + 1,
+        title: section.title || defaultSections[index]?.title || "",
+        image: section.image
+          ? getSanityImageUrl(section.image) || defaultSections[index]?.image || ""
+          : defaultSections[index]?.image || "",
+        description: section.description || defaultSections[index]?.description || "",
+      }))
+    : defaultSections;
 
   return (
     <section className="relative min-h-screen bg-white py-16 px-8">
@@ -86,7 +117,7 @@ export default function FeaturedProperties() {
                 transition={{ duration: 0.6, delay: 0 }}
               >
                 <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
-                  Featured Properties
+                  {featuredPropertiesSection?.smallTitle || "Featured Properties"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
                 </h3>
               </motion.div>
@@ -98,7 +129,7 @@ export default function FeaturedProperties() {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                Step Inside Your Future Home
+                {featuredPropertiesSection?.heading || "Step Inside Your Future Home"}
               </motion.h2>
 
               {/* Descriptive Text */}
@@ -108,23 +139,43 @@ export default function FeaturedProperties() {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                Discover modern luxury on Cashel Street – five beautifully designed units, featuring sleek aesthetics and versatile layouts in Christchurch&apos;s vibrant CBD.
+                {featuredPropertiesSection?.description || "Discover modern luxury on Cashel Street – five beautifully designed units, featuring sleek aesthetics and versatile layouts in Christchurch's vibrant CBD."}
               </motion.p>
 
               {/* Property Image */}
-              <motion.div 
-                className="relative h-80 md:h-80 rounded-lg overflow-hidden shadow-lg"
-                initial={{ opacity: 0, y: 50 }}
-                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-              >
-                <Image
-                  src="/homepage/featuredproperties/house1.webp"
-                  alt="Featured Property on Cashel Street"
-                  fill
-                  className="object-cover"
-                />
-              </motion.div>
+              {featuredPropertiesSection?.heroImage && (
+                <motion.div 
+                  className="relative h-80 md:h-80 rounded-lg overflow-hidden shadow-lg"
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                  transition={{ duration: 0.6, delay: 0.6 }}
+                >
+                  <Image
+                    src={
+                      getSanityImageUrl(featuredPropertiesSection.heroImage) ||
+                      "/homepage/featuredproperties/house1.webp"
+                    }
+                    alt="Featured Property on Cashel Street"
+                    fill
+                    className="object-cover"
+                  />
+                </motion.div>
+              )}
+              {!featuredPropertiesSection?.heroImage && (
+                <motion.div 
+                  className="relative h-80 md:h-80 rounded-lg overflow-hidden shadow-lg"
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                  transition={{ duration: 0.6, delay: 0.6 }}
+                >
+                  <Image
+                    src="/homepage/featuredproperties/house1.webp"
+                    alt="Featured Property on Cashel Street"
+                    fill
+                    className="object-cover"
+                  />
+                </motion.div>
+              )}
             </div>
           </div>
         </div>

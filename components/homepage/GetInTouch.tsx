@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { getGetInTouchSection, GetInTouchSectionData } from "@/lib/get-in-touch-section";
 
 interface FormData {
   firstName: string;
@@ -15,15 +16,57 @@ interface FormData {
 }
 
 const GetInTouch: React.FC = () => {
+  const [getInTouchSection, setGetInTouchSection] = useState<GetInTouchSectionData | null>(null);
+  
+  // Default residence and buyer types
+  const defaultResidenceTypes = ["1 Bedroom", "2 Bedroom", "3 Bedroom", "4 Bedroom", "Dual Key"];
+  const defaultBuyerTypes = ["First Home Buyer", "Investor", "Owner Occupier", "Others"];
+
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
     phone: "",
     email: "",
-    residenceType: "1 Bedroom",
-    buyerType: "Investor",
+    residenceType: defaultResidenceTypes[0],
+    buyerType: defaultBuyerTypes[0],
     message: "",
   });
+
+  // Get residence types from Sanity or use defaults
+  const residenceTypes = getInTouchSection?.formFields?.residenceTypes && getInTouchSection.formFields.residenceTypes.length > 0
+    ? getInTouchSection.formFields.residenceTypes
+    : defaultResidenceTypes;
+
+  // Get buyer types from Sanity or use defaults
+  const buyerTypes = getInTouchSection?.formFields?.buyerTypes && getInTouchSection.formFields.buyerTypes.length > 0
+    ? getInTouchSection.formFields.buyerTypes
+    : defaultBuyerTypes;
+
+  // Fetch Get In Touch section data from Sanity
+  useEffect(() => {
+    const fetchGetInTouchSection = async () => {
+      try {
+        const data = await getGetInTouchSection();
+        setGetInTouchSection(data);
+        // Update formData defaults when data is loaded
+        if (data?.formFields?.residenceTypes && data.formFields.residenceTypes.length > 0) {
+          setFormData((prev) => ({
+            ...prev,
+            residenceType: data.formFields.residenceTypes![0],
+          }));
+        }
+        if (data?.formFields?.buyerTypes && data.formFields.buyerTypes.length > 0) {
+          setFormData((prev) => ({
+            ...prev,
+            buyerType: data.formFields.buyerTypes![0],
+          }));
+        }
+      } catch (error) {
+        console.error("Failed to fetch Get In Touch section:", error);
+      }
+    };
+    fetchGetInTouchSection();
+  }, []);
 
   const rightSectionRef = useRef(null);
   const isRightSectionInView = useInView(rightSectionRef, { once: true, margin: "-100px" });
@@ -57,7 +100,7 @@ const GetInTouch: React.FC = () => {
           {/* Left Column - Contact Form */}
           <div className="bg-white py-8 px-6 md:px-16 shadow-sm order-2 lg:order-1">
             <h2 className="text-xl md:text-2xl font-bold mb-8 text-zinc-700 urw-bold">
-              Don&apos;t Miss Out on the Perfect Property
+              {getInTouchSection?.formTitle || "Don't Miss Out on the Perfect Property"}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-6 sentient-light">
@@ -114,50 +157,54 @@ const GetInTouch: React.FC = () => {
               </div>
 
               {/* Residence Type Radio Buttons */}
-              <div>
-                <label className="block text-md font-medium text-gray-700 mb-3">
-                  Type of residence you are interested in
-                </label>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {["1 Bedroom", "2 Bedroom", "3 Bedroom", "4 Bedroom", "Dual Key"].map((type) => (
-                    <label key={type} className="flex items-center">
-                        <input
-                          type="radio"
-                          name="residenceType"
-                          value={type}
-                          checked={formData.residenceType === type}
-                          onChange={handleRadioChange}
-                          className="mr-2 text-yellow-500 focus:ring-yellow-500"
-                          style={{ accentColor: 'black' }}
-                        />
-                      <span className="text-md text-gray-700">{type}</span>
-                    </label>
-                  ))}
+              {getInTouchSection?.formFields?.showResidenceType !== false && (
+                <div>
+                  <label className="block text-md font-medium text-gray-700 mb-3">
+                    Type of residence you are interested in
+                  </label>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {residenceTypes.map((type) => (
+                      <label key={type} className="flex items-center">
+                          <input
+                            type="radio"
+                            name="residenceType"
+                            value={type}
+                            checked={formData.residenceType === type}
+                            onChange={handleRadioChange}
+                            className="mr-2 text-yellow-500 focus:ring-yellow-500"
+                            style={{ accentColor: 'black' }}
+                          />
+                        <span className="text-md text-gray-700">{type}</span>
+                      </label>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Buyer Type Radio Buttons */}
-              <div>
-                <label className="block text-md font-medium text-gray-700 mb-3">
-                  Are you a?
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  {["First Home Buyer", "Investor", "Owner Occupier", "Others"].map((type) => (
-                    <label key={type} className="flex items-center">
-                        <input
-                          type="radio"
-                          name="buyerType"
-                          value={type}
-                          checked={formData.buyerType === type}
-                          onChange={handleRadioChange}
-                          className="mr-2 text-yellow-500 focus:ring-yellow-500"
-                          style={{ accentColor: 'black' }}
-                        />
-                      <span className="text-md text-gray-700">{type}</span>
-                    </label>
-                  ))}
+              {getInTouchSection?.formFields?.showBuyerType !== false && (
+                <div>
+                  <label className="block text-md font-medium text-gray-700 mb-3">
+                    Are you a?
+                  </label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {buyerTypes.map((type) => (
+                      <label key={type} className="flex items-center">
+                          <input
+                            type="radio"
+                            name="buyerType"
+                            value={type}
+                            checked={formData.buyerType === type}
+                            onChange={handleRadioChange}
+                            className="mr-2 text-yellow-500 focus:ring-yellow-500"
+                            style={{ accentColor: 'black' }}
+                          />
+                        <span className="text-md text-gray-700">{type}</span>
+                      </label>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Message Field */}
               <div>
@@ -203,7 +250,7 @@ const GetInTouch: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0 }}
               >
                 <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
-                  GET IN TOUCH
+                  {getInTouchSection?.smallTitle || "GET IN TOUCH"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
                 </h3>
               </motion.div>
@@ -215,8 +262,19 @@ const GetInTouch: React.FC = () => {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                Start the Conversation<br />
-                Contact Us for More Information
+                {getInTouchSection?.heading ? (
+                  getInTouchSection.heading.split('\n').map((line, index, array) => (
+                    <React.Fragment key={index}>
+                      {line}
+                      {index < array.length - 1 && <br />}
+                    </React.Fragment>
+                  ))
+                ) : (
+                  <>
+                    Start the Conversation<br />
+                    Contact Us for More Information
+                  </>
+                )}
               </motion.h2>
 
               {/* Description */}
@@ -226,9 +284,13 @@ const GetInTouch: React.FC = () => {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                Get in touch today to explore our premium properties. As leading experts in{" "}
-                <span className="sentient-medium-italic">Property Development Christchurch</span>, 
-                we&apos;ll help you find your dream home!
+                {getInTouchSection?.description || (
+                  <>
+                    Get in touch today to explore our premium properties. As leading experts in{" "}
+                    <span className="sentient-medium-italic">Property Development Christchurch</span>, 
+                    we&apos;ll help you find your dream home!
+                  </>
+                )}
               </motion.p>
             </div>
           </div>

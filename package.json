@@ -18,6 +18,7 @@
     "seed:marquee": "tsx scripts/seed-marquee-section.ts",
     "seed:about-us": "tsx scripts/seed-about-us-section.ts",
     "seed:testimonials": "tsx scripts/seed-testimonials-section.ts",
+    "seed:latest-blogs": "tsx scripts/seed-latest-blogs-section.ts",
     "seed:faq": "tsx scripts/seed-faq-section.ts",
     "seed:get-in-touch": "tsx scripts/seed-get-in-touch-section.ts",
     "seed:header": "tsx scripts/seed-header-settings.ts",

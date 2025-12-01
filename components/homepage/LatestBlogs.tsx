@@ -4,6 +4,10 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import blogsData from "../../data/blogs.json";
+import {
+  getLatestBlogsSection,
+  LatestBlogsSectionData,
+} from "@/lib/latest-blogs-section";
 
 interface BlogCard {
   id: number;
@@ -14,18 +18,64 @@ interface BlogCard {
 const LatestBlogs: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [blogCards, setBlogCards] = useState<BlogCard[]>([]);
+  const [latestBlogsSection, setLatestBlogsSection] =
+    useState<LatestBlogsSectionData | null>(null);
   const router = useRouter();
 
   useEffect(() => {
-    // Fetch blog data from JSON and extract latest blogs
-    const latestBlogs = blogsData.blogs.map((blog) => ({
-      id: blog.id,
-      title: blog.title,
-      image: blog.image,
-    }));
-    
-    setBlogCards(latestBlogs);
+    const fetchLatestBlogsSection = async () => {
+      try {
+        const data = await getLatestBlogsSection();
+        setLatestBlogsSection(data);
+      } catch (error) {
+        console.error("Failed to fetch latest blogs section:", error);
+      }
+    };
+    fetchLatestBlogsSection();
   }, []);
+
+  useEffect(() => {
+    // Process blogs based on Sanity configuration
+    let blogsToShow: BlogCard[] = [];
+
+    if (latestBlogsSection?.showAllBlogs) {
+      // Show all blogs
+      blogsToShow = blogsData.blogs.map((blog) => ({
+        id: blog.id,
+        title: blog.title,
+        image: blog.image,
+      }));
+    } else if (
+      latestBlogsSection?.selectedBlogIds &&
+      latestBlogsSection.selectedBlogIds.length > 0
+    ) {
+      // Show only selected blogs in the order specified
+      blogsToShow = latestBlogsSection.selectedBlogIds
+        .map((blogId) => {
+          const blog = blogsData.blogs.find((b) => b.id === blogId);
+          if (blog) {
+            return {
+              id: blog.id,
+              title: blog.title,
+              image: blog.image,
+            };
+          }
+          return null;
+        })
+        .filter((blog): blog is BlogCard => blog !== null);
+    } else {
+      // Fallback: show all blogs
+      blogsToShow = blogsData.blogs.map((blog) => ({
+        id: blog.id,
+        title: blog.title,
+        image: blog.image,
+      }));
+    }
+
+    setBlogCards(blogsToShow);
+    // Reset current index when blogs change
+    setCurrentIndex(0);
+  }, [latestBlogsSection]);
 
   const nextCard = () => {
     setCurrentIndex((prev) => (prev + 1) % blogCards.length);
@@ -81,8 +131,13 @@ const LatestBlogs: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
-            Our Latest Blogs
+            {latestBlogsSection?.title || "Our Latest Blogs"}
           </h2>
+          {latestBlogsSection?.subtitle && (
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              {latestBlogsSection.subtitle}
+            </p>
+          )}
         </div>
 
         {/* Desktop View - 3 cards in a row */}

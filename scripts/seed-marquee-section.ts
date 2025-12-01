@@ -49,32 +49,69 @@ async function seedMarqueeSection() {
   try {
     console.log("Starting Marquee section seed...");
 
+    // Upload background image
     const bgPath = join(process.cwd(), "public", "homepage", "marquee", "bg.webp");
     console.log(`Uploading marquee background image: ${bgPath}`);
     const bgAssetId = await uploadImageToSanity(bgPath);
     console.log(`Background image uploaded with ID: ${bgAssetId}`);
 
+    // Upload icon images (Live, Work, Play)
+    // Note: These icons should be uploaded as image files (PNG/SVG)
+    // For now, we'll create placeholder structure - icons should be added manually in Sanity Studio
+    // Or create icon files at: public/homepage/marquee/live.svg, work.svg, play.svg
+    
+    const iconPaths = [
+      { label: "Live", path: join(process.cwd(), "public", "homepage", "whychooseus", "1.svg") },
+      { label: "Work", path: join(process.cwd(), "public", "homepage", "whychooseus", "2.svg") },
+      { label: "Play", path: join(process.cwd(), "public", "homepage", "whychooseus", "3.svg") },
+    ];
+
+    const iconItems: Array<{ label: string; iconAssetId: string }> = [];
+
+    for (const icon of iconPaths) {
+      try {
+        console.log(`Uploading icon for ${icon.label}: ${icon.path}`);
+        const iconAssetId = await uploadImageToSanity(icon.path);
+        console.log(`Icon ${icon.label} uploaded with ID: ${iconAssetId}`);
+        iconItems.push({
+          label: icon.label,
+          iconAssetId,
+        });
+      } catch (error) {
+        console.warn(`Failed to upload icon for ${icon.label}, skipping...`);
+      }
+    }
+
     const docId = "homeMarqueeSection";
 
-    const item = {
-      _type: "object",
-      text: "PRA DEVELOPMENTS",
-      image: {
+    const data: any = {
+      _id: docId,
+      _type: "homeMarqueeSection",
+      backgroundImage: {
         _type: "image",
         asset: {
           _type: "reference",
           _ref: bgAssetId,
         },
       },
-    };
-
-    const data = {
-      _id: docId,
-      _type: "homeMarqueeSection",
-      items: [item, item, item, item],
+      marqueeText: "PRA DEVELOPMENTS",
+      iconItems: iconItems.map((item) => ({
+        _type: "object",
+        label: item.label,
+        icon: {
+          _type: "image",
+          asset: {
+            _type: "reference",
+            _ref: item.iconAssetId,
+          },
+        },
+      })),
     };
 
     console.log(`Upserting Marquee section with document ID: ${docId}`);
+    console.log(`- Background image: ${bgAssetId}`);
+    console.log(`- Marquee text: ${data.marqueeText}`);
+    console.log(`- Icon items: ${iconItems.length} items`);
 
     await client.createOrReplace(data);
 

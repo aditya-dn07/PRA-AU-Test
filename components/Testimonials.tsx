@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import {
+  getTestimonialsSection,
+  TestimonialsSectionData,
+} from "@/lib/testimonials-section";
 
 interface Testimonial {
   text: string;
   author: string;
 }
 
-const testimonials: Testimonial[] = [
+// Default testimonials (fallback)
+const defaultTestimonials: Testimonial[] = [
   {
-    text: "I’ve known the directors of PRA Developments for many years now. I have to admit they are one of the most humblest, genuine and honest people I’ve come across. Clients and customers always comes first for them and this is articulated through their townhouses, with some of the most stylish and functional townhouses on the market. I would highly recommend PRA Developments to buyers. Trusted directors and absolutely amazing products!",
+    text: "I've known the directors of PRA Developments for many years now. I have to admit they are one of the most humblest, genuine and honest people I've come across. Clients and customers always comes first for them and this is articulated through their townhouses, with some of the most stylish and functional townhouses on the market. I would highly recommend PRA Developments to buyers. Trusted directors and absolutely amazing products!",
     author: "Ali"
   },
   {
@@ -26,12 +31,14 @@ const testimonials: Testimonial[] = [
     author: "John"
   },
   {
-    text: "I have dealt with PRA Developments having sold a few of their recent projects. One of the biggest pro’s about their builds is they usually don’t go up for sale until the building consent is issued and the slab is in the ground. This means you get the keys for your new home faster! PRA Developments deliver a competitive product to the market place focused on design, spec, affordability and location.",
+    text: "I have dealt with PRA Developments having sold a few of their recent projects. One of the biggest pro's about their builds is they usually don't go up for sale until the building consent is issued and the slab is in the ground. This means you get the keys for your new home faster! PRA Developments deliver a competitive product to the market place focused on design, spec, affordability and location.",
     author: "Marc Hannington"
   }
 ];
 
 export default function Testimonials() {
+  const [testimonialsSection, setTestimonialsSection] =
+    useState<TestimonialsSectionData | null>(null);
   const [currentTestimonial, setCurrentTestimonial] = useState(1); // Start at index 1 (second testimonial)
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
@@ -39,6 +46,27 @@ export default function Testimonials() {
   const [mouseEnd, setMouseEnd] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fetchTestimonialsSection = async () => {
+      try {
+        const data = await getTestimonialsSection();
+        setTestimonialsSection(data);
+      } catch (error) {
+        console.error("Failed to fetch testimonials section:", error);
+      }
+    };
+    fetchTestimonialsSection();
+  }, []);
+
+  // Map Sanity testimonials to component format
+  const testimonials: Testimonial[] =
+    testimonialsSection?.testimonials && testimonialsSection.testimonials.length > 0
+      ? testimonialsSection.testimonials.map((t) => ({
+          text: t.content || "",
+          author: t.name || "",
+        }))
+      : defaultTestimonials;
 
   const goToTestimonial = (index: number) => {
     setCurrentTestimonial(index);
@@ -121,8 +149,14 @@ export default function Testimonials() {
             {/* Heading */}
             <div className="text-center lg:text-left">
               <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
-                <span className="block">WORDS FROM OUR</span>
-                <span className="block">HAPPY CLIENTS</span>
+                {testimonialsSection?.title ? (
+                  <span className="block">{testimonialsSection.title}</span>
+                ) : (
+                  <>
+                    <span className="block">WORDS FROM OUR</span>
+                    <span className="block">HAPPY CLIENTS</span>
+                  </>
+                )}
               </h2>
             </div>
 

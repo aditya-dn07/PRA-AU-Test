@@ -1,8 +1,38 @@
 "use client";
 
 import Image from "next/image";
+import { useState, useEffect } from "react";
+import {
+  getAboutUsSection,
+  AboutUsSectionData,
+} from "@/lib/about-us-section";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function AboutUs() {
+  const [aboutUsSection, setAboutUsSection] =
+    useState<AboutUsSectionData | null>(null);
+
+  useEffect(() => {
+    const fetchAboutUsSection = async () => {
+      try {
+        const data = await getAboutUsSection();
+        setAboutUsSection(data);
+      } catch (error) {
+        console.error("Failed to fetch about us section:", error);
+      }
+    };
+    fetchAboutUsSection();
+  }, []);
+
+  // Get images from Sanity (first image = middle, second image = side)
+  const middleImage = aboutUsSection?.images && aboutUsSection.images.length > 0
+    ? getSanityImageUrl(aboutUsSection.images[0]) || "/homepage/aboutus/middle.webp"
+    : "/homepage/aboutus/middle.webp";
+
+  const sideImage = aboutUsSection?.images && aboutUsSection.images.length > 1
+    ? getSanityImageUrl(aboutUsSection.images[1]) || "/homepage/aboutus/side.webp"
+    : "/homepage/aboutus/side.webp";
+
   return (
     <section className="relative min-h-screen bg-white py-16 px-8">
       <div className="max-w-7xl mx-auto">
@@ -11,7 +41,7 @@ export default function AboutUs() {
           <div className="flex items-center justify-start lg:justify-center">
             <div>
               <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold text-center lg:text-left">
-                About Us
+                {aboutUsSection?.title || "About Us"}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto lg:mx-0"></span>
               </h3>
             </div>
@@ -22,15 +52,15 @@ export default function AboutUs() {
             {/* Main Heading */}
             <div>
               <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
-                People behind the creation
+                {aboutUsSection?.subtitle || "People behind the creation"}
               </h2>
             </div>
 
             {/* Middle Image */}
             <div className="relative h-96 md:h-[500px] overflow-hidden">
               <Image
-                src="/homepage/aboutus/middle.webp"
-                alt="People behind the creation"
+                src={middleImage}
+                alt={aboutUsSection?.subtitle || "People behind the creation"}
                 fill
                 className="object-cover"
               />
@@ -42,7 +72,7 @@ export default function AboutUs() {
             {/* Side Image */}
             <div className="relative h-60 overflow-hidden">
               <Image
-                src="/homepage/aboutus/side.webp"
+                src={sideImage}
                 alt="Ali and his sons Paiman and Arman"
                 fill
                 className="object-cover"
@@ -52,7 +82,7 @@ export default function AboutUs() {
             {/* Descriptive Text */}
             <div>
               <p className="text-lg md:text-[22px] leading-relaxed text-gray-700 sentient-light">
-                At the heart of PRA Developments is Ali and his sons, Paiman and Arman, combining global expertise and a passion for creating exceptional real estate experiences.
+                {aboutUsSection?.description || "At the heart of PRA Developments is Ali and his sons, Paiman and Arman, combining global expertise and a passion for creating exceptional real estate experiences."}
               </p>
             </div>
           </div>
