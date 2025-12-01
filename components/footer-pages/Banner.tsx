@@ -3,14 +3,15 @@ import Image from "next/image";
 interface BannerProps {
   title: string;
   heading: string;
+  backgroundImage?: string;
 }
 
-const Banner = ({ title, heading }: BannerProps) => {
+const Banner = ({ title, heading, backgroundImage }: BannerProps) => {
   return (
     <div className="relative h-screen w-full">
       {/* Background Image */}
       <Image
-        src="/footer/banner-bg.webp"
+        src={backgroundImage || "/footer/banner-bg.webp"}
         alt="Banner Background"
         fill
         className="object-cover"
