@@ -6,19 +6,30 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import propertiesData from "@/data/properties.json";
+import { getSoldOutProperties, HomeProperty } from "@/lib/properties";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 import Footer from "@/components/Footer";
 
 export default function PortfolioPage() {
-  const [properties] = useState(
-    propertiesData.properties.filter(
-      (property) => property.status === "sold-out"
-    )
-  );
+  const [properties, setProperties] = useState<HomeProperty[]>([]);
   const [isMobile, setIsMobile] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
+
+  // Fetch sold-out properties from Sanity on mount
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        const soldOutProperties = await getSoldOutProperties();
+        setProperties(soldOutProperties);
+      } catch (error) {
+        console.error("Failed to fetch sold-out properties:", error);
+      }
+    };
+
+    fetchProperties();
+  }, []);
 
   // Check if mobile on mount and resize
   useEffect(() => {
@@ -31,7 +42,7 @@ export default function PortfolioPage() {
   }, []);
 
   // Hover handlers for explore button
-  const handleMouseEnter = (propertyId: number) => {
+  const handleMouseEnter = (propertyId: string) => {
     if (!isMobile) {
       setHoveredCard(propertyId);
     }
@@ -82,7 +93,7 @@ export default function PortfolioPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {properties.map((property, index) => (
               <motion.div
-                key={property.id}
+                key={property._id}
                 className="bg-white rounded-lg overflow-hidden shadow-sm relative group"
                 initial={{ opacity: 0, y: 100 }}
                 animate={
@@ -93,42 +104,43 @@ export default function PortfolioPage() {
                   delay: index * 0.1,
                   ease: "easeOut",
                 }}
-                onMouseEnter={() => handleMouseEnter(property.id)}
+                onMouseEnter={() => handleMouseEnter(property._id)}
                 onMouseLeave={handleMouseLeave}
               >
                 {/* Property Image */}
                 <div className="relative h-64 md:h-80">
                   <Image
-                    src={property.image}
+                    src={
+                      getSanityImageUrl(property.mainImage) ||
+                      "/homepage/properties/property-placeholder.webp"
+                    }
                     alt={property.title}
                     fill
                     className="object-cover"
                   />
                   {/* Status Badge */}
-                  <div
-                    className={`absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold ${
-                      property.status === "for-sale"
-                        ? "bg-green-600"
-                        : "bg-red-600"
-                    }`}
-                  >
-                    {property.status === "for-sale" ? "For Sale" : "Sold Out"}
+                  <div className="absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold bg-red-600">
+                    Sold Out
                   </div>
 
                   {/* Explore Button - Desktop Only */}
                   {!isMobile && (
                     <div
                       className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-                        hoveredCard === property.id
+                        hoveredCard === property._id
                           ? "opacity-100 scale-100"
                           : "opacity-0 scale-75"
                       }`}
                     >
                       <a
-                        href={`/properties/${property.title
-                          .toLowerCase()
-                          .replace(/\s+/g, "-")
-                          .replace(/,/g, "")}`}
+                        href={
+                          property.slug
+                            ? `/properties/${property.slug}`
+                            : `/properties/${property.title
+                                .toLowerCase()
+                                .replace(/\s+/g, "-")
+                                .replace(/,/g, "")}`
+                        }
                         className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
                       >
                         Explore
@@ -149,18 +161,20 @@ export default function PortfolioPage() {
                     <div className="flex items-center space-x-4 text-sm text-zinc-700">
                       <span>
                         Bed{" "}
-                        <span className="font-bold">{property.specs.beds}</span>
+                        <span className="font-bold">
+                          {property.specs?.beds || "-"}
+                        </span>
                       </span>
                       <span>
                         Bath{" "}
                         <span className="font-bold">
-                          {property.specs.baths}
+                          {property.specs?.baths || "-"}
                         </span>
                       </span>
                       <span>
                         Carpark{" "}
                         <span className="font-bold">
-                          {property.specs.carparks}
+                          {property.specs?.carparks || "-"}
                         </span>
                       </span>
                     </div>
