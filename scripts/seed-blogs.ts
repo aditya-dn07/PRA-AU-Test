@@ -96,88 +96,88 @@ async function seedBlogs() {
         console.log(`  Slug: ${slug}`);
         console.log(`  Document ID: ${docId}`);
 
-      // Upload main image
-      let mainImageRef = null;
-      if (blog.image) {
-        const mainImageAssetId = await uploadImageToSanity(blog.image);
-        if (mainImageAssetId) {
-          mainImageRef = createImageReference(mainImageAssetId);
-        } else {
-          console.warn(
-            `  ⚠ Main image not uploaded. You'll need to upload it manually in Sanity Studio.`,
-          );
-        }
-      }
-
-      // Process content blocks
-      const contentBlocks = [];
-      for (const block of blog.content) {
-        if (block.type === "heading") {
-          contentBlocks.push({
-            _type: "contentBlock",
-            type: "heading",
-            level: block.level || 1,
-            text: block.text || "",
-          });
-        } else if (block.type === "paragraph") {
-          contentBlocks.push({
-            _type: "contentBlock",
-            type: "paragraph",
-            text: block.text || "",
-          });
-        } else if (block.type === "image") {
-          // Upload content block image
-          let imageRef = null;
-          if (block.src) {
-            const imageAssetId = await uploadImageToSanity(block.src);
-            if (imageAssetId) {
-              imageRef = createImageReference(imageAssetId);
-            } else {
-              console.warn(
-                `  ⚠ Content image not uploaded: ${block.src}. You'll need to upload it manually.`,
-              );
-            }
+        // Upload main image
+        let mainImageRef = null;
+        if (blog.image) {
+          const mainImageAssetId = await uploadImageToSanity(blog.image);
+          if (mainImageAssetId) {
+            mainImageRef = createImageReference(mainImageAssetId);
+          } else {
+            console.warn(
+              `  ⚠ Main image not uploaded. You'll need to upload it manually in Sanity Studio.`,
+            );
           }
-
-          contentBlocks.push({
-            _type: "contentBlock",
-            type: "image",
-            image: imageRef,
-            alt: block.alt || "",
-            caption: block.caption || "",
-          });
         }
-      }
 
-      // Generate SEO defaults from blog data
-      const seoMetaTitle = blog.title;
-      const seoMetaDescription =
-        blog.excerpt || `${blog.title} - Read more about this topic.`;
+        // Process content blocks
+        const contentBlocks = [];
+        for (const block of blog.content) {
+          if (block.type === "heading") {
+            contentBlocks.push({
+              _type: "contentBlock",
+              type: "heading",
+              level: block.level || 1,
+              text: block.text || "",
+            });
+          } else if (block.type === "paragraph") {
+            contentBlocks.push({
+              _type: "contentBlock",
+              type: "paragraph",
+              text: block.text || "",
+            });
+          } else if (block.type === "image") {
+            // Upload content block image
+            let imageRef = null;
+            if (block.src) {
+              const imageAssetId = await uploadImageToSanity(block.src);
+              if (imageAssetId) {
+                imageRef = createImageReference(imageAssetId);
+              } else {
+                console.warn(
+                  `  ⚠ Content image not uploaded: ${block.src}. You'll need to upload it manually.`,
+                );
+              }
+            }
 
-      // Create blog document
-      const blogDocument: any = {
-        _id: docId,
-        _type: "blog",
-        title: blog.title,
-        slug: {
-          _type: "slug",
-          current: slug,
-        },
-        publishedAt: new Date().toISOString(),
-        excerpt: blog.excerpt || "",
-        content: contentBlocks,
-        seo: {
-          metaTitle: seoMetaTitle,
-          metaDescription: seoMetaDescription.substring(0, 160),
-          robotsIndex: "index",
-          robotsFollow: "follow",
-        },
-      };
+            contentBlocks.push({
+              _type: "contentBlock",
+              type: "image",
+              image: imageRef,
+              alt: block.alt || "",
+              caption: block.caption || "",
+            });
+          }
+        }
 
-      // Only add mainImage if we successfully uploaded it
-      if (mainImageRef) {
-        blogDocument.mainImage = mainImageRef;
-      }
+        // Generate SEO defaults from blog data
+        const seoMetaTitle = blog.title;
+        const seoMetaDescription =
+          blog.excerpt || `${blog.title} - Read more about this topic.`;
+
+        // Create blog document
+        const blogDocument: any = {
+          _id: docId,
+          _type: "blog",
+          title: blog.title,
+          slug: {
+            _type: "slug",
+            current: slug,
+          },
+          publishedAt: new Date().toISOString(),
+          excerpt: blog.excerpt || "",
+          content: contentBlocks,
+          seo: {
+            metaTitle: seoMetaTitle,
+            metaDescription: seoMetaDescription.substring(0, 160),
+            robotsIndex: "index",
+            robotsFollow: "follow",
+          },
+        };
+
+        // Only add mainImage if we successfully uploaded it
+        if (mainImageRef) {
+          blogDocument.mainImage = mainImageRef;
+        }
 
         // Upsert the blog document
         await client.createOrReplace(blogDocument);
@@ -190,7 +190,7 @@ async function seedBlogs() {
       }
     }
 
-    console.log(`\n✅ Seeding completed!`);
+    console.log(`\n✅ Blog documents seeding completed!`);
     console.log(`  Successfully processed: ${successCount} blogs`);
     if (errorCount > 0) {
       console.log(`  Errors: ${errorCount} blogs`);
@@ -198,6 +198,64 @@ async function seedBlogs() {
     console.log(
       "\nNote: If any images failed to upload, you can upload them manually in Sanity Studio.",
     );
+
+    // === BLOGS PAGE SEO & BANNER ===
+    console.log("\nStarting Blogs page SEO & Banner seeding...");
+
+    const bannerImagePath = "/blogs/banner-bg.webp";
+    const bannerImageAssetId = await uploadImageToSanity(bannerImagePath);
+
+    const metaDescription =
+      "Explore the latest news, insights, and updates from PRA Developments about premium property projects, real estate trends, and more.";
+
+    const seoStructuredData = JSON.stringify(
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Our Blogs | PRA Developments",
+        description: metaDescription,
+        url: "https://pradevelopments.co.nz/blogs",
+      },
+      null,
+      2,
+    );
+
+    const blogsSeoData: any = {
+      _id: "blogsSEOSettings",
+      _type: "blogsSEOSettings",
+      metaTitle: "Our Blogs | PRA Developments",
+      metaDescription,
+      canonicalUrl: "https://pradevelopments.co.nz/blogs",
+      ogTitle: "Our Blogs | PRA Developments",
+      ogDescription: metaDescription,
+      twitterCardType: "summary_large_image",
+      robotsIndex: "index",
+      robotsFollow: "follow",
+      structuredData: seoStructuredData,
+    };
+
+    if (bannerImageAssetId) {
+      blogsSeoData.ogImage = createImageReference(bannerImageAssetId);
+      blogsSeoData.ogImageAltText = "PRA Developments Blogs Page Banner";
+    }
+
+    const blogsBannerData: any = {
+      _id: "blogsBannerSection",
+      _type: "blogsBannerSection",
+      title: "Our Blogs",
+      breadcrumbLabel: "Blogs",
+    };
+
+    if (bannerImageAssetId) {
+      blogsBannerData.backgroundImage = createImageReference(bannerImageAssetId);
+    }
+
+    await Promise.all([
+      client.createOrReplace(blogsSeoData),
+      client.createOrReplace(blogsBannerData),
+    ]);
+
+    console.log("✅ Blogs page SEO & Banner seeded successfully!");
   } catch (error) {
     console.error("Error seeding blogs:", error);
     process.exit(1);

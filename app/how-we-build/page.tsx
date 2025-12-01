@@ -312,13 +312,13 @@ export default function HowWeBuildPage() {
                       key={index}
                       className="relative w-full h-64 md:h-[400px] overflow-hidden group"
                     >
-                      <Image
+                    <Image
                         src={src}
                         alt={`Phase 1 - Selecting the Finest Land - Image ${index + 1}`}
-                        fill
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                      />
-                    </div>
+                      fill
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  </div>
                   ))}
                 </div>
               </div>
@@ -350,13 +350,13 @@ export default function HowWeBuildPage() {
                     key={index}
                     className="relative w-full h-64 md:h-[400px] overflow-hidden group"
                   >
-                    <Image
+                  <Image
                       src={src}
                       alt={`Phase 2 - From Ideas to Blueprints - Image ${index + 1}`}
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                </div>
                 ))}
               </div>
             </div>
@@ -388,13 +388,13 @@ export default function HowWeBuildPage() {
                     key={index}
                     className="relative w-full h-64 md:h-[400px] overflow-hidden group"
                   >
-                    <Image
+                  <Image
                       src={src}
                       alt={`Phase 3 - From Build to Finish - Image ${index + 1}`}
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                </div>
                 ))}
               </div>
             </div>
@@ -426,13 +426,13 @@ export default function HowWeBuildPage() {
                     key={index}
                     className="relative w-full h-64 md:h-[400px] overflow-hidden group"
                   >
-                    <Image
+                  <Image
                       src={src}
                       alt={`Phase 4 - Inspection and Handover to Happy Owner - Image ${index + 1}`}
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                </div>
                 ))}
               </div>
             </div>
@@ -464,13 +464,13 @@ export default function HowWeBuildPage() {
                     key={index}
                     className="relative w-full h-64 md:h-[400px] overflow-hidden group"
                   >
-                    <Image
+                  <Image
                       src={src}
                       alt={`Phase 5 - Staying in Touch for Ultimate Customer Satisfaction - Image ${index + 1}`}
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                </div>
                 ))}
               </div>
             </div>

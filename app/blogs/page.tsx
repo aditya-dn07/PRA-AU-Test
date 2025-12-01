@@ -3,9 +3,21 @@ import Link from "next/link";
 import Image from "next/image";
 import Footer from "@/components/Footer";
 import { getAllBlogs } from "@/lib/blogs";
+import { getBlogsPageData, type BlogsBannerSection } from "@/lib/blogs-page";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default async function BlogsPage() {
-  const blogCards = await getAllBlogs();
+  const [blogCards, pageData] = await Promise.all([
+    getAllBlogs(),
+    getBlogsPageData(),
+  ]);
+
+  const banner: BlogsBannerSection | null | undefined = pageData?.bannerSection;
+  const bannerTitle = banner?.title || "Our Blogs";
+  const breadcrumbLabel = banner?.breadcrumbLabel || "Blogs";
+  const bannerBackground =
+    (banner?.backgroundImage && getSanityImageUrl(banner.backgroundImage)) ||
+    "/blogs/banner-bg.webp";
 
   return (
     <>
@@ -15,12 +27,12 @@ export default async function BlogsPage() {
       <section 
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/blogs/banner-bg.webp')"
+          backgroundImage: `url('${bannerBackground}')`
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
           <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            Our Blogs
+            {bannerTitle}
           </h1>
         </div>
         
@@ -36,7 +48,7 @@ export default async function BlogsPage() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
             </Link>
             <span className="text-gray-300">/</span>
-            <span>Blogs</span>
+            <span>{breadcrumbLabel}</span>
           </nav>
         </div>
       </section>

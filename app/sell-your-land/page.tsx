@@ -240,9 +240,9 @@ export default function SellYourLandPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
               {steps.map((step, index) => (
-                <motion.div
+              <motion.div
                   key={index}
-                  initial={{ y: 50, opacity: 0 }}
+                initial={{ y: 50, opacity: 0 }}
                   animate={
                     howItWorksInView
                       ? { y: 0, opacity: 1 }
@@ -253,26 +253,26 @@ export default function SellYourLandPage() {
                     ease: "easeOut",
                     delay: 0.1 * (index + 1),
                   }}
-                  className="text-center"
-                >
-                  <div className="relative mb-6">
-                    <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Image
+                className="text-center"
+              >
+                <div className="relative mb-6">
+                  <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Image
                         src={step.icon}
                         alt={step.title}
-                        width={48}
-                        height={48}
-                        className="w-12 h-12 filter brightness-0 invert"
-                      />
-                    </div>
+                      width={48}
+                      height={48}
+                      className="w-12 h-12 filter brightness-0 invert"
+                    />
                   </div>
-                  <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
+                </div>
+                <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
                     {step.title}
-                  </h3>
-                  <p className="text-lg md:text-xl text-zinc-600 sentient-light">
+                </h3>
+                <p className="text-lg md:text-xl text-zinc-600 sentient-light">
                     {step.description}
-                  </p>
-                </motion.div>
+                </p>
+              </motion.div>
               ))}
             </div>
           </div>

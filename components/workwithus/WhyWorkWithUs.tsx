@@ -26,7 +26,7 @@ export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
       title: "Transparent Communication",
     },
     {
-      icon: "/workwithus/whyworkwithus/icon2.svg",
+      icon: "/workwithus/whyworkwithus/icon2.svg", 
       title: "Fair Compensation",
     },
     {
