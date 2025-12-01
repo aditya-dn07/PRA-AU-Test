@@ -541,6 +541,14 @@ export const structure = (Sapi: StructureBuilder) =>
                     .schemaType("blogsBannerSection")
                     .documentId("blogsBannerSection")
                 ),
+
+              Sapi.divider(),
+
+              // Blog Posts
+              Sapi.listItem()
+                .title("Blog Posts")
+                .schemaType("blog")
+                .child(Sapi.documentTypeList("blog").title("Blog Posts")),
             ])
         ),
 

@@ -1,47 +1,14 @@
-"use client";
-
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import blogsData from "@/data/blogs.json";
 import { notFound } from "next/navigation";
-import { use } from "react";
+import { getAllBlogs, getBlogBySlug, BlogContentBlock } from "@/lib/blogs";
 
-interface BlogContent {
-  type: string;
-  level?: number;
-  text?: string;
-  src?: string;
-  alt?: string;
-  caption?: string;
-}
-
-interface Blog {
-  id: number;
-  title: string;
-  image: string;
-  excerpt: string;
-  content: BlogContent[];
-}
-
-export default function BlogPage({ params }: { params: Promise<{ id: string }> }) {
-  const resolvedParams = use(params);
-  const blogId = parseInt(resolvedParams.id);
-  const blog: Blog | undefined = blogsData.blogs.find(b => b.id === blogId);
-  
-  if (!blog) {
-    notFound();
-  }
-
-  const currentIndex = blogsData.blogs.findIndex(b => b.id === blogId);
-  const prevBlog = currentIndex > 0 ? blogsData.blogs[currentIndex - 1] : null;
-  const nextBlog = currentIndex < blogsData.blogs.length - 1 ? blogsData.blogs[currentIndex + 1] : null;
-
-  const renderContent = (content: BlogContent[]) => {
+const renderContent = (content: BlogContentBlock[]) => {
     return content.map((item, index) => {
       switch (item.type) {
-        case 'heading':
+        case "heading":
           const headingClasses = {
             1: "text-4xl md:text-5xl font-bold text-zinc-700 mb-8 mt-12 urw-bold",
             2: "text-3xl md:text-4xl font-bold text-zinc-700 mb-6 mt-10 urw-bold",
@@ -54,20 +21,20 @@ export default function BlogPage({ params }: { params: Promise<{ id: string }> }
             </HeadingComponent>
           );
         
-        case 'paragraph':
+        case "paragraph":
           return (
             <p key={index} className="text-zinc-700 text-lg leading-relaxed mb-6 sentient-light">
               {item.text}
             </p>
           );
         
-        case 'image':
+        case "image":
           return (
             <div key={index} className="my-8">
               <div className="relative h-64 md:h-96 overflow-hidden rounded-lg">
                 <Image
-                  src={item.src || ''}
-                  alt={item.alt || ''}
+                  src={item.src || ""}
+                  alt={item.alt || ""}
                   fill
                   className="object-cover"
                 />
@@ -85,6 +52,27 @@ export default function BlogPage({ params }: { params: Promise<{ id: string }> }
       }
     });
   };
+
+export default async function BlogPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const slug = params.id;
+  const blog = await getBlogBySlug(slug);
+
+  if (!blog) {
+    notFound();
+  }
+
+  const allBlogs = await getAllBlogs();
+  const currentIndex = allBlogs.findIndex((b) => b.slug === slug);
+  const prevBlog =
+    currentIndex > 0 ? allBlogs[currentIndex - 1] : null;
+  const nextBlog =
+    currentIndex >= 0 && currentIndex < allBlogs.length - 1
+      ? allBlogs[currentIndex + 1]
+      : null;
 
   return (
     <>
@@ -138,7 +126,7 @@ export default function BlogPage({ params }: { params: Promise<{ id: string }> }
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Previous Blog */}
             {prevBlog ? (
-              <Link href={`/blogs/${prevBlog.id}`} className="group">
+              <Link href={`/blogs/${prevBlog.slug}`} className="group">
                 <div className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
                   <div className="relative h-48 overflow-hidden">
                     <Image
@@ -167,7 +155,7 @@ export default function BlogPage({ params }: { params: Promise<{ id: string }> }
 
             {/* Next Blog */}
             {nextBlog ? (
-              <Link href={`/blogs/${nextBlog.id}`} className="group">
+              <Link href={`/blogs/${nextBlog.slug}`} className="group">
                 <div className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
                   <div className="relative h-48 overflow-hidden">
                     <Image

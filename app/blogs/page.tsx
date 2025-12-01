@@ -1,13 +1,11 @@
-"use client";
-
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import blogsData from "@/data/blogs.json";
+import { getAllBlogs } from "@/lib/blogs";
 
-export default function BlogsPage() {
-  const blogCards = blogsData.blogs;
+export default async function BlogsPage() {
+  const blogCards = await getAllBlogs();
 
   return (
     <>
@@ -51,7 +49,7 @@ export default function BlogsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             {blogCards.map((blog) => (
               <div
-                key={blog.id}
+                key={blog.slug}
                 className="bg-white overflow-hidden group"
               >
                 {/* Blog Image */}
@@ -78,7 +76,7 @@ export default function BlogsPage() {
 
                   {/* Read More Button */}
                   <Link
-                    href={`/blogs/${blog.id}`}
+                    href={`/blogs/${blog.slug}`}
                     className="inline-block bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-500 transition-colors urw-bold text-sm tracking-wide uppercase"
                   >
                     Read More

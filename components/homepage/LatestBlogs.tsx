@@ -3,21 +3,14 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import blogsData from "../../data/blogs.json";
 import {
   getLatestBlogsSection,
-  LatestBlogsSectionData,
 } from "@/lib/latest-blogs-section";
-
-interface BlogCard {
-  id: number;
-  title: string;
-  image: string;
-}
+import { LatestBlogsSectionData, BlogSummary } from "@/lib/blogs";
 
 const LatestBlogs: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [blogCards, setBlogCards] = useState<BlogCard[]>([]);
+  const [blogCards, setBlogCards] = useState<BlogSummary[]>([]);
   const [latestBlogsSection, setLatestBlogsSection] =
     useState<LatestBlogsSectionData | null>(null);
   const router = useRouter();
@@ -27,55 +20,13 @@ const LatestBlogs: React.FC = () => {
       try {
         const data = await getLatestBlogsSection();
         setLatestBlogsSection(data);
+        setBlogCards(data.blogs);
       } catch (error) {
         console.error("Failed to fetch latest blogs section:", error);
       }
     };
     fetchLatestBlogsSection();
   }, []);
-
-  useEffect(() => {
-    // Process blogs based on Sanity configuration
-    let blogsToShow: BlogCard[] = [];
-
-    if (latestBlogsSection?.showAllBlogs) {
-      // Show all blogs
-      blogsToShow = blogsData.blogs.map((blog) => ({
-        id: blog.id,
-        title: blog.title,
-        image: blog.image,
-      }));
-    } else if (
-      latestBlogsSection?.selectedBlogIds &&
-      latestBlogsSection.selectedBlogIds.length > 0
-    ) {
-      // Show only selected blogs in the order specified
-      blogsToShow = latestBlogsSection.selectedBlogIds
-        .map((blogId) => {
-          const blog = blogsData.blogs.find((b) => b.id === blogId);
-          if (blog) {
-            return {
-              id: blog.id,
-              title: blog.title,
-              image: blog.image,
-            };
-          }
-          return null;
-        })
-        .filter((blog): blog is BlogCard => blog !== null);
-    } else {
-      // Fallback: show all blogs
-      blogsToShow = blogsData.blogs.map((blog) => ({
-        id: blog.id,
-        title: blog.title,
-        image: blog.image,
-      }));
-    }
-
-    setBlogCards(blogsToShow);
-    // Reset current index when blogs change
-    setCurrentIndex(0);
-  }, [latestBlogsSection]);
 
   const nextCard = () => {
     setCurrentIndex((prev) => (prev + 1) % blogCards.length);
@@ -85,8 +36,8 @@ const LatestBlogs: React.FC = () => {
     setCurrentIndex((prev) => (prev - 1 + blogCards.length) % blogCards.length);
   };
 
-  const handleCardClick = (blogId: number) => {
-    router.push(`/blogs/${blogId}`);
+  const handleCardClick = (slug: string) => {
+    router.push(`/blogs/${slug}`);
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -144,9 +95,9 @@ const LatestBlogs: React.FC = () => {
         <div className="hidden md:grid md:grid-cols-3 md:gap-8">
           {blogCards.map((card) => (
             <div
-              key={card.id}
+              key={card.slug}
               className="relative h-80 md:h-[500px] overflow-hidden group cursor-pointer"
-              onClick={() => handleCardClick(card.id)}
+              onClick={() => handleCardClick(card.slug)}
             >
               <Image
                 src={card.image}
@@ -176,12 +127,12 @@ const LatestBlogs: React.FC = () => {
             >
               {blogCards.map((card) => (
                 <div
-                  key={card.id}
+                  key={card.slug}
                   className="w-full flex-shrink-0 px-4"
                 >
                   <div 
                     className="relative h-96 overflow-hidden cursor-pointer"
-                    onClick={() => handleCardClick(card.id)}
+                    onClick={() => handleCardClick(card.slug)}
                   >
                     <Image
                       src={card.image}

@@ -60,6 +60,7 @@ import privacyPolicyBannerSection from "./privacyPolicyBannerSection";
 import privacyPolicyContentSection from "./privacyPolicyContentSection";
 import seoAndOtherPages from "./properties";
 import property from "./property";
+import blog from "./blog";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
@@ -123,4 +124,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   privacyPolicyContentSection,
   seoAndOtherPages,
   property,
+  blog,
 ];

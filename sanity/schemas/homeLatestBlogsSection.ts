@@ -18,21 +18,17 @@ export default defineType({
       description: "Optional subtitle or description text",
     },
     {
-      name: "selectedBlogIds",
-      title: "Selected Blog IDs",
+      name: "selectedBlogs",
+      title: "Selected Blogs",
       type: "array",
-      of: [{ type: "number" }],
-      description: "Select specific blog IDs from the blogs list to display. Blogs will be shown in the order selected.",
-      validation: (Rule) =>
-        Rule.custom((selectedBlogIds) => {
-          if (!selectedBlogIds || selectedBlogIds.length === 0) {
-            return "Please select at least one blog to display";
-          }
-          if (selectedBlogIds.length > 10) {
-            return "Maximum 10 blogs can be displayed";
-          }
-          return true;
-        }),
+      of: [
+        {
+          type: "reference",
+          to: [{ type: "blog" }],
+        },
+      ],
+      description:
+        "Select specific blog posts to display. Blogs will be shown in the order selected.",
     },
     {
       name: "showAllBlogs",
@@ -44,4 +40,5 @@ export default defineType({
     },
   ],
 });
+
 
