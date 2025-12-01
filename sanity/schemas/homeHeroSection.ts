@@ -34,6 +34,12 @@ export default defineType({
       title: "CTA Button Link",
       type: "string",
     },
+    {
+      name: "youtubeVideoUrl",
+      title: "YouTube Video URL",
+      description: "Full YouTube embed URL for the CTA button background",
+      type: "string",
+    },
   ],
 });
 

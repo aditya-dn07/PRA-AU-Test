@@ -12,10 +12,13 @@ import {
   DropdownItem,
   SubDropdownItem,
 } from "@/lib/header-settings";
+import { getHeroSection, HeroSectionData } from "@/lib/hero-section";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function Hero() {
   const [headerSettings, setHeaderSettings] =
     useState<HeaderSettingsData | null>(null);
+  const [heroSection, setHeroSection] = useState<HeroSectionData | null>(null);
   const [openDropdownIndex, setOpenDropdownIndex] = useState<number | null>(
     null
   );
@@ -42,6 +45,19 @@ export default function Hero() {
       }
     };
     fetchHeaderSettings();
+  }, []);
+
+  // Fetch hero section data on mount
+  useEffect(() => {
+    const fetchHeroSection = async () => {
+      try {
+        const heroData = await getHeroSection();
+        setHeroSection(heroData);
+      } catch (error) {
+        console.error("Failed to fetch hero section:", error);
+      }
+    };
+    fetchHeroSection();
   }, []);
 
   // Fallback values (current hardcoded data)
@@ -337,7 +353,11 @@ export default function Hero() {
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/homepage/hero.webp"
+            src={
+              heroSection?.image
+                ? getSanityImageUrl(heroSection.image) || "/homepage/hero.webp"
+                : "/homepage/hero.webp"
+            }
             alt="Hero Background"
             fill
             className="object-cover"
@@ -491,13 +511,26 @@ export default function Hero() {
                 delay: 0.5,
               }}
             >
-              The PRA Standard
+              {heroSection?.title || "The PRA Standard"}
               <button
                 onClick={() => {
-                  const propertiesSection =
-                    document.getElementById("properties-section");
-                  if (propertiesSection) {
-                    propertiesSection.scrollIntoView({ behavior: "smooth" });
+                  if (heroSection?.ctaLink) {
+                    if (heroSection.ctaLink.startsWith("#")) {
+                      const section = document.getElementById(
+                        heroSection.ctaLink.substring(1)
+                      );
+                      if (section) {
+                        section.scrollIntoView({ behavior: "smooth" });
+                      }
+                    } else {
+                      window.location.href = heroSection.ctaLink;
+                    }
+                  } else {
+                    const propertiesSection =
+                      document.getElementById("properties-section");
+                    if (propertiesSection) {
+                      propertiesSection.scrollIntoView({ behavior: "smooth" });
+                    }
                   }
                 }}
                 className="relative overflow-hidden rounded-full px-14 py-8 hover:scale-105 transition-all duration-300 urw-bold text-2xl md:text-4xl text-white border-2 border-white inline-flex items-center justify-center"
@@ -505,7 +538,10 @@ export default function Hero() {
                 {/* YouTube Video Background */}
                 <div className="absolute inset-0 z-0 overflow-hidden">
                   <iframe
-                    src="https://www.youtube.com/embed/avOLvTqsERY?autoplay=1&mute=1&loop=1&playlist=avOLvTqsERY&controls=0&showinfo=0&rel=0&iv_load_policy=3&fs=0&modestbranding=1"
+                    src={
+                      heroSection?.youtubeVideoUrl ||
+                      "https://www.youtube.com/embed/avOLvTqsERY?autoplay=1&mute=1&loop=1&playlist=avOLvTqsERY&controls=0&showinfo=0&rel=0&iv_load_policy=3&fs=0&modestbranding=1"
+                    }
                     className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[250%] h-[250%]"
                     allow="autoplay; encrypted-media"
                     allowFullScreen
@@ -516,7 +552,7 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-black/40 z-10"></div>
                 {/* Button text */}
                 <span className="relative z-20" style={{ fontSize: "1.5rem" }}>
-                  Explore Now
+                  {heroSection?.ctaText || "Explore Now"}
                 </span>
               </button>
             </motion.h1>
