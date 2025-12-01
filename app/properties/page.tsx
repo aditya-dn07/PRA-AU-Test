@@ -169,7 +169,7 @@ export default function PropertiesPage() {
                       }`}
                     >
                       <a
-                        href={`/properties/${property.title
+                        href={`/properties/${property.slug || property.title
                           .toLowerCase()
                           .replace(/\s+/g, "-")
                           .replace(/,/g, "")}`}
@@ -277,7 +277,7 @@ export default function PropertiesPage() {
                       }`}
                     >
                       <a
-                        href={`/properties/${property.title
+                        href={`/properties/${property.slug || property.title
                           .toLowerCase()
                           .replace(/\s+/g, "-")
                           .replace(/,/g, "")}`}

@@ -1,8 +1,5 @@
-"use client";
-
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import { use } from "react";
 import propertiesData from "@/data/properties.json";
 import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
@@ -14,31 +11,64 @@ import Distances from "@/components/properties/Distances";
 import Process from "@/components/properties/Process";
 import GetInTouch from "@/components/homepage/GetInTouch";
 import Inquire from "@/components/properties/Inquire";
+import { getPropertyBySlug, Property } from "@/lib/properties";
 
-export default function PropertyPage({ params }: { params: Promise<{ slug: string }> }) {
-  const resolvedParams = use(params);
-
-  // Find property by slug synchronously
+export default async function PropertyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const resolvedParams = await params;
   const slug = resolvedParams.slug;
-  const property = propertiesData.properties.find(p => {
-    const propertySlug = p.title.toLowerCase().replace(/\s+/g, '-').replace(/,/g, '');
-    return propertySlug === slug;
-  });
 
-  // If property not found, show 404
+  // Try to fetch from Sanity first
+  let property: Property | null = await getPropertyBySlug(slug);
+
+  // Fallback to JSON if not found in Sanity
   if (!property) {
-    notFound();
+    const jsonProperty = propertiesData.properties.find((p) => {
+      const propertySlug = p.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, "");
+      return propertySlug === slug;
+    });
+
+    if (!jsonProperty) {
+      notFound();
+    }
+
+    // Map JSON property to Property interface
+    property = {
+      id: jsonProperty.id,
+      title: jsonProperty.title,
+      image: jsonProperty.image,
+      status: jsonProperty.status,
+      specs: jsonProperty.specs,
+      units: jsonProperty.units,
+      about: jsonProperty.about,
+      neighborhoodimage: jsonProperty.neighborhoodimage,
+      neighborhoodtext: jsonProperty.neighborhoodtext,
+      images: jsonProperty.images,
+      Restaurants: jsonProperty.Restaurants,
+      Shopping: jsonProperty.Shopping,
+      Landmarks: jsonProperty.Landmarks,
+      RecreationalActivities: jsonProperty.RecreationalActivities,
+      CityLinksAndTransportation: jsonProperty.CityLinksAndTransportation,
+      bannerBackground: "/properties/banner-bg.jpg",
+    };
   }
+
+  // Get banner background image from property or use default
+  const bannerBackground =
+    property.bannerBackground || "/properties/banner-bg.jpg";
 
   return (
     <>
       <Navbar />
       
       {/* Banner Section */}
-      <section 
+      <section
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/properties/banner-bg.jpg')"
+          backgroundImage: `url('${bannerBackground}')`,
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">

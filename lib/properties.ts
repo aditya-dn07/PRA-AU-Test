@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export interface HomeProperty {
   _id: string;
@@ -55,6 +56,275 @@ export async function getSoldOutProperties(): Promise<HomeProperty[]> {
   } catch (error) {
     console.error("Error fetching sold out properties:", error);
     return [];
+  }
+}
+
+// Full property interface matching the JSON structure
+export interface Property {
+  id: number;
+  title: string;
+  image: string;
+  status: string;
+  specs: {
+    beds: string;
+    baths: string;
+    carparks: string;
+  };
+  units: Array<{
+    name: string;
+    bedroom: number;
+    bathroom: number;
+    carpark: number;
+    floorArea: number;
+    price: number;
+  }>;
+  about?: string;
+  neighborhoodimage?: string;
+  neighborhoodtext?: string;
+  images?: string[];
+  Restaurants?: Array<{ name: string; distance_km: number }>;
+  Shopping?: Array<{ name: string; distance_km: number }>;
+  Landmarks?: Array<{ name: string; distance_km: number }>;
+  RecreationalActivities?: Array<{ name: string; distance_km: number }>;
+  CityLinksAndTransportation?: Array<{ name: string; distance_km: number }>;
+  bannerBackground?: string;
+}
+
+// Sanity property data structure
+interface SanityProperty {
+  _id: string;
+  slug: {
+    current: string;
+  };
+  bannerSection?: {
+    title?: string;
+    backgroundImage?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    };
+  };
+  propertyDetails?: {
+    status?: string;
+    mainImage?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    };
+    images?: Array<{
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    }>;
+    specs?: {
+      beds?: string;
+      baths?: string;
+      carparks?: string;
+    };
+    units?: Array<{
+      name?: string;
+      bedroom?: number;
+      bathroom?: number;
+      carpark?: number;
+      floorArea?: number;
+      price?: number;
+    }>;
+  };
+  aboutSection?: {
+    about?: string;
+  };
+  neighborhoodSection?: {
+    image?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    };
+    text?: string;
+  };
+  distancesSection?: {
+    restaurants?: Array<{ name?: string; distance_km?: number }>;
+    shopping?: Array<{ name?: string; distance_km?: number }>;
+    landmarks?: Array<{ name?: string; distance_km?: number }>;
+    recreationalActivities?: Array<{ name?: string; distance_km?: number }>;
+    cityLinksAndTransportation?: Array<{ name?: string; distance_km?: number }>;
+  };
+}
+
+const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][0]{
+  _id,
+  "slug": slug.current,
+  bannerSection{
+    title,
+    backgroundImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    }
+  },
+  propertyDetails{
+    status,
+    mainImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    images[]{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    specs{
+      beds,
+      baths,
+      carparks
+    },
+    units[]{
+      name,
+      bedroom,
+      bathroom,
+      carpark,
+      floorArea,
+      price
+    }
+  },
+  aboutSection{
+    about
+  },
+  neighborhoodSection{
+    image{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    text
+  },
+  distancesSection{
+    restaurants[]{
+      name,
+      distance_km
+    },
+    shopping[]{
+      name,
+      distance_km
+    },
+    landmarks[]{
+      name,
+      distance_km
+    },
+    recreationalActivities[]{
+      name,
+      distance_km
+    },
+    cityLinksAndTransportation[]{
+      name,
+      distance_km
+    }
+  }
+}`;
+
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  try {
+    const sanityProperty = await client.fetch<SanityProperty | null>(
+      PROPERTY_BY_SLUG_QUERY,
+      { slug },
+    );
+
+    if (!sanityProperty) {
+      return null;
+    }
+
+    // Map Sanity data to Property interface
+    const property: Property = {
+      id: parseInt(sanityProperty._id.replace(/[^0-9]/g, "")) || 0,
+      title: sanityProperty.bannerSection?.title || "",
+      image:
+        sanityProperty.propertyDetails?.mainImage?.asset?.url ||
+        "/properties/listings/default.webp",
+      status: sanityProperty.propertyDetails?.status || "for-sale",
+      bannerBackground:
+        sanityProperty.bannerSection?.backgroundImage
+          ? getSanityImageUrl(sanityProperty.bannerSection.backgroundImage)
+          : "/properties/banner-bg.jpg",
+      specs: {
+        beds: sanityProperty.propertyDetails?.specs?.beds || "",
+        baths: sanityProperty.propertyDetails?.specs?.baths || "",
+        carparks: sanityProperty.propertyDetails?.specs?.carparks || "",
+      },
+      units:
+        sanityProperty.propertyDetails?.units?.map((unit) => ({
+          name: unit.name || "",
+          bedroom: unit.bedroom || 0,
+          bathroom: unit.bathroom || 0,
+          carpark: unit.carpark || 0,
+          floorArea: unit.floorArea || 0,
+          price: unit.price || 0,
+        })) || [],
+      about: sanityProperty.aboutSection?.about,
+      neighborhoodimage:
+        sanityProperty.neighborhoodSection?.image?.asset?.url || undefined,
+      neighborhoodtext: sanityProperty.neighborhoodSection?.text || undefined,
+      images:
+        sanityProperty.propertyDetails?.images
+          ?.map((img) => img.asset?.url || "")
+          .filter((url) => url) || undefined,
+      Restaurants:
+        sanityProperty.distancesSection?.restaurants
+          ?.map((r) => ({
+            name: r.name || "",
+            distance_km: r.distance_km || 0,
+          }))
+          .filter((r) => r.name) || undefined,
+      Shopping:
+        sanityProperty.distancesSection?.shopping
+          ?.map((s) => ({
+            name: s.name || "",
+            distance_km: s.distance_km || 0,
+          }))
+          .filter((s) => s.name) || undefined,
+      Landmarks:
+        sanityProperty.distancesSection?.landmarks
+          ?.map((l) => ({
+            name: l.name || "",
+            distance_km: l.distance_km || 0,
+          }))
+          .filter((l) => l.name) || undefined,
+      RecreationalActivities:
+        sanityProperty.distancesSection?.recreationalActivities
+          ?.map((r) => ({
+            name: r.name || "",
+            distance_km: r.distance_km || 0,
+          }))
+          .filter((r) => r.name) || undefined,
+      CityLinksAndTransportation:
+        sanityProperty.distancesSection?.cityLinksAndTransportation
+          ?.map((c) => ({
+            name: c.name || "",
+            distance_km: c.distance_km || 0,
+          }))
+          .filter((c) => c.name) || undefined,
+    };
+
+    return property;
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error("Error fetching property by slug:", error);
+    return null;
   }
 }
 
