@@ -213,6 +213,7 @@ export default async function RootLayout({
     siteSettings?.rawHeader && typeof siteSettings.rawHeader === "string"
       ? siteSettings.rawHeader
       : typeof siteSettings?.rawHeader === "object" &&
+          siteSettings?.rawHeader !== null &&
           "code" in siteSettings.rawHeader &&
           siteSettings.rawHeader.code
         ? siteSettings.rawHeader.code
@@ -223,6 +224,7 @@ export default async function RootLayout({
     typeof siteSettings.gtmBodyScript === "string"
       ? siteSettings.gtmBodyScript
       : typeof siteSettings?.gtmBodyScript === "object" &&
+          siteSettings?.gtmBodyScript !== null &&
           "code" in siteSettings.gtmBodyScript &&
           siteSettings.gtmBodyScript.code
         ? siteSettings.gtmBodyScript.code
