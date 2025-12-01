@@ -31,7 +31,7 @@
     "seed:work-with-us-page": "tsx scripts/seed-work-with-us-page.ts",
     "seed:how-we-build-page": "tsx scripts/seed-how-we-build-page.ts",
     "seed:sell-your-land-page": "tsx scripts/seed-sell-your-land-page.ts",
-    "seed:how-we-build-page": "tsx scripts/seed-how-we-build-page.ts"
+    "seed:resources-page": "tsx scripts/seed-resources-page.ts"
   },
   "dependencies": {
     "@sanity/client": "^7.13.0",
