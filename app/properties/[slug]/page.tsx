@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import propertiesData from "@/data/properties.json";
@@ -11,7 +12,70 @@ import Distances from "@/components/properties/Distances";
 import Process from "@/components/properties/Process";
 import GetInTouch from "@/components/homepage/GetInTouch";
 import Inquire from "@/components/properties/Inquire";
-import { getPropertyBySlug, Property } from "@/lib/properties";
+import {
+  getPropertyBySlug,
+  getPropertySEOSettings,
+  Property,
+} from "@/lib/properties";
+import { getSanityImageUrl } from "@/lib/sanity-image";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const resolvedParams = await params;
+  const slug = resolvedParams.slug;
+  const seoSettings = await getPropertySEOSettings(slug);
+  const property = await getPropertyBySlug(slug);
+
+  // Fallback to JSON if not found in Sanity
+  let propertyTitle = property?.title;
+  if (!propertyTitle) {
+    const jsonProperty = propertiesData.properties.find((p) => {
+      const propertySlug = p.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, "");
+      return propertySlug === slug;
+    });
+    propertyTitle = jsonProperty?.title || "Property";
+  }
+
+  const title = seoSettings?.title || `${propertyTitle} | PRA Developments`;
+  const description =
+    seoSettings?.description ||
+    `Explore ${propertyTitle} - Premium property development by PRA Developments in Christchurch.`;
+  const ogImageUrl = seoSettings?.ogImage
+    ? getSanityImageUrl(seoSettings.ogImage)
+    : property?.image || undefined;
+
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+
+  return {
+    title,
+    description,
+    keywords: seoSettings?.keywords?.join(", ") || undefined,
+    openGraph: {
+      title: seoSettings?.title || title,
+      description: seoSettings?.description || description,
+      images: ogImageUrl
+        ? [
+            {
+              url: ogImageUrl,
+              alt: propertyTitle || title,
+            },
+          ]
+        : undefined,
+      url: `${baseUrl}/properties/${slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoSettings?.title || title,
+      description: seoSettings?.description || description,
+      images: ogImageUrl ? [ogImageUrl] : undefined,
+    },
+  };
+}
 
 export default async function PropertyPage({
   params,

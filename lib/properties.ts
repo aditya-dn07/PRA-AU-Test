@@ -90,12 +90,27 @@ export interface Property {
   bannerBackground?: string;
 }
 
+// Property SEO Settings interface
+export interface PropertySEOSettings {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  ogImage?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+}
+
 // Sanity property data structure
 interface SanityProperty {
   _id: string;
   slug: {
     current: string;
   };
+  seoSettings?: PropertySEOSettings;
   bannerSection?: {
     title?: string;
     backgroundImage?: {
@@ -161,6 +176,18 @@ interface SanityProperty {
 const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][0]{
   _id,
   "slug": slug.current,
+  seoSettings{
+    title,
+    description,
+    keywords,
+    ogImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    }
+  },
   bannerSection{
     title,
     backgroundImage{
@@ -237,6 +264,35 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
     }
   }
 }`;
+
+export async function getPropertySEOSettings(
+  slug: string,
+): Promise<PropertySEOSettings | null> {
+  try {
+    const query = `*[_type == "property" && slug.current == $slug][0]{
+      seoSettings{
+        title,
+        description,
+        keywords,
+        ogImage{
+          asset->{
+            _id,
+            _ref,
+            url
+          }
+        }
+      }
+    }`;
+    const data = await client.fetch<{ seoSettings?: PropertySEOSettings } | null>(
+      query,
+      { slug },
+    );
+    return data?.seoSettings || null;
+  } catch (error) {
+    console.error("Error fetching property SEO settings:", error);
+    return null;
+  }
+}
 
 export async function getPropertyBySlug(slug: string): Promise<Property | null> {
   try {
