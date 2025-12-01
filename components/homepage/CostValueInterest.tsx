@@ -2,12 +2,31 @@
 
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import {
+  getCostValueInterestSection,
+  CostValueInterestSectionData,
+} from "@/lib/cost-value-interest-section";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function CostValueInterest() {
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
+  const [costValueInterestSection, setCostValueInterestSection] =
+    useState<CostValueInterestSectionData | null>(null);
+
+  useEffect(() => {
+    const fetchCostValueInterestSection = async () => {
+      try {
+        const data = await getCostValueInterestSection();
+        setCostValueInterestSection(data);
+      } catch (error) {
+        console.error("Failed to fetch cost value interest section:", error);
+      }
+    };
+    fetchCostValueInterestSection();
+  }, []);
   return (
     <section 
       ref={ref}
@@ -18,7 +37,12 @@ export default function CostValueInterest() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/homepage/cost-value-interest.webp"
+          src={
+            costValueInterestSection?.backgroundImage
+              ? getSanityImageUrl(costValueInterestSection.backgroundImage) ||
+                "/homepage/cost-value-interest.webp"
+              : "/homepage/cost-value-interest.webp"
+          }
           alt="Christchurch Cityscape"
           fill
           className="object-cover"
@@ -67,7 +91,7 @@ export default function CostValueInterest() {
           {/* Average Property Price */}
           <div className="text-left">
             <div className="text-4xl md:text-3xl lg:text-5xl font-bold text-white mb-8 md:mb-36 urw-bold">
-              $769,984
+              {costValueInterestSection?.averagePropertyPrice || "$769,984"}
             </div>
             <div className="text-md md:text-sm lg:text-lg text-white leading-tight mb-4 md:mb-8">
               <div>Average Property</div>
@@ -81,7 +105,7 @@ export default function CostValueInterest() {
           {/* Annual Value Growth */}
           <div className="text-left">
             <div className="text-4xl md:text-3xl lg:text-5xl font-bold text-white mb-8 md:mb-36 urw-bold">
-              5.27%
+              {costValueInterestSection?.annualValueGrowth || "5.27%"}
             </div>
             <div className="text-md md:text-sm lg:text-lg text-white leading-tight mb-4 md:mb-8">
               <div>Annual Value</div>
@@ -95,7 +119,7 @@ export default function CostValueInterest() {
           {/* Current Mortgage Rates */}
           <div className="text-left">
             <div className="text-4xl md:text-3xl lg:text-5xl font-bold text-white mb-8 md:mb-36 urw-bold">
-              4.99%
+              {costValueInterestSection?.currentMortgageRates || "4.99%"}
             </div>
             <div className="text-md md:text-sm lg:text-lg text-white leading-tight mb-4 md:mb-8">
               <div>Current Mortgage</div>

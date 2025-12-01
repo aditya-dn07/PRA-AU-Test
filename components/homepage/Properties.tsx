@@ -6,6 +6,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import propertiesData from "@/data/properties.json";
 import Link from "next/link";
+import {
+  getPropertiesSection,
+  PropertiesSectionData,
+} from "@/lib/properties-section";
 
 export default function Properties() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -18,6 +22,21 @@ export default function Properties() {
   
   // Hover state for explore button
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const [propertiesSection, setPropertiesSection] =
+    useState<PropertiesSectionData | null>(null);
+
+  // Fetch properties section data on mount
+  useEffect(() => {
+    const fetchPropertiesSection = async () => {
+      try {
+        const data = await getPropertiesSection();
+        setPropertiesSection(data);
+      } catch (error) {
+        console.error("Failed to fetch properties section:", error);
+      }
+    };
+    fetchPropertiesSection();
+  }, []);
 
   // Filter properties with status 'for-sale'
   const properties = propertiesData.properties.filter(property => property.status === 'for-sale');
@@ -107,7 +126,7 @@ export default function Properties() {
 
           {/* Main Heading */}
           <h2 className="text-4xl md:text-6xl font-bold text-left text-zinc-700 urw-bold">
-            Explore Our Properties
+            {propertiesSection?.title || "Explore Our Properties"}
           </h2>
         </div>
 
