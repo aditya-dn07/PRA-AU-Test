@@ -266,8 +266,32 @@ const Footer = async () => {
             <div className="text-lg md:text-xl text-white urw-bold text-center md:text-left">
               © {new Date().getFullYear()}{" "}
               {bottomSection.copyright.companyName}
-              {bottomSection.copyright.designerCredit &&
-                ` | ${bottomSection.copyright.designerCredit}`}
+              {bottomSection.copyright.designerCredit && (
+                <>
+                  {" | "}
+                  {(() => {
+                    const credit = bottomSection.copyright.designerCredit;
+                    const parts = credit.split("Digital Neighbour");
+                    if (parts.length > 1) {
+                      return (
+                        <>
+                          {parts[0]}
+                          <a
+                            href="https://www.digitalneighbour.co.nz/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-bold no-underline hover:text-yellow-400 transition-colors"
+                          >
+                            Digital Neighbour
+                          </a>
+                          {parts[1]}
+                        </>
+                      );
+                    }
+                    return credit;
+                  })()}
+                </>
+              )}
             </div>
           )}
 
