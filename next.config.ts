@@ -3,7 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   transpilePackages: ["@sanity/ui", "styled-components"],
   compiler: {
-    styledComponents: true,
+    styledComponents: {
+      displayName: true,
+      ssr: true,
+      // Filter out props that shouldn't be passed to DOM elements
+      fileName: false,
+    },
   },
   images: {
     remotePatterns: [
