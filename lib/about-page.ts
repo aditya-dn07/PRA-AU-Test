@@ -1,0 +1,166 @@
+import { client } from "@/sanity/lib/client";
+
+export interface AboutBannerSection {
+  title?: string;
+  backgroundImage?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  breadcrumbLabel?: string;
+}
+
+export interface AboutTwoImageSection {
+  leftImage?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  leftImageAlt?: string;
+  rightImage?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  rightImageAlt?: string;
+}
+
+export interface AboutContentParagraph {
+  text: string;
+}
+
+export interface AboutContentSection {
+  smallTitle?: string;
+  heading?: string;
+  mainImage?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  mainImageAlt?: string;
+  experienceNumber?: number;
+  experienceLabel?: string;
+  paragraphs?: AboutContentParagraph[];
+  additionalParagraphs?: AboutContentParagraph[];
+  ctaButtonText?: string;
+  ctaButtonLink?: string;
+}
+
+export interface AboutPremiumDevelopmentsSection {
+  title?: string;
+  content?: string;
+  image?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  imageAlt?: string;
+}
+
+export interface AboutCTASection {
+  buttonText?: string;
+  buttonLink?: string;
+  newsletterText?: string;
+}
+
+export interface AboutPageData {
+  bannerSection?: AboutBannerSection | null;
+  twoImageSection?: AboutTwoImageSection | null;
+  contentSection?: AboutContentSection | null;
+  premiumDevelopmentsSection?: AboutPremiumDevelopmentsSection | null;
+  ctaSection?: AboutCTASection | null;
+}
+
+const ABOUT_PAGE_QUERY = `{
+  "bannerSection": *[_type == "aboutBannerSection" && _id == "aboutBannerSection"][0]{
+    title,
+    backgroundImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    breadcrumbLabel
+  },
+  "twoImageSection": *[_type == "aboutTwoImageSection" && _id == "aboutTwoImageSection"][0]{
+    leftImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    leftImageAlt,
+    rightImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    rightImageAlt
+  },
+  "contentSection": *[_type == "aboutContentSection" && _id == "aboutContentSection"][0]{
+    smallTitle,
+    heading,
+    mainImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    mainImageAlt,
+    experienceNumber,
+    experienceLabel,
+    paragraphs[]{
+      text
+    },
+    additionalParagraphs[]{
+      text
+    },
+    ctaButtonText,
+    ctaButtonLink
+  },
+  "premiumDevelopmentsSection": *[_type == "aboutPremiumDevelopmentsSection" && _id == "aboutPremiumDevelopmentsSection"][0]{
+    title,
+    content,
+    image{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    imageAlt
+  },
+  "ctaSection": *[_type == "aboutCTASection" && _id == "aboutCTASection"][0]{
+    buttonText,
+    buttonLink,
+    newsletterText
+  }
+}`;
+
+export async function getAboutPageData(): Promise<AboutPageData | null> {
+  try {
+    const data = await client.fetch<AboutPageData>(ABOUT_PAGE_QUERY);
+    return data;
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error("Error fetching About page data:", error);
+    return null;
+  }
+}
+
+

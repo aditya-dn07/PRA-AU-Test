@@ -254,15 +254,6 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("aboutPremiumDevelopmentsSection")
                 ),
 
-              // Testimonials Section
-              Sapi.listItem()
-                .title("Testimonials Section")
-                .child(
-                  Sapi.document()
-                    .schemaType("aboutTestimonialsSection")
-                    .documentId("aboutTestimonialsSection")
-                ),
-
               // CTA Section
               Sapi.listItem()
                 .title("CTA Section")
