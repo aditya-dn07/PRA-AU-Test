@@ -1,0 +1,88 @@
+import { client } from "@/sanity/lib/client";
+
+export interface HowWeBuildBannerSection {
+  title?: string;
+  backgroundImage?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  breadcrumbLabel?: string;
+}
+
+export interface HowWeBuildPhaseImage {
+  asset?: {
+    _id?: string;
+    _ref?: string;
+    url?: string;
+  };
+}
+
+export interface HowWeBuildPhase {
+  phaseNumber?: number;
+  title?: string;
+  shortTitle?: string;
+  description?: string;
+  images?: HowWeBuildPhaseImage[];
+}
+
+export interface HowWeBuildPhasesSection {
+  phases?: HowWeBuildPhase[];
+}
+
+export interface HowWeBuildBuildingProcessSection {
+  heading?: string;
+}
+
+export interface HowWeBuildPageData {
+  bannerSection?: HowWeBuildBannerSection | null;
+  buildingProcessSection?: HowWeBuildBuildingProcessSection | null;
+  phasesSection?: HowWeBuildPhasesSection | null;
+}
+
+const HOW_WE_BUILD_PAGE_QUERY = `{
+  "bannerSection": *[_type == "howWeBuildBannerSection" && _id == "howWeBuildBannerSection"][0]{
+    title,
+    backgroundImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    breadcrumbLabel
+  },
+  "buildingProcessSection": *[_type == "howWeBuildBuildingProcessSection" && _id == "howWeBuildBuildingProcessSection"][0]{
+    heading
+  },
+  "phasesSection": *[_type == "howWeBuildPhasesSection" && _id == "howWeBuildPhasesSection"][0]{
+    phases[]{
+      phaseNumber,
+      title,
+      shortTitle,
+      description,
+      images[]{
+        asset->{
+          _id,
+          _ref,
+          url
+        }
+      }
+    }
+  }
+}`;
+
+export async function getHowWeBuildPageData(): Promise<HowWeBuildPageData | null> {
+  try {
+    const data = await client.fetch<HowWeBuildPageData>(HOW_WE_BUILD_PAGE_QUERY);
+    return data;
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error("Error fetching How We Build page data:", error);
+    return null;
+  }
+}
+
+

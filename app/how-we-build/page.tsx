@@ -6,6 +6,13 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import Footer from "@/components/Footer";
 import Testimonials from "@/components/Testimonials";
+import {
+  getHowWeBuildPageData,
+  type HowWeBuildBannerSection,
+  type HowWeBuildPageData,
+  type HowWeBuildPhase,
+} from "@/lib/how-we-build-page";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function HowWeBuildPage() {
   const [activePhase, setActivePhase] = useState(1);
@@ -14,34 +21,97 @@ export default function HowWeBuildPage() {
   const phaseRefs = useRef<(HTMLElement | null)[]>([]);
   const testimonialsRef = useRef<HTMLElement | null>(null);
   const footerRef = useRef<HTMLElement | null>(null);
+  const [data, setData] = useState<HowWeBuildPageData | null>(null);
 
-  const phases = [
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const pageData = await getHowWeBuildPageData();
+        setData(pageData);
+      } catch (error) {
+        console.error("Failed to fetch How We Build page data:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const banner: HowWeBuildBannerSection | null | undefined = data?.bannerSection;
+  const bannerTitle = banner?.title || "How We Build";
+  const breadcrumbLabel = banner?.breadcrumbLabel || "How We Build";
+  const bannerBackground =
+    (banner?.backgroundImage && getSanityImageUrl(banner.backgroundImage)) ||
+    "/howwebuild/banner-bg.webp";
+
+  const buildingProcessHeading =
+    data?.buildingProcessSection?.heading || "Our Building Process in Christchurch";
+
+  const sanityPhases: HowWeBuildPhase[] =
+    data?.phasesSection?.phases?.sort(
+      (a, b) => (a.phaseNumber || 0) - (b.phaseNumber || 0),
+    ) || [];
+
+  const fallbackPhases = [
     {
       id: 1,
       title: "Phase 1: Selecting the Finest Land",
-      text: "We begin by picking premium quality land in Christchurch, ensuring that it meets our high standards. The most important thing we look for when purchasing a land is the potential for it to become more valuable over time for the person who will own it in the future. We also ensure that we choose premium locations so that our homes fit perfectly with their surroundings."
+      text: "We begin by picking premium quality land in Christchurch, ensuring that it meets our high standards. The most important thing we look for when purchasing a land is the potential for it to become more valuable over time for the person who will own it in the future. We also ensure that we choose premium locations so that our homes fit perfectly with their surroundings.",
     },
     {
       id: 2,
       title: "Phase 2: From Ideas to Blueprints",
-      text: "At this stage our skilled architects bring their visions to life. They create designs that maximise space and complement the land's beauty, taking into account the local environment and regulations in Christchurch to ensure your home is not only stunning but also compliant. This phase ensures we're all set before the construction begins."
+      text: "At this stage our skilled architects bring their visions to life. They create designs that maximise space and complement the land's beauty, taking into account the local environment and regulations in Christchurch to ensure your home is not only stunning but also compliant. This phase ensures we're all set before the construction begins.",
     },
     {
       id: 3,
       title: "Phase 3: From Build to Finish",
-      text: "Here's where your dream starts to take shape. Our experienced builders and contractors use premium-quality materials to bring the design to life. Our attention to detail ensures that each aspect meets our high standards. Additionally, our interior designers enhance your space's functionality and aesthetics. They create an environment that resonates with your lifestyle."
+      text: "Here's where your dream starts to take shape. Our experienced builders and contractors use premium-quality materials to bring the design to life. Our attention to detail ensures that each aspect meets our high standards. Additionally, our interior designers enhance your space's functionality and aesthetics. They create an environment that resonates with your lifestyle.",
     },
     {
       id: 4,
       title: "Phase 4: Inspection and Handover to Happy Owner",
-      text: "Before we hand over the keys, we conduct a thorough inspection to ensure everything is perfect. We address any last-minute details and make sure you're satisfied with the result. Once everything is approved, it's time to celebrate as we hand over the keys to your premium-quality home in Christchurch."
+      text: "Before we hand over the keys, we conduct a thorough inspection to ensure everything is perfect. We address any last-minute details and make sure you're satisfied with the result. Once everything is approved, it's time to celebrate as we hand over the keys to your premium-quality home in Christchurch.",
     },
     {
       id: 5,
       title: "Phase 5: Staying in Touch for Ultimate Customer Satisfaction",
-      text: "Our commitment continues even after you move in as we make sure that we are always in touch. Our goal is your long-term happiness and satisfaction. That is why we provide information on maintenance, warranties, and any questions you might have about your new home and stay connected post handover too."
-    }
+      text: "Our commitment continues even after you move in as we make sure that we are always in touch. Our goal is your long-term happiness and satisfaction. That is why we provide information on maintenance, warranties, and any questions you might have about your new home and stay connected post handover too.",
+    },
   ];
+
+  const phases = fallbackPhases.map((fallback) => {
+    const phaseFromSanity =
+      sanityPhases.find((p) => p.phaseNumber === fallback.id) || null;
+
+    const title = phaseFromSanity?.title || fallback.title;
+    const text = phaseFromSanity?.description || fallback.text;
+
+    const sanityImages = phaseFromSanity?.images || [];
+
+    const imagesFromSanity = sanityImages
+      .map((img) => getSanityImageUrl(img))
+      .filter(Boolean) as string[];
+
+    const fallbackImages: string[] =
+      fallback.id === 1
+        ? ["/howwebuild/phase1/1.webp", "/howwebuild/phase1/2.webp", "/howwebuild/phase1/3.webp"]
+        : fallback.id === 2
+        ? ["/howwebuild/phase2/1.webp", "/howwebuild/phase2/2.webp", "/howwebuild/phase2/3.webp"]
+        : fallback.id === 3
+        ? ["/howwebuild/phase3/1.webp", "/howwebuild/phase3/2.webp", "/howwebuild/phase3/3.webp"]
+        : fallback.id === 4
+        ? ["/howwebuild/phase4/1.webp", "/howwebuild/phase4/2.webp", "/howwebuild/phase4/3.webp"]
+        : ["/howwebuild/phase5/1.webp", "/howwebuild/phase5/2.jpeg"];
+
+  const images = imagesFromSanity.length ? imagesFromSanity : fallbackImages;
+
+    return {
+      ...fallback,
+      title,
+      text,
+      images,
+    };
+  });
 
   useEffect(() => {
     const observerOptions = {
@@ -151,12 +221,12 @@ export default function HowWeBuildPage() {
       <section 
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/howwebuild/banner-bg.webp')"
+          backgroundImage: `url('${bannerBackground}')`
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
           <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            How We Build
+            {bannerTitle}
           </h1>
         </div>
         
@@ -172,7 +242,7 @@ export default function HowWeBuildPage() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
             </Link>
             <span className="text-gray-300">/</span>
-            <span>How We Build</span>
+            <span>{breadcrumbLabel}</span>
           </nav>
         </div>
       </section>
@@ -182,7 +252,7 @@ export default function HowWeBuildPage() {
       <section className="relative bg-white py-16 px-4 lg:px-8">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-            Our Building Process in Christchurch
+            {buildingProcessHeading}
           </h2>
         </div>
       </section>
@@ -226,10 +296,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
                 <div className="sticky top-32 max-w-lg">
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                    Selecting the Finest Land
+                    {phases[0].title.replace(/^Phase 1:\s*/, "")}
                   </h2>
                   <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    We begin by picking premium quality land in Christchurch, ensuring that it meets our high standards. The most important thing we look for when purchasing a land is the potential for it to become more valuable over time for the person who will own it in the future. We also ensure that we choose premium locations so that our homes fit perfectly with their surroundings.
+                    {phases[0].text}
                   </p>
                 </div>
               </div>
@@ -237,35 +307,19 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
                 <div className="flex flex-col gap-6">
-                  {/* Image 1 */}
-                  <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                    <Image
-                      src="/howwebuild/phase1/1.webp"
-                      alt="Phase 1 - Selecting the Finest Land - Image 1"
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
-                  
-                  {/* Image 2 */}
-                  <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                    <Image
-                      src="/howwebuild/phase1/2.webp"
-                      alt="Phase 1 - Selecting the Finest Land - Image 2"
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
-                  
-                  {/* Image 3 */}
-                  <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                    <Image
-                      src="/howwebuild/phase1/3.webp"
-                      alt="Phase 1 - Selecting the Finest Land - Image 3"
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
+                  {phases[0].images?.map((src, index) => (
+                    <div
+                      key={index}
+                      className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                    >
+                      <Image
+                        src={src}
+                        alt={`Phase 1 - Selecting the Finest Land - Image ${index + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -280,10 +334,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
                 <div className="sticky top-32 max-w-lg">
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                    From Ideas to Blueprints
+                    {phases[1].title.replace(/^Phase 2:\s*/, "")}
                   </h2>
                   <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    At this stage our skilled architects bring their visions to life. They create designs that maximise space and complement the land&apos;s beauty, taking into account the local environment and regulations in Christchurch to ensure your home is not only stunning but also compliant. This phase ensures we&apos;re all set before the construction begins.
+                    {phases[1].text}
                   </p>
                 </div>
               </div>
@@ -291,35 +345,19 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
               <div className="flex flex-col gap-6">
-                {/* Image 1 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase2/1.webp"
-                    alt="Phase 2 - From Ideas to Blueprints - Image 1"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                
-                {/* Image 2 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase2/2.webp"
-                    alt="Phase 2 - From Ideas to Blueprints - Image 2"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                
-                {/* Image 3 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase2/3.webp"
-                    alt="Phase 2 - From Ideas to Blueprints - Image 3"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
+                {phases[1].images?.map((src, index) => (
+                  <div
+                    key={index}
+                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                  >
+                    <Image
+                      src={src}
+                      alt={`Phase 2 - From Ideas to Blueprints - Image ${index + 1}`}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -334,10 +372,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
               <div className="sticky top-32 max-w-lg">
                 <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                  From Build to Finish
+                  {phases[2].title.replace(/^Phase 3:\s*/, "")}
                 </h2>
                 <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                  Here&apos;s where your dream starts to take shape. Our experienced builders and contractors use premium-quality materials to bring the design to life. Our attention to detail ensures that each aspect meets our high standards. Additionally, our interior designers enhance your space&apos;s functionality and aesthetics. They create an environment that resonates with your lifestyle.
+                  {phases[2].text}
                 </p>
               </div>
             </div>
@@ -345,35 +383,19 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
               <div className="flex flex-col gap-6">
-                {/* Image 1 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase3/1.webp"
-                    alt="Phase 3 - From Build to Finish - Image 1"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                
-                {/* Image 2 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase3/2.webp"
-                    alt="Phase 3 - From Build to Finish - Image 2"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                
-                {/* Image 3 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase3/3.webp"
-                    alt="Phase 3 - From Build to Finish - Image 3"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
+                {phases[2].images?.map((src, index) => (
+                  <div
+                    key={index}
+                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                  >
+                    <Image
+                      src={src}
+                      alt={`Phase 3 - From Build to Finish - Image ${index + 1}`}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -388,10 +410,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
               <div className="sticky top-32 max-w-lg">
                 <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                  Inspection and Handover to Happy Owner
+                  {phases[3].title.replace(/^Phase 4:\s*/, "")}
                 </h2>
                 <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                  Before we hand over the keys, we conduct a thorough inspection to ensure everything is perfect. We address any last-minute details and make sure you&apos;re satisfied with the result. Once everything is approved, it&apos;s time to celebrate as we hand over the keys to your premium-quality home in Christchurch.
+                  {phases[3].text}
                 </p>
               </div>
             </div>
@@ -399,35 +421,19 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
               <div className="flex flex-col gap-6">
-                {/* Image 1 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase4/1.webp"
-                    alt="Phase 4 - Inspection and Handover to Happy Owner - Image 1"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                
-                {/* Image 2 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase4/2.webp"
-                    alt="Phase 4 - Inspection and Handover to Happy Owner - Image 2"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                
-                {/* Image 3 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase4/3.webp"
-                    alt="Phase 4 - Inspection and Handover to Happy Owner - Image 3"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
+                {phases[3].images?.map((src, index) => (
+                  <div
+                    key={index}
+                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                  >
+                    <Image
+                      src={src}
+                      alt={`Phase 4 - Inspection and Handover to Happy Owner - Image ${index + 1}`}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -442,10 +448,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
               <div className="sticky top-32 max-w-lg">
                 <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                  Staying in Touch for Ultimate Customer Satisfaction
+                  {phases[4].title.replace(/^Phase 5:\s*/, "")}
                 </h2>
                 <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                  Our commitment continues even after you move in as we make sure that we are always in touch. Our goal is your long-term happiness and satisfaction. That is why we provide information on maintenance, warranties, and any questions you might have about your new home and stay connected post handover too.
+                  {phases[4].text}
                 </p>
               </div>
             </div>
@@ -453,25 +459,19 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
               <div className="flex flex-col gap-6">
-                {/* Image 1 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase5/1.webp"
-                    alt="Phase 5 - Staying in Touch for Ultimate Customer Satisfaction - Image 1"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                
-                {/* Image 2 */}
-                <div className="relative w-full h-64 md:h-[400px] overflow-hidden group">
-                  <Image
-                    src="/howwebuild/phase5/2.jpeg"
-                    alt="Phase 5 - Staying in Touch for Ultimate Customer Satisfaction - Image 2"
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
+                {phases[4].images?.map((src, index) => (
+                  <div
+                    key={index}
+                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                  >
+                    <Image
+                      src={src}
+                      alt={`Phase 5 - Staying in Touch for Ultimate Customer Satisfaction - Image ${index + 1}`}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
