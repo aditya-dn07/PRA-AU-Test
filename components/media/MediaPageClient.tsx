@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { MediaPageData } from "@/lib/media-page";
 import Image from "next/image";
 import Link from "next/link";
@@ -123,8 +122,6 @@ export default function MediaPageClient({ data }: MediaPageClientProps) {
           </div>
         </div>
       </section>
-
-      <Footer />
     </>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import NewsLetter from "@/components/NewsLetter";
 import Testimonials from "@/components/Testimonials";
 import {
@@ -337,7 +336,6 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
 
       <Testimonials />
       <NewsLetter />
-      <Footer />
     </>
   );
 }

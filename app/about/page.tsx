@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AboutPageClient from "@/components/about/AboutPageClient";
+import Footer from "@/components/Footer";
 import { getAboutPageData } from "@/lib/about-page";
 import {
   getPageSEOSettings,
@@ -26,6 +27,7 @@ export default async function AboutPage() {
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <AboutPageClient data={data} />
+      <Footer />
     </>
   );
 }

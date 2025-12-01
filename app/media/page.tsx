@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import MediaPageClient from "@/components/media/MediaPageClient";
+import Footer from "@/components/Footer";
 import { getMediaPageData } from "@/lib/media-page";
 import {
   getPageSEOSettings,
@@ -26,6 +27,7 @@ export default async function MediaPage() {
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <MediaPageClient data={data} />
+      <Footer />
     </>
   );
 }

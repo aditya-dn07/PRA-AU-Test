@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import NewsLetter from "@/components/NewsLetter";
 import Testimonials from "@/components/Testimonials";
 import { TeamPageData } from "@/lib/team-page";
@@ -174,7 +173,6 @@ export default function MeetTheTeamPageClient({
 
       <Testimonials />
       <NewsLetter />
-      <Footer />
     </>
   );
 }
