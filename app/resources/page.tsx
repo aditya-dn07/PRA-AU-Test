@@ -183,29 +183,29 @@ export default function ResourcesPage() {
                   className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 p-8 border border-gray-100 h-[400px] flex flex-col items-center justify-center relative bg-cover bg-center bg-no-repeat"
                   style={{ backgroundImage: `url('${bgImage}')` }}
                 >
-                  <div className="absolute inset-0 bg-black/50 rounded-lg"></div>
-                  <h3 className="text-4xl md:text-6xl font-bold text-white urw-bold mb-8 text-center relative z-10">
+              <div className="absolute inset-0 bg-black/50 rounded-lg"></div>
+              <h3 className="text-4xl md:text-6xl font-bold text-white urw-bold mb-8 text-center relative z-10">
                     {title}
-                  </h3>
+              </h3>
                   {linkType === "multiple" ? (
-                    <div className="flex gap-4 relative z-10">
+              <div className="flex gap-4 relative z-10">
                       {(card.multipleLinks && card.multipleLinks.length
                         ? card.multipleLinks
                         : fallbackCards[index]?.multipleLinks || []
                       ).map((link, linkIndex) => (
-                        <Link
+                <Link 
                           key={linkIndex}
                           href={link.url || "#"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors urw-bold text-sm tracking-wide uppercase"
-                        >
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors urw-bold text-sm tracking-wide uppercase"
+                >
                           {link.linkText}
-                        </Link>
+                </Link>
                       ))}
-                    </div>
+              </div>
                   ) : (
-                    <Link
+              <Link 
                       href={
                         card.singleLink?.url ||
                         fallbackCards[index]?.singleLink?.url ||
@@ -223,14 +223,14 @@ export default function ResourcesPage() {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors urw-bold text-sm tracking-wide uppercase relative z-10"
-                    >
+                className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors urw-bold text-sm tracking-wide uppercase relative z-10"
+              >
                       {card.singleLink?.linkText ||
                         fallbackCards[index]?.singleLink?.linkText ||
                         "Know More"}
-                    </Link>
+              </Link>
                   )}
-                </div>
+            </div>
               );
             })}
           </div>

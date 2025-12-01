@@ -1,32 +1,208 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import {
+  getPrivacyPolicyPageData,
+  extractTextFromBlocks,
+  PrivacyPolicyPageData,
+} from "@/lib/privacy-policy-page";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function PrivacyPolicyPage() {
+  const [pageData, setPageData] = useState<PrivacyPolicyPageData | null>(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      const data = await getPrivacyPolicyPageData();
+      setPageData(data);
+    }
+    fetchData();
+  }, []);
+
+  const bannerTitle = pageData?.bannerSection?.title || "Privacy Policy";
+  const breadcrumbLabel =
+    pageData?.bannerSection?.breadcrumbLabel || "Privacy Policy";
+  const bannerBackground = pageData?.bannerSection?.backgroundImage
+    ? getSanityImageUrl(pageData.bannerSection.backgroundImage)
+    : "/about/banner-bg.webp";
+
+  // Format last updated date
+  const lastUpdatedDate = pageData?.contentSection?.lastUpdated
+    ? new Date(pageData.contentSection.lastUpdated).toLocaleDateString("en-NZ", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : new Date().toLocaleDateString("en-NZ", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+
+  // Fallback sections matching the original structure
+  const fallbackSections = [
+    {
+      heading: null,
+      content: [
+        "PRA Developments (\"we\", \"our\", or \"us\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and interact with our services.",
+      ],
+      items: null,
+    },
+    {
+      heading: "Information We Collect",
+      content: [
+        "We may collect information about you in a variety of ways. The information we may collect includes:",
+        "Personal Information: When you contact us, inquire about properties, or use our services, we may collect personal information such as your name, email address, phone number, postal address, and any other information you voluntarily provide to us.",
+        "Automatically Collected Information: When you visit our website, we may automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the cookies that are installed on your device.",
+      ],
+      items: null,
+    },
+    {
+      heading: "How We Use Your Information",
+      content: ["We use the information we collect for various purposes, including:"],
+      items: [
+        "To provide, maintain, and improve our services",
+        "To respond to your inquiries and provide customer support",
+        "To send you information about properties and services that may interest you",
+        "To communicate with you about updates, changes, or new offerings",
+        "To analyze and improve our website and user experience",
+        "To comply with legal obligations and enforce our terms and conditions",
+      ],
+    },
+    {
+      heading: "Information Sharing and Disclosure",
+      content: [
+        "We do not sell, trade, or rent your personal information to third parties. We may share your information in the following circumstances:",
+      ],
+      items: [
+        "Service Providers: We may share information with third-party service providers who perform services on our behalf, such as website hosting, data analysis, and email services.",
+        "Legal Requirements: We may disclose your information if required to do so by law or in response to valid requests by public authorities.",
+        "Business Transfers: If we are involved in a merger, acquisition, or asset sale, your information may be transferred as part of that transaction.",
+      ],
+    },
+    {
+      heading: "Cookies and Tracking Technologies",
+      content: [
+        "We may use cookies and similar tracking technologies to track activity on our website and hold certain information. Cookies are files with a small amount of data which may include an anonymous unique identifier. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.",
+      ],
+      items: null,
+    },
+    {
+      heading: "Data Security",
+      content: [
+        "We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.",
+      ],
+      items: null,
+    },
+    {
+      heading: "Your Rights",
+      content: [
+        "Under the Privacy Act 2020 (New Zealand), you have certain rights regarding your personal information, including:",
+      ],
+      items: [
+        "The right to access your personal information",
+        "The right to request correction of inaccurate or incomplete information",
+        "The right to request deletion of your personal information",
+        "The right to object to processing of your personal information",
+        "The right to withdraw consent at any time",
+      ],
+    },
+    {
+      heading: "Children's Privacy",
+      content: [
+        "Our website is not intended for children under the age of 18. We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.",
+      ],
+      items: null,
+    },
+    {
+      heading: "Changes to This Privacy Policy",
+      content: [
+        "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the \"Last Updated\" date. You are advised to review this Privacy Policy periodically for any changes.",
+      ],
+      items: null,
+    },
+    {
+      heading: "Contact Us",
+      content: [
+        "If you have any questions or concerns about this Privacy Policy or our data practices, please contact us:",
+      ],
+      items: [
+        "PRA Developments",
+        "Christchurch, New Zealand",
+        "Phone: +64 27 269 6357 or +64 27 247 0511",
+        "Email: paiman@pradevelopments.co.nz or arman@pradevelopments.co.nz",
+      ],
+    },
+  ];
+
+  const rawSections =
+    pageData?.contentSection?.sections && pageData.contentSection.sections.length > 0
+      ? pageData.contentSection.sections
+      : fallbackSections;
+
+  // Process sections to handle nested structure for "Information We Collect"
+  // Note: Sanity data doesn't include the intro section (first section with no heading),
+  // so we'll handle that separately
+  const processedSections: (typeof rawSections[0] & { subSections?: typeof rawSections })[] = [];
+  const skipIndices = new Set<number>();
+  
+  for (let i = 0; i < rawSections.length; i++) {
+    if (skipIndices.has(i)) continue;
+    
+    const section = rawSections[i];
+    
+    // Check if this is "Information We Collect" and if the next sections are sub-sections
+    if (section.heading === "Information We Collect") {
+      const subSections: typeof rawSections = [];
+      
+      // Look ahead for "Personal Information" and "Automatically Collected Information"
+      let nextIndex = i + 1;
+      if (nextIndex < rawSections.length && rawSections[nextIndex].heading === "Personal Information") {
+        subSections.push(rawSections[nextIndex]);
+        skipIndices.add(nextIndex);
+        nextIndex++;
+      }
+      if (nextIndex < rawSections.length && rawSections[nextIndex].heading === "Automatically Collected Information") {
+        subSections.push(rawSections[nextIndex]);
+        skipIndices.add(nextIndex);
+      }
+      
+      processedSections.push({ ...section, subSections });
+    } else if (section.heading === "Personal Information" || section.heading === "Automatically Collected Information") {
+      // Skip these as they're already handled above
+      continue;
+    } else {
+      processedSections.push(section);
+    }
+  }
+
+  const sections = processedSections;
+
   return (
     <>
       <Navbar />
-      
+
       {/* Banner Section */}
-      <section 
+      <section
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/about/banner-bg.webp')"
+          backgroundImage: `url('${bannerBackground}')`,
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
           <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            Privacy Policy
+            {bannerTitle}
           </h1>
         </div>
-        
+
         {/* Bottom Section with Divider and Breadcrumb */}
         <div className="absolute bottom-0 left-0 right-0 pb-8">
           {/* Divider Line */}
           <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-          
+
           {/* Breadcrumb */}
           <nav className="flex items-center justify-center space-x-2 text-white text-sm">
             <Link href="/" className="block relative group">
@@ -34,7 +210,7 @@ export default function PrivacyPolicyPage() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
             </Link>
             <span className="text-gray-300">/</span>
-            <span>Privacy Policy</span>
+            <span>{breadcrumbLabel}</span>
           </nav>
         </div>
       </section>
@@ -43,159 +219,165 @@ export default function PrivacyPolicyPage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="space-y-8">
+            {/* Last Updated and Intro */}
             <div>
               <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                <strong>Last Updated:</strong> {new Date().toLocaleDateString('en-NZ', { year: 'numeric', month: 'long', day: 'numeric' })}
+                <strong>Last Updated:</strong> {lastUpdatedDate}
               </p>
+              {/* Intro paragraph from Sanity */}
               <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                PRA Developments (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and interact with our services.
+                {pageData?.contentSection?.introText ||
+                  fallbackSections[0].content[0]}
               </p>
             </div>
 
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Information We Collect
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                We may collect information about you in a variety of ways. The information we may collect includes:
-              </p>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-xl md:text-2xl font-semibold text-zinc-700 urw-bold mb-2">
-                    Personal Information
-                  </h3>
-                  <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                    When you contact us, inquire about properties, or use our services, we may collect personal information such as your name, email address, phone number, postal address, and any other information you voluntarily provide to us.
-                  </p>
+            {/* All sections from Sanity (starting from index 0, not 1) */}
+            {sections.map((section, index) => {
+              const actualIndex = index;
+              const sectionHeading = section.heading || "";
+              const HeadingTag = "h2";
+              const headingClasses =
+                "text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4";
+
+              // Extract text from block content or use items
+              let contentTexts: string[] = [];
+              let listItems: string[] | null = null;
+
+              if (section.items && section.items.length > 0) {
+                listItems = section.items;
+              } else if (section.content) {
+                const extractedText = extractTextFromBlocks(section.content);
+                if (extractedText) {
+                  // Split by sentences for better formatting
+                  contentTexts = extractedText
+                    .split(/(?<=[.!?])\s+/)
+                    .filter((s) => s.trim().length > 0);
+                }
+              }
+
+              // Fallback to hardcoded content if no Sanity data
+              // Note: actualIndex + 1 because fallbackSections[0] is the intro, so Sanity sections start at fallbackSections[1]
+              const fallbackSection = fallbackSections[actualIndex + 1];
+              if (contentTexts.length === 0 && !listItems && fallbackSection) {
+                if (fallbackSection.items) {
+                  listItems = fallbackSection.items || [];
+                } else if (fallbackSection.content) {
+                  contentTexts = fallbackSection.content || [];
+                }
+              }
+
+              // Special handling for "Information We Collect" section with nested sub-sections
+              if (sectionHeading === "Information We Collect" && (section as any).subSections) {
+                return (
+                  <div key={actualIndex}>
+                    <HeadingTag className={headingClasses}>{sectionHeading}</HeadingTag>
+                    {contentTexts.length > 0 && (
+                      <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
+                        {contentTexts[0]}
+                      </p>
+                    )}
+                    <div className="space-y-4">
+                      {(section as any).subSections.map((subSection: any, subIndex: number) => {
+                        const subContent = extractTextFromBlocks(subSection.content || []);
+                        const fallbackSubContent =
+                          subSection.heading === "Personal Information"
+                            ? "When you contact us, inquire about properties, or use our services, we may collect personal information such as your name, email address, phone number, postal address, and any other information you voluntarily provide to us."
+                            : "When you visit our website, we may automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the cookies that are installed on your device.";
+                        return (
+                          <div key={subIndex}>
+                            <h3 className="text-xl md:text-2xl font-semibold text-zinc-700 urw-bold mb-2">
+                              {subSection.heading}
+                            </h3>
+                            <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
+                              {subContent || fallbackSubContent}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div key={actualIndex}>
+                  {sectionHeading && (
+                    <HeadingTag className={headingClasses}>{sectionHeading}</HeadingTag>
+                  )}
+                  {listItems ? (
+                    <ul
+                      className={`space-y-3 text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light list-disc list-inside ${
+                        sectionHeading === "Contact Us" ? "space-y-2" : ""
+                      }`}
+                    >
+                      {listItems.map((item, itemIndex) => {
+                        // Check if item contains phone or email links
+                        if (
+                          item.includes("Phone:") ||
+                          item.includes("Email:") ||
+                          item.includes("+64")
+                        ) {
+                          const parts = item.split(
+                            /(\+64[^a-z\s]+|paiman@[^\s]+|arman@[^\s]+)/gi,
+                          );
+                          return (
+                            <li key={itemIndex}>
+                              {parts.map((part, partIndex) => {
+                                if (part.match(/^\+64/)) {
+                                  return (
+                                    <a
+                                      key={partIndex}
+                                      href={`tel:${part.replace(/\s/g, "")}`}
+                                      className="underline hover:text-yellow-400"
+                                    >
+                                      {part}
+                                    </a>
+                                  );
+                                }
+                                if (part.match(/^paiman@|^arman@/)) {
+                                  return (
+                                    <a
+                                      key={partIndex}
+                                      href={`mailto:${part}`}
+                                      className="underline hover:text-yellow-400"
+                                    >
+                                      {part}
+                                    </a>
+                                  );
+                                }
+                                return <span key={partIndex}>{part}</span>;
+                              })}
+                            </li>
+                          );
+                        }
+                        // Check if item has bold text (like "Service Providers:")
+                        if (item.includes(":")) {
+                          const [boldPart, ...restParts] = item.split(":");
+                          return (
+                            <li key={itemIndex}>
+                              <strong>{boldPart}:</strong>
+                              {restParts.join(":")}
+                            </li>
+                          );
+                        }
+                        return <li key={itemIndex}>{item}</li>;
+                      })}
+                    </ul>
+                  ) : (
+                    contentTexts.map((text, textIndex) => (
+                      <p
+                        key={textIndex}
+                        className={`text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light ${
+                          textIndex < contentTexts.length - 1 ? "mb-4" : ""
+                        }`}
+                      >
+                        {text}
+                      </p>
+                    ))
+                  )}
                 </div>
-                <div>
-                  <h3 className="text-xl md:text-2xl font-semibold text-zinc-700 urw-bold mb-2">
-                    Automatically Collected Information
-                  </h3>
-                  <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                    When you visit our website, we may automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the cookies that are installed on your device.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                How We Use Your Information
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                We use the information we collect for various purposes, including:
-              </p>
-              <ul className="space-y-3 text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light list-disc list-inside">
-                <li>To provide, maintain, and improve our services</li>
-                <li>To respond to your inquiries and provide customer support</li>
-                <li>To send you information about properties and services that may interest you</li>
-                <li>To communicate with you about updates, changes, or new offerings</li>
-                <li>To analyze and improve our website and user experience</li>
-                <li>To comply with legal obligations and enforce our terms and conditions</li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Information Sharing and Disclosure
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                We do not sell, trade, or rent your personal information to third parties. We may share your information in the following circumstances:
-              </p>
-              <ul className="space-y-3 text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light list-disc list-inside">
-                <li><strong>Service Providers:</strong> We may share information with third-party service providers who perform services on our behalf, such as website hosting, data analysis, and email services.</li>
-                <li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by law or in response to valid requests by public authorities.</li>
-                <li><strong>Business Transfers:</strong> If we are involved in a merger, acquisition, or asset sale, your information may be transferred as part of that transaction.</li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Cookies and Tracking Technologies
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                We may use cookies and similar tracking technologies to track activity on our website and hold certain information. Cookies are files with a small amount of data which may include an anonymous unique identifier. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Data Security
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Your Rights
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                Under the Privacy Act 2020 (New Zealand), you have certain rights regarding your personal information, including:
-              </p>
-              <ul className="space-y-3 text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light list-disc list-inside">
-                <li>The right to access your personal information</li>
-                <li>The right to request correction of inaccurate or incomplete information</li>
-                <li>The right to request deletion of your personal information</li>
-                <li>The right to object to processing of your personal information</li>
-                <li>The right to withdraw consent at any time</li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Children&apos;s Privacy
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                Our website is not intended for children under the age of 18. We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Changes to This Privacy Policy
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last Updated&quot; date. You are advised to review this Privacy Policy periodically for any changes.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
-                Contact Us
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                If you have any questions or concerns about this Privacy Policy or our data practices, please contact us:
-              </p>
-              <ul className="space-y-2 text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                <li>
-                  <strong>PRA Developments</strong>
-                </li>
-                <li>Christchurch, New Zealand</li>
-                <li>
-                  <strong>Phone:</strong>{" "}
-                  <a href="tel:+64272696357" className="underline hover:text-yellow-400">
-                    +64 27 269 6357
-                  </a>{" "}
-                  or{" "}
-                  <a href="tel:+64272470511" className="underline hover:text-yellow-400">
-                    +64 27 247 0511
-                  </a>
-                </li>
-                <li>
-                  <strong>Email:</strong>{" "}
-                  <a href="mailto:paiman@pradevelopments.co.nz" className="underline hover:text-yellow-400">
-                    paiman@pradevelopments.co.nz
-                  </a>{" "}
-                  or{" "}
-                  <a href="mailto:arman@pradevelopments.co.nz" className="underline hover:text-yellow-400">
-                    arman@pradevelopments.co.nz
-                  </a>
-                </li>
-              </ul>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>

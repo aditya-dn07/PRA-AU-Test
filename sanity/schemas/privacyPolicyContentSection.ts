@@ -12,6 +12,13 @@ export default defineType({
       description: "The date when the privacy policy was last updated",
     },
     {
+      name: "introText",
+      title: "Introduction Text",
+      type: "text",
+      description: "The introductory paragraph that appears after 'Last Updated'",
+      validation: (Rule) => Rule.required(),
+    },
+    {
       name: "sections",
       title: "Content Sections",
       type: "array",
