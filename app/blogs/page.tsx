@@ -27,10 +27,6 @@ export default async function BlogsPage() {
     getBlogsPageData(),
     getPageSEOSettings("blogsSEOSettings"),
   ]);
-  const [blogCards, pageData] = await Promise.all([
-    getAllBlogs(),
-    getBlogsPageData(),
-  ]);
 
   const banner: BlogsBannerSection | null | undefined = pageData?.bannerSection;
   const bannerTitle = banner?.title || "Our Blogs";

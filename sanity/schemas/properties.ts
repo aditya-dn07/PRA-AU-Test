@@ -401,7 +401,7 @@ export default defineType({
           validation: (Rule) =>
             Rule.custom((value, context) => {
               const parent = context.parent as { faqType?: string };
-              if (parent?.faqType === "custom" && (!value || value.length === 0)) {
+              if (parent?.faqType === "custom" && (!value || !Array.isArray(value) || value.length === 0)) {
                 return "At least one custom question is required when using custom FAQ";
               }
               return true;

@@ -104,7 +104,7 @@ export default defineType({
               validation: (Rule) =>
                 Rule.custom((value, context) => {
                   const parent = context.parent as { linkType?: string };
-                  if (parent?.linkType === "multiple" && (!value || value.length === 0)) {
+                  if (parent?.linkType === "multiple" && (!value || !Array.isArray(value) || value.length === 0)) {
                     return "At least one link is required when using multiple links";
                   }
                   return true;

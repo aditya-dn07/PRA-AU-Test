@@ -56,9 +56,10 @@ const renderContent = (content: BlogContentBlock[]) => {
 export default async function BlogPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const slug = params.id;
+  const resolvedParams = await params;
+  const slug = resolvedParams.id;
   const blog = await getBlogBySlug(slug);
 
   if (!blog) {

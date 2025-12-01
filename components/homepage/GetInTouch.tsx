@@ -52,13 +52,13 @@ const GetInTouch: React.FC = () => {
         if (data?.formFields?.residenceTypes && data.formFields.residenceTypes.length > 0) {
           setFormData((prev) => ({
             ...prev,
-            residenceType: data.formFields.residenceTypes![0],
+            residenceType: data.formFields!.residenceTypes![0],
           }));
         }
         if (data?.formFields?.buyerTypes && data.formFields.buyerTypes.length > 0) {
           setFormData((prev) => ({
             ...prev,
-            buyerType: data.formFields.buyerTypes![0],
+            buyerType: data.formFields!.buyerTypes![0],
           }));
         }
       } catch (error) {

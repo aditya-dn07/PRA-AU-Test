@@ -13,3 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
+export default function AccessibilityLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return <>{children}</>;
+}

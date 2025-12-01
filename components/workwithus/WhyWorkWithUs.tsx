@@ -119,7 +119,7 @@ export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
                    <div className="w-16 h-16 bg-[#ffcb05] rounded-full flex items-center justify-center mb-4">
                      <Image
                        src={getBenefitIconSrc(benefit as any, index)}
-                       alt={benefit.title}
+                       alt={benefit.title || `Benefit ${index + 1}`}
                        width={32}
                        height={32}
                        className="w-8 h-8"

@@ -79,7 +79,6 @@ export async function getHowWeBuildPageData(): Promise<HowWeBuildPageData | null
     const data = await client.fetch<HowWeBuildPageData>(HOW_WE_BUILD_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching How We Build page data:", error);
     return null;
   }

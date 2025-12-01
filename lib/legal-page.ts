@@ -53,7 +53,6 @@ export async function getLegalPageData(): Promise<LegalPageData | null> {
     const data = await client.fetch<LegalPageData>(LEGAL_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching Legal page data:", error);
     return null;
   }

@@ -111,7 +111,6 @@ export async function getWorkWithUsPageData(): Promise<WorkWithUsPageData | null
     const data = await client.fetch<WorkWithUsPageData>(WORK_WITH_US_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching Work With Us page data:", error);
     return null;
   }

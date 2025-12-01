@@ -8,6 +8,7 @@ import {
   getPrivacyPolicyPageData,
   extractTextFromBlocks,
   PrivacyPolicyPageData,
+  PrivacyPolicyContentSectionItem,
 } from "@/lib/privacy-policy-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import { getPageSEOSettings } from "@/lib/page-seo";
@@ -163,17 +164,23 @@ export default function PrivacyPolicyPage() {
     
     // Check if this is "Information We Collect" and if the next sections are sub-sections
     if (section.heading === "Information We Collect") {
-      const subSections: typeof rawSections = [];
+      const subSections: Array<PrivacyPolicyContentSectionItem & { heading: string }> = [];
       
       // Look ahead for "Personal Information" and "Automatically Collected Information"
       let nextIndex = i + 1;
       if (nextIndex < rawSections.length && rawSections[nextIndex].heading === "Personal Information") {
-        subSections.push(rawSections[nextIndex]);
+        const nextSection = rawSections[nextIndex];
+        if (nextSection.heading) {
+          subSections.push(nextSection as PrivacyPolicyContentSectionItem & { heading: string });
+        }
         skipIndices.add(nextIndex);
         nextIndex++;
       }
       if (nextIndex < rawSections.length && rawSections[nextIndex].heading === "Automatically Collected Information") {
-        subSections.push(rawSections[nextIndex]);
+        const nextSection = rawSections[nextIndex];
+        if (nextSection.heading) {
+          subSections.push(nextSection as PrivacyPolicyContentSectionItem & { heading: string });
+        }
         skipIndices.add(nextIndex);
       }
       

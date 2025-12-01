@@ -71,7 +71,6 @@ export async function getTeamPageData(): Promise<TeamPageData | null> {
     const data = await client.fetch<TeamPageData>(TEAM_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching Team page data:", error);
     return null;
   }

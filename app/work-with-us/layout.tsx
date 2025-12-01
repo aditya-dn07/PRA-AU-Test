@@ -13,3 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
+export default function WorkWithUsLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return <>{children}</>;
+}

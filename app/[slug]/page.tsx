@@ -125,7 +125,23 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const whyBuyHeading = pageData?.whyBuySection?.heading || content?.whyBuy?.heading || `Why Buy ${bannerHeading}`;
   const whyBuySubHeading = pageData?.whyBuySection?.subHeading || content?.whyBuy?.subHeading || `Smart reasons to choose ${bannerHeading}`;
   const whyBuyIntroText = pageData?.whyBuySection?.introText || content?.whyBuy?.introText;
-  const whyBuyCards = pageData?.whyBuySection?.cards || content?.whyBuy?.cards;
+  const whyBuyCardsRaw = pageData?.whyBuySection?.cards || content?.whyBuy?.cards;
+  // Filter and transform SEOWhyBuyCard[] to WhyBuyCard[] by ensuring all required fields are present
+  const whyBuyCards: Array<WhyBuyCard> | undefined = whyBuyCardsRaw
+    ? whyBuyCardsRaw
+        .filter((card): card is WhyBuyCard => 
+          card.title !== undefined && 
+          card.description !== undefined && 
+          card.imageSrc !== undefined && 
+          card.imageAlt !== undefined
+        )
+        .map((card) => ({
+          title: card.title!,
+          description: card.description!,
+          imageSrc: card.imageSrc!,
+          imageAlt: card.imageAlt!,
+        }))
+    : undefined;
 
   // Determine FAQ data
   let faqPage: keyof typeof faqData = "general";

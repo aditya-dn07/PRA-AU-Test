@@ -87,7 +87,6 @@ export async function getResourcesPageData(): Promise<ResourcesPageData | null> 
     const data = await client.fetch<ResourcesPageData>(RESOURCES_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching Resources page data:", error);
     return null;
   }

@@ -128,7 +128,7 @@ export default defineType({
                       validation: (Rule) =>
                         Rule.custom((value, context) => {
                           const parent = context.parent as { hasSubDropdown?: boolean };
-                          if (parent?.hasSubDropdown && (!value || value.length === 0)) {
+                          if (parent?.hasSubDropdown && (!value || !Array.isArray(value) || value.length === 0)) {
                             return "At least one sub-dropdown item is required when sub-dropdown is enabled";
                           }
                           return true;
@@ -154,7 +154,7 @@ export default defineType({
               validation: (Rule) =>
                 Rule.custom((value, context) => {
                   const parent = context.parent as { hasDropdown?: boolean };
-                  if (parent?.hasDropdown && (!value || value.length === 0)) {
+                  if (parent?.hasDropdown && (!value || !Array.isArray(value) || value.length === 0)) {
                     return "At least one dropdown item is required when dropdown is enabled";
                   }
                   return true;

@@ -35,7 +35,6 @@ export async function getBlogsPageData(): Promise<BlogsPageData | null> {
     const data = await client.fetch<BlogsPageData>(BLOGS_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching Blogs page data:", error);
     return null;
   }

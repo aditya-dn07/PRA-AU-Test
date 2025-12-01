@@ -12,6 +12,8 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+export const dynamic = "force-dynamic";
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -127,13 +129,33 @@ export async function generateMetadata(): Promise<Metadata> {
   } else {
     // Fallback to default favicons
     icons.icon = [
-      { url: "/favicon/favicon-pra-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon/favicon-pra-180x180.png", sizes: "180x180", type: "image/png" },
-      { url: "/favicon/favicon-pra-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/favicon/favicon-pra-270x270.png", sizes: "270x270", type: "image/png" },
+      {
+        url: "/favicon/favicon-pra-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: "/favicon/favicon-pra-180x180.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+      {
+        url: "/favicon/favicon-pra-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: "/favicon/favicon-pra-270x270.png",
+        sizes: "270x270",
+        type: "image/png",
+      },
     ];
     icons.apple = [
-      { url: "/favicon/favicon-pra-180x180.png", sizes: "180x180", type: "image/png" },
+      {
+        url: "/favicon/favicon-pra-180x180.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
     ];
   }
 
@@ -158,7 +180,7 @@ export async function generateMetadata(): Promise<Metadata> {
         ? [
             {
               url: ogImageUrl,
-              alt: siteSettings.ogImage?.alt || title,
+              alt: siteSettings?.ogImage?.alt || title,
             },
           ]
         : undefined,
@@ -181,20 +203,38 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const siteSettings = await getSiteSettings();
-  const structuredData = siteSettings?.structuredData
-    ? JSON.parse(siteSettings.structuredData)
-    : null;
+  const structuredData =
+    siteSettings?.structuredData &&
+    typeof siteSettings.structuredData === "string"
+      ? JSON.parse(siteSettings.structuredData)
+      : null;
+
+  const rawHeader =
+    siteSettings?.rawHeader && typeof siteSettings.rawHeader === "string"
+      ? siteSettings.rawHeader
+      : typeof siteSettings?.rawHeader === "object" &&
+          "code" in siteSettings.rawHeader &&
+          siteSettings.rawHeader.code
+        ? siteSettings.rawHeader.code
+        : undefined;
+
+  const gtmBodyScript =
+    siteSettings?.gtmBodyScript &&
+    typeof siteSettings.gtmBodyScript === "string"
+      ? siteSettings.gtmBodyScript
+      : typeof siteSettings?.gtmBodyScript === "object" &&
+          "code" in siteSettings.gtmBodyScript &&
+          siteSettings.gtmBodyScript.code
+        ? siteSettings.gtmBodyScript.code
+        : undefined;
 
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${sentient.variable} ${urwGothic.variable} antialiased`}
       >
-        <HeadScripts
-          rawHeader={siteSettings?.rawHeader}
-          structuredData={structuredData}
-        />
-        <BodyScripts gtmBodyScript={siteSettings?.gtmBodyScript} />
+        <HeadScripts rawHeader={rawHeader} structuredData={structuredData} />
+        <BodyScripts gtmBodyScript={gtmBodyScript} />
         {children}
       </body>
     </html>

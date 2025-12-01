@@ -117,7 +117,6 @@ export async function getSellYourLandPageData(): Promise<SellYourLandPageData | 
     const data = await client.fetch<SellYourLandPageData>(SELL_YOUR_LAND_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching Sell Your Land page data:", error);
     return null;
   }

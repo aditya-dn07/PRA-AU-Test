@@ -57,7 +57,6 @@ export async function getPrivacyPolicyPageData(): Promise<PrivacyPolicyPageData 
     const data = await client.fetch<PrivacyPolicyPageData>(PRIVACY_POLICY_PAGE_QUERY);
     return data;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error("Error fetching Privacy Policy page data:", error);
     return null;
   }
