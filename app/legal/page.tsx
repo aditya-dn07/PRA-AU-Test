@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import Link from "next/link";
 import {
   getLegalPageData,
@@ -247,7 +246,6 @@ export default function LegalPage() {
         </div>
       </section>
 
-      <Footer />
     </>
   );
 }

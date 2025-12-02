@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Banner from "@/components/footer-pages/Banner";
 import BoldVision from "@/components/footer-pages/BoldVision";
-import Footer from "@/components/Footer";
 import Properties from "@/components/homepage/Properties";
 import ContactUs from "@/components/homepage/ContactUs";
 import BenefitsProperties from "@/components/footer-pages/BenifitsProperties";
@@ -190,7 +189,6 @@ export default async function SEOSlugPage({ params }: PageParams) {
         customQuestions={faqCustomQuestions}
       />
       <GetInTouch />
-      <Footer />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import MeetTheTeamPageClient from "@/components/team/MeetTheTeamPageClient";
-import Footer from "@/components/Footer";
 import { getTeamPageData } from "@/lib/team-page";
 import {
   getPageSEOSettings,
@@ -27,7 +26,6 @@ export default async function MeetTheTeamPage() {
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <MeetTheTeamPageClient data={data} />
-      <Footer />
     </>
   );
 }

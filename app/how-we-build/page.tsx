@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import Footer from "@/components/Footer";
 import Testimonials from "@/components/Testimonials";
 import {
   getHowWeBuildPageData,
@@ -22,7 +21,6 @@ export default function HowWeBuildPage() {
   const [showPhaseIndicator, setShowPhaseIndicator] = useState(true);
   const phaseRefs = useRef<(HTMLElement | null)[]>([]);
   const testimonialsRef = useRef<HTMLElement | null>(null);
-  const footerRef = useRef<HTMLElement | null>(null);
   const [data, setData] = useState<HowWeBuildPageData | null>(null);
   const [seoSettings, setSeoSettings] = useState<any>(null);
 
@@ -150,7 +148,7 @@ export default function HowWeBuildPage() {
     };
   }, []);
 
-  // Testimonials and Footer visibility observer
+  // Testimonials visibility observer and scroll-based footer detection
   useEffect(() => {
     const observerOptions = {
       root: null,
@@ -159,19 +157,12 @@ export default function HowWeBuildPage() {
     };
 
     let testimonialsVisible = false;
-    let footerVisible = false;
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
         if (entry.target === testimonialsRef.current) {
           testimonialsVisible = entry.isIntersecting;
         }
-        if (entry.target === footerRef.current) {
-          footerVisible = entry.isIntersecting;
-        }
-        
-        // Hide phase indicator if EITHER testimonials OR footer are visible
-        setShowPhaseIndicator(!testimonialsVisible && !footerVisible);
       });
     };
 
@@ -180,13 +171,31 @@ export default function HowWeBuildPage() {
     if (testimonialsRef.current) {
       observer.observe(testimonialsRef.current);
     }
-    
-    if (footerRef.current) {
-      observer.observe(footerRef.current);
-    }
+
+    // Check scroll position to detect footer area
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      
+      // Calculate distance from bottom (footer is typically ~600px tall)
+      const distanceFromBottom = documentHeight - (scrollPosition + windowHeight);
+      const footerThreshold = 800; // Hide phase indicator when within 800px of footer
+      
+      const nearFooter = distanceFromBottom < footerThreshold;
+      
+      // Hide phase indicator if testimonials are visible OR we're near the footer
+      setShowPhaseIndicator(!testimonialsVisible && !nearFooter);
+    };
+
+    // Initial check
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll);
 
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -488,9 +497,6 @@ export default function HowWeBuildPage() {
         </div>
         <div ref={(el: HTMLElement | null) => { testimonialsRef.current = el; }}>
           <Testimonials />
-        </div>
-        <div ref={(el: HTMLElement | null) => { footerRef.current = el; }}>
-          <Footer />
         </div>
     </>
   );

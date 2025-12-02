@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Banner from "@/components/footer-pages/Banner";
 import BoldVision from "@/components/footer-pages/BoldVision";
-import Footer from "@/components/Footer";
 import Properties from "@/components/homepage/Properties";
 import ContactUs from "@/components/homepage/ContactUs";
 import BenefitsNewBuild from "@/components/footer-pages/BenifitsNewBuild";
@@ -31,7 +30,6 @@ export default function OffThePlanPropertiesPage() {
       <BenefitsNewBuild />
       <FAQ page="new-builds" />
       <GetInTouch />
-      <Footer />
     </div>
   );
 }

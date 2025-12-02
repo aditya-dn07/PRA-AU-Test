@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
-import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
 import { getAllBlogs, getBlogBySlug, BlogContentBlock } from "@/lib/blogs";
 
@@ -196,7 +195,6 @@ export default async function BlogPage({
         </div>
       </section>
 
-      <Footer />
     </>
   );
 }

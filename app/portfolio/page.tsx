@@ -8,7 +8,6 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { getSoldOutProperties, HomeProperty } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
-import Footer from "@/components/Footer";
 
 export default function PortfolioPage() {
   const [properties, setProperties] = useState<HomeProperty[]>([]);
@@ -181,7 +180,6 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
-      <Footer />
     </>
   );
 }

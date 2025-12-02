@@ -2,7 +2,6 @@
 
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import Footer from "@/components/Footer";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -394,7 +393,6 @@ export default function SellYourLandPage() {
       
       <Testimonials />
       <NewsLetter />
-      <Footer />
     </>
   );
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
-import Footer from "@/components/Footer";
 import { getAllBlogs } from "@/lib/blogs";
 import { getBlogsPageData, type BlogsBannerSection } from "@/lib/blogs-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
@@ -117,7 +116,6 @@ export default async function BlogsPage() {
         </div>
       </section>
 
-      <Footer />
     </>
   );
 }

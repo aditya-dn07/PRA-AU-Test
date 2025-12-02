@@ -3,7 +3,6 @@
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Footer from "@/components/Footer";
 import WhyWorkWithUs from "@/components/workwithus/WhyWorkWithUs";
 import BecomeContractor from "@/components/workwithus/BecomeContractor";
 import RaisingTheBar from "@/components/workwithus/RaisingTheBar";
@@ -88,7 +87,6 @@ export default function WorkWithUsPage() {
       {/* Raising The Bar Section */}
       <RaisingTheBar data={data?.raisingTheBarSection} />
       
-      <Footer />
     </>
   );
 }

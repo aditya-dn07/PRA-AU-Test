@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Banner from "@/components/footer-pages/Banner";
 import BoldVision from "@/components/footer-pages/BoldVision";
-import Footer from "@/components/Footer";
 import Properties from "@/components/homepage/Properties";
 import ContactUs from "@/components/homepage/ContactUs";
 import BenefitsTownhouses from "@/components/footer-pages/BenifitsTownhouses";
@@ -33,7 +32,6 @@ export default function OffThePlanPropertiesPage() {
       <BenefitsTownhouses />
       <FAQ page="townhouse" />
       <GetInTouch />
-      <Footer />
     </div>
   );
 }

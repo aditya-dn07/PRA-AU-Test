@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import propertiesData from "@/data/properties.json";
-import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
 import Section1 from "@/components/properties/Section1";
 import AboutProperty from "@/components/properties/AboutProperty";
@@ -185,7 +184,6 @@ export default async function PropertyPage({
 
       <Inquire />
 
-      <Footer />
     </>
   );
 }

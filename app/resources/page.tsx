@@ -2,7 +2,6 @@
 
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import {
   getResourcesPageData,
@@ -245,7 +244,6 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <Footer />
     </>
   );
 }

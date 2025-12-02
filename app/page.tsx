@@ -13,7 +13,6 @@ import Testimonials from "../components/Testimonials";
 import LatestBlogs from "../components/homepage/LatestBlogs";
 import FAQ from "../components/FAQ";
 import GetInTouch from "../components/homepage/GetInTouch";
-import Footer from "../components/Footer";
 import {
   getPageSEOSettings,
   convertSEOSettingsToMetadata,
@@ -49,7 +48,6 @@ export default async function Home() {
       <LatestBlogs />
       <FAQ />
       <GetInTouch />
-      <Footer />
     </div>
   );
 }

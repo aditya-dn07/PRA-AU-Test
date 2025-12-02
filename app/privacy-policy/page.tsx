@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import Link from "next/link";
 import {
   getPrivacyPolicyPageData,
@@ -397,7 +396,6 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <Footer />
     </>
   );
 }

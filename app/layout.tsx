@@ -6,6 +6,7 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import HeadScripts from "@/components/SEO/HeadScripts";
 import BodyScripts from "@/components/SEO/BodyScripts";
+import FooterWrapper from "@/components/FooterWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -238,6 +239,7 @@ export default async function RootLayout({
         <HeadScripts rawHeader={rawHeader} structuredData={structuredData} />
         <BodyScripts gtmBodyScript={gtmBodyScript} />
         {children}
+        <FooterWrapper />
       </body>
     </html>
   );
