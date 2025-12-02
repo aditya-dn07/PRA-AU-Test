@@ -3,7 +3,10 @@
 import React, { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { getGetInTouchSection, GetInTouchSectionData } from "@/lib/get-in-touch-section";
+import {
+  getGetInTouchSection,
+  GetInTouchSectionData,
+} from "@/lib/get-in-touch-section";
 
 interface FormData {
   firstName: string;
@@ -16,11 +19,28 @@ interface FormData {
 }
 
 const GetInTouch: React.FC = () => {
-  const [getInTouchSection, setGetInTouchSection] = useState<GetInTouchSectionData | null>(null);
-  
+  const [getInTouchSection, setGetInTouchSection] =
+    useState<GetInTouchSectionData | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: "success" | "error" | null;
+    message: string;
+  }>({ type: null, message: "" });
+
   // Default residence and buyer types
-  const defaultResidenceTypes = ["1 Bedroom", "2 Bedroom", "3 Bedroom", "4 Bedroom", "Dual Key"];
-  const defaultBuyerTypes = ["First Home Buyer", "Investor", "Owner Occupier", "Others"];
+  const defaultResidenceTypes = [
+    "1 Bedroom",
+    "2 Bedroom",
+    "3 Bedroom",
+    "4 Bedroom",
+    "Dual Key",
+  ];
+  const defaultBuyerTypes = [
+    "First Home Buyer",
+    "Investor",
+    "Owner Occupier",
+    "Others",
+  ];
 
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
@@ -33,14 +53,18 @@ const GetInTouch: React.FC = () => {
   });
 
   // Get residence types from Sanity or use defaults
-  const residenceTypes = getInTouchSection?.formFields?.residenceTypes && getInTouchSection.formFields.residenceTypes.length > 0
-    ? getInTouchSection.formFields.residenceTypes
-    : defaultResidenceTypes;
+  const residenceTypes =
+    getInTouchSection?.formFields?.residenceTypes &&
+    getInTouchSection.formFields.residenceTypes.length > 0
+      ? getInTouchSection.formFields.residenceTypes
+      : defaultResidenceTypes;
 
   // Get buyer types from Sanity or use defaults
-  const buyerTypes = getInTouchSection?.formFields?.buyerTypes && getInTouchSection.formFields.buyerTypes.length > 0
-    ? getInTouchSection.formFields.buyerTypes
-    : defaultBuyerTypes;
+  const buyerTypes =
+    getInTouchSection?.formFields?.buyerTypes &&
+    getInTouchSection.formFields.buyerTypes.length > 0
+      ? getInTouchSection.formFields.buyerTypes
+      : defaultBuyerTypes;
 
   // Fetch Get In Touch section data from Sanity
   useEffect(() => {
@@ -49,13 +73,19 @@ const GetInTouch: React.FC = () => {
         const data = await getGetInTouchSection();
         setGetInTouchSection(data);
         // Update formData defaults when data is loaded
-        if (data?.formFields?.residenceTypes && data.formFields.residenceTypes.length > 0) {
+        if (
+          data?.formFields?.residenceTypes &&
+          data.formFields.residenceTypes.length > 0
+        ) {
           setFormData((prev) => ({
             ...prev,
             residenceType: data.formFields!.residenceTypes![0],
           }));
         }
-        if (data?.formFields?.buyerTypes && data.formFields.buyerTypes.length > 0) {
+        if (
+          data?.formFields?.buyerTypes &&
+          data.formFields.buyerTypes.length > 0
+        ) {
           setFormData((prev) => ({
             ...prev,
             buyerType: data.formFields!.buyerTypes![0],
@@ -69,9 +99,14 @@ const GetInTouch: React.FC = () => {
   }, []);
 
   const rightSectionRef = useRef(null);
-  const isRightSectionInView = useInView(rightSectionRef, { once: true, margin: "-100px" });
+  const isRightSectionInView = useInView(rightSectionRef, {
+    once: true,
+    margin: "-100px",
+  });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -87,10 +122,65 @@ const GetInTouch: React.FC = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Handle form submission here
+    setIsSubmitting(true);
+    setSubmitStatus({ type: null, message: "" });
+
+    try {
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send email");
+      }
+
+      // Success
+      setSubmitStatus({
+        type: "success",
+        message:
+          "Thank you! Your message has been sent successfully. We'll get back to you soon.",
+      });
+
+      // Reset form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        phone: "",
+        email: "",
+        residenceType: residenceTypes[0],
+        buyerType: buyerTypes[0],
+        message: "",
+      });
+
+      // Clear success message after 5 seconds
+      setTimeout(() => {
+        setSubmitStatus({ type: null, message: "" });
+      }, 5000);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      setSubmitStatus({
+        type: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again later.",
+      });
+
+      // Clear error message after 5 seconds
+      setTimeout(() => {
+        setSubmitStatus({ type: null, message: "" });
+      }, 5000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -100,10 +190,24 @@ const GetInTouch: React.FC = () => {
           {/* Left Column - Contact Form */}
           <div className="bg-white py-8 px-6 md:px-16 shadow-sm order-2 lg:order-1">
             <h2 className="text-xl md:text-2xl font-bold mb-8 text-zinc-700 urw-bold">
-              {getInTouchSection?.formTitle || "Don't Miss Out on the Perfect Property"}
+              {getInTouchSection?.formTitle ||
+                "Don't Miss Out on the Perfect Property"}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-6 sentient-light">
+              {/* Status Messages */}
+              {submitStatus.type && (
+                <div
+                  className={`p-4 rounded-lg ${
+                    submitStatus.type === "success"
+                      ? "bg-green-50 text-green-800 border border-green-200"
+                      : "bg-red-50 text-red-800 border border-red-200"
+                  }`}
+                >
+                  <p className="text-sm font-medium">{submitStatus.message}</p>
+                </div>
+              )}
+
               {/* Name Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -165,15 +269,15 @@ const GetInTouch: React.FC = () => {
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {residenceTypes.map((type) => (
                       <label key={type} className="flex items-center">
-                          <input
-                            type="radio"
-                            name="residenceType"
-                            value={type}
-                            checked={formData.residenceType === type}
-                            onChange={handleRadioChange}
-                            className="mr-2 text-yellow-500 focus:ring-yellow-500"
-                            style={{ accentColor: 'black' }}
-                          />
+                        <input
+                          type="radio"
+                          name="residenceType"
+                          value={type}
+                          checked={formData.residenceType === type}
+                          onChange={handleRadioChange}
+                          className="mr-2 text-yellow-500 focus:ring-yellow-500"
+                          style={{ accentColor: "black" }}
+                        />
                         <span className="text-md text-gray-700">{type}</span>
                       </label>
                     ))}
@@ -190,15 +294,15 @@ const GetInTouch: React.FC = () => {
                   <div className="grid grid-cols-2 gap-3">
                     {buyerTypes.map((type) => (
                       <label key={type} className="flex items-center">
-                          <input
-                            type="radio"
-                            name="buyerType"
-                            value={type}
-                            checked={formData.buyerType === type}
-                            onChange={handleRadioChange}
-                            className="mr-2 text-yellow-500 focus:ring-yellow-500"
-                            style={{ accentColor: 'black' }}
-                          />
+                        <input
+                          type="radio"
+                          name="buyerType"
+                          value={type}
+                          checked={formData.buyerType === type}
+                          onChange={handleRadioChange}
+                          className="mr-2 text-yellow-500 focus:ring-yellow-500"
+                          style={{ accentColor: "black" }}
+                        />
                         <span className="text-md text-gray-700">{type}</span>
                       </label>
                     ))}
@@ -223,17 +327,64 @@ const GetInTouch: React.FC = () => {
                 <p className="text-sm text-red-500">Field with * required</p>
                 <button
                   type="submit"
-                  className="bg-yellow-400 text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase group"
+                  disabled={isSubmitting}
+                  className="bg-yellow-400 text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase group disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <span>SUBMIT</span>
-                  <div className="relative overflow-hidden ml-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5 text-zinc-800 group-hover:text-white transition-all duration-300 group-hover:-translate-x-full">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  <span>{isSubmitting ? "SENDING..." : "SUBMIT"}</span>
+                  {!isSubmitting && (
+                    <div className="relative overflow-hidden ml-2">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth="2"
+                        stroke="currentColor"
+                        className="w-5 h-5 text-zinc-800 group-hover:text-white transition-all duration-300 group-hover:-translate-x-full"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                        />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth="2"
+                        stroke="currentColor"
+                        className="w-5 h-5 text-white absolute inset-0 transition-all duration-300 translate-x-full group-hover:translate-x-0"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                        />
+                      </svg>
+                    </div>
+                  )}
+                  {isSubmitting && (
+                    <svg
+                      className="animate-spin ml-2 h-5 w-5 text-zinc-800"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
                     </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5 text-white absolute inset-0 transition-all duration-300 translate-x-full group-hover:translate-x-0">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                    </svg>
-                  </div>
+                  )}
                 </button>
               </div>
             </form>
@@ -243,10 +394,14 @@ const GetInTouch: React.FC = () => {
           <div className="flex flex-col justify-start text-center order-1 lg:order-2">
             <div ref={rightSectionRef} className="space-y-6">
               {/* GET IN TOUCH Label */}
-              <motion.div 
+              <motion.div
                 className="mb-6"
                 initial={{ opacity: 0, y: 50 }}
-                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                animate={
+                  isRightSectionInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 50 }
+                }
                 transition={{ duration: 0.6, delay: 0 }}
               >
                 <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
@@ -256,39 +411,53 @@ const GetInTouch: React.FC = () => {
               </motion.div>
 
               {/* Main Heading */}
-              <motion.h2 
+              <motion.h2
                 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold"
                 initial={{ opacity: 0, y: 50 }}
-                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                animate={
+                  isRightSectionInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 50 }
+                }
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 {getInTouchSection?.heading ? (
-                  getInTouchSection.heading.split('\n').map((line, index, array) => (
-                    <React.Fragment key={index}>
-                      {line}
-                      {index < array.length - 1 && <br />}
-                    </React.Fragment>
-                  ))
+                  getInTouchSection.heading
+                    .split("\n")
+                    .map((line, index, array) => (
+                      <React.Fragment key={index}>
+                        {line}
+                        {index < array.length - 1 && <br />}
+                      </React.Fragment>
+                    ))
                 ) : (
                   <>
-                    Start the Conversation<br />
+                    Start the Conversation
+                    <br />
                     Contact Us for More Information
                   </>
                 )}
               </motion.h2>
 
               {/* Description */}
-              <motion.p 
+              <motion.p
                 className="text-zinc-700 leading-relaxed text-lg md:text-[22px]"
                 initial={{ opacity: 0, y: 50 }}
-                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                animate={
+                  isRightSectionInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 50 }
+                }
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
                 {getInTouchSection?.description || (
                   <>
-                    Get in touch today to explore our premium properties. As leading experts in{" "}
-                    <span className="sentient-medium-italic">Property Development Christchurch</span>, 
-                    we&apos;ll help you find your dream home!
+                    Get in touch today to explore our premium properties. As
+                    leading experts in{" "}
+                    <span className="sentient-medium-italic">
+                      Property Development Christchurch
+                    </span>
+                    , we&apos;ll help you find your dream home!
                   </>
                 )}
               </motion.p>
