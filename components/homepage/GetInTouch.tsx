@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useRouter } from "next/navigation";
 import {
   getGetInTouchSection,
   GetInTouchSectionData,
@@ -19,6 +20,7 @@ interface FormData {
 }
 
 const GetInTouch: React.FC = () => {
+  const router = useRouter();
   const [getInTouchSection, setGetInTouchSection] =
     useState<GetInTouchSectionData | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -133,7 +135,10 @@ const GetInTouch: React.FC = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          formType: "contact",
+          ...formData,
+        }),
       });
 
       const data = await response.json();
@@ -142,14 +147,7 @@ const GetInTouch: React.FC = () => {
         throw new Error(data.error || "Failed to send email");
       }
 
-      // Success
-      setSubmitStatus({
-        type: "success",
-        message:
-          "Thank you! Your message has been sent successfully. We'll get back to you soon.",
-      });
-
-      // Reset form
+      // Reset form (not strictly necessary as we redirect, but keeps state clean)
       setFormData({
         firstName: "",
         lastName: "",
@@ -160,10 +158,8 @@ const GetInTouch: React.FC = () => {
         message: "",
       });
 
-      // Clear success message after 5 seconds
-      setTimeout(() => {
-        setSubmitStatus({ type: null, message: "" });
-      }, 5000);
+      // Redirect to thank you page
+      router.push("/thank-you/contact");
     } catch (error) {
       console.error("Error submitting form:", error);
       setSubmitStatus({
