@@ -12,7 +12,14 @@ import {
   HomeProperty,
 } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
-import Footer from "@/components/Footer";
+import dynamic from "next/dynamic";
+
+const FooterServerWrapper = dynamic(
+  () => import("@/components/FooterServerWrapper"),
+  {
+    ssr: true,
+  }
+);
 
 export default function PropertiesPage() {
   const [properties, setProperties] = useState<HomeProperty[]>([]);
@@ -326,7 +333,7 @@ export default function PropertiesPage() {
         </div>
       </section>
 
-      <Footer />
+      <FooterServerWrapper />
     </>
   );
 }

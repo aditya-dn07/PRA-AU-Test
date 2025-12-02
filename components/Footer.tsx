@@ -37,7 +37,7 @@ const renderSocialIcon = (platform: string) => {
   }
 };
 
-const Footer = async () => {
+async function Footer() {
   const footerData = await getFooterSettings();
 
   // Fallback values to maintain UI if data is not available
@@ -216,10 +216,10 @@ const Footer = async () => {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-lg md:text-xl block relative group"
+                        className="text-lg md:text-xl block relative group cursor-pointer"
                       >
-                        <span className="relative z-10">{link.label}</span>
-                        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+                        <span className="relative inline-block">{link.label}</span>
+                        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full pointer-events-none"></span>
                       </a>
                     );
                   }
@@ -227,10 +227,10 @@ const Footer = async () => {
                     <Link
                       key={linkIndex}
                       href={link.url}
-                      className="text-lg md:text-xl block relative group"
+                      className="text-lg md:text-xl block relative group cursor-pointer"
                     >
-                      <span className="relative z-10">{link.label}</span>
-                      <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+                      <span className="relative inline-block">{link.label}</span>
+                      <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full pointer-events-none"></span>
                     </Link>
                   );
                 })}
@@ -318,6 +318,6 @@ const Footer = async () => {
       </div>
     </footer>
   );
-};
+}
 
 export default Footer;
