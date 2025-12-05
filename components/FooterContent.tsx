@@ -144,48 +144,46 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8 relative">
           {/* Column 1: Address */}
-          <div className="md:col-span-2 space-y-4 border-b border-gray-600 md:border-b-0 pb-6 md:pb-0">
+          <div className="md:col-span-2 border-b border-gray-600 md:border-b-0 pb-6 md:pb-0">
             {addressSection.heading && (
-              <h3 className="text-3xl md:text-3xl font-semibold mb-6">
+              <h3 className="text-4xl md:text-5xl font-bold mb-6">
                 {addressSection.heading}
               </h3>
             )}
-            <div className="space-y-4">
+            <div className="space-y-6">
               {addressSection.location && (
-                <p className="text-lg md:text-xl">{addressSection.location}</p>
+                <p className="text-lg md:text-xl mb-6">{addressSection.location}</p>
               )}
               {addressSection.contacts?.map((contact, index) => (
-                <React.Fragment key={index}>
+                <div key={index} className={index > 0 ? "mt-6 space-y-3" : "space-y-3"}>
                   {contact.phoneNumber && (
-                    <>
+                    <div>
                       <a
                         href={`tel:${contact.phoneNumber}`}
-                        className={`text-3xl md:text-3xl ${index > 0 ? "mt-8" : ""}`}
+                        className="text-xl md:text-2xl font-bold hover:text-yellow-400 transition-colors block"
                       >
                         {contact.phoneNumber}
                       </a>
-                      <br />
-                    </>
+                    </div>
                   )}
                   {contact.email && (
-                    <>
+                    <div>
                       <a
                         href={`mailto:${contact.email}`}
-                        className="underline hover:text-yellow-400 text-lg md:text-xl"
+                        className="text-lg md:text-xl underline hover:text-yellow-400 transition-colors block"
                       >
                         {contact.email}
                       </a>
-                      <br />
-                    </>
+                    </div>
                   )}
-                </React.Fragment>
+                </div>
               ))}
             </div>
 
             {/* Social Media Icons */}
             {addressSection.socialMediaLinks &&
               addressSection.socialMediaLinks.length > 0 && (
-                <div className="flex space-x-3 mt-6">
+                <div className="flex space-x-3 mt-10">
                   {addressSection.socialMediaLinks.map((social, index) => {
                     const iconUrl =
                       social.customIcon &&
