@@ -38,25 +38,25 @@ export default function Section1({ property }: Section1Props) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
   const [downloadForm, setDownloadForm] = useState({
-    name: '',
-    email: '',
-    phone: ''
+    name: "",
+    email: "",
+    phone: "",
   });
   const [isBookVisitModalOpen, setIsBookVisitModalOpen] = useState(false);
   const [bookVisitForm, setBookVisitForm] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    date: '',
-    time: ''
+    name: "",
+    phone: "",
+    email: "",
+    date: "",
+    time: "",
   });
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -200px 0px" });
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-NZ', {
-      style: 'currency',
-      currency: 'NZD',
+    return new Intl.NumberFormat("en-NZ", {
+      style: "currency",
+      currency: "NZD",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(price);
@@ -73,7 +73,7 @@ export default function Section1({ property }: Section1Props) {
 
   const nextImage = () => {
     if (property.images) {
-      setCurrentImageIndex((prev) => 
+      setCurrentImageIndex((prev) =>
         prev === property.images!.length - 1 ? 0 : prev + 1
       );
     }
@@ -81,7 +81,7 @@ export default function Section1({ property }: Section1Props) {
 
   const prevImage = () => {
     if (property.images) {
-      setCurrentImageIndex((prev) => 
+      setCurrentImageIndex((prev) =>
         prev === 0 ? property.images!.length - 1 : prev - 1
       );
     }
@@ -97,26 +97,28 @@ export default function Section1({ property }: Section1Props) {
 
   const closeDownloadModal = () => {
     setIsDownloadModalOpen(false);
-    setDownloadForm({ name: '', email: '', phone: '' });
+    setDownloadForm({ name: "", email: "", phone: "" });
   };
 
   const handleDownloadFormChange = (field: string, value: string) => {
-    setDownloadForm(prev => ({
+    setDownloadForm((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
   const isDownloadFormValid = () => {
-    return downloadForm.name.trim() !== '' && 
-           downloadForm.email.trim() !== '' && 
-           downloadForm.phone.trim() !== '';
+    return (
+      downloadForm.name.trim() !== "" &&
+      downloadForm.email.trim() !== "" &&
+      downloadForm.phone.trim() !== ""
+    );
   };
 
   const handleDownload = () => {
     if (isDownloadFormValid()) {
       // Here you can implement the actual download logic
-      console.log('Downloading brochure for:', downloadForm);
+      console.log("Downloading brochure for:", downloadForm);
       // For now, just close the modal
       closeDownloadModal();
     }
@@ -128,28 +130,30 @@ export default function Section1({ property }: Section1Props) {
 
   const closeBookVisitModal = () => {
     setIsBookVisitModalOpen(false);
-    setBookVisitForm({ name: '', phone: '', email: '', date: '', time: '' });
+    setBookVisitForm({ name: "", phone: "", email: "", date: "", time: "" });
   };
 
   const handleBookVisitFormChange = (field: string, value: string) => {
-    setBookVisitForm(prev => ({
+    setBookVisitForm((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
   const isBookVisitFormValid = () => {
-    return bookVisitForm.name.trim() !== '' && 
-           bookVisitForm.phone.trim() !== '' && 
-           bookVisitForm.email.trim() !== '' &&
-           bookVisitForm.date.trim() !== '' &&
-           bookVisitForm.time.trim() !== '';
+    return (
+      bookVisitForm.name.trim() !== "" &&
+      bookVisitForm.phone.trim() !== "" &&
+      bookVisitForm.email.trim() !== "" &&
+      bookVisitForm.date.trim() !== "" &&
+      bookVisitForm.time.trim() !== ""
+    );
   };
 
   const handleBookVisit = () => {
     if (isBookVisitFormValid()) {
       // Here you can implement the actual booking logic
-      console.log('Booking visit for:', bookVisitForm);
+      console.log("Booking visit for:", bookVisitForm);
       // For now, just close the modal
       closeBookVisitModal();
     }
@@ -170,7 +174,7 @@ export default function Section1({ property }: Section1Props) {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Unit Information - 50% (Left Side) */}
-          <motion.div 
+          <motion.div
             className="space-y-4"
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
@@ -184,14 +188,19 @@ export default function Section1({ property }: Section1Props) {
             </div>
 
             {/* Unit Selection Dropdown */}
-            <div className="">
+            <div className="relative">
               <select
                 value={selectedUnit.name}
                 onChange={(e) => {
-                  const unit = property.units.find(u => u.name === e.target.value);
+                  const unit = property.units.find(
+                    (u) => u.name === e.target.value
+                  );
                   if (unit) setSelectedUnit(unit);
                 }}
-                className="w-full p-3 text-sm md:text-lg rounded-lg bg-[#b8a8a8] text-white urw-bold"
+                className="w-full p-3 pr-12 text-sm md:text-lg rounded-lg bg-[#b8a8a8] text-white urw-bold appearance-none cursor-pointer"
+                style={{
+                  paddingRight: "3.5rem",
+                }}
               >
                 {property.units.map((unit, index) => (
                   <option key={index} value={unit.name}>
@@ -199,6 +208,22 @@ export default function Section1({ property }: Section1Props) {
                   </option>
                 ))}
               </select>
+              {/* Custom Dropdown Arrow */}
+              <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                <svg
+                  className="w-5 h-5 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </div>
             </div>
 
             {/* Selected Unit Details - List Structure */}
@@ -206,60 +231,86 @@ export default function Section1({ property }: Section1Props) {
               <div className="space-y-2">
                 {/* Bedroom */}
                 <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Bedroom:</span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">{selectedUnit.bedroom}</span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Bedroom:
+                  </span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    {selectedUnit.bedroom}
+                  </span>
                 </div>
-                
+
                 {/* Bathroom */}
                 <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Bathroom:</span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">{selectedUnit.bathroom}</span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Bathroom:
+                  </span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    {selectedUnit.bathroom}
+                  </span>
                 </div>
-                
+
                 {/* Carpark */}
                 <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Carpark:</span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">{selectedUnit.carpark}</span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Carpark:
+                  </span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    {selectedUnit.carpark}
+                  </span>
                 </div>
-                
+
                 {/* Floor Area */}
                 <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Floor Area:</span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">{selectedUnit.floorArea}m²</span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Floor Area:
+                  </span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    {selectedUnit.floorArea}m²
+                  </span>
                 </div>
-                
+
                 {/* Price */}
                 <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Price:</span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">{formatPrice(selectedUnit.price)}</span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Price:
+                  </span>
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    {formatPrice(selectedUnit.price)}
+                  </span>
                 </div>
-                
+
                 {/* Brochure */}
                 <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Brochure:</span>
-                  <button 
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Brochure:
+                  </span>
+                  <button
                     onClick={openDownloadModal}
                     className="bg-[#ffcb05] text-gray-900 px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200"
                   >
                     Download
                   </button>
                 </div>
-                
+
                 {/* Enquire Now */}
                 <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Enquire Now:</span>
-                  <a 
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Enquire Now:
+                  </span>
+                  <a
                     href="tel:+64272696357"
                     className="bg-[#ffcb05] text-gray-900 px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 inline-block"
                   >
                     Enquire Now
                   </a>
                 </div>
-                
+
                 {/* Book a Visit */}
                 <div className="flex justify-between items-center py-3">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">Book a Visit:</span>
-                  <button 
+                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
+                    Book a Visit:
+                  </span>
+                  <button
                     onClick={openBookVisitModal}
                     className="bg-[#ffcb05] text-gray-900 px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200"
                   >
@@ -271,18 +322,22 @@ export default function Section1({ property }: Section1Props) {
           </motion.div>
 
           {/* Property Image - 50% (Right Side) */}
-          <motion.div 
+          <motion.div
             className="relative"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           >
-            <div 
+            <div
               className="relative h-64 md:h-[500px] rounded-lg overflow-hidden shadow-lg cursor-pointer hover:shadow-xl transition-shadow duration-300"
               onClick={openCarousel}
             >
               <Image
-                src={property.images && property.images.length > 0 ? property.images[0] : property.image}
+                src={
+                  property.images && property.images.length > 0
+                    ? property.images[0]
+                    : property.image
+                }
                 alt={property.title}
                 fill
                 className="object-cover"
@@ -293,7 +348,7 @@ export default function Section1({ property }: Section1Props) {
               }`}>
                 {property.status === 'for-sale' ? 'For Sale' : 'Sold Out'}
               </div> */}
-              
+
               {/* Click to view more indicator */}
               {property.images && property.images.length > 1 && (
                 <div className="absolute bottom-6 right-6 bg-black/70 text-white px-3 py-2 rounded text-sm urw-bold">
@@ -314,8 +369,18 @@ export default function Section1({ property }: Section1Props) {
               onClick={closeCarousel}
               className="absolute top-4 right-4 z-10 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-colors duration-200"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
 
@@ -334,8 +399,18 @@ export default function Section1({ property }: Section1Props) {
               onClick={prevImage}
               className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-colors duration-200"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
               </svg>
             </button>
 
@@ -343,8 +418,18 @@ export default function Section1({ property }: Section1Props) {
               onClick={nextImage}
               className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-colors duration-200"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
               </svg>
             </button>
 
@@ -360,7 +445,9 @@ export default function Section1({ property }: Section1Props) {
                   key={index}
                   onClick={() => goToImage(index)}
                   className={`relative w-16 h-16 rounded overflow-hidden flex-shrink-0 transition-opacity duration-200 ${
-                    index === currentImageIndex ? 'opacity-100 ring-2 ring-white' : 'opacity-60 hover:opacity-80'
+                    index === currentImageIndex
+                      ? "opacity-100 ring-2 ring-white"
+                      : "opacity-60 hover:opacity-80"
                   }`}
                 >
                   <Image
@@ -379,7 +466,7 @@ export default function Section1({ property }: Section1Props) {
       {/* Download Modal */}
       {isDownloadModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <motion.div 
+          <motion.div
             className="bg-white rounded-lg p-6 w-full max-w-md mx-auto"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -388,13 +475,25 @@ export default function Section1({ property }: Section1Props) {
           >
             {/* Modal Header */}
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-zinc-700 urw-bold">Download Brochure</h3>
+              <h3 className="text-xl font-bold text-zinc-700 urw-bold">
+                Download Brochure
+              </h3>
               <button
                 onClick={closeDownloadModal}
                 className="text-gray-400 hover:text-gray-600 transition-colors duration-200"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -409,7 +508,9 @@ export default function Section1({ property }: Section1Props) {
                 <input
                   type="text"
                   value={downloadForm.name}
-                  onChange={(e) => handleDownloadFormChange('name', e.target.value)}
+                  onChange={(e) =>
+                    handleDownloadFormChange("name", e.target.value)
+                  }
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                   placeholder="Enter your full name"
                 />
@@ -423,7 +524,9 @@ export default function Section1({ property }: Section1Props) {
                 <input
                   type="email"
                   value={downloadForm.email}
-                  onChange={(e) => handleDownloadFormChange('email', e.target.value)}
+                  onChange={(e) =>
+                    handleDownloadFormChange("email", e.target.value)
+                  }
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                   placeholder="Enter your email address"
                 />
@@ -437,7 +540,9 @@ export default function Section1({ property }: Section1Props) {
                 <input
                   type="tel"
                   value={downloadForm.phone}
-                  onChange={(e) => handleDownloadFormChange('phone', e.target.value)}
+                  onChange={(e) =>
+                    handleDownloadFormChange("phone", e.target.value)
+                  }
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                   placeholder="Enter your phone number"
                 />
@@ -450,8 +555,8 @@ export default function Section1({ property }: Section1Props) {
               disabled={!isDownloadFormValid()}
               className={`w-full py-3 px-4 rounded-lg text-sm urw-bold transition-all duration-200 ${
                 isDownloadFormValid()
-                  ? 'bg-[#ffcb05] text-gray-900 hover:bg-[#e6b800] cursor-pointer'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  ? "bg-[#ffcb05] text-gray-900 hover:bg-[#e6b800] cursor-pointer"
+                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
               }`}
             >
               Download Brochure
@@ -463,7 +568,7 @@ export default function Section1({ property }: Section1Props) {
       {/* Book a Visit Modal */}
       {isBookVisitModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <motion.div 
+          <motion.div
             className="bg-white rounded-lg p-6 w-full max-w-md mx-auto"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -472,13 +577,25 @@ export default function Section1({ property }: Section1Props) {
           >
             {/* Modal Header */}
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-zinc-700 urw-bold">Book a Visit</h3>
+              <h3 className="text-xl font-bold text-zinc-700 urw-bold">
+                Book a Visit
+              </h3>
               <button
                 onClick={closeBookVisitModal}
                 className="text-gray-400 hover:text-gray-600 transition-colors duration-200"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -493,7 +610,9 @@ export default function Section1({ property }: Section1Props) {
                 <input
                   type="text"
                   value={bookVisitForm.name}
-                  onChange={(e) => handleBookVisitFormChange('name', e.target.value)}
+                  onChange={(e) =>
+                    handleBookVisitFormChange("name", e.target.value)
+                  }
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                   placeholder="Enter your full name"
                 />
@@ -507,7 +626,9 @@ export default function Section1({ property }: Section1Props) {
                 <input
                   type="tel"
                   value={bookVisitForm.phone}
-                  onChange={(e) => handleBookVisitFormChange('phone', e.target.value)}
+                  onChange={(e) =>
+                    handleBookVisitFormChange("phone", e.target.value)
+                  }
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                   placeholder="Enter your phone number"
                 />
@@ -521,7 +642,9 @@ export default function Section1({ property }: Section1Props) {
                 <input
                   type="email"
                   value={bookVisitForm.email}
-                  onChange={(e) => handleBookVisitFormChange('email', e.target.value)}
+                  onChange={(e) =>
+                    handleBookVisitFormChange("email", e.target.value)
+                  }
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                   placeholder="Enter your email address"
                 />
@@ -535,8 +658,10 @@ export default function Section1({ property }: Section1Props) {
                 <input
                   type="date"
                   value={bookVisitForm.date}
-                  onChange={(e) => handleBookVisitFormChange('date', e.target.value)}
-                  min={new Date().toISOString().split('T')[0]}
+                  onChange={(e) =>
+                    handleBookVisitFormChange("date", e.target.value)
+                  }
+                  min={new Date().toISOString().split("T")[0]}
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                 />
               </div>
@@ -548,7 +673,9 @@ export default function Section1({ property }: Section1Props) {
                 </label>
                 <select
                   value={bookVisitForm.time}
-                  onChange={(e) => handleBookVisitFormChange('time', e.target.value)}
+                  onChange={(e) =>
+                    handleBookVisitFormChange("time", e.target.value)
+                  }
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
                 >
                   <option value="">Select a time</option>
@@ -567,8 +694,8 @@ export default function Section1({ property }: Section1Props) {
               disabled={!isBookVisitFormValid()}
               className={`w-full py-3 px-4 rounded-lg text-sm urw-bold transition-all duration-200 ${
                 isBookVisitFormValid()
-                  ? 'bg-[#ffcb05] text-gray-900 hover:bg-[#e6b800] cursor-pointer'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  ? "bg-[#ffcb05] text-gray-900 hover:bg-[#e6b800] cursor-pointer"
+                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
               }`}
             >
               Book Visit
