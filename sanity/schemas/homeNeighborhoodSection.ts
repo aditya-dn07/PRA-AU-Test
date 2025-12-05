@@ -16,6 +16,23 @@ export default defineType({
       type: "text",
     },
     {
+      name: "description",
+      title: "Description",
+      type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+          },
+        },
+      ],
+    },
+    {
       name: "neighborhoods",
       title: "Neighborhoods",
       type: "array",
