@@ -146,21 +146,21 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
           {/* Column 1: Address */}
           <div className="md:col-span-2 border-b border-gray-600 md:border-b-0 pb-6 md:pb-0">
             {addressSection.heading && (
-              <h3 className="text-4xl md:text-5xl font-bold mb-6">
+              <h3 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
                 {addressSection.heading}
               </h3>
             )}
-            <div className="space-y-6">
+            <div className="space-y-4">
               {addressSection.location && (
-                <p className="text-lg md:text-xl mb-6">{addressSection.location}</p>
+                <p className="text-base md:text-lg mb-4 leading-tight">{addressSection.location}</p>
               )}
               {addressSection.contacts?.map((contact, index) => (
-                <div key={index} className={index > 0 ? "mt-6 space-y-3" : "space-y-3"}>
+                <div key={index} className={index > 0 ? "mt-6 space-y-1" : "space-y-1"}>
                   {contact.phoneNumber && (
                     <div>
                       <a
                         href={`tel:${contact.phoneNumber}`}
-                        className="text-xl md:text-2xl font-bold hover:text-yellow-400 transition-colors block"
+                        className="text-xl md:text-2xl font-bold hover:text-yellow-400 transition-colors block leading-tight"
                       >
                         {contact.phoneNumber}
                       </a>
@@ -170,7 +170,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                     <div>
                       <a
                         href={`mailto:${contact.email}`}
-                        className="text-lg md:text-xl underline hover:text-yellow-400 transition-colors block"
+                        className="text-base md:text-lg underline hover:text-yellow-400 transition-colors block leading-tight"
                       >
                         {contact.email}
                       </a>
@@ -183,7 +183,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
             {/* Social Media Icons */}
             {addressSection.socialMediaLinks &&
               addressSection.socialMediaLinks.length > 0 && (
-                <div className="flex space-x-3 mt-10">
+                <div className="flex space-x-3 mt-8">
                   {addressSection.socialMediaLinks.map((social, index) => {
                     const iconUrl =
                       social.customIcon &&
