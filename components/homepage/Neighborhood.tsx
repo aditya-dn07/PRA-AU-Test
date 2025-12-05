@@ -8,6 +8,50 @@ import {
 } from "@/lib/neighborhood-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
+// Helper function to render portable text with bold support
+const renderPortableText = (blocks: any[]): React.ReactNode => {
+  if (!blocks || !Array.isArray(blocks)) {
+    return null;
+  }
+
+  return blocks.map((block, blockIndex) => {
+    if (block._type !== "block" || !block.children) {
+      return null;
+    }
+
+    return (
+      <p
+        key={blockIndex}
+        className="text-sm md:text-base text-gray-800 leading-relaxed text-center"
+      >
+        {block.children.map((child: any, childIndex: number) => {
+          if (child._type !== "span" || !child.text) {
+            return null;
+          }
+
+          // Check if text has marks (bold, italic, etc.)
+          const marks = child.marks || [];
+          const isBold = marks.includes("strong");
+          const isItalic = marks.includes("em");
+
+          if (isBold || isItalic) {
+            return (
+              <span
+                key={childIndex}
+                className={isBold ? "font-semibold" : isItalic ? "italic" : ""}
+              >
+                {child.text}
+              </span>
+            );
+          }
+
+          return <span key={childIndex}>{child.text}</span>;
+        })}
+      </p>
+    );
+  });
+};
+
 export default function Neighborhood() {
   const ref = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -34,26 +78,32 @@ export default function Neighborhood() {
     {
       name: "Malls",
       image: "/homepage/neighborhood/1.webp",
-      description: "Premier shopping, dining, and entertainment destinations await.",
+      description:
+        "Premier shopping, dining, and entertainment destinations await.",
     },
     {
       name: "Restaurants",
       image: "/homepage/neighborhood/2.webp",
-      description: "Savour diverse cuisines in a vibrant, welcoming atmosphere.",
+      description:
+        "Savour diverse cuisines in a vibrant, welcoming atmosphere.",
     },
     {
       name: "Parks",
       image: "/homepage/neighborhood/3.webp",
-      description: "Serene green spaces for relaxation, recreation, and enjoyment.",
+      description:
+        "Serene green spaces for relaxation, recreation, and enjoyment.",
     },
   ];
 
   const neighborhoods =
-    neighborhoodSection?.neighborhoods && neighborhoodSection.neighborhoods.length > 0
+    neighborhoodSection?.neighborhoods &&
+    neighborhoodSection.neighborhoods.length > 0
       ? neighborhoodSection.neighborhoods.map((n, index) => ({
           name: n.name || defaultNeighborhoods[index]?.name || "",
           image: n.image
-            ? getSanityImageUrl(n.image) || defaultNeighborhoods[index]?.image || ""
+            ? getSanityImageUrl(n.image) ||
+              defaultNeighborhoods[index]?.image ||
+              ""
             : defaultNeighborhoods[index]?.image || "",
           description:
             n.description || defaultNeighborhoods[index]?.description || "",
@@ -78,7 +128,7 @@ export default function Neighborhood() {
       <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-8">
         <div className="max-w-5xl text-center">
           <h1 className="text-4xl md:text-8xl lg:text-9xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
-            <span 
+            <span
               className="inline-block"
               style={{
                 backgroundImage: "url('/homepage/neighborhood/word-bg.jpg')",
@@ -86,25 +136,30 @@ export default function Neighborhood() {
                 backgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundSize: "cover",
-                backgroundPosition: "center"
+                backgroundPosition: "center",
               }}
             >
               {neighborhoodSection?.title || "Neighbourhood"}
             </span>
           </h1>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#ffcb05] mb-8 urw-bold">
-            {neighborhoodSection?.subtitle || "Uncover the Hidden Gems of Our City: Where Every Day Feels Like a New Adventure"}
+            {neighborhoodSection?.subtitle ||
+              "Uncover the Hidden Gems of Our City: Where Every Day Feels Like a New Adventure"}
           </h2>
-          {!neighborhoodSection?.subtitle && (
-            <p className="text-lg md:text-xl text-gray-800 leading-relaxed">
+          {neighborhoodSection?.description ? (
+            <div>{renderPortableText(neighborhoodSection.description)}</div>
+          ) : (
+            <p className="text-sm md:text-base text-gray-800 leading-relaxed">
               Experience the charm of Christchurch with PRA Developments,
               specialists in{" "}
-              <span className="italic font-semibold">
+              <span className="font-semibold">
                 High-End Property Development
               </span>
-              . This vibrant city seamlessly blends contemporary architecture with
-              lush green spaces, striking a perfect balance between style and
-              nature.
+              . This vibrant city seamlessly blends contemporary architecture
+              with lush green spaces, striking a perfect balance between style
+              and nature. With diverse neighbourhoods steeped in history and
+              brimming with community spirit, Christchurch offers an inviting
+              place to call home.
             </p>
           )}
         </div>

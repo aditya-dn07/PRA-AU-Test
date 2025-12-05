@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface NeighborhoodSectionData {
   title?: string;
   subtitle?: string;
+  description?: any[]; // Block content (portable text)
   neighborhoods?: Array<{
     name?: string;
     image?: {
@@ -19,6 +20,7 @@ export interface NeighborhoodSectionData {
 const NEIGHBORHOOD_QUERY = `*[_type == "homeNeighborhoodSection" && _id == "homeNeighborhoodSection"][0]{
   title,
   subtitle,
+  description,
   neighborhoods[]{
     name,
     image{
