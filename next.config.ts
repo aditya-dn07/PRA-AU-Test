@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@sanity/ui", "styled-components"],
+  transpilePackages: ["@sanity/ui", "styled-components", "react-icons"],
   compiler: {
     styledComponents: {
       displayName: true,

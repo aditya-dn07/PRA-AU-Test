@@ -1,11 +1,33 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import {
   getTestimonialsSection,
   TestimonialsSectionData,
 } from "@/lib/testimonials-section";
+
+// Dynamic icon component
+function QuoteIcon() {
+  const [Icon, setIcon] = useState<React.ComponentType<{
+    className?: string;
+  }> | null>(null);
+
+  useEffect(() => {
+    import("react-icons/fa")
+      .then((mod) => {
+        setIcon(() => mod.FaQuoteRight);
+      })
+      .catch((err) => {
+        console.error("Failed to load icon:", err);
+      });
+  }, []);
+
+  if (!Icon) {
+    return <div className="w-16 h-16" />; // Placeholder while loading
+  }
+
+  return <Icon className="relative w-16 h-16 text-black" />;
+}
 
 interface Testimonial {
   text: string;
@@ -16,24 +38,24 @@ interface Testimonial {
 const defaultTestimonials: Testimonial[] = [
   {
     text: "I've known the directors of PRA Developments for many years now. I have to admit they are one of the most humblest, genuine and honest people I've come across. Clients and customers always comes first for them and this is articulated through their townhouses, with some of the most stylish and functional townhouses on the market. I would highly recommend PRA Developments to buyers. Trusted directors and absolutely amazing products!",
-    author: "Ali"
+    author: "Ali",
   },
   {
     text: "I've been consistently impressed by the level of service I receive. The attention to detail and the prompt responses make it an absolute pleasure to be a customer.",
-    author: "Sarah"
+    author: "Sarah",
   },
   {
     text: "The team is remarkably efficient and professional. They deliver quality every time and exceed expectations. Their commitment to customer satisfaction is truly commendable.",
-    author: "Michael"
+    author: "Michael",
   },
   {
     text: "I've been using their services for over a year now and it has been a game-changer. The convenience and reliability they offer are unmatched. Truly a top-notch service that I couldn't be happier with!",
-    author: "John"
+    author: "John",
   },
   {
     text: "I have dealt with PRA Developments having sold a few of their recent projects. One of the biggest pro's about their builds is they usually don't go up for sale until the building consent is issued and the slab is in the ground. This means you get the keys for your new home faster! PRA Developments deliver a competitive product to the market place focused on design, spec, affordability and location.",
-    author: "Marc Hannington"
-  }
+    author: "Marc Hannington",
+  },
 ];
 
 export default function Testimonials() {
@@ -45,7 +67,9 @@ export default function Testimonials() {
   const [mouseStart, setMouseStart] = useState<number | null>(null);
   const [mouseEnd, setMouseEnd] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const autoScrollRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const fetchTestimonialsSection = async () => {
@@ -61,15 +85,34 @@ export default function Testimonials() {
 
   // Map Sanity testimonials to component format
   const testimonials: Testimonial[] =
-    testimonialsSection?.testimonials && testimonialsSection.testimonials.length > 0
+    testimonialsSection?.testimonials &&
+    testimonialsSection.testimonials.length > 0
       ? testimonialsSection.testimonials.map((t) => ({
           text: t.content || "",
           author: t.name || "",
         }))
       : defaultTestimonials;
 
+  // Auto-scroll carousel
+  useEffect(() => {
+    if (testimonials.length <= 1 || isPaused) return;
+
+    autoScrollRef.current = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000); // Change testimonial every 5 seconds
+
+    return () => {
+      if (autoScrollRef.current) {
+        clearInterval(autoScrollRef.current);
+      }
+    };
+  }, [testimonials.length, isPaused]);
+
   const goToTestimonial = (index: number) => {
     setCurrentTestimonial(index);
+    setIsPaused(true);
+    // Resume auto-scroll after 10 seconds of inactivity
+    setTimeout(() => setIsPaused(false), 10000);
   };
 
   const nextTestimonial = () => {
@@ -77,11 +120,14 @@ export default function Testimonials() {
   };
 
   const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrentTestimonial(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
+    );
   };
 
   // Touch handlers for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
@@ -91,8 +137,12 @@ export default function Testimonials() {
   };
 
   const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    
+    if (!touchStart || !touchEnd) {
+      // Resume auto-scroll after 10 seconds of inactivity
+      setTimeout(() => setIsPaused(false), 10000);
+      return;
+    }
+
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > 50;
     const isRightSwipe = distance < -50;
@@ -102,10 +152,14 @@ export default function Testimonials() {
     } else if (isRightSwipe) {
       prevTestimonial();
     }
+
+    // Resume auto-scroll after 10 seconds of inactivity
+    setTimeout(() => setIsPaused(false), 10000);
   };
 
   // Mouse handlers for PC
   const handleMouseDown = (e: React.MouseEvent) => {
+    setIsPaused(true);
     setIsDragging(true);
     setMouseEnd(null);
     setMouseStart(e.clientX);
@@ -120,9 +174,11 @@ export default function Testimonials() {
   const handleMouseUp = () => {
     if (!isDragging || !mouseStart || !mouseEnd) {
       setIsDragging(false);
+      // Resume auto-scroll after 10 seconds of inactivity
+      setTimeout(() => setIsPaused(false), 10000);
       return;
     }
-    
+
     const distance = mouseStart - mouseEnd;
     const isLeftDrag = distance > 50;
     const isRightDrag = distance < -50;
@@ -132,8 +188,10 @@ export default function Testimonials() {
     } else if (isRightDrag) {
       prevTestimonial();
     }
-    
+
     setIsDragging(false);
+    // Resume auto-scroll after 10 seconds of inactivity
+    setTimeout(() => setIsPaused(false), 10000);
   };
 
   const handleMouseLeave = () => {
@@ -162,22 +220,20 @@ export default function Testimonials() {
 
             {/* Quote Icon */}
             <div className="flex justify-center lg:justify-start">
-              <div className="relative w-24 h-24">
-                <Image
-                  src="/testimonials.png"
-                  alt="Quote icon"
-                  fill
-                  className="object-contain"
-                />
+              <div className="relative">
+                {/* Dark grey circular background */}
+                <div className="absolute w-14 h-14 rounded-full bg-[#606060] -top-1.5 -left-1.5"></div>
+                {/* Quote icon overlapping the circle */}
+                <QuoteIcon />
               </div>
             </div>
           </div>
 
           {/* Right Column - Testimonial Content */}
-          <div 
+          <div
             ref={containerRef}
             className={`relative min-h-[380px] md:min-h-[320px] touch-pan-y select-none ${
-              isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -201,16 +257,14 @@ export default function Testimonials() {
               </p>
             </div>
 
-            {/* Pagination Dots - Fixed Position */}
-            <div className="absolute bottom-0 right-0 flex space-x-2">
+            {/* Pagination Dots - Centered Below Text */}
+            <div className="flex justify-center space-x-2 mt-4">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToTestimonial(index)}
-                  className={`w-2.5 h-2.5 md:w-3 md:h-3 rounded-full transition-colors duration-200 ${
-                    index === currentTestimonial
-                      ? "bg-black"
-                      : "bg-gray-400"
+                  className={`w-1.5 h-1.5 rounded-full transition-colors duration-200 ${
+                    index === currentTestimonial ? "bg-black" : "bg-gray-400"
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />

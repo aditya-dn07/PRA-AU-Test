@@ -182,7 +182,7 @@ const GetInTouch: React.FC = () => {
   return (
     <section className="py-16 px-4 sm:px-6 md:px-8 bg-gray-100 overflow-x-hidden">
       <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-8 sm:gap-12 lg:gap-16 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-4 sm:gap-6 lg:gap-8 w-full">
           {/* Left Column - Contact Form */}
           <div className="bg-white py-8 px-6 md:px-16 shadow-sm order-2 lg:order-1">
             <h2 className="text-xl md:text-2xl font-bold mb-8 text-zinc-700 urw-bold">
@@ -387,8 +387,11 @@ const GetInTouch: React.FC = () => {
           </div>
 
           {/* Right Column - Call to Action */}
-          <div className="flex flex-col justify-start text-center order-1 lg:order-2 w-full max-w-full overflow-hidden">
-            <div ref={rightSectionRef} className="space-y-6 w-full max-w-full overflow-hidden pl-6 pr-4 sm:pl-8 sm:pr-6 md:pl-10 md:pr-8 lg:pl-6 lg:pr-4 xl:pl-8 xl:pr-6">
+          <div className="flex flex-col justify-start text-center order-1 lg:order-2 w-full max-w-full overflow-hidden mr-4 sm:mr-6 md:mr-8 lg:mr-10 xl:mr-12">
+            <div
+              ref={rightSectionRef}
+              className="space-y-6 w-full max-w-full overflow-hidden pl-6 pr-4 sm:pl-8 sm:pr-6 md:pl-10 md:pr-8 lg:pl-6 lg:pr-4 xl:pl-8 xl:pr-6"
+            >
               {/* GET IN TOUCH Label */}
               <motion.div
                 className="mb-6 w-full max-w-full overflow-hidden"
