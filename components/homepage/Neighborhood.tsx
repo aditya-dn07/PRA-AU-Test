@@ -142,7 +142,7 @@ export default function Neighborhood() {
               {neighborhoodSection?.title || "Neighbourhood"}
             </span>
           </h1>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#ffcb05] mb-8 urw-bold">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#ffcb05] mb-6 md:mb-8 urw-bold">
             {neighborhoodSection?.subtitle ||
               "Uncover the Hidden Gems of Our City: Where Every Day Feels Like a New Adventure"}
           </h2>
@@ -171,11 +171,11 @@ export default function Neighborhood() {
               ...{ y: card1Y, opacity: card1Opacity },
               backgroundImage: `url('${neighborhoods[0].image}')`,
             }}
-            className="absolute left-1/2 md:left-24 top-[60%] md:top-full -translate-x-1/2 md:-translate-x-0 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            className="absolute left-1/2 lg:left-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[80vw] md:w-[50vw] lg:w-[26vw] xl:w-[22vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
-            <h3 className="text-xl md:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
+            <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
               {neighborhoods[0].name}: {neighborhoods[0].description}
             </h3>
           </motion.div>
@@ -188,11 +188,11 @@ export default function Neighborhood() {
               ...{ y: card2Y, opacity: card2Opacity },
               backgroundImage: `url('${neighborhoods[1].image}')`,
             }}
-            className="absolute left-1/2 md:left-1/2 top-[60%] md:top-full -translate-x-1/2 md:-translate-x-1/2 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            className="absolute left-1/2 lg:left-1/2 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-1/2 w-[80vw] md:w-[50vw] lg:w-[26vw] xl:w-[22vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
-            <h3 className="text-xl md:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
+            <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
               {neighborhoods[1].name}: {neighborhoods[1].description}
             </h3>
           </motion.div>
@@ -205,11 +205,11 @@ export default function Neighborhood() {
               ...{ y: card3Y, opacity: card3Opacity },
               backgroundImage: `url('${neighborhoods[2].image}')`,
             }}
-            className="absolute left-1/2 md:left-auto md:right-24 top-[60%] md:top-full -translate-x-1/2 md:-translate-x-0 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            className="absolute left-1/2 lg:left-auto lg:right-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[80vw] md:w-[50vw] lg:w-[26vw] xl:w-[22vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
-            <h3 className="text-xl md:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
+            <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
               {neighborhoods[2].name}: {neighborhoods[2].description}
             </h3>
           </motion.div>
