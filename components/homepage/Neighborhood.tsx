@@ -118,14 +118,14 @@ export default function Neighborhood() {
   const card2Y = useTransform(scrollYProgress, [0.35, 0.55], ["150%", "-130%"]);
   const card2Opacity = useTransform(scrollYProgress, [0.35, 0.55], [0, 1]);
 
-  // Card 3 (60% → 80%)
-  const card3Y = useTransform(scrollYProgress, [0.6, 0.8], ["150%", "-130%"]);
-  const card3Opacity = useTransform(scrollYProgress, [0.6, 0.8], [0, 1]);
+  // Card 3 (55% → 75%) - finishes well before section un-sticks
+  const card3Y = useTransform(scrollYProgress, [0.55, 0.75], ["150%", "-130%"]);
+  const card3Opacity = useTransform(scrollYProgress, [0.55, 0.75], [0, 1]);
 
   return (
-    <section ref={ref} className="relative h-[450vh] bg-white">
+    <section ref={ref} className="relative h-[300vh] md:h-[450vh] bg-white">
       {/* Pinned Section */}
-      <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-8">
+      <div className="sticky top-0 h-screen flex flex-col items-center justify-start pt-16 md:pt-24 px-6 md:px-8">
         <div className="max-w-5xl text-center">
           <h1 className="text-4xl md:text-8xl lg:text-9xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
             <span
@@ -171,7 +171,7 @@ export default function Neighborhood() {
               ...{ y: card1Y, opacity: card1Opacity },
               backgroundImage: `url('${neighborhoods[0].image}')`,
             }}
-            className="absolute left-1/5 md:left-24 top-full -translate-x-1/5 md:-translate-x-0 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat"
+            className="absolute left-1/2 md:left-24 top-[60%] md:top-full -translate-x-1/2 md:-translate-x-0 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
@@ -188,7 +188,7 @@ export default function Neighborhood() {
               ...{ y: card2Y, opacity: card2Opacity },
               backgroundImage: `url('${neighborhoods[1].image}')`,
             }}
-            className="absolute left-1/2 top-full -translate-x-1/2 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat"
+            className="absolute left-1/2 md:left-1/2 top-[60%] md:top-full -translate-x-1/2 md:-translate-x-1/2 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
@@ -205,7 +205,7 @@ export default function Neighborhood() {
               ...{ y: card3Y, opacity: card3Opacity },
               backgroundImage: `url('${neighborhoods[2].image}')`,
             }}
-            className="absolute left-4/5 md:left-auto md:right-24 top-full -translate-x-4/5 md:-translate-x-0 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat"
+            className="absolute left-1/2 md:left-auto md:right-24 top-[60%] md:top-full -translate-x-1/2 md:-translate-x-0 w-84 md:w-110 h-96 md:h-130 bg-white rounded-2xl shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
