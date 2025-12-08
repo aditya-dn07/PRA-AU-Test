@@ -3,9 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import {
-  getLatestBlogsSection,
-} from "@/lib/latest-blogs-section";
+import { getLatestBlogsSection } from "@/lib/latest-blogs-section";
 import { LatestBlogsSectionData, BlogSummary } from "@/lib/blogs";
 
 const LatestBlogs: React.FC = () => {
@@ -61,7 +59,7 @@ const LatestBlogs: React.FC = () => {
   // Show loading state if no blogs are loaded yet
   if (blogCards.length === 0) {
     return (
-      <section className="py-16 px-4 md:h-screen bg-white">
+      <section className="py-24 px-8 md:px-16 md:h-screen bg-white mb-24 md:mb-32">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
@@ -77,7 +75,7 @@ const LatestBlogs: React.FC = () => {
   }
 
   return (
-    <section className="py-16 px-4 md:h-screen bg-white">
+    <section className="py-24 px-8 md:px-16 md:h-screen bg-white mb-24 md:mb-32">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -126,11 +124,8 @@ const LatestBlogs: React.FC = () => {
               onTouchStart={handleTouchStart}
             >
               {blogCards.map((card) => (
-                <div
-                  key={card.slug}
-                  className="w-full flex-shrink-0 px-4"
-                >
-                  <div 
+                <div key={card.slug} className="w-full flex-shrink-0 px-4">
+                  <div
                     className="relative h-96 overflow-hidden cursor-pointer"
                     onClick={() => handleCardClick(card.slug)}
                   >
@@ -159,9 +154,7 @@ const LatestBlogs: React.FC = () => {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`w-3 h-3 rounded-full transition-colors duration-200 ${
-                  index === currentIndex
-                    ? "bg-gray-800"
-                    : "bg-gray-300"
+                  index === currentIndex ? "bg-gray-800" : "bg-gray-300"
                 }`}
               />
             ))}

@@ -148,7 +148,7 @@ export default function Marquee() {
         {/* Diagonal Marquee Strips */}
         <div className="absolute inset-0 pointer-events-none">
           {/* First Marquee Strip */}
-          <div className="absolute -bottom-32 -left-22 w-[150vw] md:h-44 h-24 bg-white/50 transform rotate-10 overflow-hidden">
+          <div className="absolute -bottom-32 -left-22 w-[150vw] md:h-44 h-24 bg-white/50 transform rotate-12 overflow-hidden">
             <div className="flex items-center h-full whitespace-nowrap animate-marquee">
               {[...Array(4)].map((_, i) => (
                 <span
@@ -162,7 +162,7 @@ export default function Marquee() {
           </div>
 
           {/* Second Marquee Strip */}
-          <div className="absolute -bottom-32 -right-22 w-[150vw] md:h-44 h-24 bg-white transform -rotate-10 overflow-hidden">
+          <div className="absolute -bottom-32 -right-22 w-[150vw] md:h-44 h-24 bg-white transform -rotate-12 overflow-hidden">
             <div className="flex items-center h-full whitespace-nowrap animate-marquee-reverse">
               {[...Array(4)].map((_, i) => (
                 <span

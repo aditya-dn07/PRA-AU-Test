@@ -135,17 +135,17 @@ export default function Properties() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="mb-16">
+        <div className="mb-16 text-center">
           {/* Small Title */}
-          <div className="mb-6">
+          <div className="mb-6 flex flex-col items-center">
             <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
               Properties
-              <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
+              <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
             </h3>
           </div>
 
           {/* Main Heading */}
-          <h2 className="text-4xl md:text-6xl font-bold text-left text-zinc-700 urw-bold">
+          <h2 className="text-4xl md:text-6xl font-bold text-center text-zinc-700 urw-bold">
             {propertiesSection?.title || "Explore Our Properties"}
           </h2>
         </div>
