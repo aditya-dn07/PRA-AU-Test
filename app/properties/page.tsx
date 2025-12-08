@@ -15,14 +15,14 @@ import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function PropertiesPage() {
   const [properties, setProperties] = useState<HomeProperty[]>([]);
-  const [portfolioProperties, setPortfolioProperties] = useState<HomeProperty[]>(
-    []
-  );
+  const [portfolioProperties, setPortfolioProperties] = useState<
+    HomeProperty[]
+  >([]);
   const [isMobile, setIsMobile] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
-  const [hoveredPortfolioCard, setHoveredPortfolioCard] = useState<string | null>(
-    null
-  );
+  const [hoveredPortfolioCard, setHoveredPortfolioCard] = useState<
+    string | null
+  >(null);
   const ref = useRef(null);
   const portfolioRef = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
@@ -52,7 +52,7 @@ export default function PropertiesPage() {
   // Check if mobile on mount and resize
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768); // md breakpoint
+      setIsMobile(window.innerWidth < 910); // 910px breakpoint
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -168,10 +168,13 @@ export default function PropertiesPage() {
                       }`}
                     >
                       <a
-                        href={`/properties/${property.slug || property.title
-                          .toLowerCase()
-                          .replace(/\s+/g, "-")
-                          .replace(/,/g, "")}`}
+                        href={`/properties/${
+                          property.slug ||
+                          property.title
+                            .toLowerCase()
+                            .replace(/\s+/g, "-")
+                            .replace(/,/g, "")
+                        }`}
                         className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
                       >
                         Explore
@@ -276,10 +279,13 @@ export default function PropertiesPage() {
                       }`}
                     >
                       <a
-                        href={`/properties/${property.slug || property.title
-                          .toLowerCase()
-                          .replace(/\s+/g, "-")
-                          .replace(/,/g, "")}`}
+                        href={`/properties/${
+                          property.slug ||
+                          property.title
+                            .toLowerCase()
+                            .replace(/\s+/g, "-")
+                            .replace(/,/g, "")
+                        }`}
                         className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
                       >
                         View
@@ -324,7 +330,6 @@ export default function PropertiesPage() {
           </div>
         </div>
       </section>
-
     </>
   );
 }

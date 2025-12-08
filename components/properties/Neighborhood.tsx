@@ -60,12 +60,12 @@ export default function Neighborhood({ property }: NeighborhoodProps) {
                 </span>
                 <div className="w-16 h-0.5 bg-black mt-2"></div>
               </div>
-              
+
               {/* Main Heading */}
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-800 mb-8 leading-tight urw-bold">
                 A vibrant neighborhood
               </h2>
-              
+
               {/* Description Text */}
               <p className="text-lg md:text-[22px] text-zinc-700 leading-relaxed sentient-light">
                 {property.neighborhoodtext}
@@ -77,7 +77,11 @@ export default function Neighborhood({ property }: NeighborhoodProps) {
           <div className="lg:w-3/5 relative">
             <motion.div
               initial={{ opacity: 0, scale: 1.05 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.05 }}
+              animate={
+                isInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 1.05 }
+              }
               transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
               className="relative w-full h-full min-h-[400px] lg:min-h-[600px]"
             >
@@ -86,7 +90,7 @@ export default function Neighborhood({ property }: NeighborhoodProps) {
                 alt="Neighborhood view"
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 60vw"
+                sizes="(max-width: 910px) 100vw, (max-width: 1200px) 60vw, 60vw"
                 priority
               />
             </motion.div>

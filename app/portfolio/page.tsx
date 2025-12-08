@@ -33,7 +33,7 @@ export default function PortfolioPage() {
   // Check if mobile on mount and resize
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768); // md breakpoint
+      setIsMobile(window.innerWidth < 910); // 910px breakpoint
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -132,10 +132,13 @@ export default function PortfolioPage() {
                       }`}
                     >
                       <a
-                        href={`/properties/${property.slug || property.title
-                          .toLowerCase()
-                          .replace(/\s+/g, "-")
-                          .replace(/,/g, "")}`}
+                        href={`/properties/${
+                          property.slug ||
+                          property.title
+                            .toLowerCase()
+                            .replace(/\s+/g, "-")
+                            .replace(/,/g, "")
+                        }`}
                         className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
                       >
                         Explore

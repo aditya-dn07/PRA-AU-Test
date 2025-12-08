@@ -12,6 +12,7 @@
   --font-mono: var(--font-geist-mono);
   --font-sentient: var(--font-sentient);
   --font-urw-gothic: var(--font-urw-gothic);
+  --breakpoint-md: 56.875rem; /* 910px */
 }
 
 @media (prefers-color-scheme: dark) {

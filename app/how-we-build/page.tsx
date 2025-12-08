@@ -41,7 +41,8 @@ export default function HowWeBuildPage() {
     fetchData();
   }, []);
 
-  const banner: HowWeBuildBannerSection | null | undefined = data?.bannerSection;
+  const banner: HowWeBuildBannerSection | null | undefined =
+    data?.bannerSection;
   const bannerTitle = banner?.title || "How We Build";
   const breadcrumbLabel = banner?.breadcrumbLabel || "How We Build";
   const bannerBackground =
@@ -49,11 +50,12 @@ export default function HowWeBuildPage() {
     "/howwebuild/banner-bg.webp";
 
   const buildingProcessHeading =
-    data?.buildingProcessSection?.heading || "Our Building Process in Christchurch";
+    data?.buildingProcessSection?.heading ||
+    "Our Building Process in Christchurch";
 
   const sanityPhases: HowWeBuildPhase[] =
     data?.phasesSection?.phases?.sort(
-      (a, b) => (a.phaseNumber || 0) - (b.phaseNumber || 0),
+      (a, b) => (a.phaseNumber || 0) - (b.phaseNumber || 0)
     ) || [];
 
   const fallbackPhases = [
@@ -99,16 +101,32 @@ export default function HowWeBuildPage() {
 
     const fallbackImages: string[] =
       fallback.id === 1
-        ? ["/howwebuild/phase1/1.webp", "/howwebuild/phase1/2.webp", "/howwebuild/phase1/3.webp"]
+        ? [
+            "/howwebuild/phase1/1.webp",
+            "/howwebuild/phase1/2.webp",
+            "/howwebuild/phase1/3.webp",
+          ]
         : fallback.id === 2
-        ? ["/howwebuild/phase2/1.webp", "/howwebuild/phase2/2.webp", "/howwebuild/phase2/3.webp"]
-        : fallback.id === 3
-        ? ["/howwebuild/phase3/1.webp", "/howwebuild/phase3/2.webp", "/howwebuild/phase3/3.webp"]
-        : fallback.id === 4
-        ? ["/howwebuild/phase4/1.webp", "/howwebuild/phase4/2.webp", "/howwebuild/phase4/3.webp"]
-        : ["/howwebuild/phase5/1.webp", "/howwebuild/phase5/2.jpeg"];
+          ? [
+              "/howwebuild/phase2/1.webp",
+              "/howwebuild/phase2/2.webp",
+              "/howwebuild/phase2/3.webp",
+            ]
+          : fallback.id === 3
+            ? [
+                "/howwebuild/phase3/1.webp",
+                "/howwebuild/phase3/2.webp",
+                "/howwebuild/phase3/3.webp",
+              ]
+            : fallback.id === 4
+              ? [
+                  "/howwebuild/phase4/1.webp",
+                  "/howwebuild/phase4/2.webp",
+                  "/howwebuild/phase4/3.webp",
+                ]
+              : ["/howwebuild/phase5/1.webp", "/howwebuild/phase5/2.jpeg"];
 
-  const images = imagesFromSanity.length ? imagesFromSanity : fallbackImages;
+    const images = imagesFromSanity.length ? imagesFromSanity : fallbackImages;
 
     return {
       ...fallback,
@@ -121,20 +139,25 @@ export default function HowWeBuildPage() {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '-20% 0px -20% 0px', // Trigger when section is 20% visible
-      threshold: 0.1
+      rootMargin: "-20% 0px -20% 0px", // Trigger when section is 20% visible
+      threshold: 0.1,
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const phaseId = parseInt(entry.target.getAttribute('data-phase') || '1');
+          const phaseId = parseInt(
+            entry.target.getAttribute("data-phase") || "1"
+          );
           setActivePhase(phaseId);
         }
       });
     };
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const observer = new IntersectionObserver(
+      observerCallback,
+      observerOptions
+    );
 
     // Observe all phase sections
     phaseRefs.current.forEach((ref) => {
@@ -152,8 +175,8 @@ export default function HowWeBuildPage() {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '0px',
-      threshold: 0.1
+      rootMargin: "0px",
+      threshold: 0.1,
     };
 
     let testimonialsVisible = false;
@@ -166,7 +189,10 @@ export default function HowWeBuildPage() {
       });
     };
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const observer = new IntersectionObserver(
+      observerCallback,
+      observerOptions
+    );
 
     if (testimonialsRef.current) {
       observer.observe(testimonialsRef.current);
@@ -177,13 +203,14 @@ export default function HowWeBuildPage() {
       const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
-      
+
       // Calculate distance from bottom (footer is typically ~600px tall)
-      const distanceFromBottom = documentHeight - (scrollPosition + windowHeight);
+      const distanceFromBottom =
+        documentHeight - (scrollPosition + windowHeight);
       const footerThreshold = 800; // Hide phase indicator when within 800px of footer
-      
+
       const nearFooter = distanceFromBottom < footerThreshold;
-      
+
       // Hide phase indicator if testimonials are visible OR we're near the footer
       setShowPhaseIndicator(!testimonialsVisible && !nearFooter);
     };
@@ -191,11 +218,11 @@ export default function HowWeBuildPage() {
     // Initial check
     handleScroll();
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -208,8 +235,8 @@ export default function HowWeBuildPage() {
       setIsScrolled(scrollPosition > scrollThreshold);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Function to scroll to specific phase
@@ -217,15 +244,16 @@ export default function HowWeBuildPage() {
     const targetRef = phaseRefs.current[phaseId - 1];
     if (targetRef) {
       const windowHeight = window.innerHeight;
-      const bannerHeight = window.innerWidth >= 768 ? windowHeight * 0.5 : windowHeight * 0.3;
+      const bannerHeight =
+        window.innerWidth >= 910 ? windowHeight * 0.5 : windowHeight * 0.3;
       const navbarHeight = 80;
       const totalOffset = bannerHeight + navbarHeight;
-      
+
       const targetPosition = targetRef.offsetTop - totalOffset + 400;
-      
+
       window.scrollTo({
         top: targetPosition,
-        behavior: 'smooth'
+        behavior: "smooth",
       });
     }
   };
@@ -233,12 +261,12 @@ export default function HowWeBuildPage() {
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
-      
+
       {/* Banner Section */}
-      <section 
+      <section
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `url('${bannerBackground}')`
+          backgroundImage: `url('${bannerBackground}')`,
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
@@ -246,12 +274,12 @@ export default function HowWeBuildPage() {
             {bannerTitle}
           </h1>
         </div>
-        
+
         {/* Bottom Section with Divider and Breadcrumb */}
         <div className="absolute bottom-0 left-0 right-0 pb-8">
           {/* Divider Line */}
           <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-          
+
           {/* Breadcrumb */}
           <nav className="flex items-center justify-center space-x-2 text-white text-sm">
             <Link href="/" className="block relative group">
@@ -264,7 +292,6 @@ export default function HowWeBuildPage() {
         </div>
       </section>
 
-
       {/* Building Process Section */}
       <section className="relative bg-white py-16 px-4 lg:px-8">
         <div className="max-w-3xl mx-auto text-center">
@@ -275,38 +302,48 @@ export default function HowWeBuildPage() {
       </section>
 
       {/* Phase Indicator Sidebar - 10% - Hidden on Mobile */}
-       {showPhaseIndicator && (
-         <div className={`hidden lg:block fixed left-0 top-[calc(30vh+80px)] md:top-[calc(50vh+80px)] w-[10%] h-[50vh] bg-white z-50 mt-1 transition-opacity duration-500 ${
-           isScrolled ? 'opacity-100' : 'opacity-0'
-         }`}>
-           <div className={`flex flex-col justify-center items-center h-full transition-all duration-300 ${
-             isScrolled ? 'sticky top-2/3 transform -translate-y-2/3' : ''
-           }`}>
-             <div className="space-y-8">
-               {phases.map((phase) => (
-                 <div
-                   key={phase.id}
-                   onClick={() => scrollToPhase(phase.id)}
-                   className={`text-center transition-all duration-300 cursor-pointer ${
-                     activePhase === phase.id
-                       ? 'text-[#96796e] scale-110 font-bold underline'
-                       : 'text-[#b8a8a8]/80 hover:text-[#b8a8a8] hover:scale-105'
-                   }`}
-                 >
-                   <div className="text-lg font-semibold urw-bold tracking-wider">
-                     Phase {phase.id}
-                   </div>
-                 </div>
-               ))}
-             </div>
-           </div>
-         </div>
-       )}
+      {showPhaseIndicator && (
+        <div
+          className={`hidden lg:block fixed left-0 top-[calc(30vh+80px)] md:top-[calc(50vh+80px)] w-[10%] h-[50vh] bg-white z-50 mt-1 transition-opacity duration-500 ${
+            isScrolled ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <div
+            className={`flex flex-col justify-center items-center h-full transition-all duration-300 ${
+              isScrolled ? "sticky top-2/3 transform -translate-y-2/3" : ""
+            }`}
+          >
+            <div className="space-y-8">
+              {phases.map((phase) => (
+                <div
+                  key={phase.id}
+                  onClick={() => scrollToPhase(phase.id)}
+                  className={`text-center transition-all duration-300 cursor-pointer ${
+                    activePhase === phase.id
+                      ? "text-[#96796e] scale-110 font-bold underline"
+                      : "text-[#b8a8a8]/80 hover:text-[#b8a8a8] hover:scale-105"
+                  }`}
+                >
+                  <div className="text-lg font-semibold urw-bold tracking-wider">
+                    Phase {phase.id}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Content Area - 90% on Desktop, 100% on Mobile */}
       <div className="lg:ml-[10%] lg:w-[90%] w-full">
         {/* Phase 1 Section - Sticky Text with Scrolling Images */}
-        <section ref={(el: HTMLElement | null) => { phaseRefs.current[0] = el; }} data-phase="1" className="relative bg-white py-16 px-4 lg:px-8">
+        <section
+          ref={(el: HTMLElement | null) => {
+            phaseRefs.current[0] = el;
+          }}
+          data-phase="1"
+          className="relative bg-white py-16 px-4 lg:px-8"
+        >
           <div className="max-w-full">
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
               {/* Left Side - 45% - Sticky Text Content */}
@@ -329,13 +366,13 @@ export default function HowWeBuildPage() {
                       key={index}
                       className="relative w-full h-64 md:h-[400px] overflow-hidden group"
                     >
-                    <Image
+                      <Image
                         src={src}
                         alt={`Phase 1 - Selecting the Finest Land - Image ${index + 1}`}
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                    />
-                  </div>
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                      />
+                    </div>
                   ))}
                 </div>
               </div>
@@ -344,7 +381,13 @@ export default function HowWeBuildPage() {
         </section>
 
         {/* Phase 2 Section - Sticky Text with Scrolling Images */}
-        <section ref={(el: HTMLElement | null) => { phaseRefs.current[1] = el; }} data-phase="2" className="relative bg-white py-16 px-4 lg:px-8">
+        <section
+          ref={(el: HTMLElement | null) => {
+            phaseRefs.current[1] = el;
+          }}
+          data-phase="2"
+          className="relative bg-white py-16 px-4 lg:px-8"
+        >
           <div className="max-w-full">
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
               {/* Left Side - 45% - Sticky Text Content */}
@@ -361,143 +404,165 @@ export default function HowWeBuildPage() {
 
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
-              <div className="flex flex-col gap-6">
-                {phases[1].images?.map((src, index) => (
-                  <div
-                    key={index}
-                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
-                  >
-                  <Image
-                      src={src}
-                      alt={`Phase 2 - From Ideas to Blueprints - Image ${index + 1}`}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
+                <div className="flex flex-col gap-6">
+                  {phases[1].images?.map((src, index) => (
+                    <div
+                      key={index}
+                      className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                    >
+                      <Image
+                        src={src}
+                        alt={`Phase 2 - From Ideas to Blueprints - Image ${index + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                      />
+                    </div>
+                  ))}
                 </div>
-                ))}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
         {/* Phase 3 Section - Sticky Text with Scrolling Images */}
-        <section ref={(el: HTMLElement | null) => { phaseRefs.current[2] = el; }} data-phase="3" className="relative bg-white py-16 px-4 lg:px-8">
-        <div className="max-w-full">
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <section
+          ref={(el: HTMLElement | null) => {
+            phaseRefs.current[2] = el;
+          }}
+          data-phase="3"
+          className="relative bg-white py-16 px-4 lg:px-8"
+        >
+          <div className="max-w-full">
+            <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
               {/* Left Side - 45% - Sticky Text Content */}
               <div className="lg:w-[45%] order-1">
-              <div className="sticky top-32 max-w-lg">
-                <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                  {phases[2].title.replace(/^Phase 3:\s*/, "")}
-                </h2>
-                <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                  {phases[2].text}
-                </p>
+                <div className="sticky top-32 max-w-lg">
+                  <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
+                    {phases[2].title.replace(/^Phase 3:\s*/, "")}
+                  </h2>
+                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
+                    {phases[2].text}
+                  </p>
+                </div>
               </div>
-            </div>
 
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
-              <div className="flex flex-col gap-6">
-                {phases[2].images?.map((src, index) => (
-                  <div
-                    key={index}
-                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
-                  >
-                  <Image
-                      src={src}
-                      alt={`Phase 3 - From Build to Finish - Image ${index + 1}`}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
+                <div className="flex flex-col gap-6">
+                  {phases[2].images?.map((src, index) => (
+                    <div
+                      key={index}
+                      className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                    >
+                      <Image
+                        src={src}
+                        alt={`Phase 3 - From Build to Finish - Image ${index + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                      />
+                    </div>
+                  ))}
                 </div>
-                ))}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
         {/* Phase 4 Section - Sticky Text with Scrolling Images */}
-        <section ref={(el: HTMLElement | null) => { phaseRefs.current[3] = el; }} data-phase="4" className="relative bg-white py-16 px-4 lg:px-8">
-        <div className="max-w-full">
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <section
+          ref={(el: HTMLElement | null) => {
+            phaseRefs.current[3] = el;
+          }}
+          data-phase="4"
+          className="relative bg-white py-16 px-4 lg:px-8"
+        >
+          <div className="max-w-full">
+            <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
               {/* Left Side - 45% - Sticky Text Content */}
               <div className="lg:w-[45%] order-1">
-              <div className="sticky top-32 max-w-lg">
-                <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                  {phases[3].title.replace(/^Phase 4:\s*/, "")}
-                </h2>
-                <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                  {phases[3].text}
-                </p>
+                <div className="sticky top-32 max-w-lg">
+                  <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
+                    {phases[3].title.replace(/^Phase 4:\s*/, "")}
+                  </h2>
+                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
+                    {phases[3].text}
+                  </p>
+                </div>
               </div>
-            </div>
 
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
-              <div className="flex flex-col gap-6">
-                {phases[3].images?.map((src, index) => (
-                  <div
-                    key={index}
-                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
-                  >
-                  <Image
-                      src={src}
-                      alt={`Phase 4 - Inspection and Handover to Happy Owner - Image ${index + 1}`}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
+                <div className="flex flex-col gap-6">
+                  {phases[3].images?.map((src, index) => (
+                    <div
+                      key={index}
+                      className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                    >
+                      <Image
+                        src={src}
+                        alt={`Phase 4 - Inspection and Handover to Happy Owner - Image ${index + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                      />
+                    </div>
+                  ))}
                 </div>
-                ))}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
         {/* Phase 5 Section - Sticky Text with Scrolling Images */}
-        <section ref={(el: HTMLElement | null) => { phaseRefs.current[4] = el; }} data-phase="5" className="relative bg-white py-16 px-4 lg:px-8">
-        <div className="max-w-full">
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <section
+          ref={(el: HTMLElement | null) => {
+            phaseRefs.current[4] = el;
+          }}
+          data-phase="5"
+          className="relative bg-white py-16 px-4 lg:px-8"
+        >
+          <div className="max-w-full">
+            <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
               {/* Left Side - 45% - Sticky Text Content */}
               <div className="lg:w-[45%] order-1">
-              <div className="sticky top-32 max-w-lg">
-                <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                  {phases[4].title.replace(/^Phase 5:\s*/, "")}
-                </h2>
-                <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                  {phases[4].text}
-                </p>
+                <div className="sticky top-32 max-w-lg">
+                  <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
+                    {phases[4].title.replace(/^Phase 5:\s*/, "")}
+                  </h2>
+                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
+                    {phases[4].text}
+                  </p>
+                </div>
               </div>
-            </div>
 
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
-              <div className="flex flex-col gap-6">
-                {phases[4].images?.map((src, index) => (
-                  <div
-                    key={index}
-                    className="relative w-full h-64 md:h-[400px] overflow-hidden group"
-                  >
-                  <Image
-                      src={src}
-                      alt={`Phase 5 - Staying in Touch for Ultimate Customer Satisfaction - Image ${index + 1}`}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
+                <div className="flex flex-col gap-6">
+                  {phases[4].images?.map((src, index) => (
+                    <div
+                      key={index}
+                      className="relative w-full h-64 md:h-[400px] overflow-hidden group"
+                    >
+                      <Image
+                        src={src}
+                        alt={`Phase 5 - Staying in Touch for Ultimate Customer Satisfaction - Image ${index + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                      />
+                    </div>
+                  ))}
                 </div>
-                ))}
               </div>
             </div>
           </div>
-        </div>
         </section>
-        </div>
-        <div ref={(el: HTMLElement | null) => { testimonialsRef.current = el; }}>
-          <Testimonials />
-        </div>
+      </div>
+      <div
+        ref={(el: HTMLElement | null) => {
+          testimonialsRef.current = el;
+        }}
+      >
+        <Testimonials />
+      </div>
     </>
   );
 }
