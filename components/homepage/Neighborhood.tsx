@@ -171,7 +171,7 @@ export default function Neighborhood() {
               ...{ y: card1Y, opacity: card1Opacity },
               backgroundImage: `url('${neighborhoods[0].image}')`,
             }}
-            className="absolute left-1/2 lg:left-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[80vw] md:w-[50vw] lg:w-[26vw] xl:w-[22vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            className="absolute left-1/2 lg:left-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[94vw] sm:w-[90vw] md:w-[82vw] lg:w-[28vw] xl:w-[26vw] 2xl:w-[24vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
@@ -188,7 +188,7 @@ export default function Neighborhood() {
               ...{ y: card2Y, opacity: card2Opacity },
               backgroundImage: `url('${neighborhoods[1].image}')`,
             }}
-            className="absolute left-1/2 lg:left-1/2 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-1/2 w-[80vw] md:w-[50vw] lg:w-[26vw] xl:w-[22vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            className="absolute left-1/2 lg:left-1/2 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-1/2 w-[94vw] sm:w-[90vw] md:w-[82vw] lg:w-[28vw] xl:w-[26vw] 2xl:w-[24vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
@@ -205,7 +205,7 @@ export default function Neighborhood() {
               ...{ y: card3Y, opacity: card3Opacity },
               backgroundImage: `url('${neighborhoods[2].image}')`,
             }}
-            className="absolute left-1/2 lg:left-auto lg:right-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[80vw] md:w-[50vw] lg:w-[26vw] xl:w-[22vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            className="absolute left-1/2 lg:left-auto lg:right-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[94vw] sm:w-[90vw] md:w-[82vw] lg:w-[28vw] xl:w-[26vw] 2xl:w-[24vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
           >
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
