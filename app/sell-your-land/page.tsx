@@ -22,12 +22,18 @@ import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export default function SellYourLandPage() {
   const router = useRouter();
-  const sectionRef = useRef(null);
-  const howItWorksRef = useRef(null);
-  const contactFormRef = useRef(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const howItWorksRef = useRef<HTMLElement | null>(null);
+  const contactFormRef = useRef<HTMLElement | null>(null);
   const sectionInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const howItWorksInView = useInView(howItWorksRef, { once: true, margin: "-100px" });
-  const contactFormInView = useInView(contactFormRef, { once: true, margin: "-100px" });
+  const howItWorksInView = useInView(howItWorksRef, {
+    once: true,
+    margin: "-100px",
+  });
+  const contactFormInView = useInView(contactFormRef, {
+    once: true,
+    margin: "-100px",
+  });
 
   const [data, setData] = useState<SellYourLandPageData | null>(null);
   const [seoSettings, setSeoSettings] = useState<any>(null);
@@ -60,7 +66,8 @@ export default function SellYourLandPage() {
     fetchData();
   }, []);
 
-  const banner: SellYourLandBannerSection | null | undefined = data?.bannerSection;
+  const banner: SellYourLandBannerSection | null | undefined =
+    data?.bannerSection;
   const bannerTitle = banner?.title || "Sell Your Land";
   const breadcrumbLabel = banner?.breadcrumbLabel || "Sell Your Land";
   const bannerBackground =
@@ -87,12 +94,14 @@ export default function SellYourLandPage() {
     {
       icon: "/sellyourland/svg1.svg",
       title: "Submit Your Information",
-      description: "Share the basic details about your land, such as location and size.",
+      description:
+        "Share the basic details about your land, such as location and size.",
     },
     {
       icon: "/sellyourland/svg2.svg",
       title: "Evaluation",
-      description: "We will assess your land based on market trends and other factors.",
+      description:
+        "We will assess your land based on market trends and other factors.",
     },
     {
       icon: "/sellyourland/svg3.svg",
@@ -113,7 +122,8 @@ export default function SellYourLandPage() {
       ? howItWorks.steps.map((step, index) => {
           const fallback = fallbackSteps[index] || fallbackSteps[0];
           const iconSrc =
-            (step.icon && getSanityImageUrl(step.icon)) || (fallback as any).icon;
+            (step.icon && getSanityImageUrl(step.icon)) ||
+            (fallback as any).icon;
 
           return {
             icon: iconSrc,
@@ -135,12 +145,12 @@ export default function SellYourLandPage() {
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
-      
+
       {/* Banner Section */}
-      <section 
+      <section
         className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `url('${bannerBackground}')`
+          backgroundImage: `url('${bannerBackground}')`,
         }}
       >
         <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
@@ -148,12 +158,12 @@ export default function SellYourLandPage() {
             {bannerTitle}
           </h1>
         </div>
-        
+
         {/* Bottom Section with Divider and Breadcrumb */}
         <div className="absolute bottom-0 left-0 right-0 pb-8">
           {/* Divider Line */}
           <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-          
+
           {/* Breadcrumb */}
           <nav className="flex items-center justify-center space-x-2 text-white text-sm">
             <Link href="/" className="block relative group">
@@ -173,7 +183,9 @@ export default function SellYourLandPage() {
             {/* Left Side - Text Content */}
             <motion.div
               initial={{ x: -100, opacity: 0 }}
-              animate={sectionInView ? { x: 0, opacity: 1 } : { x: -100, opacity: 0 }}
+              animate={
+                sectionInView ? { x: 0, opacity: 1 } : { x: -100, opacity: 0 }
+              }
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="space-y-8"
             >
@@ -181,38 +193,58 @@ export default function SellYourLandPage() {
               <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
                 {mainHeading}
               </h2>
-              
+
               {/* Description */}
               <p className="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light">
                 {mainDescription}
               </p>
-              
+
               {/* Contact Information */}
               <div className="space-y-4">
                 {/* Email */}
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center flex-shrink-0">
-                    <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    <svg
+                      className="w-6 h-6 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
                     </svg>
                   </div>
-                  <a 
-                    href={`mailto:${email}`} 
+                  <a
+                    href={`mailto:${email}`}
                     className="text-lg md:text-xl text-zinc-700 hover:text-black transition-colors urw-bold"
                   >
                     {email}
                   </a>
                 </div>
-                
+
                 {/* Phone */}
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center flex-shrink-0">
-                    <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    <svg
+                      className="w-6 h-6 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      />
                     </svg>
                   </div>
-                  <a 
-                    href={`tel:${phone.replace(/\s+/g, "")}`} 
+                  <a
+                    href={`tel:${phone.replace(/\s+/g, "")}`}
                     className="text-lg md:text-xl text-zinc-700 hover:text-black transition-colors urw-bold"
                   >
                     {phone}
@@ -224,7 +256,9 @@ export default function SellYourLandPage() {
             {/* Right Side - Image */}
             <motion.div
               initial={{ x: 100, opacity: 0 }}
-              animate={sectionInView ? { x: 0, opacity: 1 } : { x: 100, opacity: 0 }}
+              animate={
+                sectionInView ? { x: 0, opacity: 1 } : { x: 100, opacity: 0 }
+              }
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
               className="relative h-[300px] md:h-[450px] overflow-hidden rounded-lg shadow-lg"
             >
@@ -240,12 +274,17 @@ export default function SellYourLandPage() {
       </section>
 
       {/* How It Works Section */}
-      <section ref={howItWorksRef} className="py-16 px-4 sm:px-6 lg:px-8 bg-[#f9fbfd]">
+      <section
+        ref={howItWorksRef}
+        className="py-16 px-4 sm:px-6 lg:px-8 bg-[#f9fbfd]"
+      >
         <div className="max-w-7xl mx-auto">
           {/* Section Title */}
           <motion.div
             initial={{ y: 50, opacity: 0 }}
-            animate={howItWorksInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
+            animate={
+              howItWorksInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }
+            }
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-center mb-16"
           >
@@ -256,13 +295,29 @@ export default function SellYourLandPage() {
 
           {/* Steps Grid */}
           <div className="relative">
-            
+            {/* Static wavy dotted connector line behind icons (desktop / tablet only) */}
+            <div className="pointer-events-none absolute inset-x-0 top-2 md:top-4 lg:top-6 flex justify-center">
+              <svg
+                className="hidden md:block w-full max-w-6xl h-24"
+                viewBox="0 0 1000 200"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M 60 110 C 260 40, 360 40, 560 110 S 760 180, 940 110"
+                  stroke="#d4d4d8"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeDasharray="6 10"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 relative z-10">
               {steps.map((step, index) => (
-              <motion.div
+                <motion.div
                   key={index}
-                initial={{ y: 50, opacity: 0 }}
+                  initial={{ y: 50, opacity: 0 }}
                   animate={
                     howItWorksInView
                       ? { y: 0, opacity: 1 }
@@ -273,26 +328,26 @@ export default function SellYourLandPage() {
                     ease: "easeOut",
                     delay: 0.1 * (index + 1),
                   }}
-                className="text-center"
-              >
-                <div className="relative mb-6">
-                  <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Image
+                  className="text-center"
+                >
+                  <div className="relative mb-6">
+                    <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Image
                         src={step.icon}
                         alt={step.title}
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 filter brightness-0 invert"
-                    />
+                        width={48}
+                        height={48}
+                        className="w-12 h-12 filter brightness-0 invert"
+                      />
+                    </div>
                   </div>
-                </div>
-                <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
+                  <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
                     {step.title}
-                </h3>
-                <p className="text-lg md:text-xl text-zinc-600 sentient-light">
+                  </h3>
+                  <p className="text-lg md:text-xl text-zinc-600 sentient-light">
                     {step.description}
-                </p>
-              </motion.div>
+                  </p>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -300,13 +355,20 @@ export default function SellYourLandPage() {
       </section>
 
       {/* Contact Form Section */}
-      <section ref={contactFormRef} className="py-16 px-4 sm:px-6 lg:px-8 bg-[#f5f5f5]">
+      <section
+        ref={contactFormRef}
+        className="py-16 px-4 sm:px-6 lg:px-8 bg-[#f5f5f5]"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             {/* Left Side - Image */}
             <motion.div
               initial={{ x: -100, opacity: 0 }}
-              animate={contactFormInView ? { x: 0, opacity: 1 } : { x: -100, opacity: 0 }}
+              animate={
+                contactFormInView
+                  ? { x: 0, opacity: 1 }
+                  : { x: -100, opacity: 0 }
+              }
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="relative h-[300px] md:h-[500px] overflow-hidden"
             >
@@ -321,7 +383,11 @@ export default function SellYourLandPage() {
             {/* Right Side - Contact Form */}
             <motion.div
               initial={{ x: 100, opacity: 0 }}
-              animate={contactFormInView ? { x: 0, opacity: 1 } : { x: 100, opacity: 0 }}
+              animate={
+                contactFormInView
+                  ? { x: 0, opacity: 1 }
+                  : { x: 100, opacity: 0 }
+              }
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
               className="bg-white p-8 rounded-lg shadow-lg"
             >
@@ -329,7 +395,7 @@ export default function SellYourLandPage() {
               <h2 className="text-xl md:text-2xl font-bold text-zinc-700 urw-bold leading-tight mb-8">
                 {contactFormTitle}
               </h2>
-              
+
               {/* Contact Form */}
               <form
                 onSubmit={async (e) => {
@@ -394,7 +460,9 @@ export default function SellYourLandPage() {
                         : "bg-red-50 text-red-800 border border-red-200"
                     }`}
                   >
-                    <p className="text-sm font-medium">{submitStatus.message}</p>
+                    <p className="text-sm font-medium">
+                      {submitStatus.message}
+                    </p>
                   </div>
                 )}
 
@@ -510,7 +578,7 @@ export default function SellYourLandPage() {
           </div>
         </div>
       </section>
-      
+
       <Testimonials />
       <NewsLetter />
     </>

@@ -41,7 +41,10 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
   });
 
   const rightSectionRef = useRef(null);
-  const isRightSectionInView = useInView(rightSectionRef, { once: true, margin: "-100px" });
+  const isRightSectionInView = useInView(rightSectionRef, {
+    once: true,
+    margin: "-100px",
+  });
 
   const heading = data?.title || "Become a Contractor";
   const description =
@@ -49,7 +52,11 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
     "At PRA Developments we are continuously looking for dedicated and skilled builders and contractors to help us bring our visions to life. So, if you are a construction professional committed to excellence and quality, we invite you to register your company's interest with us. Please take a moment to complete the form below, and our team will get back to you soon.";
   const buttonText = data?.callToActionButtonText || "CALL NOW";
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -270,7 +277,9 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                   onChange={handleInputChange}
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent text-gray-500 appearance-none"
                 >
-                  <option value="">Does your company have a Health & Safety Policy?</option>
+                  <option value="">
+                    Does your company have a Health & Safety Policy?
+                  </option>
                   <option value="yes">Yes</option>
                   <option value="no">No</option>
                   <option value="in-progress">In Progress</option>
@@ -341,7 +350,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
           </div>
 
           {/* Right Column - Call to Action */}
-          <div className="flex flex-col justify-start text-center order-1 lg:order-2">
+          <div className="flex flex-col justify-start text-center order-1 lg:order-2 w-[90%] lg:w-[35vw] mx-auto lg:mx-0">
             <div ref={rightSectionRef} className="space-y-6">
               {/* BECOME A CONTRACTOR Label */}
               {/* <motion.div 
@@ -357,20 +366,28 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
               </motion.div> */}
 
               {/* Main Heading */}
-              <motion.h2 
+              <motion.h2
                 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold md:text-left text-center"
                 initial={{ opacity: 0, y: 50 }}
-                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                animate={
+                  isRightSectionInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 50 }
+                }
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 {heading}
               </motion.h2>
 
               {/* Description */}
-              <motion.p 
+              <motion.p
                 className="text-zinc-700 leading-relaxed text-lg md:text-[22px] md:text-left text-center sentient-light"
                 initial={{ opacity: 0, y: 50 }}
-                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                animate={
+                  isRightSectionInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 50 }
+                }
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
                 {description}
@@ -379,7 +396,11 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
               {/* Call Now Button */}
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
-                animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                animate={
+                  isRightSectionInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 50 }
+                }
                 transition={{ duration: 0.6, delay: 0.6 }}
               >
                 <button className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-200 urw-bold tracking-[0.1em] uppercase">
