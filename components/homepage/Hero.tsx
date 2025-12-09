@@ -31,7 +31,7 @@ export default function Hero() {
     [key: number]: { top: number; left: number };
   }>({});
   const dropdownRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
-  const buttonRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
+  const buttonRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
   const dropdownTimeouts = useRef<{ [key: string]: NodeJS.Timeout | null }>({});
 
   // Fetch header settings on mount
@@ -427,7 +427,7 @@ export default function Hero() {
                         >
                           <div
                             ref={(el) => {
-                              buttonRefs.current[index] = el as HTMLButtonElement;
+                              buttonRefs.current[index] = el;
                             }}
                             className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase cursor-pointer"
                           >
