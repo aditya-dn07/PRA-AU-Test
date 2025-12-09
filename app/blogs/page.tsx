@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
+import { GoArrowRight } from "react-icons/go";
 import { getAllBlogs } from "@/lib/blogs";
 import { getBlogsPageData, type BlogsBannerSection } from "@/lib/blogs-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
@@ -93,7 +94,7 @@ export default async function BlogsPage() {
                 {/* Blog Content */}
                 <div className="py-6 px-0">
                   {/* Blog Title */}
-                  <h3 className="text-xl md:text-2xl font-bold text-zinc-700 mb-4 urw-bold leading-tight">
+                  <h3 className="text-xl md:text-2xl font-bold mb-4 urw-bold leading-tight" style={{ color: '#303030' }}>
                     {blog.title}
                   </h3>
 
@@ -102,12 +103,14 @@ export default async function BlogsPage() {
                     {blog.excerpt}
                   </p>
 
-                  {/* Read More Button */}
+                  {/* Read More Link */}
                   <Link
                     href={`/blogs/${blog.slug}`}
-                    className="inline-block bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-500 transition-colors urw-bold text-sm tracking-wide uppercase"
+                    className="inline-flex items-center gap-2 text-zinc-700 hover:text-zinc-900 transition-colors sentient-bold text-base border-b border-zinc-700 hover:border-zinc-900"
+                    style={{ borderBottomWidth: '0.5px' }}
                   >
                     Read More
+                    <GoArrowRight className="text-amber-800" />
                   </Link>
                 </div>
               </div>
