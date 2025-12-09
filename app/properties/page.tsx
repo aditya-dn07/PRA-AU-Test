@@ -303,7 +303,7 @@ export default function PropertiesPage() {
                         }`}
                         className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center"
                       >
-                        <span className="font-sans font-light">VIEW</span>
+                        <span className="font-sans font-light">EXPLORE</span>
                         {hoveredPortfolioCard === property._id && (
                           <motion.span
                             initial={{ x: -2, opacity: 0, scale: 1 }}
