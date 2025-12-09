@@ -253,9 +253,9 @@ export default function SellYourLandPage() {
               </div>
             </motion.div>
 
-            {/* Right Side - Image */}
+            {/* Right Side - Image (no horizontal slide-in to avoid extra scroll) */}
             <motion.div
-              initial={{ x: 100, opacity: 0 }}
+              initial={{ y: 50, opacity: 0 }}
               animate={
                 sectionInView ? { x: 0, opacity: 1 } : { x: 100, opacity: 0 }
               }
@@ -357,7 +357,7 @@ export default function SellYourLandPage() {
       {/* Contact Form Section */}
       <section
         ref={contactFormRef}
-        className="py-16 px-4 sm:px-6 lg:px-8 bg-[#f5f5f5]"
+        className="py-16 px-4 sm:px-6 lg:px-8 bg-[#f5f5f5] overflow-x-hidden"
       >
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -380,17 +380,8 @@ export default function SellYourLandPage() {
               />
             </motion.div>
 
-            {/* Right Side - Contact Form */}
-            <motion.div
-              initial={{ x: 100, opacity: 0 }}
-              animate={
-                contactFormInView
-                  ? { x: 0, opacity: 1 }
-                  : { x: 100, opacity: 0 }
-              }
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              className="bg-white p-8 rounded-lg shadow-lg"
-            >
+            {/* Right Side - Contact Form (no animation) */}
+            <div className="bg-white p-8 rounded-lg shadow-lg">
               {/* Form Title */}
               <h2 className="text-xl md:text-2xl font-bold text-zinc-700 urw-bold leading-tight mb-8">
                 {contactFormTitle}
@@ -574,7 +565,7 @@ export default function SellYourLandPage() {
                   </button>
                 </div>
               </form>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
