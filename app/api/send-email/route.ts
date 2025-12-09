@@ -510,9 +510,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Get email configuration from environment variables
-    const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+    const fromEmail =
+      process.env.RESEND_FROM_EMAIL ||
+      "PRA Developments NZ <no-reply@pradevelopments.co.nz>";
     const notificationEmail =
-      process.env.RESEND_NOTIFICATION_EMAIL || "pradevelopmentsnz@gmail.com";
+      process.env.RESEND_NOTIFICATION_EMAIL || "paiman@pradevelopments.co.nz";
+    const ccEmail = "arman@pradevelopments.co.nz";
 
     // Check if we're using test mode (onboarding@resend.dev)
     const isTestMode =
@@ -528,6 +531,7 @@ export async function POST(request: NextRequest) {
       await resend.emails.send({
         from: fromEmail,
         to: [notificationEmail],
+        cc: [ccEmail],
         subject: emailSubject,
         html: notificationHtml,
         replyTo: formData.email, // So you can reply directly to the customer
