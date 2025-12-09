@@ -116,13 +116,13 @@ export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
                    animate={{ opacity: 1, y: 0 }}
                    transition={{ duration: 0.6, delay: 1.0 + (index * 0.1) }}
                  >
-                   <div className="w-16 h-16 bg-[#ffcb05] rounded-full flex items-center justify-center mb-4">
+                   <div className="w-[14vw] h-[14vw] max-w-16 max-h-16 min-w-10 min-h-10 md:w-16 md:h-16 bg-[#ffcb05] rounded-full flex items-center justify-center mb-4">
                      <Image
                        src={getBenefitIconSrc(benefit as any, index)}
                        alt={benefit.title || `Benefit ${index + 1}`}
-                       width={32}
-                       height={32}
-                       className="w-8 h-8"
+                       width={64}
+                       height={64}
+                       className="w-[7vw] h-[7vw] max-w-8 max-h-8 min-w-6 min-h-6 md:w-8 md:h-8"
                      />
                    </div>
                    <h4 className="text-lg font-semibold text-gray-900 urw-bold">
@@ -135,13 +135,13 @@ export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
         </div>
 
         {/* Vertical Divider Line - Hidden on mobile */}
-        <div className="hidden md:block absolute left-1/2 top-10 bottom-10 w-px transform bg-gray-300 -translate-x-1/2"></div>
+        <div className="hidden md:block absolute left-1/2 top-10 bottom-10 w-px transform bg-gray-300 -translate-x-1/2 pointer-events-none"></div>
 
         {/* Right Half - Image */}
-        <div className="flex-1 flex items-center justify-center px-8 order-2 md:order-2">
+        <div className="flex-1 flex items-center justify-center pl-10 pr-4 md:pl-20 md:pr-10 order-2 md:order-2">
           <div className="max-w-xl w-full">
             <motion.div 
-              className="relative h-[300px] md:h-[500px] rounded-lg overflow-hidden mt-10 md:mt-0 md:-ml-10"
+              className="relative h-[60vw] max-h-[500px] min-h-[260px] md:h-[28vw] md:max-h-[520px] rounded-lg overflow-hidden mt-10 md:mt-0"
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
