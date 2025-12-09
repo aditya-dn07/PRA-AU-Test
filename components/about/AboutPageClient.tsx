@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { GoArrowRight } from "react-icons/go";
 
 interface AboutPageClientProps {
   data: AboutPageData | null;
@@ -261,9 +262,10 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
           >
             <Link
               href={content?.ctaButtonLink ?? cta?.buttonLink ?? "/contact-us"}
-              className="bg-yellow-400 text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase"
+              className="bg-yellow-400 text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
             >
               {content?.ctaButtonText ?? cta?.buttonText ?? "Schedule an Appointment"}
+              <GoArrowRight className="text-2xl mb-0.5" />
             </Link>
           </motion.div>
         </div>

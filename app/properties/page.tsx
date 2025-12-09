@@ -12,6 +12,7 @@ import {
   HomeProperty,
 } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { GoArrowRight } from "react-icons/go";
 
 export default function PropertiesPage() {
   const [properties, setProperties] = useState<HomeProperty[]>([]);
@@ -175,9 +176,23 @@ export default function PropertiesPage() {
                             .replace(/\s+/g, "-")
                             .replace(/,/g, "")
                         }`}
-                        className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
+                        className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center"
                       >
-                        Explore
+                        <span className="font-sans font-light">EXPLORE</span>
+                        {hoveredCard === property._id && (
+                          <motion.span
+                            initial={{ x: -2, opacity: 0, scale: 1 }}
+                            animate={{ x: 2, opacity: 1, scale: 1.3 }}
+                            transition={{
+                              duration: 0.4,
+                              delay: 0.05,
+                              ease: "easeOut",
+                            }}
+                            className="font-light ml-0.5"
+                          >
+                            <GoArrowRight />
+                          </motion.span>
+                        )}
                       </a>
                     </div>
                   )}
@@ -286,9 +301,23 @@ export default function PropertiesPage() {
                             .replace(/\s+/g, "-")
                             .replace(/,/g, "")
                         }`}
-                        className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
+                        className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center"
                       >
-                        View
+                        <span className="font-sans font-light">VIEW</span>
+                        {hoveredPortfolioCard === property._id && (
+                          <motion.span
+                            initial={{ x: -2, opacity: 0, scale: 1 }}
+                            animate={{ x: 2, opacity: 1, scale: 1.3 }}
+                            transition={{
+                              duration: 0.4,
+                              delay: 0.05,
+                              ease: "easeOut",
+                            }}
+                            className="font-light ml-0.5"
+                          >
+                            <GoArrowRight />
+                          </motion.span>
+                        )}
                       </a>
                     </div>
                   )}
