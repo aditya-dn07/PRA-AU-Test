@@ -53,7 +53,7 @@ export default function CostValueInterest() {
 
       {/* Text Overlay - Left Top Corner */}
       <div className="absolute top-8 left-8 md:top-16 md:left-10 z-10">
-        <h2 className="text-6xl md:text-6xl lg:text-9xl font-bold text-white leading-none urw-bold">
+        <h2 className="font-bold text-white leading-none urw-bold cost-value-heading">
           <motion.span
             className="block"
             initial={{ opacity: 0, x: -100 }}
@@ -141,6 +141,11 @@ export default function CostValueInterest() {
       </div>
 
       <style>{`
+        /* Dynamic font size based on viewport width */
+        .cost-value-heading {
+          font-size: clamp(3.5rem, 9vw, 8rem);
+        }
+        
         /* Override global 910px breakpoint - force 768px breakpoint for this component */
         @media (max-width: 767px) {
           .cost-value-section [class*="md:"] {

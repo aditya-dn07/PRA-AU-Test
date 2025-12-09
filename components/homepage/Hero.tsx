@@ -32,7 +32,7 @@ export default function Hero() {
   }>({});
   const dropdownRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
   const buttonRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
-  const nestedDropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const dropdownTimeouts = useRef<{ [key: string]: NodeJS.Timeout | null }>({});
 
   // Fetch header settings on mount
   useEffect(() => {
@@ -173,8 +173,8 @@ export default function Hero() {
   };
 
   // Calculate button position when opening dropdown
-  const handleDropdownToggle = (index: number) => {
-    if (openDropdownIndex !== index && buttonRefs.current[index]) {
+  const calculateButtonPosition = (index: number) => {
+    if (buttonRefs.current[index]) {
       const rect = buttonRefs.current[index]!.getBoundingClientRect();
       setButtonPositions((prev) => ({
         ...prev,
@@ -184,7 +184,26 @@ export default function Hero() {
         },
       }));
     }
-    setOpenDropdownIndex(openDropdownIndex === index ? null : index);
+  };
+
+  // Handle dropdown on hover
+  const handleDropdownMouseEnter = (index: number) => {
+    const key = `dropdown-${index}`;
+    if (dropdownTimeouts.current[key]) {
+      clearTimeout(dropdownTimeouts.current[key]!);
+      dropdownTimeouts.current[key] = null;
+    }
+    calculateButtonPosition(index);
+    setOpenDropdownIndex(index);
+  };
+
+  const handleDropdownMouseLeave = (index: number) => {
+    const key = `dropdown-${index}`;
+    dropdownTimeouts.current[key] = setTimeout(() => {
+      setOpenDropdownIndex(null);
+      setOpenSubDropdownKey(null);
+      dropdownTimeouts.current[key] = null;
+    }, 150);
   };
 
   // Handle nested dropdown with delay
@@ -193,17 +212,24 @@ export default function Hero() {
     itemIndex: number
   ) => {
     const key = `${parentIndex}-${itemIndex}`;
-    if (nestedDropdownTimeoutRef.current) {
-      clearTimeout(nestedDropdownTimeoutRef.current);
-      nestedDropdownTimeoutRef.current = null;
+    const timeoutKey = `subdropdown-${key}`;
+    if (dropdownTimeouts.current[timeoutKey]) {
+      clearTimeout(dropdownTimeouts.current[timeoutKey]!);
+      dropdownTimeouts.current[timeoutKey] = null;
     }
     setOpenSubDropdownKey(key);
   };
 
-  const handleNestedDropdownLeave = () => {
-    nestedDropdownTimeoutRef.current = setTimeout(() => {
+  const handleNestedDropdownLeave = (
+    parentIndex: number,
+    itemIndex: number
+  ) => {
+    const key = `${parentIndex}-${itemIndex}`;
+    const timeoutKey = `subdropdown-${key}`;
+    dropdownTimeouts.current[timeoutKey] = setTimeout(() => {
       setOpenSubDropdownKey(null);
-    }, 200);
+      dropdownTimeouts.current[timeoutKey] = null;
+    }, 150);
   };
 
   // Handle sidebar toggle with animation
@@ -221,35 +247,14 @@ export default function Hero() {
     }
   };
 
-  // Close sidebar when clicking outside
+  // Cleanup timeouts on unmount
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        openDropdownIndex !== null &&
-        dropdownRefs.current[openDropdownIndex]
-      ) {
-        if (
-          !dropdownRefs.current[openDropdownIndex]!.contains(
-            event.target as Node
-          )
-        ) {
-          setOpenDropdownIndex(null);
-          setOpenSubDropdownKey(null);
-        }
-      }
-    };
-
-    if (openDropdownIndex !== null) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      if (nestedDropdownTimeoutRef.current) {
-        clearTimeout(nestedDropdownTimeoutRef.current);
-      }
+      Object.values(dropdownTimeouts.current).forEach((timeout) => {
+        if (timeout) clearTimeout(timeout);
+      });
     };
-  }, [openDropdownIndex]);
+  }, []);
 
   // Prevent body scroll when sidebar is open
   useEffect(() => {
@@ -414,13 +419,17 @@ export default function Hero() {
                       link.dropdownItems.length > 0
                     ) {
                       return (
-                        <div key={index} className="relative group">
-                          <button
-                            onClick={() => handleDropdownToggle(index)}
+                        <div
+                          key={index}
+                          className="relative group"
+                          onMouseEnter={() => handleDropdownMouseEnter(index)}
+                          onMouseLeave={() => handleDropdownMouseLeave(index)}
+                        >
+                          <div
                             ref={(el) => {
-                              buttonRefs.current[index] = el;
+                              buttonRefs.current[index] = el as HTMLButtonElement;
                             }}
-                            className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase"
+                            className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase cursor-pointer"
                           >
                             <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                               {link.label}
@@ -428,7 +437,7 @@ export default function Hero() {
                             <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
                               {link.label}
                             </span>
-                          </button>
+                          </div>
                         </div>
                       );
                     }
@@ -533,7 +542,7 @@ export default function Hero() {
                     }
                   }
                 }}
-                className="relative overflow-hidden rounded-full px-14 py-8 hover:scale-105 transition-all duration-300 urw-bold text-2xl md:text-4xl text-white border-2 border-white inline-flex items-center justify-center"
+                className="relative overflow-hidden rounded-full px-14 py-8 hover:scale-105 transition-all duration-300 urw-bold text-2xl md:text-4xl text-white border-2 border-white inline-flex items-center justify-center cursor-pointer"
               >
                 {/* YouTube Video Background */}
                 <div className="absolute inset-0 z-0 overflow-hidden">
@@ -573,6 +582,8 @@ export default function Hero() {
               top: `${buttonPositions[openDropdownData.index].top}px`,
               left: `${buttonPositions[openDropdownData.index].left}px`,
             }}
+            onMouseEnter={() => handleDropdownMouseEnter(openDropdownData.index)}
+            onMouseLeave={() => handleDropdownMouseLeave(openDropdownData.index)}
           >
             <div className="py-2">
               {openDropdownData.link.dropdownItems!.map(
@@ -594,7 +605,12 @@ export default function Hero() {
                             itemIndex
                           )
                         }
-                        onMouseLeave={handleNestedDropdownLeave}
+                        onMouseLeave={() =>
+                          handleNestedDropdownLeave(
+                            openDropdownData.index,
+                            itemIndex
+                          )
+                        }
                       >
                         <div className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold cursor-pointer">
                           {item.label}
@@ -608,7 +624,12 @@ export default function Hero() {
                                 itemIndex
                               )
                             }
-                            onMouseLeave={handleNestedDropdownLeave}
+                            onMouseLeave={() =>
+                              handleNestedDropdownLeave(
+                                openDropdownData.index,
+                                itemIndex
+                              )
+                            }
                           >
                             <div className="py-2">
                               {item.subDropdownItems!.map(
