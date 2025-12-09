@@ -10,6 +10,7 @@ export interface MarqueeSectionData {
   };
   iconItems?: Array<{
     label?: string;
+    iconType?: string;
     icon?: {
       asset?: {
         _id?: string;
@@ -31,6 +32,7 @@ const MARQUEE_QUERY = `*[_type == "homeMarqueeSection" && _id == "homeMarqueeSec
   },
   iconItems[]{
     label,
+    iconType,
     icon{
       asset->{
         _id,

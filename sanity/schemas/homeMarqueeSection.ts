@@ -30,14 +30,38 @@ export default defineType({
               validation: (Rule) => Rule.required(),
             },
             {
+              name: "iconType",
+              title: "Icon Type",
+              type: "string",
+              options: {
+                list: [
+                  { title: "Home", value: "home" },
+                  { title: "Laptop", value: "laptop" },
+                  { title: "Slide", value: "slide" },
+                  { title: "Custom Image", value: "custom" },
+                ],
+                layout: "radio",
+              },
+              initialValue: "custom",
+              description: "Choose a predefined icon or upload a custom image",
+            },
+            {
               name: "icon",
-              title: "Icon",
+              title: "Icon Image",
               type: "image",
               options: {
                 hotspot: true,
               },
-              description: "Icon image (SVG or PNG) for this item",
-              validation: (Rule) => Rule.required(),
+              description: "Icon image (SVG or PNG) - required when using Custom Image",
+              hidden: ({ parent }) => parent?.iconType !== "custom",
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  const parent = context.parent as { iconType?: string };
+                  if (parent?.iconType === "custom" && !value) {
+                    return "Icon image is required when icon type is 'Custom Image'";
+                  }
+                  return true;
+                }),
             },
           ],
           preview: {
