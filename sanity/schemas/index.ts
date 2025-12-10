@@ -58,6 +58,10 @@ import legalContentSection from "./legalContentSection";
 import privacyPolicySEOSettings from "./privacyPolicySEOSettings";
 import privacyPolicyBannerSection from "./privacyPolicyBannerSection";
 import privacyPolicyContentSection from "./privacyPolicyContentSection";
+import propertiesSEOSettings from "./propertiesSEOSettings";
+import propertiesBannerSection from "./propertiesBannerSection";
+import portfolioSEOSettings from "./portfolioSEOSettings";
+import portfolioBannerSection from "./portfolioBannerSection";
 import seoAndOtherPages from "./properties";
 import property from "./property";
 import blog from "./blog";
@@ -122,6 +126,10 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   privacyPolicySEOSettings,
   privacyPolicyBannerSection,
   privacyPolicyContentSection,
+  propertiesSEOSettings,
+  propertiesBannerSection,
+  portfolioSEOSettings,
+  portfolioBannerSection,
   seoAndOtherPages,
   property,
   blog,

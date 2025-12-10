@@ -22,22 +22,31 @@ export default defineType({
       type: "object",
       fields: [
         {
-          name: "title",
-          title: "Page Title",
+          name: "metaTitle",
+          title: "Meta Title",
           type: "string",
           validation: (Rule) => Rule.required(),
         },
         {
-          name: "description",
+          name: "metaDescription",
           title: "Meta Description",
           type: "text",
-          validation: (Rule) => Rule.required().max(160),
+          validation: (Rule) => Rule.required(),
         },
         {
-          name: "keywords",
-          title: "Keywords",
-          type: "array",
-          of: [{ type: "string" }],
+          name: "canonicalUrl",
+          title: "Canonical URL",
+          type: "url",
+        },
+        {
+          name: "ogTitle",
+          title: "Open Graph Title",
+          type: "string",
+        },
+        {
+          name: "ogDescription",
+          title: "Open Graph Description",
+          type: "text",
         },
         {
           name: "ogImage",
@@ -46,6 +55,65 @@ export default defineType({
           options: {
             hotspot: true,
           },
+        },
+        {
+          name: "ogImageAltText",
+          title: "Alt Text",
+          description: "Alt text for Open Graph Image",
+          type: "string",
+        },
+        {
+          name: "twitterCardType",
+          title: "Twitter Card Type",
+          type: "string",
+          options: {
+            list: [
+              { title: "Summary Large Image", value: "summary_large_image" },
+              { title: "Summary", value: "summary" },
+              { title: "App", value: "app" },
+              { title: "Player", value: "player" },
+            ],
+          },
+        },
+        {
+          name: "twitterSite",
+          title: "Twitter Site",
+          type: "url",
+        },
+        {
+          name: "twitterCreator",
+          title: "Twitter Creator",
+          type: "string",
+        },
+        {
+          name: "robotsIndex",
+          title: "Robots Meta - Index",
+          description: "Search engine crawling instructions for indexing",
+          type: "string",
+          options: {
+            list: [
+              { title: "Index", value: "index" },
+              { title: "No Index", value: "noindex" },
+            ],
+          },
+        },
+        {
+          name: "robotsFollow",
+          title: "Robots Meta - Follow",
+          description: "Search engine crawling instructions for following links",
+          type: "string",
+          options: {
+            list: [
+              { title: "Follow", value: "follow" },
+              { title: "No Follow", value: "nofollow" },
+            ],
+          },
+        },
+        {
+          name: "keywords",
+          title: "Keywords",
+          type: "array",
+          of: [{ type: "string" }],
         },
       ],
     },

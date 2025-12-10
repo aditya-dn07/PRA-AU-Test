@@ -699,6 +699,66 @@ export const structure = (Sapi: StructureBuilder) =>
           Sapi.documentTypeList("seoAndOtherPages").title("SEO and Other Pages")
         ),
 
+      // Properties Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Properties Page")
+        .child(
+          Sapi.list()
+            .title("Properties Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesSEOSettings")
+                    .documentId("propertiesSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesBannerSection")
+                    .documentId("propertiesBannerSection")
+                ),
+            ])
+        ),
+
+      // Portfolio Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Portfolio Page")
+        .child(
+          Sapi.list()
+            .title("Portfolio Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("portfolioSEOSettings")
+                    .documentId("portfolioSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("portfolioBannerSection")
+                    .documentId("portfolioBannerSection")
+                ),
+            ])
+        ),
+
       // Properties → Individual Property Pages
       Sapi.divider(),
       Sapi.listItem()

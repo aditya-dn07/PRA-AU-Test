@@ -1,4 +1,6 @@
 import { client } from "@/sanity/lib/client";
+import { getSanityImageUrl } from "@/lib/sanity-image";
+import type { Metadata } from "next";
 
 export interface SEOBannerSection {
   title?: string;
@@ -79,6 +81,28 @@ export interface SEOPageData {
   slug?: {
     current?: string;
   };
+  seoSettings?: {
+    metaTitle?: string;
+    metaDescription?: string;
+    canonicalUrl?: string;
+    ogTitle?: string;
+    ogDescription?: string;
+    ogImage?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+      alt?: string;
+    };
+    ogImageAltText?: string;
+    twitterCardType?: string;
+    twitterSite?: string;
+    twitterCreator?: string;
+    robotsIndex?: string;
+    robotsFollow?: string;
+    keywords?: string[];
+  };
   bannerSection?: SEOBannerSection;
   boldVisionSection?: SEOBoldVisionSection;
   livingInCCSection?: SEOLivingInCCSection;
@@ -92,6 +116,28 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
   _id,
   slug{
     current
+  },
+  seoSettings{
+    metaTitle,
+    metaDescription,
+    canonicalUrl,
+    ogTitle,
+    ogDescription,
+    ogImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      },
+      alt
+    },
+    ogImageAltText,
+    twitterCardType,
+    twitterSite,
+    twitterCreator,
+    robotsIndex,
+    robotsFollow,
+    keywords
   },
   bannerSection{
     title,
@@ -179,5 +225,60 @@ export async function getAllSEOPageSlugs(): Promise<string[]> {
     console.error("Error fetching SEO page slugs:", error);
     return [];
   }
+}
+
+export function convertSEOAndOtherPageToMetadata(
+  pageData: SEOPageData | null,
+  fallbackTitle?: string,
+  fallbackDescription?: string
+): Metadata {
+  const seo = pageData?.seoSettings;
+  const title = seo?.metaTitle || fallbackTitle;
+  const description = seo?.metaDescription || fallbackDescription;
+  const canonical = seo?.canonicalUrl;
+  const ogTitle = seo?.ogTitle || title;
+  const ogDescription = seo?.ogDescription || description;
+  const ogImageUrl = seo?.ogImage ? getSanityImageUrl(seo.ogImage) : undefined;
+  const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || title;
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+
+  return {
+    title: title || undefined,
+    description: description || undefined,
+    keywords: seo?.keywords?.filter(Boolean),
+    alternates: canonical
+      ? {
+          canonical,
+        }
+      : undefined,
+    robots: {
+      index: seo?.robotsIndex === "index" || seo?.robotsIndex === undefined,
+      follow: seo?.robotsFollow === "follow" || seo?.robotsFollow === undefined,
+    },
+    openGraph: {
+      title: ogTitle || undefined,
+      description: ogDescription || undefined,
+      images: ogImageUrl
+        ? [
+            {
+              url: ogImageUrl,
+              alt: ogImageAlt || undefined,
+            },
+          ]
+        : undefined,
+      url: canonical || baseUrl,
+      type: "website",
+    },
+    twitter: {
+      card:
+        (seo?.twitterCardType as "summary" | "summary_large_image" | "app" | "player") ||
+        "summary_large_image",
+      title: ogTitle || undefined,
+      description: ogDescription || undefined,
+      images: ogImageUrl ? [ogImageUrl] : undefined,
+      site: seo?.twitterSite || undefined,
+      creator: seo?.twitterCreator || undefined,
+    },
+  };
 }
 

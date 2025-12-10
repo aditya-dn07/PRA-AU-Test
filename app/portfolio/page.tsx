@@ -1,203 +1,33 @@
-"use client";
+import type { Metadata } from "next";
+import PortfolioPageClient from "./PortfolioPageClient";
+import { getPortfolioPageData } from "@/lib/portfolio-page";
+import {
+  getPageSEOSettings,
+  convertSEOSettingsToMetadata,
+} from "@/lib/page-seo";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
-import Navbar from "@/components/Navbar";
-import Link from "next/link";
-import Image from "next/image";
-import { useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { getSoldOutProperties, HomeProperty } from "@/lib/properties";
-import { getSanityImageUrl } from "@/lib/sanity-image";
-import { GoArrowRight } from "react-icons/go";
+export async function generateMetadata(): Promise<Metadata> {
+  const seoSettings = await getPageSEOSettings("portfolioSEOSettings");
+  return convertSEOSettingsToMetadata(
+    seoSettings,
+    "Portfolio | PRA Developments",
+    "View our portfolio of completed and sold-out properties. Explore successful developments by PRA Developments across New Zealand and Australia."
+  );
+}
 
-export default function PortfolioPage() {
-  const [properties, setProperties] = useState<HomeProperty[]>([]);
-  const [isMobile, setIsMobile] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
+export default async function PortfolioPage() {
+  const [pageData, seoSettings] = await Promise.all([
+    getPortfolioPageData(),
+    getPageSEOSettings("portfolioSEOSettings"),
+  ]);
 
-  // Fetch sold-out properties from Sanity on mount
-  useEffect(() => {
-    const fetchProperties = async () => {
-      try {
-        const soldOutProperties = await getSoldOutProperties();
-        setProperties(soldOutProperties);
-      } catch (error) {
-        console.error("Failed to fetch sold-out properties:", error);
-      }
-    };
-
-    fetchProperties();
-  }, []);
-
-  // Check if mobile on mount and resize
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 910); // 910px breakpoint
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  // Hover handlers for explore button
-  const handleMouseEnter = (propertyId: string) => {
-    if (!isMobile) {
-      setHoveredCard(propertyId);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setHoveredCard(null);
-  };
+  const bannerSection = pageData?.bannerSection || null;
 
   return (
     <>
-      <Navbar />
-
-      {/* Banner Section */}
-      <section
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: "url('/portfolio/banner-bg.webp')",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            Portfolio
-          </h1>
-        </div>
-
-        {/* Bottom Section with Divider and Breadcrumb */}
-        <div className="absolute bottom-0 left-0 right-0 pb-8">
-          {/* Divider Line */}
-          <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-
-          {/* Breadcrumb */}
-          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
-            <Link href="/" className="block relative group">
-              <span className="relative z-10">Home</span>
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <span className="text-gray-300">/</span>
-            <span>Portfolio</span>
-          </nav>
-        </div>
-      </section>
-
-      {/* Properties Section */}
-      <section ref={ref} className="relative h-auto bg-white py-16 px-8">
-        <div className="max-w-7xl mx-auto">
-          {/* Properties Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {properties.map((property, index) => (
-              <motion.div
-                key={property._id}
-                className="bg-white rounded-lg overflow-hidden shadow-sm relative group"
-                initial={{ opacity: 0, y: 100 }}
-                animate={
-                  isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }
-                }
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.1,
-                  ease: "easeOut",
-                }}
-                onMouseEnter={() => handleMouseEnter(property._id)}
-                onMouseLeave={handleMouseLeave}
-              >
-                {/* Property Image */}
-                <div className="relative h-64 md:h-80">
-                  <Image
-                    src={
-                      getSanityImageUrl(property.mainImage) ||
-                      "/homepage/properties/property-placeholder.webp"
-                    }
-                    alt={property.title}
-                    fill
-                    className="object-cover"
-                  />
-                  {/* Status Badge */}
-                  <div className="absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold bg-red-600">
-                    Sold Out
-                  </div>
-
-                  {/* Explore Button - Desktop Only */}
-                  {!isMobile && (
-                    <div
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-                        hoveredCard === property._id
-                          ? "opacity-100 scale-100"
-                          : "opacity-0 scale-75"
-                      }`}
-                    >
-                      <a
-                        href={`/properties/${
-                          property.slug ||
-                          property.title
-                            .toLowerCase()
-                            .replace(/\s+/g, "-")
-                            .replace(/,/g, "")
-                        }`}
-                        className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center"
-                      >
-                        <span className="font-sans font-light">EXPLORE</span>
-                        {hoveredCard === property._id && (
-                          <motion.span
-                            initial={{ x: -2, opacity: 0, scale: 1 }}
-                            animate={{ x: 2, opacity: 1, scale: 1.3 }}
-                            transition={{
-                              duration: 0.4,
-                              delay: 0.05,
-                              ease: "easeOut",
-                            }}
-                            className="font-light ml-0.5"
-                          >
-                            <GoArrowRight />
-                          </motion.span>
-                        )}
-                      </a>
-                    </div>
-                  )}
-                </div>
-
-                {/* Property Details */}
-                <div className="p-6 text-center">
-                  {/* Property Title */}
-                  <h3 className="text-3xl font-bold text-zinc-700 mb-4 urw-bold">
-                    {property.title}
-                  </h3>
-
-                  {/* Property Specs */}
-                  <div className="bg-white border border-zinc-200 rounded-full px-4 py-2 inline-block urw-bold">
-                    <div className="flex items-center space-x-4 text-sm text-zinc-700">
-                      <span>
-                        Bed{" "}
-                        <span className="font-bold">
-                          {property.specs?.beds || "-"}
-                        </span>
-                      </span>
-                      <span>
-                        Bath{" "}
-                        <span className="font-bold">
-                          {property.specs?.baths || "-"}
-                        </span>
-                      </span>
-                      <span>
-                        Carpark{" "}
-                        <span className="font-bold">
-                          {property.specs?.carparks || "-"}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
+      <PortfolioPageClient bannerSection={bannerSection} />
     </>
   );
 }

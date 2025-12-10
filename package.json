@@ -35,7 +35,10 @@
     "seed:accessibility-page": "tsx scripts/seed-accessibility-page.ts",
     "seed:legal-page": "tsx scripts/seed-legal-page.ts",
     "seed:privacy-policy-page": "tsx scripts/seed-privacy-policy-page.ts",
-    "seed:seo-pages": "tsx scripts/seed-seo-pages.ts"
+    "seed:properties-page": "tsx scripts/seed-properties-page.ts",
+    "seed:portfolio-page": "tsx scripts/seed-portfolio-page.ts",
+    "seed:seo-pages": "tsx scripts/seed-seo-pages.ts",
+    "seed:seo-and-other-pages": "tsx scripts/seed-seo-and-other-pages.ts"
   },
   "dependencies": {
     "@sanity/client": "^7.13.0",
