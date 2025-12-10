@@ -87,10 +87,15 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
         }),
       });
 
-      const data = await response.json();
+      let data;
+      try {
+        data = await response.json();
+      } catch (jsonError) {
+        throw new Error("Invalid response from server");
+      }
 
       if (!response.ok) {
-        throw new Error(data.error || "Failed to send application");
+        throw new Error(data?.error || "Failed to send application");
       }
 
       // Reset form

@@ -204,11 +204,22 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const siteSettings = await getSiteSettings();
-  const structuredData =
+  let structuredData = null;
+  if (
     siteSettings?.structuredData &&
     typeof siteSettings.structuredData === "string"
-      ? JSON.parse(siteSettings.structuredData)
-      : null;
+  ) {
+    try {
+      // Check if the string looks like JSON (starts with { or [)
+      const trimmed = siteSettings.structuredData.trim();
+      if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+        structuredData = JSON.parse(siteSettings.structuredData);
+      }
+    } catch (error) {
+      console.error("Error parsing structured data:", error);
+      // structuredData remains null if parsing fails
+    }
+  }
 
   const rawHeader =
     siteSettings?.rawHeader && typeof siteSettings.rawHeader === "string"

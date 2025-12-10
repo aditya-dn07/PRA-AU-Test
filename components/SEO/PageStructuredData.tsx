@@ -15,6 +15,12 @@ export default function PageStructuredData({
         // Parse structured data (could be JSON string or already parsed)
         let parsedData: object;
         if (typeof structuredData === "string") {
+          // Check if the string looks like JSON (starts with { or [)
+          const trimmed = structuredData.trim();
+          if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+            console.error("Structured data does not appear to be valid JSON");
+            return;
+          }
           parsedData = JSON.parse(structuredData);
         } else {
           parsedData = structuredData;

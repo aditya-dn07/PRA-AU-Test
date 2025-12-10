@@ -329,7 +329,8 @@ function generateConfirmationEmailHtml(formData: FormData): string {
       const name =
         formData.formType === "contact"
           ? (formData as ContactFormData).firstName
-          : (formData as ContactUsFormData).name.split(" ")[0];
+          : (formData as ContactUsFormData).name?.split(" ")[0] ||
+            "Valued Customer";
       greeting = `Dear ${name},`;
       message = `
         <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
@@ -358,7 +359,9 @@ function generateConfirmationEmailHtml(formData: FormData): string {
     }
 
     case "sell-your-land": {
-      const name = (formData as SellYourLandFormData).name.split(" ")[0];
+      const name =
+        (formData as SellYourLandFormData).name?.split(" ")[0] ||
+        "Valued Customer";
       greeting = `Dear ${name},`;
       message = `
         <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
@@ -501,7 +504,16 @@ function validateFormData(formData: any): { valid: boolean; error?: string } {
 
 export async function POST(request: NextRequest) {
   try {
-    const formData: any = await request.json();
+    let formData: any;
+    try {
+      formData = await request.json();
+    } catch (jsonError) {
+      console.error("Error parsing request JSON:", jsonError);
+      return NextResponse.json(
+        { error: "Invalid JSON in request body" },
+        { status: 400 }
+      );
+    }
 
     // Validate form data
     const validation = validateFormData(formData);

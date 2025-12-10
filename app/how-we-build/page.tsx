@@ -350,10 +350,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
                 <div className="sticky top-32 max-w-lg">
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                    {phases[0].title.replace(/^Phase 1:\s*/, "")}
+                    {phases[0]?.title?.replace(/^Phase 1:\s*/, "") || "Phase 1"}
                   </h2>
                   <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[0].text}
+                    {phases[0]?.text || ""}
                   </p>
                 </div>
               </div>
@@ -361,7 +361,7 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
                 <div className="flex flex-col gap-6">
-                  {phases[0].images?.map((src, index) => (
+                  {phases[0]?.images?.map((src, index) => (
                     <div
                       key={index}
                       className="relative w-full h-64 md:h-[400px] overflow-hidden group"
@@ -394,10 +394,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
                 <div className="sticky top-32 max-w-lg">
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                    {phases[1].title.replace(/^Phase 2:\s*/, "")}
+                    {phases[1]?.title?.replace(/^Phase 2:\s*/, "") || "Phase 2"}
                   </h2>
                   <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[1].text}
+                    {phases[1]?.text || ""}
                   </p>
                 </div>
               </div>
@@ -405,7 +405,7 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
                 <div className="flex flex-col gap-6">
-                  {phases[1].images?.map((src, index) => (
+                  {phases[1]?.images?.map((src, index) => (
                     <div
                       key={index}
                       className="relative w-full h-64 md:h-[400px] overflow-hidden group"
@@ -438,10 +438,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
                 <div className="sticky top-32 max-w-lg">
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                    {phases[2].title.replace(/^Phase 3:\s*/, "")}
+                    {phases[2]?.title?.replace(/^Phase 3:\s*/, "") || "Phase 3"}
                   </h2>
                   <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[2].text}
+                    {phases[2]?.text || ""}
                   </p>
                 </div>
               </div>
@@ -449,7 +449,7 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
                 <div className="flex flex-col gap-6">
-                  {phases[2].images?.map((src, index) => (
+                  {phases[2]?.images?.map((src, index) => (
                     <div
                       key={index}
                       className="relative w-full h-64 md:h-[400px] overflow-hidden group"
@@ -482,10 +482,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
                 <div className="sticky top-32 max-w-lg">
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                    {phases[3].title.replace(/^Phase 4:\s*/, "")}
+                    {phases[3]?.title?.replace(/^Phase 4:\s*/, "") || "Phase 4"}
                   </h2>
                   <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[3].text}
+                    {phases[3]?.text || ""}
                   </p>
                 </div>
               </div>
@@ -493,7 +493,7 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
                 <div className="flex flex-col gap-6">
-                  {phases[3].images?.map((src, index) => (
+                  {phases[3]?.images?.map((src, index) => (
                     <div
                       key={index}
                       className="relative w-full h-64 md:h-[400px] overflow-hidden group"
@@ -526,10 +526,10 @@ export default function HowWeBuildPage() {
               <div className="lg:w-[45%] order-1">
                 <div className="sticky top-32 max-w-lg">
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
-                    {phases[4].title.replace(/^Phase 5:\s*/, "")}
+                    {phases[4]?.title?.replace(/^Phase 5:\s*/, "") || "Phase 5"}
                   </h2>
                   <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[4].text}
+                    {phases[4]?.text || ""}
                   </p>
                 </div>
               </div>
@@ -537,7 +537,7 @@ export default function HowWeBuildPage() {
               {/* Right Side - 45% - Scrolling Images */}
               <div className="lg:w-[45%] order-2">
                 <div className="flex flex-col gap-6">
-                  {phases[4].images?.map((src, index) => (
+                  {phases[4]?.images?.map((src, index) => (
                     <div
                       key={index}
                       className="relative w-full h-64 md:h-[400px] overflow-hidden group"

@@ -406,10 +406,15 @@ export default function SellYourLandPage() {
                       }),
                     });
 
-                    const data = await response.json();
+                    let data;
+                    try {
+                      data = await response.json();
+                    } catch (jsonError) {
+                      throw new Error("Invalid response from server");
+                    }
 
                     if (!response.ok) {
-                      throw new Error(data.error || "Failed to send email");
+                      throw new Error(data?.error || "Failed to send email");
                     }
 
                     // Reset form

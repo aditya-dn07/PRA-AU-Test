@@ -33,7 +33,17 @@ interface Section1Props {
 }
 
 export default function Section1({ property }: Section1Props) {
-  const [selectedUnit, setSelectedUnit] = useState<Unit>(property.units[0]);
+  const defaultUnit: Unit = {
+    name: "",
+    bedroom: 0,
+    bathroom: 0,
+    carpark: 0,
+    floorArea: 0,
+    price: 0,
+  };
+  const [selectedUnit, setSelectedUnit] = useState<Unit>(
+    property.units && property.units.length > 0 ? property.units[0] : defaultUnit
+  );
   const [isCarouselOpen, setIsCarouselOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
