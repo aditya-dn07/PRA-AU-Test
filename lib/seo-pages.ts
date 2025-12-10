@@ -101,6 +101,7 @@ export interface SEOPageData {
     twitterCreator?: string;
     robotsIndex?: string;
     robotsFollow?: string;
+    structuredData?: string;
     keywords?: string[];
   };
   bannerSection?: SEOBannerSection;
@@ -137,6 +138,7 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     twitterCreator,
     robotsIndex,
     robotsFollow,
+    structuredData,
     keywords
   },
   bannerSection{

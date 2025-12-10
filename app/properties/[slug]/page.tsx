@@ -17,6 +17,7 @@ import {
   Property,
 } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export async function generateMetadata({
   params,
@@ -38,40 +39,56 @@ export async function generateMetadata({
     propertyTitle = jsonProperty?.title || "Property";
   }
 
-  const title = seoSettings?.title || `${propertyTitle} | PRA Developments`;
+  const title = seoSettings?.metaTitle || `${propertyTitle} | PRA Developments`;
   const description =
-    seoSettings?.description ||
+    seoSettings?.metaDescription ||
     `Explore ${propertyTitle} - Premium property development by PRA Developments in Christchurch.`;
+  const canonical = seoSettings?.canonicalUrl || `${process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz"}/properties/${slug}`;
+  const ogTitle = seoSettings?.ogTitle || title;
+  const ogDescription = seoSettings?.ogDescription || description;
   const ogImageUrl = seoSettings?.ogImage
     ? getSanityImageUrl(seoSettings.ogImage)
     : property?.image || undefined;
-
+  const ogImageAlt = seoSettings?.ogImageAltText || seoSettings?.ogImage?.alt || propertyTitle || title;
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
 
   return {
-    title,
-    description,
-    keywords: seoSettings?.keywords?.join(", ") || undefined,
+    title: title || undefined,
+    description: description || undefined,
+    keywords: seoSettings?.keywords?.filter(Boolean).join(", ") || undefined,
+    alternates: canonical
+      ? {
+          canonical,
+        }
+      : undefined,
+    robots: {
+      index: seoSettings?.robotsIndex === "index" || seoSettings?.robotsIndex === undefined,
+      follow: seoSettings?.robotsFollow === "follow" || seoSettings?.robotsFollow === undefined,
+    },
     openGraph: {
-      title: seoSettings?.title || title,
-      description: seoSettings?.description || description,
+      title: ogTitle || undefined,
+      description: ogDescription || undefined,
       images: ogImageUrl
         ? [
             {
               url: ogImageUrl,
-              alt: propertyTitle || title,
+              alt: ogImageAlt || undefined,
             },
           ]
         : undefined,
-      url: `${baseUrl}/properties/${slug}`,
+      url: canonical || `${baseUrl}/properties/${slug}`,
       type: "website",
     },
     twitter: {
-      card: "summary_large_image",
-      title: seoSettings?.title || title,
-      description: seoSettings?.description || description,
+      card:
+        (seoSettings?.twitterCardType as "summary" | "summary_large_image" | "app" | "player") ||
+        "summary_large_image",
+      title: ogTitle || undefined,
+      description: ogDescription || undefined,
       images: ogImageUrl ? [ogImageUrl] : undefined,
+      site: seoSettings?.twitterSite || undefined,
+      creator: seoSettings?.twitterCreator || undefined,
     },
   };
 }
@@ -123,8 +140,11 @@ export default async function PropertyPage({
   const bannerBackground =
     property.bannerBackground || "/properties/banner-bg.jpg";
 
+  const seoSettings = await getPropertySEOSettings(slug);
+
   return (
     <>
+      <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
       
       {/* Banner Section */}

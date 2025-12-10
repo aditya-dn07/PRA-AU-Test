@@ -100,6 +100,31 @@ export default defineType({
         ],
       },
     },
+    {
+      name: "robotsFollow",
+      title: "Robots Meta (Search engine crawling instructions) - Follow",
+      description: "Search engine crawling instructions for following links",
+      type: "string",
+      options: {
+        list: [
+          {
+            title: "Follow",
+            value: "follow",
+          },
+          {
+            title: "No Follow",
+            value: "nofollow",
+          },
+        ],
+      },
+    },
+    {
+      name: "structuredData",
+      title: "Structured Data (Schema) Script",
+      description: "JSON-LD structured data schema script",
+      type: "text",
+      rows: 15,
+    },
   ],
 });
 

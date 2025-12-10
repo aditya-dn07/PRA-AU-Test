@@ -114,7 +114,7 @@ export function convertSEOSettingsToMetadata(
     },
     twitter: {
       card:
-        (seoSettings?.twitterCardType as "summary" | "summary_large_image") ||
+        (seoSettings?.twitterCardType as "summary" | "summary_large_image" | "app" | "player") ||
         "summary_large_image",
       title: seoSettings?.ogTitle || title || undefined,
       description: seoSettings?.ogDescription || description || undefined,

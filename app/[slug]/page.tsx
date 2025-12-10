@@ -19,6 +19,7 @@ import {
 } from "@/lib/seo-pages";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import type { Metadata } from "next";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 type Banner = {
   title: string;
@@ -223,6 +224,9 @@ export default async function SEOSlugPage({ params }: PageParams) {
 
   return (
     <div>
+      <PageStructuredData
+        structuredData={pageData?.seoSettings?.structuredData}
+      />
       <Navbar />
       <Banner
         title={bannerTitle}

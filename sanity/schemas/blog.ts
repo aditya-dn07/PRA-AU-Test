@@ -157,12 +157,14 @@ export default defineType({
         },
         {
           name: "ogImageAltText",
-          title: "OG Image Alt Text",
+          title: "Alt Text",
+          description: "Alt text for Open Graph Image",
           type: "string",
         },
         {
           name: "twitterCardType",
           title: "Twitter Card Type",
+          description: '<meta name="twitter:card" content="summary_large_image" />',
           type: "string",
           options: {
             list: [
@@ -185,7 +187,8 @@ export default defineType({
         },
         {
           name: "robotsIndex",
-          title: "Robots Meta - Index",
+          title: "Robots Meta (Search engine crawling instructions) - Index",
+          description: "Search engine crawling instructions for indexing",
           type: "string",
           options: {
             list: [
@@ -196,7 +199,8 @@ export default defineType({
         },
         {
           name: "robotsFollow",
-          title: "Robots Meta - Follow",
+          title: "Robots Meta (Search engine crawling instructions) - Follow",
+          description: "Search engine crawling instructions for following links",
           type: "string",
           options: {
             list: [
@@ -207,10 +211,10 @@ export default defineType({
         },
         {
           name: "structuredData",
-          title: "Structured Data (JSON-LD)",
+          title: "Structured Data (Schema) Script",
+          description: "JSON-LD structured data schema script",
           type: "text",
           rows: 15,
-          description: "Optional JSON-LD structured data for this blog post.",
         },
       ],
     },
