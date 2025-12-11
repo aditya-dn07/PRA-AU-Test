@@ -74,7 +74,7 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
       });
 
       // Redirect to thank you page
-      router.push("/thank-you/contact-us");
+      router.push("/thank-you");
     } catch (error) {
       console.error("Error submitting form:", error);
       setSubmitStatus({

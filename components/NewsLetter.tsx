@@ -50,7 +50,7 @@ export default function Newsletter() {
       setEmail("");
 
       // Redirect to thank you page
-      router.push("/thank-you/newsletter");
+      router.push("/thank-you");
     } catch (error) {
       console.error("Error subscribing to newsletter:", error);
       setSubmitStatus({

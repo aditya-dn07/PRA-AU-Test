@@ -114,7 +114,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
       });
 
       // Redirect to thank you page
-      router.push("/thank-you/become-contractor");
+      router.push("/thank-you");
     } catch (error) {
       console.error("Error submitting form:", error);
       setSubmitStatus({

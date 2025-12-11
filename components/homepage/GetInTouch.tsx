@@ -164,7 +164,7 @@ const GetInTouch: React.FC = () => {
       });
 
       // Redirect to thank you page
-      router.push("/thank-you/contact");
+      router.push("/thank-you");
     } catch (error) {
       console.error("Error submitting form:", error);
       setSubmitStatus({

@@ -426,7 +426,7 @@ export default function SellYourLandPage() {
                     });
 
                     // Redirect to thank you page
-                    router.push("/thank-you/sell-your-land");
+                    router.push("/thank-you");
                   } catch (error) {
                     console.error("Error submitting form:", error);
                     setSubmitStatus({
