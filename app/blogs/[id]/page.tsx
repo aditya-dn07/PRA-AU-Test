@@ -2,10 +2,94 @@ import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getAllBlogs, getBlogBySlug, BlogContentBlock } from "@/lib/blogs";
+import { getAllBlogs, getBlogBySlug, BlogContentBlock, Blog } from "@/lib/blogs";
 import type { Metadata } from "next";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+
+/**
+ * Convert blog SEO settings to Next.js Metadata format
+ */
+function convertBlogSEOToMetadata(
+  blog: Blog | null,
+  fallbackTitle?: string,
+  fallbackDescription?: string
+): Metadata {
+  const seo = blog?.seo;
+  const title = seo?.metaTitle || fallbackTitle || blog?.title;
+  const description = seo?.metaDescription || fallbackDescription || blog?.excerpt;
+  const canonical = seo?.canonicalUrl;
+  const ogTitle = seo?.ogTitle || title;
+  const ogDescription = seo?.ogDescription || description;
+  const ogImageUrl = seo?.ogImage 
+    ? getSanityImageUrl(seo.ogImage) 
+    : blog?.image;
+  const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || blog?.title;
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+  const blogUrl = canonical || `${baseUrl}/blogs/${blog?.slug}`;
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: title || undefined,
+    description: description || undefined,
+    alternates: canonical
+      ? {
+          canonical,
+        }
+      : {
+          canonical: blogUrl,
+        },
+    robots: {
+      index: seo?.robotsIndex === "index" || seo?.robotsIndex === undefined,
+      follow: seo?.robotsFollow === "follow" || seo?.robotsFollow === undefined,
+    },
+    openGraph: {
+      title: ogTitle || undefined,
+      description: ogDescription || undefined,
+      images: ogImageUrl
+        ? [
+            {
+              url: ogImageUrl,
+              alt: ogImageAlt || undefined,
+              width: 1200,
+              height: 630,
+            },
+          ]
+        : undefined,
+      url: blogUrl,
+      type: "article",
+      siteName: "PR Developments",
+    },
+    twitter: {
+      card:
+        (seo?.twitterCardType as "summary" | "summary_large_image" | "app" | "player") ||
+        "summary_large_image",
+      title: ogTitle || undefined,
+      description: ogDescription || undefined,
+      images: ogImageUrl ? [ogImageUrl] : undefined,
+      site: seo?.twitterSite || undefined,
+      creator: seo?.twitterCreator || undefined,
+    },
+  };
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const resolvedParams = await params;
+  const slug = resolvedParams.id;
+  const blog = await getBlogBySlug(slug);
+
+  if (!blog) {
+    return {
+      title: "Blog Not Found",
+    };
+  }
+
+  return convertBlogSEOToMetadata(blog, blog.title, blog.excerpt);
+}
 
 const renderContent = (content: BlogContentBlock[]) => {
     return content.map((item, index) => {

@@ -24,7 +24,14 @@ export interface Blog extends BlogSummary {
     canonicalUrl?: string;
     ogTitle?: string;
     ogDescription?: string;
-    ogImage?: string;
+    ogImage?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+      alt?: string;
+    };
     ogImageAltText?: string;
     twitterCardType?: string;
     twitterSite?: string;
@@ -58,13 +65,20 @@ const BLOG_BY_SLUG_QUERY = `*[_type == "blog" && slug.current == $slug][0]{
     alt,
     caption
   },
-  "seo": {
+  seo{
     metaTitle,
     metaDescription,
     canonicalUrl,
     ogTitle,
     ogDescription,
-    "ogImage": ogImage.asset->url,
+    ogImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      },
+      alt
+    },
     ogImageAltText,
     twitterCardType,
     twitterSite,
