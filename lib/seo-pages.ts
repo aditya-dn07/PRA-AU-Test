@@ -82,7 +82,6 @@ export interface SEOGetInTouchSection {
 }
 
 export interface SEOStrengthsCard {
-  icon?: string;
   title?: string;
   description?: string;
 }
@@ -231,7 +230,6 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     smallHeading,
     mainHeading,
     cards[]{
-      icon,
       title,
       description
     }

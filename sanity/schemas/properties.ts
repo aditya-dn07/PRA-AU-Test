@@ -532,13 +532,6 @@ export default defineType({
               type: "object",
               fields: [
                 {
-                  name: "icon",
-                  title: "Icon",
-                  type: "string",
-                  description: "Icon path (e.g., '/footer/icons2/2.svg') or 'inline' for default SVG icon",
-                  initialValue: "inline",
-                },
-                {
                   name: "title",
                   title: "Card Title",
                   type: "string",

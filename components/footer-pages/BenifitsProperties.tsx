@@ -9,7 +9,10 @@ interface StrengthsCard {
 interface BenefitsPropertiesProps {
   smallHeading?: string;
   mainHeading?: string;
-  cards?: StrengthsCard[];
+  cards?: Array<{
+    title?: string;
+    description?: string;
+  }>;
 }
 
 // Function to sanitize text and remove any JavaScript code
@@ -94,7 +97,29 @@ const BenefitsNewDevelopments = ({
     },
   ];
 
-  const benefits = cards && cards.length > 0 ? cards : defaultBenefits;
+  // Create a map of default icons by title for quick lookup
+  const iconMap = new Map<string, string>();
+  defaultBenefits.forEach((benefit) => {
+    if (benefit.title) {
+      iconMap.set(benefit.title.toLowerCase().trim(), benefit.icon || "inline");
+    }
+  });
+
+  // If cards are provided from Sanity, map them to use default icons based on title
+  const benefits: StrengthsCard[] =
+    cards && cards.length > 0
+      ? cards.map((card) => {
+          const defaultIcon =
+            card.title && iconMap.has(card.title.toLowerCase().trim())
+              ? iconMap.get(card.title.toLowerCase().trim())!
+              : "inline";
+          return {
+            icon: defaultIcon,
+            title: card.title,
+            description: card.description,
+          };
+        })
+      : defaultBenefits;
 
   const sanitizedSmallHeading = sanitizeText(smallHeading);
   const sanitizedMainHeading = sanitizeText(mainHeading);

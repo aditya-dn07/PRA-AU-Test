@@ -644,7 +644,10 @@ async function scrapePageContent(url: string): Promise<ScrapedContent> {
       
       console.log(`  📋 Found ${questionElements.length} potential FAQ question elements`);
       
-      questionElements.each((i, questionEl) => {
+      // Convert questionElements to array to work with indices
+      const questionElementsArray = questionElements.toArray();
+      
+      questionElementsArray.forEach((questionEl, i) => {
         const $questionEl = $(questionEl);
         const question = $questionEl.text().trim();
         
@@ -658,42 +661,247 @@ async function scrapePageContent(url: string): Promise<ScrapedContent> {
         // Since answers are hidden until expanded, we need to look for hidden/collapsed elements
         let answer = "";
         
-        // Strategy 1: Use text-based extraction from the entire section
-        // This is the most reliable method - get text after question until next question
-        // This works even if answers are hidden because we're working with the full text content
+        // Strategy 1: Use exact next question matching to stop extraction precisely
+        // Get the exact next question text first
+        let nextQuestionText = "";
+        if (i + 1 < questionElementsArray.length) {
+          const $nextQuestionEl = $(questionElementsArray[i + 1]);
+          nextQuestionText = $nextQuestionEl.text().trim();
+        }
+        
+        // Strategy 1a: Use text-based extraction with exact next question matching
         const sectionText = $section.text();
         const questionIndex = sectionText.indexOf(question);
-        if (questionIndex >= 0) {
+        if (questionIndex >= 0 && nextQuestionText) {
           // Get text after the question
           let textAfterQuestion = sectionText.substring(questionIndex + question.length).trim();
           
-          // Find the next question to stop at - look for the next h5 question pattern
-          // Questions typically start with: "What", "How", "Are", "Is", "Can", "Does", "Will"
-          const nextQuestionPattern = /^(What|How|Are|Is|Can|Does|Will|Where|When|Why)\s+[A-Z]/;
-          const nextQuestionMatch = textAfterQuestion.match(nextQuestionPattern);
+          // Find the exact position of the next question
+          const nextQuestionIndex = textAfterQuestion.indexOf(nextQuestionText);
+          if (nextQuestionIndex > 20) {
+            // Extract only up to the next question
+            answer = textAfterQuestion.substring(0, nextQuestionIndex).trim();
+            
+            // Aggressive cleanup - remove any trailing question-like text
+            answer = answer.replace(/\s+(What|How|Are|Is|Can|Does|Will|Where|When|Why)\s+[A-Z][^.]*$/, "").trim();
+            answer = answer.replace(/\s+(What should|How does|What are|Are Christchurch|How is|What is a)[^.]*$/, "").trim();
+            // Remove any trailing whitespace and gaps
+            answer = answer.replace(/[\s\n\r\t]+$/, "").trim();
+          }
+        }
+        
+        // Strategy 1b: If text-based didn't work, use DOM traversal with strict stopping
+        if (!answer || answer.length < 20) {
+          let answerText = "";
+          let answerParts: string[] = [];
           
-          if (nextQuestionMatch) {
-            const nextQuestionIndex = textAfterQuestion.indexOf(nextQuestionMatch[0]);
-            if (nextQuestionIndex > 20) {
-              answer = textAfterQuestion.substring(0, nextQuestionIndex).trim();
+          // Get all following siblings until we hit the next question
+          const followingElements = $questionEl.nextAll();
+          let foundGap = false;
+          let consecutiveEmptyElements = 0;
+          
+          for (let k = 0; k < followingElements.length; k++) {
+            const $currentEl = $(followingElements[k]);
+            
+            // Stop if we hit another heading (h4, h5, h6) - that's definitely the next question
+            if ($currentEl.is("h4, h5, h6")) {
+              break;
             }
-          } else {
-            // If no next question found, take reasonable amount of text
-            // Limit to first 800 characters to avoid taking too much
-            if (textAfterQuestion.length > 20) {
-              answer = textAfterQuestion.substring(0, 800).trim();
+            
+            const elementText = $currentEl.text().trim();
+            
+            // FIRST: Check if this element contains ANY part of the next question - STOP IMMEDIATELY
+            if (nextQuestionText) {
+              // Check if element contains the next question (full or partial)
+              if (elementText.includes(nextQuestionText) || 
+                  (nextQuestionText.length > 20 && elementText.includes(nextQuestionText.substring(0, 20))) ||
+                  (nextQuestionText.length > 10 && elementText.includes(nextQuestionText.substring(0, 10)))) {
+                break; // STOP IMMEDIATELY - this is the next question
+              }
+              
+              // Also check for common question patterns from the next question
+              const nextQuestionWords = nextQuestionText.split(" ").slice(0, 3).join(" ");
+              if (nextQuestionWords.length > 5 && elementText.includes(nextQuestionWords)) {
+                break;
+              }
+            }
+            
+            // Check for gaps - empty elements or elements with only whitespace
+            if (!elementText || elementText.length === 0) {
+              consecutiveEmptyElements++;
+              // If we see multiple empty elements, it's likely a gap before the next question
+              if (consecutiveEmptyElements >= 1) {
+                foundGap = true;
+              }
+              continue;
+            } else {
+              // If we had a gap and now see text, check if it's the next question
+              if (foundGap) {
+                // Check if this looks like a question
+                const looksLikeQuestion = elementText.startsWith("What") || elementText.startsWith("How") || 
+                                         elementText.startsWith("Are") || elementText.startsWith("Is") ||
+                                         elementText.startsWith("Can") || elementText.startsWith("Does") ||
+                                         elementText.startsWith("Will") || elementText.includes("?");
+                if (looksLikeQuestion) {
+                  break; // Stop at gap + question
+                }
+              }
+              consecutiveEmptyElements = 0;
+            }
+            
+            // Check if this element or its direct children are bold (likely the next question)
+            const hasBoldTag = $currentEl.is("strong, b, h1, h2, h3, h4, h5, h6") || 
+                              $currentEl.find("> strong, > b, > h1, > h2, > h3, > h4, > h5, > h6").length > 0;
+            const hasBoldClass = $currentEl.hasClass(/bold|strong|heading|font-bold|font-semibold|urw-bold/i) || 
+                                 $currentEl.find("> .bold, > .font-bold, > .font-semibold, > .urw-bold").length > 0;
+            
+            // Check if element looks like a question
+            const looksLikeQuestion = (elementText.length < 200 && elementText.includes("?")) ||
+                                      elementText.startsWith("What") || elementText.startsWith("How") || 
+                                      elementText.startsWith("Are") || elementText.startsWith("Is") ||
+                                      elementText.startsWith("Can") || elementText.startsWith("Does") ||
+                                      elementText.startsWith("Will");
+            
+            // If we found a gap and then encounter bold text that looks like a question, stop
+            if (foundGap && (hasBoldTag || hasBoldClass) && looksLikeQuestion) {
+              break;
+            }
+            
+            // If element is bold and looks like a question, stop (even without gap)
+            if ((hasBoldTag || hasBoldClass) && looksLikeQuestion) {
+              break;
+            }
+            
+            // If element contains question pattern and is short, it might be the start of next question
+            if (elementText.length < 100 && (elementText.includes("How does") || 
+                elementText.includes("What are") || elementText.includes("Are Christchurch") ||
+                elementText.includes("What should") || elementText.includes("How is"))) {
+              break;
+            }
+            
+            // Collect this element's text if it looks like answer content
+            // Answers are continuous paragraphs, not questions
+            if (elementText && elementText.length > 3 && !elementText.includes("?") && 
+                !elementText.startsWith("What") && !elementText.startsWith("How") && 
+                !elementText.startsWith("Are") && !elementText.startsWith("Is") &&
+                !elementText.startsWith("Can") && !elementText.startsWith("Does") &&
+                !elementText.startsWith("Will")) {
+              answerParts.push(elementText);
+              answerText += (answerText ? " " : "") + elementText;
             }
           }
           
-          // Clean up the answer - remove any leading question words or formatting
-          if (answer) {
-            // Remove leading question words that might have been included
-            answer = answer.replace(/^(What|How|Are|Is|Can|Does|Will|Where|When|Why)\s+[A-Z].*$/, "").trim();
-            // Remove any leading/trailing whitespace or special characters
-            answer = answer.replace(/^[\s\n\r\t]+|[\s\n\r\t]+$/g, "").trim();
-            // If answer is too short after cleanup, reset
-            if (answer.length < 20) {
-              answer = "";
+          // Clean up the answer - remove any trailing question text that might have been included
+          if (answerText) {
+            // Remove any trailing text that looks like the start of a question
+            answerText = answerText.replace(/\s+(What|How|Are|Is|Can|Does|Will|Where|When|Why)\s+[A-Z][^.]*$/, "").trim();
+            // Remove any trailing partial question text
+            answerText = answerText.replace(/\s+(How does|What are|Are Christchurch|How is|What should|What is a)[^.]*$/, "").trim();
+            // Remove trailing whitespace
+            answerText = answerText.replace(/[\s\n\r\t]+$/, "").trim();
+            
+            // Final cleanup - if answer ends with question-like text, remove it
+            if (nextQuestionText && answerText.endsWith(nextQuestionText.substring(0, Math.min(20, nextQuestionText.length)))) {
+              const endIndex = answerText.lastIndexOf(nextQuestionText.substring(0, Math.min(20, nextQuestionText.length)));
+              if (endIndex > 0) {
+                answerText = answerText.substring(0, endIndex).trim();
+              }
+            }
+          }
+          
+          // If we collected answer text, use it
+          if (answerText.trim().length > 20 && answerText.trim().length < 2000) {
+            answer = answerText.trim();
+          }
+        }
+        
+        // Final aggressive cleanup - remove any remaining question text
+        if (answer && nextQuestionText) {
+          // Remove the next question if it somehow got included
+          if (answer.includes(nextQuestionText)) {
+            const index = answer.indexOf(nextQuestionText);
+            answer = answer.substring(0, index).trim();
+          }
+          // Extra guard: strip any later question text if present
+          for (let j = i + 1; j < questionElementsArray.length; j++) {
+            const nq = $(questionElementsArray[j]).text().trim();
+            if (!nq) continue;
+            const slice = nq.substring(0, Math.min(20, nq.length));
+            if (slice.length > 5 && answer.includes(slice)) {
+              const cut = answer.indexOf(slice);
+              answer = answer.substring(0, cut).trim();
+              break;
+            }
+          }
+          // Remove partial next question
+          if (nextQuestionText.length > 10) {
+            const partial = nextQuestionText.substring(0, 10);
+            if (answer.endsWith(partial)) {
+              const index = answer.lastIndexOf(partial);
+              if (index > 0) {
+                answer = answer.substring(0, index).trim();
+              }
+            }
+          }
+        }
+        
+        // If still no answer, use fallback
+        if (!answer || answer.length < 20) {
+          // Fallback: Use text-based extraction from the entire section
+          // This works even if answers are hidden because we're working with the full text content
+          const sectionText = $section.text();
+          const questionIndex = sectionText.indexOf(question);
+          if (questionIndex >= 0) {
+            // Get text after the question
+            let textAfterQuestion = sectionText.substring(questionIndex + question.length).trim();
+            
+            // Find the next question to stop at - check all questions that come after this one
+            let nextQuestionText = "";
+            let nextQuestionIndex = -1;
+            
+            // Look for the next question in the array (questions are in order)
+            for (let j = i + 1; j < questionElementsArray.length; j++) {
+              const $nextQuestionEl = $(questionElementsArray[j]);
+              const nextQuestion = $nextQuestionEl.text().trim();
+              const nextQuestionPos = sectionText.indexOf(nextQuestion, questionIndex + question.length);
+              
+              if (nextQuestionPos > questionIndex && (nextQuestionIndex === -1 || nextQuestionPos < nextQuestionIndex)) {
+                nextQuestionText = nextQuestion;
+                nextQuestionIndex = nextQuestionPos;
+              }
+            }
+            
+            // If we found the next question, extract text up to it
+            if (nextQuestionIndex > 0 && nextQuestionText) {
+              const answerEndIndex = nextQuestionIndex - (questionIndex + question.length);
+              if (answerEndIndex > 20) {
+                answer = textAfterQuestion.substring(0, answerEndIndex).trim();
+              }
+            } else {
+              // If no next question found, try to find it using pattern matching
+              const nextQuestionPattern = /(?:^|\s)(What|How|Are|Is|Can|Does|Will|Where|When|Why)\s+[A-Z][^?]*\?/;
+              const nextQuestionMatch = textAfterQuestion.match(nextQuestionPattern);
+              
+              if (nextQuestionMatch) {
+                const matchIndex = textAfterQuestion.indexOf(nextQuestionMatch[0]);
+                if (matchIndex > 20) {
+                  answer = textAfterQuestion.substring(0, matchIndex).trim();
+                }
+              } else {
+                // If still no next question found, take reasonable amount of text
+                if (textAfterQuestion.length > 20) {
+                  answer = textAfterQuestion.substring(0, 500).trim();
+                }
+              }
+            }
+            
+            // Clean up the answer
+            if (answer) {
+              answer = answer.replace(/\s+(What|How|Are|Is|Can|Does|Will|Where|When|Why)\s+[A-Z][^.]*$/, "").trim();
+              answer = answer.replace(/^[\s\n\r\t]+|[\s\n\r\t]+$/g, "").trim();
+              if (answer.length < 20) {
+                answer = "";
+              }
             }
           }
         }
