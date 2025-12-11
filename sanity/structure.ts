@@ -778,11 +778,62 @@ export const structure = (Sapi: StructureBuilder) =>
       //   .title("Gallery Page")
       //   .child(...),
 
-      // Contact Page → Sections - Commented out until schemas are created
-      // Sapi.divider(),
-      // Sapi.listItem()
-      //   .title("Contact Page")
-      //   .child(...),
+      // Contact Us Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Contact Us Page")
+        .child(
+          Sapi.list()
+            .title("Contact Us Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("contactUsSEOSettings")
+                    .documentId("contactUsSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("contactUsBannerSection")
+                    .documentId("contactUsBannerSection")
+                ),
+
+              // Form Section
+              Sapi.listItem()
+                .title("Form Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("contactUsFormSection")
+                    .documentId("contactUsFormSection")
+                ),
+
+              // Contact Information Section
+              Sapi.listItem()
+                .title("Contact Information Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("contactUsInfoSection")
+                    .documentId("contactUsInfoSection")
+                ),
+
+              // Map Section
+              Sapi.listItem()
+                .title("Map Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("contactUsMapSection")
+                    .documentId("contactUsMapSection")
+                ),
+            ])
+        ),
 
       // Commercial Page → Sections - Commented out until schemas are created
       // Sapi.divider(),

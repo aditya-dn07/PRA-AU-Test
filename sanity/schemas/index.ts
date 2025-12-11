@@ -62,6 +62,11 @@ import propertiesSEOSettings from "./propertiesSEOSettings";
 import propertiesBannerSection from "./propertiesBannerSection";
 import portfolioSEOSettings from "./portfolioSEOSettings";
 import portfolioBannerSection from "./portfolioBannerSection";
+import contactUsSEOSettings from "./contactUsSEOSettings";
+import contactUsBannerSection from "./contactUsBannerSection";
+import contactUsFormSection from "./contactUsFormSection";
+import contactUsInfoSection from "./contactUsInfoSection";
+import contactUsMapSection from "./contactUsMapSection";
 import seoAndOtherPages from "./properties";
 import property from "./property";
 import blog from "./blog";
@@ -130,6 +135,11 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   propertiesBannerSection,
   portfolioSEOSettings,
   portfolioBannerSection,
+  contactUsSEOSettings,
+  contactUsBannerSection,
+  contactUsFormSection,
+  contactUsInfoSection,
+  contactUsMapSection,
   seoAndOtherPages,
   property,
   blog,
