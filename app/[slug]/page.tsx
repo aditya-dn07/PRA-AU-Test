@@ -89,6 +89,14 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const livingInCCImageAlt =
     pageData.livingInCCSection?.imageAlt || "Christchurch landscape";
 
+  // Determine Properties section data
+  const propertiesSmallHeading = pageData.propertiesSection?.smallHeading;
+  const propertiesMainHeading = pageData.propertiesSection?.mainHeading;
+
+  // Determine GetInTouch section data
+  const getInTouchHeading = pageData.getInTouchSection?.heading;
+  const getInTouchDescription = pageData.getInTouchSection?.description;
+
   // Determine WhyBuy data
   const whyBuyHeading =
     pageData.whyBuySection?.heading || `Why Buy ${bannerHeading}`;
@@ -146,7 +154,10 @@ export default async function SEOSlugPage({ params }: PageParams) {
         backgroundImage={bannerBackground}
       />
       <BoldVision heading={boldVisionHeading} text={boldVisionText} />
-      <Properties />
+      <Properties
+        smallHeading={propertiesSmallHeading}
+        mainHeading={propertiesMainHeading}
+      />
       <ContactUs />
       <LivingInCC
         smallHeading={livingInCCSmallHeading}
@@ -167,7 +178,10 @@ export default async function SEOSlugPage({ params }: PageParams) {
         customTitle={faqCustomTitle}
         customQuestions={faqCustomQuestions}
       />
-      <GetInTouch />
+      <GetInTouch
+        heading={getInTouchHeading}
+        description={getInTouchDescription}
+      />
     </div>
   );
 }

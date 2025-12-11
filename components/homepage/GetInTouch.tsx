@@ -9,6 +9,11 @@ import {
   GetInTouchSectionData,
 } from "@/lib/get-in-touch-section";
 
+interface GetInTouchProps {
+  heading?: string;
+  description?: string;
+}
+
 interface FormData {
   firstName: string;
   lastName: string;
@@ -19,7 +24,7 @@ interface FormData {
   message: string;
 }
 
-const GetInTouch: React.FC = () => {
+const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
   const router = useRouter();
   const [getInTouchSection, setGetInTouchSection] =
     useState<GetInTouchSectionData | null>(null);
@@ -425,8 +430,8 @@ const GetInTouch: React.FC = () => {
                 }
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                {getInTouchSection?.heading ? (
-                  getInTouchSection.heading
+                {heading || getInTouchSection?.heading ? (
+                  (heading || getInTouchSection?.heading || "")
                     .split("\n")
                     .map((line, index, array) => (
                       <React.Fragment key={index}>
@@ -454,7 +459,7 @@ const GetInTouch: React.FC = () => {
                 }
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                {getInTouchSection?.description || (
+                {description || getInTouchSection?.description || (
                   <>
                     Get in touch today to explore our premium properties. As
                     leading experts in{" "}

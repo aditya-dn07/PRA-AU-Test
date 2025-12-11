@@ -76,6 +76,11 @@ export interface SEOContactUsSection {
   images?: SEOContactUsImage[];
 }
 
+export interface SEOGetInTouchSection {
+  heading?: string;
+  description?: string;
+}
+
 export interface SEOPageData {
   _id: string;
   slug?: {
@@ -111,6 +116,7 @@ export interface SEOPageData {
   faqSection?: SEOFAQSection;
   propertiesSection?: SEOPropertiesSection;
   contactUsSection?: SEOContactUsSection;
+  getInTouchSection?: SEOGetInTouchSection;
 }
 
 const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][0]{
@@ -203,6 +209,10 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
       },
       direction
     }
+  },
+  getInTouchSection{
+    heading,
+    description
   }
 }`;
 

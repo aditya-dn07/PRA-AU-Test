@@ -40,7 +40,9 @@
     "seed:properties-page": "tsx scripts/seed-properties-page.ts",
     "seed:portfolio-page": "tsx scripts/seed-portfolio-page.ts",
     "seed:seo-pages": "tsx scripts/seed-seo-pages.ts",
-    "seed:seo-and-other-pages": "tsx scripts/seed-seo-and-other-pages.ts"
+    "seed:seo-and-other-pages": "tsx scripts/seed-seo-and-other-pages.ts",
+    "scrape:old-website": "tsx scripts/scrape-old-website.ts",
+    "scrape:and-seed": "tsx scripts/scrape-and-seed-seo-page.ts"
   },
   "dependencies": {
     "@sanity/client": "^7.13.0",
@@ -60,10 +62,12 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@types/cheerio": "^1.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/styled-components": "^5.1.36",
+    "cheerio": "^1.1.2",
     "eslint": "^9",
     "eslint-config-next": "15.5.3",
     "tailwindcss": "^4",

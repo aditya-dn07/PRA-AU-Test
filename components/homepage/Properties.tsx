@@ -10,8 +10,14 @@ import {
 } from "@/lib/properties-section";
 import { getPropertiesForSale, HomeProperty } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { GoArrowRight } from "react-icons/go";
 
-export default function Properties() {
+interface PropertiesProps {
+  smallHeading?: string;
+  mainHeading?: string;
+}
+
+export default function Properties({ smallHeading, mainHeading }: PropertiesProps = {} as PropertiesProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, {
@@ -139,14 +145,14 @@ export default function Properties() {
           {/* Small Title */}
           <div className="mb-6 flex flex-col items-center">
             <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
-              Properties
+              {smallHeading || propertiesSection?.subtitle || "Properties"}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
             </h3>
           </div>
 
           {/* Main Heading */}
           <h2 className="text-4xl md:text-6xl font-bold text-center text-zinc-700 urw-bold">
-            {propertiesSection?.title || "Explore Our Properties"}
+            {mainHeading || propertiesSection?.title || "Explore Our Properties"}
           </h2>
         </div>
 
@@ -221,9 +227,23 @@ export default function Properties() {
                                     .replace(/\s+/g, "-")
                                     .replace(/,/g, "")
                                 }`}
-                                className="bg-[#ffcb05] text-gray-900 w-24 h-24 rounded-full font-semibold text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 shadow-lg flex items-center justify-center"
+                                className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center"
                               >
-                                Explore
+                                <span className="font-sans font-light">EXPLORE</span>
+                                {hoveredCard === property._id && (
+                                  <motion.span
+                                    initial={{ x: -2, opacity: 0, scale: 1 }}
+                                    animate={{ x: 2, opacity: 1, scale: 1.3 }}
+                                    transition={{
+                                      duration: 0.4,
+                                      delay: 0.05,
+                                      ease: "easeOut",
+                                    }}
+                                    className="font-light ml-0.5"
+                                  >
+                                    <GoArrowRight />
+                                  </motion.span>
+                                )}
                               </Link>
                             </div>
                           )}

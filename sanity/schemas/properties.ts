@@ -485,6 +485,25 @@ export default defineType({
         },
       ],
     },
+    {
+      name: "getInTouchSection",
+      title: "Get In Touch Section",
+      type: "object",
+      fields: [
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          description: "The main heading for the Get In Touch section (supports line breaks with \\n)",
+        },
+        {
+          name: "description",
+          title: "Description",
+          type: "text",
+          description: "The description text for the Get In Touch section",
+        },
+      ],
+    },
   ],
   preview: {
     select: {
