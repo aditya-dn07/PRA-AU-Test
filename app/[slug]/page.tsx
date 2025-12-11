@@ -93,6 +93,35 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const propertiesSmallHeading = pageData.propertiesSection?.smallHeading;
   const propertiesMainHeading = pageData.propertiesSection?.mainHeading;
 
+  // Determine ContactUs section data
+  const contactUsSmallHeading = pageData.contactUsSection?.smallHeading;
+  const contactUsHeading = pageData.contactUsSection?.heading;
+  const contactUsEmail = pageData.contactUsSection?.email;
+  const contactUsPhone = pageData.contactUsSection?.phone;
+  const contactUsImagesRaw = pageData.contactUsSection?.images;
+  // Transform SEOContactUsImage[] to ContactUsImage[] format
+  type ContactUsImage = {
+    image?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    };
+    direction?: string;
+  };
+  const contactUsImages: Array<ContactUsImage> | undefined = contactUsImagesRaw
+    ? contactUsImagesRaw
+        .filter(
+          (img): img is ContactUsImage =>
+            img.image !== undefined && img.image.asset !== undefined
+        )
+        .map((img) => ({
+          image: img.image,
+          direction: img.direction || "EAST",
+        }))
+    : undefined;
+
   // Determine GetInTouch section data
   const getInTouchHeading = pageData.getInTouchSection?.heading;
   const getInTouchDescription = pageData.getInTouchSection?.description;
@@ -180,7 +209,13 @@ export default async function SEOSlugPage({ params }: PageParams) {
         smallHeading={propertiesSmallHeading}
         mainHeading={propertiesMainHeading}
       />
-      <ContactUs />
+      <ContactUs
+        smallHeading={contactUsSmallHeading}
+        heading={contactUsHeading}
+        email={contactUsEmail}
+        phone={contactUsPhone}
+        images={contactUsImages}
+      />
       <LivingInCC
         smallHeading={livingInCCSmallHeading}
         mainHeading={livingInCCMainHeading}

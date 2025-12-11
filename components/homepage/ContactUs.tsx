@@ -10,7 +10,32 @@ import {
 } from "@/lib/contact-us-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function ContactUs() {
+interface ContactUsImage {
+  image?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  direction?: string;
+}
+
+interface ContactUsProps {
+  smallHeading?: string;
+  heading?: string;
+  email?: string;
+  phone?: string;
+  images?: ContactUsImage[];
+}
+
+export default function ContactUs({
+  smallHeading,
+  heading,
+  email,
+  phone,
+  images: propImages,
+}: ContactUsProps = {} as ContactUsProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
@@ -43,9 +68,14 @@ export default function ContactUs() {
     { src: "/homepage/contactus/4.webp", direction: "SOUTH" },
   ];
 
-  // Use Sanity images or fallback to defaults
+  // Use images from props (SEO page) first, then from fetched data, then defaults
   const images =
-    contactUsSection?.images && contactUsSection.images.length > 0
+    propImages && propImages.length > 0
+      ? propImages.map((img) => ({
+          src: img.image ? getSanityImageUrl(img.image) : "",
+          direction: img.direction || "EAST",
+        })).filter(img => img.src) // Filter out images without valid src
+      : contactUsSection?.images && contactUsSection.images.length > 0
       ? contactUsSection.images.map((img, index) => ({
           src: getSanityImageUrl(img) || defaultImages[index]?.src || "",
           direction: ["EAST", "WEST", "NORTH", "SOUTH"][index] || "EAST",
@@ -186,7 +216,7 @@ export default function ContactUs() {
                 transition={{ duration: 0.6, delay: 0 }}
               >
                 <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-white urw-bold">
-                  {contactUsSection?.title || "Contact Us"}
+                  {smallHeading || contactUsSection?.title || "Contact Us"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
                 </h3>
               </motion.div>
@@ -202,14 +232,15 @@ export default function ContactUs() {
                 }
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                {contactUsSection?.subtitle ||
+                {heading ||
+                  contactUsSection?.subtitle ||
                   "Contact us today to schedule a viewing and take the first step towards your dream house."}
               </motion.h2>
 
               {/* Contact Details */}
               <div className="space-y-6 urw-bold">
                 {/* Email */}
-                {contactUsSection?.contactInfo?.email && (
+                {(email || contactUsSection?.contactInfo?.email) && (
                   <motion.div
                     className="flex items-center space-x-4"
                     initial={{ opacity: 0, x: 50 }}
@@ -236,16 +267,16 @@ export default function ContactUs() {
                       </svg>
                     </div>
                     <a
-                      href={`mailto:${contactUsSection.contactInfo.email}`}
+                      href={`mailto:${email || contactUsSection.contactInfo?.email}`}
                       className="text-white text-lg"
                     >
-                      {contactUsSection.contactInfo.email}
+                      {email || contactUsSection.contactInfo?.email}
                     </a>
                   </motion.div>
                 )}
 
                 {/* Phone */}
-                {contactUsSection?.contactInfo?.phone && (
+                {(phone || contactUsSection?.contactInfo?.phone) && (
                   <motion.div
                     className="flex items-center space-x-4"
                     initial={{ opacity: 0, x: 50 }}
@@ -272,15 +303,17 @@ export default function ContactUs() {
                       </svg>
                     </div>
                     <a
-                      href={`tel:${contactUsSection.contactInfo.phone.replace(/\s/g, "")}`}
+                      href={`tel:${(phone || contactUsSection.contactInfo?.phone || "").replace(/\s/g, "")}`}
                       className="text-white text-lg"
                     >
-                      {contactUsSection.contactInfo.phone}
+                      {phone || contactUsSection.contactInfo?.phone}
                     </a>
                   </motion.div>
                 )}
                 {/* Fallback if no contact info from Sanity */}
-                {!contactUsSection?.contactInfo?.email &&
+                {!email &&
+                  !phone &&
+                  !contactUsSection?.contactInfo?.email &&
                   !contactUsSection?.contactInfo?.phone && (
                     <>
                       <motion.div
