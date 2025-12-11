@@ -24,6 +24,7 @@
     "seed:faq": "tsx scripts/seed-faq-section.ts",
     "seed:get-in-touch": "tsx scripts/seed-get-in-touch-section.ts",
     "seed:header": "tsx scripts/seed-header-settings.ts",
+    "seed:header-settings": "tsx scripts/seed-header-settings.ts",
     "seed:footer": "tsx scripts/seed-footer-settings.ts",
     "seed:about-page": "tsx scripts/seed-about-page.ts",
     "seed:team-page": "tsx scripts/seed-team-page.ts",

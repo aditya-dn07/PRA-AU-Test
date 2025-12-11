@@ -21,6 +21,36 @@ export interface SubDropdownItem {
   isExternal: boolean;
 }
 
+export interface SidebarNavigationLink {
+  label: string;
+  url: string;
+  isExternal: boolean;
+  hoverImage?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+}
+
+export interface SidebarSettings {
+  logo?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  logoAlt?: string;
+  navigationLinks?: SidebarNavigationLink[];
+  contactLink?: {
+    label?: string;
+    url?: string;
+    isExternal?: boolean;
+  };
+}
+
 export interface HeaderSettingsData {
   logo?: {
     asset?: {
@@ -36,6 +66,7 @@ export interface HeaderSettingsData {
     label?: string;
     phoneNumber?: string;
   };
+  sidebar?: SidebarSettings;
 }
 
 const HEADER_QUERY = `*[_type == "headerSettings" && _id == "headerSettings"][0]{
@@ -67,6 +98,33 @@ const HEADER_QUERY = `*[_type == "headerSettings" && _id == "headerSettings"][0]
     enabled,
     label,
     phoneNumber
+  },
+  sidebar{
+    logo{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    logoAlt,
+    navigationLinks[]{
+      label,
+      url,
+      isExternal,
+      hoverImage{
+        asset->{
+          _id,
+          _ref,
+          url
+        }
+      }
+    },
+    contactLink{
+      label,
+      url,
+      isExternal
+    }
   }
 }`;
 

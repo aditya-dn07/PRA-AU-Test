@@ -214,6 +214,115 @@ export default defineType({
         },
       ],
     },
+    {
+      name: "sidebar",
+      title: "Sidebar (Hamburger Menu) Settings",
+      type: "object",
+      fields: [
+        {
+          name: "logo",
+          title: "Sidebar Logo",
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+          description: "Logo image displayed in the sidebar (typically white version)",
+        },
+        {
+          name: "logoAlt",
+          title: "Sidebar Logo Alt Text",
+          type: "string",
+          description: "Alternative text for the sidebar logo image",
+          initialValue: "PRA Developments Logo",
+        },
+        {
+          name: "navigationLinks",
+          title: "Sidebar Navigation Links",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "label",
+                  title: "Link Label",
+                  type: "string",
+                  description: "Text displayed in the sidebar (e.g., 'HOME', 'ABOUT')",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "url",
+                  title: "URL/Route",
+                  type: "string",
+                  description: "Internal route (e.g., '/about') or external URL",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "isExternal",
+                  title: "External Link",
+                  type: "boolean",
+                  description: "Check if this link opens in a new tab",
+                  initialValue: false,
+                },
+                {
+                  name: "hoverImage",
+                  title: "Hover Image",
+                  type: "image",
+                  options: {
+                    hotspot: true,
+                  },
+                  description: "Image displayed when hovering over this link (optional)",
+                },
+              ],
+              preview: {
+                select: {
+                  title: "label",
+                  subtitle: "url",
+                  isExternal: "isExternal",
+                },
+                prepare({ title, subtitle, isExternal }) {
+                  return {
+                    title: title || "Untitled Link",
+                    subtitle: isExternal ? `${subtitle} (external)` : subtitle,
+                  };
+                },
+              },
+            },
+          ],
+          validation: (Rule) => Rule.required().min(1),
+        },
+        {
+          name: "contactLink",
+          title: "Contact Us Link",
+          type: "object",
+          fields: [
+            {
+              name: "label",
+              title: "Link Label",
+              type: "string",
+              description: "Text displayed for the contact link (e.g., 'Contact Us')",
+              initialValue: "Contact Us",
+              validation: (Rule) => Rule.required(),
+            },
+            {
+              name: "url",
+              title: "URL/Route",
+              type: "string",
+              description: "Internal route (e.g., '/contact') or external URL",
+              initialValue: "/contact",
+              validation: (Rule) => Rule.required(),
+            },
+            {
+              name: "isExternal",
+              title: "External Link",
+              type: "boolean",
+              description: "Check if this link opens in a new tab",
+              initialValue: false,
+            },
+          ],
+        },
+      ],
+    },
   ],
   preview: {
     select: {
