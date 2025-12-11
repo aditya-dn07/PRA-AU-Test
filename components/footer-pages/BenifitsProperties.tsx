@@ -1,7 +1,61 @@
 import Image from "next/image";
 
-const BenefitsNewDevelopments = () => {
-  const benefits = [
+interface StrengthsCard {
+  icon?: string;
+  title?: string;
+  description?: string;
+}
+
+interface BenefitsPropertiesProps {
+  smallHeading?: string;
+  mainHeading?: string;
+  cards?: StrengthsCard[];
+}
+
+// Function to sanitize text and remove any JavaScript code
+const sanitizeText = (text: string | undefined): string => {
+  if (!text) return "";
+  
+  // Remove script tags and their content
+  let sanitized = text.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "");
+  
+  // Remove any JavaScript event handlers
+  sanitized = sanitized.replace(/on\w+\s*=\s*["'][^"']*["']/gi, "");
+  
+  // Remove any JavaScript: protocol
+  sanitized = sanitized.replace(/javascript:/gi, "");
+  
+  // Remove any HTML tags but keep the text content
+  sanitized = sanitized.replace(/<[^>]*>/g, "");
+  
+  // Decode HTML entities
+  sanitized = sanitized
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+  
+  // If the text looks like it contains JavaScript code (starts with function, class, var, let, const, etc.), return empty
+  const jsPatterns = /^(function|class|var|let|const|if|for|while|switch|case|return|import|export|window\.|document\.|console\.)/i;
+  if (jsPatterns.test(sanitized.trim())) {
+    return "";
+  }
+  
+  // If text is too long (likely JavaScript code), return empty
+  if (sanitized.length > 500) {
+    return "";
+  }
+  
+  return sanitized.trim();
+};
+
+const BenefitsNewDevelopments = ({
+  smallHeading,
+  mainHeading,
+  cards,
+}: BenefitsPropertiesProps = {} as BenefitsPropertiesProps) => {
+  const defaultBenefits: StrengthsCard[] = [
     {
       icon: "inline",
       title: "Kiwi Owned",
@@ -40,15 +94,20 @@ const BenefitsNewDevelopments = () => {
     },
   ];
 
+  const benefits = cards && cards.length > 0 ? cards : defaultBenefits;
+
+  const sanitizedSmallHeading = sanitizeText(smallHeading);
+  const sanitizedMainHeading = sanitizeText(mainHeading);
+
   return (
     <section className="py-16 px-4 bg-[#f6f1ea]">
       <div className="max-w-7xl mx-auto">
       <h2 className="text-sm text-center uppercase tracking-[0.2em] urw-bold">
-        Our Strengths & Commitments
+        {sanitizedSmallHeading || "Our Strengths & Commitments"}
       </h2>
       <div className="w-16 mx-auto h-1 bg-yellow-400 mt-2"></div>
         <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-12 urw-bold mt-12">
-          What Sets Us Apart
+          {sanitizedMainHeading || "What Sets Us Apart"}
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -59,7 +118,7 @@ const BenefitsNewDevelopments = () => {
             >
               <div className="flex justify-center mb-4">
                 <div className="w-16 h-16 flex items-center justify-center">
-                  {benefit.icon === "inline" ? (
+                  {!benefit.icon || benefit.icon === "inline" ? (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
@@ -77,7 +136,7 @@ const BenefitsNewDevelopments = () => {
                   ) : (
                     <Image
                       src={benefit.icon}
-                      alt={`${benefit.title} icon`}
+                      alt={`${benefit.title || "Benefit"} icon`}
                       width={48}
                       height={48}
                       className="w-full h-full object-contain"
@@ -87,11 +146,11 @@ const BenefitsNewDevelopments = () => {
               </div>
               
               <h3 className="text-xl font-semibold text-gray-800 mb-3 urw-bold">
-                {benefit.title}
+                {sanitizeText(benefit.title)}
               </h3>
               
               <p className="text-lg text-gray-700 leading-relaxed sentient-light">
-                {benefit.description}
+                {sanitizeText(benefit.description)}
               </p>
             </div>
           ))}

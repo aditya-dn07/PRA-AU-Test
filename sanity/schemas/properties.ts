@@ -504,6 +504,65 @@ export default defineType({
         },
       ],
     },
+    {
+      name: "strengthsSection",
+      title: "Our Strengths & Commitments Section",
+      type: "object",
+      fields: [
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          description: "The small uppercase heading (e.g., 'Our Strengths & Commitments')",
+          initialValue: "Our Strengths & Commitments",
+        },
+        {
+          name: "mainHeading",
+          title: "Main Heading",
+          type: "string",
+          description: "The main heading (e.g., 'What Sets Us Apart')",
+          initialValue: "What Sets Us Apart",
+        },
+        {
+          name: "cards",
+          title: "Strengths Cards",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "icon",
+                  title: "Icon",
+                  type: "string",
+                  description: "Icon path (e.g., '/footer/icons2/2.svg') or 'inline' for default SVG icon",
+                  initialValue: "inline",
+                },
+                {
+                  name: "title",
+                  title: "Card Title",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                  validation: (Rule) => Rule.required(),
+                },
+              ],
+              preview: {
+                select: {
+                  title: "title",
+                  subtitle: "description",
+                },
+              },
+            },
+          ],
+          description: "Array of strength/commitment cards to display",
+        },
+      ],
+    },
   ],
   preview: {
     select: {

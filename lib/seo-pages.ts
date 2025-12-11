@@ -81,6 +81,18 @@ export interface SEOGetInTouchSection {
   description?: string;
 }
 
+export interface SEOStrengthsCard {
+  icon?: string;
+  title?: string;
+  description?: string;
+}
+
+export interface SEOStrengthsSection {
+  smallHeading?: string;
+  mainHeading?: string;
+  cards?: SEOStrengthsCard[];
+}
+
 export interface SEOPageData {
   _id: string;
   slug?: {
@@ -117,6 +129,7 @@ export interface SEOPageData {
   propertiesSection?: SEOPropertiesSection;
   contactUsSection?: SEOContactUsSection;
   getInTouchSection?: SEOGetInTouchSection;
+  strengthsSection?: SEOStrengthsSection;
 }
 
 const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][0]{
@@ -213,6 +226,15 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
   getInTouchSection{
     heading,
     description
+  },
+  strengthsSection{
+    smallHeading,
+    mainHeading,
+    cards[]{
+      icon,
+      title,
+      description
+    }
   }
 }`;
 

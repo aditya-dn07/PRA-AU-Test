@@ -97,6 +97,29 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const getInTouchHeading = pageData.getInTouchSection?.heading;
   const getInTouchDescription = pageData.getInTouchSection?.description;
 
+  // Determine Strengths section data
+  const strengthsSmallHeading = pageData.strengthsSection?.smallHeading;
+  const strengthsMainHeading = pageData.strengthsSection?.mainHeading;
+  const strengthsCardsRaw = pageData.strengthsSection?.cards;
+  // Filter and transform SEOStrengthsCard[] to StrengthsCard[] by ensuring all required fields are present
+  type StrengthsCard = {
+    icon?: string;
+    title?: string;
+    description?: string;
+  };
+  const strengthsCards: Array<StrengthsCard> | undefined = strengthsCardsRaw
+    ? strengthsCardsRaw
+        .filter(
+          (card): card is StrengthsCard =>
+            card.title !== undefined && card.description !== undefined
+        )
+        .map((card) => ({
+          icon: card.icon || "inline",
+          title: card.title!,
+          description: card.description!,
+        }))
+    : undefined;
+
   // Determine WhyBuy data
   const whyBuyHeading =
     pageData.whyBuySection?.heading || `Why Buy ${bannerHeading}`;
@@ -166,7 +189,11 @@ export default async function SEOSlugPage({ params }: PageParams) {
         imageSrc={livingInCCImageSrc}
         imageAlt={livingInCCImageAlt}
       />
-      <BenefitsProperties />
+      <BenefitsProperties
+        smallHeading={strengthsSmallHeading}
+        mainHeading={strengthsMainHeading}
+        cards={strengthsCards}
+      />
       <WhyBuy
         heading={whyBuyHeading}
         subHeading={whyBuySubHeading}
