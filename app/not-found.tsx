@@ -34,7 +34,7 @@ export default function NotFound() {
           </h2>
 
           <p className="text-lg md:text-xl mb-8 sentient-light max-w-2xl mx-auto">
-            Oops! The page you're looking for doesn't exist. It might have been moved, deleted, or the URL might be incorrect.
+            Oops! The page you&apos;re looking for doesn&apos;t exist. It might have been moved, deleted, or the URL might be incorrect.
           </p>
 
           {/* Action Buttons */}

@@ -132,7 +132,7 @@ const Sidebar = () => {
         {/* Contact Us Link */}
         <div className="mt-auto">
           <Link
-            href={contactLink.url}
+            href={contactLink.url || "/contact"}
             target={contactLink.isExternal ? "_blank" : undefined}
             rel={contactLink.isExternal ? "noopener noreferrer" : undefined}
             className="text-white text-lg md:text-2xl font-light hover:text-gray-200 transition-colors urw-bold"

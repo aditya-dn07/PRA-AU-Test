@@ -249,8 +249,9 @@ export default function Hero() {
 
   // Cleanup timeouts on unmount
   useEffect(() => {
+    const timeouts = dropdownTimeouts.current;
     return () => {
-      Object.values(dropdownTimeouts.current).forEach((timeout) => {
+      Object.values(timeouts).forEach((timeout) => {
         if (timeout) clearTimeout(timeout);
       });
     };

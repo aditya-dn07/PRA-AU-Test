@@ -46,7 +46,7 @@ export default function GlobalError({
             </h2>
 
             <p className="text-lg md:text-xl mb-8 sentient-light max-w-2xl mx-auto">
-              We're sorry, but something unexpected happened. Our team has been notified and is working to fix the issue. Please try again later.
+              We&apos;re sorry, but something unexpected happened. Our team has been notified and is working to fix the issue. Please try again later.
             </p>
 
             {/* Action Buttons */}
