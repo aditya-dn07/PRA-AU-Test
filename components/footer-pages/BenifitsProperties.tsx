@@ -12,25 +12,29 @@ interface BenefitsPropertiesProps {
   cards?: Array<{
     title?: string;
     description?: string;
+    icon?: string;
   }>;
 }
 
 // Function to sanitize text and remove any JavaScript code
 const sanitizeText = (text: string | undefined): string => {
   if (!text) return "";
-  
+
   // Remove script tags and their content
-  let sanitized = text.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "");
-  
+  let sanitized = text.replace(
+    /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
+    ""
+  );
+
   // Remove any JavaScript event handlers
   sanitized = sanitized.replace(/on\w+\s*=\s*["'][^"']*["']/gi, "");
-  
+
   // Remove any JavaScript: protocol
   sanitized = sanitized.replace(/javascript:/gi, "");
-  
+
   // Remove any HTML tags but keep the text content
   sanitized = sanitized.replace(/<[^>]*>/g, "");
-  
+
   // Decode HTML entities
   sanitized = sanitized
     .replace(/&amp;/g, "&")
@@ -38,26 +42,29 @@ const sanitizeText = (text: string | undefined): string => {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
-  
+
   // If the text looks like it contains JavaScript code (starts with function, class, var, let, const, etc.), return empty
-  const jsPatterns = /^(function|class|var|let|const|if|for|while|switch|case|return|import|export|window\.|document\.|console\.)/i;
+  const jsPatterns =
+    /^(function|class|var|let|const|if|for|while|switch|case|return|import|export|window\.|document\.|console\.)/i;
   if (jsPatterns.test(sanitized.trim())) {
     return "";
   }
-  
+
   // If text is too long (likely JavaScript code), return empty
   if (sanitized.length > 500) {
     return "";
   }
-  
+
   return sanitized.trim();
 };
 
-const BenefitsNewDevelopments = ({
-  smallHeading,
-  mainHeading,
-  cards,
-}: BenefitsPropertiesProps = {} as BenefitsPropertiesProps) => {
+const BenefitsNewDevelopments = (
+  {
+    smallHeading,
+    mainHeading,
+    cards,
+  }: BenefitsPropertiesProps = {} as BenefitsPropertiesProps
+) => {
   const defaultBenefits: StrengthsCard[] = [
     {
       icon: "inline",
@@ -105,16 +112,42 @@ const BenefitsNewDevelopments = ({
     }
   });
 
-  // If cards are provided from Sanity, map them to use default icons based on title
+  // If cards are provided from Sanity, map them to use icons based on selection
   const benefits: StrengthsCard[] =
     cards && cards.length > 0
       ? cards.map((card) => {
-          const defaultIcon =
-            card.title && iconMap.has(card.title.toLowerCase().trim())
-              ? iconMap.get(card.title.toLowerCase().trim())!
-              : "inline";
+          let iconValue: string;
+
+          // If icon is explicitly set and not "default", use it
+          if (card.icon && card.icon !== "default") {
+            // If it's a custom icon from strength-section-icon folder, construct the path
+            if (
+              card.icon === "bulb-gear" ||
+              card.icon === "custom-knob" ||
+              card.icon === "document-dollor" ||
+              card.icon === "download" ||
+              card.icon === "magnify-money" ||
+              card.icon === "man-bulb" ||
+              card.icon === "node-chain" ||
+              card.icon === "not-equal" ||
+              card.icon === "paint-house" ||
+              card.icon === "stopwatch"
+            ) {
+              iconValue = `/strength-section-icon/icons/${card.icon}.svg`;
+            } else {
+              // Use the icon value as-is (could be a full path like "/footer/icons2/2.svg")
+              iconValue = card.icon;
+            }
+          } else {
+            // Use default icon lookup based on title
+            iconValue =
+              card.title && iconMap.has(card.title.toLowerCase().trim())
+                ? iconMap.get(card.title.toLowerCase().trim())!
+                : "inline";
+          }
+
           return {
-            icon: defaultIcon,
+            icon: iconValue,
             title: card.title,
             description: card.description,
           };
@@ -127,14 +160,14 @@ const BenefitsNewDevelopments = ({
   return (
     <section className="py-16 px-4 bg-[#f6f1ea]">
       <div className="max-w-7xl mx-auto">
-      <h2 className="text-sm text-center uppercase tracking-[0.2em] urw-bold">
-        {sanitizedSmallHeading || "Our Strengths & Commitments"}
-      </h2>
-      <div className="w-16 mx-auto h-1 bg-yellow-400 mt-2"></div>
+        <h2 className="text-sm text-center uppercase tracking-[0.2em] urw-bold">
+          {sanitizedSmallHeading || "Our Strengths & Commitments"}
+        </h2>
+        <div className="w-16 mx-auto h-1 bg-yellow-400 mt-2"></div>
         <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-12 urw-bold mt-12">
           {sanitizedMainHeading || "What Sets Us Apart"}
         </h2>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {benefits.map((benefit, index) => (
             <div
@@ -143,7 +176,9 @@ const BenefitsNewDevelopments = ({
             >
               <div className="flex justify-center mb-4">
                 <div className="w-16 h-16 flex items-center justify-center">
-                  {!benefit.icon || benefit.icon === "inline" ? (
+                  {!benefit.icon ||
+                  benefit.icon === "inline" ||
+                  benefit.icon === "default" ? (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
@@ -169,11 +204,11 @@ const BenefitsNewDevelopments = ({
                   )}
                 </div>
               </div>
-              
+
               <h3 className="text-xl font-semibold text-gray-800 mb-3 urw-bold">
                 {sanitizeText(benefit.title)}
               </h3>
-              
+
               <p className="text-lg text-gray-700 leading-relaxed sentient-light">
                 {sanitizeText(benefit.description)}
               </p>

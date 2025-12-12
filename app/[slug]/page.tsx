@@ -134,10 +134,10 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const strengthsMainHeading = pageData.strengthsSection?.mainHeading;
   const strengthsCardsRaw = pageData.strengthsSection?.cards;
   // Filter and transform SEOStrengthsCard[] to StrengthsCard[] by ensuring all required fields are present
-  // Note: Icons are handled automatically by the component based on title matching
   type StrengthsCard = {
     title?: string;
     description?: string;
+    icon?: string;
   };
   const strengthsCards: Array<StrengthsCard> | undefined = strengthsCardsRaw
     ? strengthsCardsRaw
@@ -148,6 +148,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
         .map((card) => ({
           title: card.title!,
           description: card.description!,
+          icon: card.icon || "default",
         }))
     : undefined;
 

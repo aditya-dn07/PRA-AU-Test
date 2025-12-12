@@ -330,6 +330,82 @@ export default defineType({
       ],
     },
     {
+      name: "strengthsSection",
+      title: "Our Strengths & Commitments Section",
+      type: "object",
+      fields: [
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          description:
+            "The small uppercase heading (e.g., 'Our Strengths & Commitments')",
+          initialValue: "Our Strengths & Commitments",
+        },
+        {
+          name: "mainHeading",
+          title: "Main Heading",
+          type: "string",
+          description: "The main heading (e.g., 'What Sets Us Apart')",
+          initialValue: "What Sets Us Apart",
+        },
+        {
+          name: "cards",
+          title: "Strengths Cards",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "title",
+                  title: "Card Title",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "icon",
+                  title: "Icon",
+                  type: "string",
+                  description:
+                    "Select an icon for this card. 'default' will use the default icon based on title.",
+                  options: {
+                    list: [
+                      { title: "Default", value: "default" },
+                      { title: "Bulb Gear", value: "bulb-gear" },
+                      { title: "Custom Knob", value: "custom-knob" },
+                      { title: "Document Dollar", value: "document-dollor" },
+                      { title: "Download", value: "download" },
+                      { title: "Magnify Money", value: "magnify-money" },
+                      { title: "Man Bulb", value: "man-bulb" },
+                      { title: "Node Chain", value: "node-chain" },
+                      { title: "Not Equal", value: "not-equal" },
+                      { title: "Paint House", value: "paint-house" },
+                      { title: "Stopwatch", value: "stopwatch" },
+                    ],
+                  },
+                  initialValue: "default",
+                },
+              ],
+              preview: {
+                select: {
+                  title: "title",
+                  subtitle: "description",
+                },
+              },
+            },
+          ],
+          description: "Array of strength/commitment cards to display",
+        },
+      ],
+    },
+    {
       name: "whyBuySection",
       title: "Why Buy Section",
       type: "object",
@@ -523,59 +599,6 @@ export default defineType({
           title: "Description",
           type: "text",
           description: "The description text for the Get In Touch section",
-        },
-      ],
-    },
-    {
-      name: "strengthsSection",
-      title: "Our Strengths & Commitments Section",
-      type: "object",
-      fields: [
-        {
-          name: "smallHeading",
-          title: "Small Heading",
-          type: "string",
-          description:
-            "The small uppercase heading (e.g., 'Our Strengths & Commitments')",
-          initialValue: "Our Strengths & Commitments",
-        },
-        {
-          name: "mainHeading",
-          title: "Main Heading",
-          type: "string",
-          description: "The main heading (e.g., 'What Sets Us Apart')",
-          initialValue: "What Sets Us Apart",
-        },
-        {
-          name: "cards",
-          title: "Strengths Cards",
-          type: "array",
-          of: [
-            {
-              type: "object",
-              fields: [
-                {
-                  name: "title",
-                  title: "Card Title",
-                  type: "string",
-                  validation: (Rule) => Rule.required(),
-                },
-                {
-                  name: "description",
-                  title: "Description",
-                  type: "text",
-                  validation: (Rule) => Rule.required(),
-                },
-              ],
-              preview: {
-                select: {
-                  title: "title",
-                  subtitle: "description",
-                },
-              },
-            },
-          ],
-          description: "Array of strength/commitment cards to display",
         },
       ],
     },
