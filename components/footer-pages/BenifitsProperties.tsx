@@ -120,19 +120,23 @@ const BenefitsNewDevelopments = (
 
           // If icon is explicitly set and not "default", use it
           if (card.icon && card.icon !== "default") {
+            // List of custom icons from strength-section-icon folder
+            const customIcons = [
+              "bulb-gear",
+              "custom-knob",
+              "document-dollor",
+              "download",
+              "magnify-money",
+              "man-bulb",
+              "node-chain",
+              "not-equal",
+              "paint-house",
+              "stopwatch",
+              "user",
+            ];
+
             // If it's a custom icon from strength-section-icon folder, construct the path
-            if (
-              card.icon === "bulb-gear" ||
-              card.icon === "custom-knob" ||
-              card.icon === "document-dollor" ||
-              card.icon === "download" ||
-              card.icon === "magnify-money" ||
-              card.icon === "man-bulb" ||
-              card.icon === "node-chain" ||
-              card.icon === "not-equal" ||
-              card.icon === "paint-house" ||
-              card.icon === "stopwatch"
-            ) {
+            if (customIcons.includes(card.icon)) {
               iconValue = `/strength-section-icon/icons/${card.icon}.svg`;
             } else {
               // Use the icon value as-is (could be a full path like "/footer/icons2/2.svg")

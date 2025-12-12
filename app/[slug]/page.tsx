@@ -155,9 +155,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
   // Determine WhyBuy data
   const whyBuyHeading =
     pageData.whyBuySection?.heading || `Why Buy ${bannerHeading}`;
-  const whyBuySubHeading =
-    pageData.whyBuySection?.subHeading ||
-    `Smart reasons to choose ${bannerHeading}`;
+  const whyBuySubHeading = pageData.whyBuySection?.subHeading || ``;
   const whyBuyIntroText = pageData.whyBuySection?.introText;
   const whyBuyCardsRaw = pageData.whyBuySection?.cards;
   // Filter and transform SEOWhyBuyCard[] to WhyBuyCard[] by ensuring all required fields are present

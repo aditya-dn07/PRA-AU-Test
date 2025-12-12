@@ -388,6 +388,7 @@ export default defineType({
                       { title: "Not Equal", value: "not-equal" },
                       { title: "Paint House", value: "paint-house" },
                       { title: "Stopwatch", value: "stopwatch" },
+                      { title: "User", value: "user" },
                     ],
                   },
                   initialValue: "default",
