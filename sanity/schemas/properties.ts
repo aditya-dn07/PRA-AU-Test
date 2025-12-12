@@ -9,7 +9,8 @@ export default defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
-      description: "The URL slug for this page (e.g., 'properties-in-christchurch')",
+      description:
+        "The URL slug for this page (e.g., 'properties-in-christchurch')",
       options: {
         source: "bannerSection.heading",
         maxLength: 96,
@@ -65,7 +66,8 @@ export default defineType({
         {
           name: "twitterCardType",
           title: "Twitter Card Type",
-          description: '<meta name="twitter:card" content="summary_large_image" />',
+          description:
+            '<meta name="twitter:card" content="summary_large_image" />',
           type: "string",
           options: {
             list: [
@@ -101,7 +103,8 @@ export default defineType({
         {
           name: "robotsFollow",
           title: "Robots Meta (Search engine crawling instructions) - Follow",
-          description: "Search engine crawling instructions for following links",
+          description:
+            "Search engine crawling instructions for following links",
           type: "string",
           options: {
             list: [
@@ -141,7 +144,8 @@ export default defineType({
           name: "heading",
           title: "Banner Heading",
           type: "string",
-          description: "The main heading (e.g., 'Properties for Sale in Christchurch')",
+          description:
+            "The main heading (e.g., 'Properties for Sale in Christchurch')",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -151,7 +155,8 @@ export default defineType({
           options: {
             hotspot: true,
           },
-          description: "Optional background image. If not provided, default banner image will be used.",
+          description:
+            "Optional background image. If not provided, default banner image will be used.",
         },
       ],
     },
@@ -212,7 +217,8 @@ export default defineType({
           title: "Main Heading",
           type: "string",
           description: "The main heading text",
-          initialValue: "Contact us today to schedule a viewing and take the first step towards your dream house.",
+          initialValue:
+            "Contact us today to schedule a viewing and take the first step towards your dream house.",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -251,7 +257,8 @@ export default defineType({
                   name: "direction",
                   title: "Direction Label",
                   type: "string",
-                  description: "Direction label (e.g., 'EAST', 'WEST', 'NORTH', 'SOUTH')",
+                  description:
+                    "Direction label (e.g., 'EAST', 'WEST', 'NORTH', 'SOUTH')",
                   options: {
                     list: [
                       { title: "East", value: "EAST" },
@@ -284,7 +291,8 @@ export default defineType({
           name: "smallHeading",
           title: "Small Heading",
           type: "string",
-          description: "The small uppercase heading (e.g., 'LIVING IN CHRISTCHURCH')",
+          description:
+            "The small uppercase heading (e.g., 'LIVING IN CHRISTCHURCH')",
           initialValue: "LIVING IN CHRISTCHURCH",
           validation: (Rule) => Rule.required(),
         },
@@ -303,10 +311,13 @@ export default defineType({
           validation: (Rule) => Rule.required(),
         },
         {
-          name: "imageSrc",
-          title: "Image Source",
-          type: "string",
-          description: "Image path (e.g., '/footer/livingincc/townhouse.webp')",
+          name: "image",
+          title: "Image",
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+          description: "Upload an image for this section",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -327,7 +338,8 @@ export default defineType({
           name: "heading",
           title: "Heading",
           type: "string",
-          description: "The main heading (e.g., 'Why Buy Properties for Sale in Christchurch')",
+          description:
+            "The main heading (e.g., 'Why Buy Properties for Sale in Christchurch')",
         },
         {
           name: "subHeading",
@@ -362,10 +374,13 @@ export default defineType({
                   validation: (Rule) => Rule.required(),
                 },
                 {
-                  name: "imageSrc",
-                  title: "Image Source",
-                  type: "string",
-                  description: "Image path (e.g., '/footer/livingincc/townhouse.webp')",
+                  name: "image",
+                  title: "Image",
+                  type: "image",
+                  options: {
+                    hotspot: true,
+                  },
+                  description: "Upload an image for this card",
                   validation: (Rule) => Rule.required(),
                 },
                 {
@@ -383,7 +398,8 @@ export default defineType({
               },
             },
           ],
-          description: "Optional custom cards. If not provided, default cards will be used.",
+          description:
+            "Optional custom cards. If not provided, default cards will be used.",
         },
       ],
     },
@@ -410,7 +426,8 @@ export default defineType({
           name: "pageIdentifier",
           title: "FAQ Page Identifier",
           type: "string",
-          description: "The FAQ page identifier (e.g., 'properties', 'townhouse', 'general', 'off-the-plan', 'new-builds', '2-bedroom', 'investment', 'new-developments') used to fetch FAQ data from faq.json",
+          description:
+            "The FAQ page identifier (e.g., 'properties', 'townhouse', 'general', 'off-the-plan', 'new-builds', '2-bedroom', 'investment', 'new-developments') used to fetch FAQ data from faq.json",
           initialValue: "general",
           hidden: ({ parent }) => parent?.faqType !== "predefined",
           validation: (Rule) =>
@@ -426,7 +443,8 @@ export default defineType({
           name: "customTitle",
           title: "Custom FAQ Title",
           type: "string",
-          description: "Custom title for the FAQ section (e.g., 'Frequently Asked Questions')",
+          description:
+            "Custom title for the FAQ section (e.g., 'Frequently Asked Questions')",
           hidden: ({ parent }) => parent?.faqType !== "custom",
           validation: (Rule) =>
             Rule.custom((value, context) => {
@@ -477,7 +495,10 @@ export default defineType({
           validation: (Rule) =>
             Rule.custom((value, context) => {
               const parent = context.parent as { faqType?: string };
-              if (parent?.faqType === "custom" && (!value || !Array.isArray(value) || value.length === 0)) {
+              if (
+                parent?.faqType === "custom" &&
+                (!value || !Array.isArray(value) || value.length === 0)
+              ) {
                 return "At least one custom question is required when using custom FAQ";
               }
               return true;
@@ -494,7 +515,8 @@ export default defineType({
           name: "heading",
           title: "Heading",
           type: "string",
-          description: "The main heading for the Get In Touch section (supports line breaks with \\n)",
+          description:
+            "The main heading for the Get In Touch section (supports line breaks with \\n)",
         },
         {
           name: "description",
@@ -513,7 +535,8 @@ export default defineType({
           name: "smallHeading",
           title: "Small Heading",
           type: "string",
-          description: "The small uppercase heading (e.g., 'Our Strengths & Commitments')",
+          description:
+            "The small uppercase heading (e.g., 'Our Strengths & Commitments')",
           initialValue: "Our Strengths & Commitments",
         },
         {
@@ -561,13 +584,12 @@ export default defineType({
     select: {
       title: "bannerSection.heading",
       subtitle: "slug.current",
-      media: "livingInCCSection.imageSrc",
+      media: "livingInCCSection.image",
     },
-    prepare({ title, subtitle, media }) {
+    prepare({ title, subtitle }) {
       return {
         title: title || "Untitled Page",
         subtitle: subtitle ? `/${subtitle}` : "No slug",
-        media: undefined,
       };
     },
   },

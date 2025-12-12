@@ -23,14 +23,26 @@ export interface SEOLivingInCCSection {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: string;
-  imageSrc?: string;
+  image?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
   imageAlt?: string;
 }
 
 export interface SEOWhyBuyCard {
   title?: string;
   description?: string;
-  imageSrc?: string;
+  image?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
   imageAlt?: string;
 }
 
@@ -178,7 +190,13 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     smallHeading,
     mainHeading,
     bodyText,
-    imageSrc,
+    image{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
     imageAlt
   },
   whyBuySection{
@@ -188,7 +206,13 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     cards[]{
       title,
       description,
-      imageSrc,
+      image{
+        asset->{
+          _id,
+          _ref,
+          url
+        }
+      },
       imageAlt
     }
   },
@@ -236,7 +260,9 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
   }
 }`;
 
-export async function getSEOPageBySlug(slug: string): Promise<SEOPageData | null> {
+export async function getSEOPageBySlug(
+  slug: string
+): Promise<SEOPageData | null> {
   try {
     const data = await client.fetch<SEOPageData>(SEO_PAGE_QUERY, { slug });
     return data;
@@ -252,7 +278,9 @@ export async function getAllSEOPageSlugs(): Promise<string[]> {
       `*[_type == "seoAndOtherPages" && defined(slug.current)].slug.current`
     );
     // Filter out any null, undefined, or non-string values
-    return (slugs || []).filter((slug): slug is string => typeof slug === "string" && slug.length > 0);
+    return (slugs || []).filter(
+      (slug): slug is string => typeof slug === "string" && slug.length > 0
+    );
   } catch (error) {
     console.error("Error fetching SEO page slugs:", error);
     return [];
@@ -272,7 +300,8 @@ export function convertSEOAndOtherPageToMetadata(
   const ogDescription = seo?.ogDescription || description;
   const ogImageUrl = seo?.ogImage ? getSanityImageUrl(seo.ogImage) : undefined;
   const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || title;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
 
   return {
     title: title || undefined,
@@ -303,8 +332,11 @@ export function convertSEOAndOtherPageToMetadata(
     },
     twitter: {
       card:
-        (seo?.twitterCardType as "summary" | "summary_large_image" | "app" | "player") ||
-        "summary_large_image",
+        (seo?.twitterCardType as
+          | "summary"
+          | "summary_large_image"
+          | "app"
+          | "player") || "summary_large_image",
       title: ogTitle || undefined,
       description: ogDescription || undefined,
       images: ogImageUrl ? [ogImageUrl] : undefined,
@@ -313,4 +345,3 @@ export function convertSEOAndOtherPageToMetadata(
     },
   };
 }
-

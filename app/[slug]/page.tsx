@@ -16,6 +16,7 @@ import {
   getAllSEOPageSlugs,
   SEOPageData,
   convertSEOAndOtherPageToMetadata,
+  SEOWhyBuyCard,
 } from "@/lib/seo-pages";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import type { Metadata } from "next";
@@ -85,7 +86,9 @@ export default async function SEOSlugPage({ params }: PageParams) {
     pageData.livingInCCSection?.smallHeading || "LIVING IN CHRISTCHURCH";
   const livingInCCMainHeading = pageData.livingInCCSection?.mainHeading || "";
   const livingInCCBodyText = pageData.livingInCCSection?.bodyText || "";
-  const livingInCCImageSrc = pageData.livingInCCSection?.imageSrc || "";
+  const livingInCCImageSrc = pageData.livingInCCSection?.image
+    ? getSanityImageUrl(pageData.livingInCCSection.image)
+    : "";
   const livingInCCImageAlt =
     pageData.livingInCCSection?.imageAlt || "Christchurch landscape";
 
@@ -160,16 +163,17 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const whyBuyCards: Array<WhyBuyCard> | undefined = whyBuyCardsRaw
     ? whyBuyCardsRaw
         .filter(
-          (card): card is WhyBuyCard =>
+          (card: SEOWhyBuyCard): card is SEOWhyBuyCard =>
             card.title !== undefined &&
             card.description !== undefined &&
-            card.imageSrc !== undefined &&
+            card.image !== undefined &&
+            card.image.asset !== undefined &&
             card.imageAlt !== undefined
         )
-        .map((card) => ({
+        .map((card: SEOWhyBuyCard) => ({
           title: card.title!,
           description: card.description!,
-          imageSrc: card.imageSrc!,
+          imageSrc: getSanityImageUrl(card.image!),
           imageAlt: card.imageAlt!,
         }))
     : undefined;
