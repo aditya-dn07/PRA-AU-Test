@@ -44,8 +44,10 @@ const sanitizeText = (text: string | undefined): string => {
     .replace(/&#39;/g, "'");
 
   // If the text looks like it contains JavaScript code (starts with function, class, var, let, const, etc.), return empty
+  // Make pattern more specific to avoid false positives with normal English text
+  // Only match if followed by JavaScript syntax patterns (parentheses, semicolons, etc.)
   const jsPatterns =
-    /^(function|class|var|let|const|if|for|while|switch|case|return|import|export|window\.|document\.|console\.)/i;
+    /^(function\s*\(|class\s+\w+|var\s+\w+|let\s+\w+|const\s+\w+|if\s*\(|for\s*\(|while\s*\(|switch\s*\(|case\s+|return\s+|import\s+|export\s+|window\.|document\.|console\.)/i;
   if (jsPatterns.test(sanitized.trim())) {
     return "";
   }

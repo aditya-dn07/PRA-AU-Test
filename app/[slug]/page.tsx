@@ -143,7 +143,9 @@ export default async function SEOSlugPage({ params }: PageParams) {
     ? strengthsCardsRaw
         .filter(
           (card): card is StrengthsCard =>
-            card.title !== undefined && card.description !== undefined
+            card.title !== undefined &&
+            card.description !== undefined &&
+            card.description.trim().length > 0
         )
         .map((card) => ({
           title: card.title!,

@@ -85,7 +85,7 @@ export default function WhyBuy({
             Where modern living meets premium build
           </p>
           <div className="w-32 h-[3px] bg-yellow-400 mx-auto mb-4" />
-          <h2 className="text-2xl md:text-4xl lg:text-5xl text-zinc-800 urw-bold tracking-tight leading-[1.15] text-center mx-auto md:whitespace-nowrap">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl text-zinc-800 urw-bold tracking-tight leading-[1.2] text-center mx-auto max-w-5xl px-4 break-words">
             {heading}
           </h2>
           {subHeading ? (
