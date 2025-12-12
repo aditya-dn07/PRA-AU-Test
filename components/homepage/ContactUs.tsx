@@ -29,13 +29,15 @@ interface ContactUsProps {
   images?: ContactUsImage[];
 }
 
-export default function ContactUs({
-  smallHeading,
-  heading,
-  email,
-  phone,
-  images: propImages,
-}: ContactUsProps = {} as ContactUsProps) {
+export default function ContactUs(
+  {
+    smallHeading,
+    heading,
+    email,
+    phone,
+    images: propImages,
+  }: ContactUsProps = {} as ContactUsProps
+) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
@@ -71,16 +73,18 @@ export default function ContactUs({
   // Use images from props (SEO page) first, then from fetched data, then defaults
   const images =
     propImages && propImages.length > 0
-      ? propImages.map((img) => ({
-          src: img.image ? getSanityImageUrl(img.image) : "",
-          direction: img.direction || "EAST",
-        })).filter(img => img.src) // Filter out images without valid src
+      ? propImages
+          .map((img) => ({
+            src: img.image ? getSanityImageUrl(img.image) : "",
+            direction: img.direction || "EAST",
+          }))
+          .filter((img) => img.src) // Filter out images without valid src
       : contactUsSection?.images && contactUsSection.images.length > 0
-      ? contactUsSection.images.map((img, index) => ({
-          src: getSanityImageUrl(img) || defaultImages[index]?.src || "",
-          direction: ["EAST", "WEST", "NORTH", "SOUTH"][index] || "EAST",
-        }))
-      : defaultImages;
+        ? contactUsSection.images.map((img, index) => ({
+            src: getSanityImageUrl(img) || defaultImages[index]?.src || "",
+            direction: ["EAST", "WEST", "NORTH", "SOUTH"][index] || "EAST",
+          }))
+        : defaultImages;
 
   const totalSlides = images.length;
 
@@ -267,10 +271,10 @@ export default function ContactUs({
                       </svg>
                     </div>
                     <a
-                      href={`mailto:${email || contactUsSection.contactInfo?.email}`}
+                      href={`mailto:${email || contactUsSection?.contactInfo?.email}`}
                       className="text-white text-lg"
                     >
-                      {email || contactUsSection.contactInfo?.email}
+                      {email || contactUsSection?.contactInfo?.email}
                     </a>
                   </motion.div>
                 )}
@@ -303,10 +307,10 @@ export default function ContactUs({
                       </svg>
                     </div>
                     <a
-                      href={`tel:${(phone || contactUsSection.contactInfo?.phone || "").replace(/\s/g, "")}`}
+                      href={`tel:${(phone || contactUsSection?.contactInfo?.phone || "").replace(/\s/g, "")}`}
                       className="text-white text-lg"
                     >
-                      {phone || contactUsSection.contactInfo?.phone}
+                      {phone || contactUsSection?.contactInfo?.phone}
                     </a>
                   </motion.div>
                 )}

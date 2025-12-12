@@ -124,7 +124,11 @@ export default function WhyBuy({
                         <div className="overflow-hidden">
                           <Image
                             src={card.imageSrc}
-                            alt={card.imageAlt}
+                            alt={
+                              card.imageAlt ||
+                              card.title ||
+                              "Why buy card image"
+                            }
                             width={1200}
                             height={800}
                             className="w-full h-[440px] md:h-[680px] object-cover"
