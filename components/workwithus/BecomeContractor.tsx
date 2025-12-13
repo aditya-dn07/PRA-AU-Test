@@ -51,6 +51,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
     data?.description ||
     "At PRA Developments we are continuously looking for dedicated and skilled builders and contractors to help us bring our visions to life. So, if you are a construction professional committed to excellence and quality, we invite you to register your company's interest with us. Please take a moment to complete the form below, and our team will get back to you soon.";
   const buttonText = data?.callToActionButtonText || "CALL NOW";
+  const phoneNumber = data?.phoneNumber;
 
   const handleInputChange = (
     e: React.ChangeEvent<
@@ -408,9 +409,14 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 }
                 transition={{ duration: 0.6, delay: 0.6 }}
               >
-                <button className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-200 urw-bold tracking-[0.1em] uppercase">
-                  {buttonText}
-                </button>
+                {phoneNumber && (
+                  <button
+                    onClick={() => window.open(`tel:${phoneNumber}`, "_self")}
+                    className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-200 urw-bold tracking-[0.1em] uppercase cursor-pointer"
+                  >
+                    {buttonText}
+                  </button>
+                )}
               </motion.div>
             </div>
           </div>
