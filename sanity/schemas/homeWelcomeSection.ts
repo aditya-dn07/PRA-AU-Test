@@ -20,7 +20,18 @@ export default defineType({
       name: "paragraphs",
       title: "Paragraphs",
       type: "array",
-      of: [{ type: "text" }],
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+          },
+        },
+      ],
     },
     {
       name: "ctaText",
@@ -48,4 +59,3 @@ export default defineType({
     },
   ],
 });
-

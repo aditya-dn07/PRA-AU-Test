@@ -17,7 +17,9 @@ interface PropertiesProps {
   mainHeading?: string;
 }
 
-export default function Properties({ smallHeading, mainHeading }: PropertiesProps = {} as PropertiesProps) {
+export default function Properties(
+  { smallHeading, mainHeading }: PropertiesProps = {} as PropertiesProps
+) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, {
@@ -141,19 +143,23 @@ export default function Properties({ smallHeading, mainHeading }: PropertiesProp
     >
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="mb-16 text-center">
-          {/* Small Title */}
-          <div className="mb-6 flex flex-col items-center">
+        <div className="mb-16">
+          {/* Small Title - Left Aligned */}
+          <div className="mb-6 flex flex-col items-start">
             <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
               {smallHeading || propertiesSection?.subtitle || "Properties"}
-              <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
+              <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
             </h3>
           </div>
 
-          {/* Main Heading */}
-          <h2 className="text-4xl md:text-6xl font-bold text-center text-zinc-700 urw-bold">
-            {mainHeading || propertiesSection?.title || "Explore Our Properties"}
-          </h2>
+          {/* Main Heading - Centered */}
+          <div className="flex justify-center">
+            <h2 className="text-4xl md:text-6xl font-bold text-center text-zinc-700 urw-bold">
+              {mainHeading ||
+                propertiesSection?.title ||
+                "Explore Our Properties"}
+            </h2>
+          </div>
         </div>
 
         {/* Properties Carousel */}
@@ -229,7 +235,9 @@ export default function Properties({ smallHeading, mainHeading }: PropertiesProp
                                 }`}
                                 className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center"
                               >
-                                <span className="font-sans font-light">EXPLORE</span>
+                                <span className="font-sans font-light">
+                                  EXPLORE
+                                </span>
                                 {hoveredCard === property._id && (
                                   <motion.span
                                     initial={{ x: -2, opacity: 0, scale: 1 }}

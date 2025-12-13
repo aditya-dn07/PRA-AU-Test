@@ -397,7 +397,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
           </div>
 
           {/* Right Column - Call to Action */}
-          <div className="flex flex-col justify-start text-center order-1 lg:order-2 w-full max-w-full overflow-hidden mr-4 sm:mr-6 md:mr-8 lg:mr-10 xl:mr-12">
+          <div className="flex flex-col justify-start text-left order-1 lg:order-2 w-full max-w-full overflow-hidden mr-4 sm:mr-6 md:mr-8 lg:mr-10 xl:mr-12">
             <div
               ref={rightSectionRef}
               className="space-y-6 w-full max-w-full overflow-hidden pl-6 pr-4 sm:pl-8 sm:pr-6 md:pl-10 md:pr-8 lg:pl-6 lg:pr-4 xl:pl-8 xl:pr-6"
@@ -415,13 +415,13 @@ const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
               >
                 <h3 className="text-[10px] sm:text-[11px] md:text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold w-full max-w-full break-words">
                   {getInTouchSection?.smallTitle || "GET IN TOUCH"}
-                  <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
+                  <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
                 </h3>
               </motion.div>
 
               {/* Main Heading */}
               <motion.h2
-                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 md:mb-8 text-zinc-700 urw-bold break-words overflow-wrap-anywhere w-full max-w-full"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 md:mb-8 text-left text-zinc-700 urw-bold break-words overflow-wrap-anywhere w-full max-w-full"
                 initial={{ opacity: 0, y: 50 }}
                 animate={
                   isRightSectionInView
@@ -450,7 +450,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
 
               {/* Description */}
               <motion.p
-                className="text-zinc-700 leading-relaxed text-base sm:text-lg md:text-xl lg:text-[22px] break-words overflow-wrap-anywhere w-full max-w-full"
+                className="text-zinc-700 leading-relaxed text-base sm:text-lg md:text-xl lg:text-[22px] break-words overflow-wrap-anywhere w-full max-w-full text-left"
                 initial={{ opacity: 0, y: 50 }}
                 animate={
                   isRightSectionInView

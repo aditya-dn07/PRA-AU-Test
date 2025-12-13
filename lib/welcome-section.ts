@@ -1,9 +1,21 @@
 import { client } from "@/sanity/lib/client";
 
+export interface BlockContent {
+  _type: "block";
+  _key: string;
+  style?: string;
+  children: Array<{
+    _type: "span";
+    _key: string;
+    text: string;
+    marks?: string[];
+  }>;
+}
+
 export interface WelcomeSectionData {
   smallTitle?: string;
   heading?: string;
-  paragraphs?: string[];
+  paragraphs?: BlockContent[] | string[]; // Support both old (string[]) and new (BlockContent[]) formats
   ctaText?: string;
   ctaLink?: string;
   images?: Array<{
@@ -18,7 +30,17 @@ export interface WelcomeSectionData {
 const WELCOME_QUERY = `*[_type == "homeWelcomeSection" && _id == "homeWelcomeSection"][0]{
   smallTitle,
   heading,
-  paragraphs,
+  paragraphs[]{
+    _type,
+    _key,
+    style,
+    children[]{
+      _type,
+      _key,
+      text,
+      marks
+    }
+  },
   ctaText,
   ctaLink,
   images[]{
