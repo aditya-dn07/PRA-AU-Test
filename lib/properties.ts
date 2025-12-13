@@ -1,6 +1,47 @@
 import { client } from "@/sanity/lib/client";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
+// Helper to extract plain text from block content or return string as-is
+function extractTextFromPortableText(value: any): string | undefined {
+  if (!value) {
+    return undefined;
+  }
+
+  // If it's already a string, return it
+  if (typeof value === "string") {
+    return value;
+  }
+
+  // If it's an array (Portable Text blocks), extract text
+  if (Array.isArray(value)) {
+    return (
+      value
+        .map((block) => {
+          if (block._type === "block" && block.children) {
+            return block.children
+              .map((child: any) => child.text || "")
+              .join("");
+          }
+          return "";
+        })
+        .join(" ")
+        .trim() || undefined
+    );
+  }
+
+  // If it's an object (single block), try to extract text
+  if (typeof value === "object" && value._type === "block" && value.children) {
+    return (
+      value.children
+        .map((child: any) => child.text || "")
+        .join("")
+        .trim() || undefined
+    );
+  }
+
+  return undefined;
+}
+
 export interface HomeProperty {
   _id: string;
   slug: string;
@@ -240,7 +281,7 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
     }
   },
   aboutSection{
-    about
+    "about": pt::text(about)
   },
   neighborhoodSection{
     image{
@@ -250,7 +291,7 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
         url
       }
     },
-    text
+    "text": pt::text(text)
   },
   distancesSection{
     restaurants[]{
@@ -277,7 +318,7 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
 }`;
 
 export async function getPropertySEOSettings(
-  slug: string,
+  slug: string
 ): Promise<PropertySEOSettings | null> {
   try {
     const query = `*[_type == "property" && slug.current == $slug][0]{
@@ -305,10 +346,9 @@ export async function getPropertySEOSettings(
         keywords
       }
     }`;
-    const data = await client.fetch<{ seoSettings?: PropertySEOSettings } | null>(
-      query,
-      { slug },
-    );
+    const data = await client.fetch<{
+      seoSettings?: PropertySEOSettings;
+    } | null>(query, { slug });
     return data?.seoSettings || null;
   } catch (error) {
     console.error("Error fetching property SEO settings:", error);
@@ -316,11 +356,13 @@ export async function getPropertySEOSettings(
   }
 }
 
-export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+export async function getPropertyBySlug(
+  slug: string
+): Promise<Property | null> {
   try {
     const sanityProperty = await client.fetch<SanityProperty | null>(
       PROPERTY_BY_SLUG_QUERY,
-      { slug },
+      { slug }
     );
 
     if (!sanityProperty) {
@@ -335,10 +377,9 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
         sanityProperty.propertyDetails?.mainImage?.asset?.url ||
         "/properties/listings/default.webp",
       status: sanityProperty.propertyDetails?.status || "for-sale",
-      bannerBackground:
-        sanityProperty.bannerSection?.backgroundImage
-          ? getSanityImageUrl(sanityProperty.bannerSection.backgroundImage)
-          : "/properties/banner-bg.jpg",
+      bannerBackground: sanityProperty.bannerSection?.backgroundImage
+        ? getSanityImageUrl(sanityProperty.bannerSection.backgroundImage)
+        : "/properties/banner-bg.jpg",
       specs: {
         beds: sanityProperty.propertyDetails?.specs?.beds || "",
         baths: sanityProperty.propertyDetails?.specs?.baths || "",
@@ -353,10 +394,12 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
           floorArea: unit.floorArea || 0,
           price: unit.price || 0,
         })) || [],
-      about: sanityProperty.aboutSection?.about,
+      about: extractTextFromPortableText(sanityProperty.aboutSection?.about),
       neighborhoodimage:
         sanityProperty.neighborhoodSection?.image?.asset?.url || undefined,
-      neighborhoodtext: sanityProperty.neighborhoodSection?.text || undefined,
+      neighborhoodtext: extractTextFromPortableText(
+        sanityProperty.neighborhoodSection?.text
+      ),
       images:
         sanityProperty.propertyDetails?.images
           ?.map((img) => img.asset?.url || "")
@@ -404,4 +447,3 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
     return null;
   }
 }
-

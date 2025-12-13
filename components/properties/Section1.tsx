@@ -42,7 +42,9 @@ export default function Section1({ property }: Section1Props) {
     price: 0,
   };
   const [selectedUnit, setSelectedUnit] = useState<Unit>(
-    property.units && property.units.length > 0 ? property.units[0] : defaultUnit
+    property.units && property.units.length > 0
+      ? property.units[0]
+      : defaultUnit
   );
   const [isCarouselOpen, setIsCarouselOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
