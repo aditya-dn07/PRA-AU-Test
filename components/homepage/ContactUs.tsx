@@ -123,15 +123,15 @@ export default function ContactUs(
     }
   };
   return (
-    <section className="relative h-auto md:min-h-screen bg-zinc-800 py-16 px-8 overflow-hidden">
+    <section className="relative h-auto bg-zinc-800 pt-4 pb-8 px-8 overflow-hidden">
       <div className="max-w-full">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 lg:items-stretch">
           {/* Left Side - 60% */}
-          <div className="lg:w-[60%] flex items-center order-2 lg:order-1">
-            <div className="relative overflow-hidden rounded-lg w-full">
+          <div className="lg:w-[60%] flex order-2 lg:order-1">
+            <div className="relative overflow-hidden rounded-lg w-full h-full">
               {/* Image Carousel */}
               <div
-                className="flex transition-transform duration-500 ease-in-out"
+                className="flex transition-transform duration-500 ease-in-out h-full"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                 onTouchStart={onTouchStart}
                 onTouchMove={onTouchMove}
@@ -139,7 +139,7 @@ export default function ContactUs(
               >
                 {images.map((image, index) => (
                   <div key={index} className="w-full flex-shrink-0">
-                    <div className="relative h-96 md:h-[500px]">
+                    <div className="relative h-full">
                       <Image
                         src={image.src}
                         alt={`Contact Us Image ${index + 1}`}
@@ -206,8 +206,11 @@ export default function ContactUs(
           </div>
 
           {/* Right Side - 40% */}
-          <div className="lg:w-[40%] order-1 lg:order-2">
-            <div ref={rightSectionRef} className="max-w-xl">
+          <div className="lg:w-[40%] order-1 lg:order-2 flex">
+            <div
+              ref={rightSectionRef}
+              className="max-w-xl w-full flex flex-col justify-center"
+            >
               {/* Small Title */}
               <motion.div
                 className="mb-6"
@@ -247,7 +250,7 @@ export default function ContactUs(
                 {(email || contactUsSection?.contactInfo?.email) && (
                   <motion.a
                     href={`mailto:${email || contactUsSection?.contactInfo?.email}`}
-                    className="flex items-center space-x-4"
+                    className="group flex items-center space-x-4"
                     initial={{ opacity: 0, x: 50 }}
                     animate={
                       isRightSectionInView
@@ -256,9 +259,9 @@ export default function ContactUs(
                     }
                     transition={{ duration: 0.6, delay: 0.4 }}
                   >
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
                       <svg
-                        className="w-6 h-6 text-black"
+                        className="w-6 h-6 text-black transition-colors group-hover:text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -281,7 +284,7 @@ export default function ContactUs(
                 {(phone || contactUsSection?.contactInfo?.phone) && (
                   <motion.a
                     href={`tel:${(phone || contactUsSection?.contactInfo?.phone || "").replace(/\s/g, "")}`}
-                    className="flex items-center space-x-4"
+                    className="group flex items-center space-x-4"
                     initial={{ opacity: 0, x: 50 }}
                     animate={
                       isRightSectionInView
@@ -290,9 +293,9 @@ export default function ContactUs(
                     }
                     transition={{ duration: 0.6, delay: 0.6 }}
                   >
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
                       <svg
-                        className="w-6 h-6 text-black"
+                        className="w-6 h-6 text-black transition-colors group-hover:text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -318,7 +321,7 @@ export default function ContactUs(
                     <>
                       <motion.a
                         href="mailto:paiman@pradevelopments.co.nz"
-                        className="flex items-center space-x-4"
+                        className="group flex items-center space-x-4"
                         initial={{ opacity: 0, x: 50 }}
                         animate={
                           isRightSectionInView
@@ -327,9 +330,9 @@ export default function ContactUs(
                         }
                         transition={{ duration: 0.6, delay: 0.4 }}
                       >
-                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
                           <svg
-                            className="w-6 h-6 text-black"
+                            className="w-6 h-6 text-black transition-colors group-hover:text-white"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -348,7 +351,7 @@ export default function ContactUs(
                       </motion.a>
                       <motion.a
                         href="tel:+64272696357"
-                        className="flex items-center space-x-4"
+                        className="group flex items-center space-x-4"
                         initial={{ opacity: 0, x: 50 }}
                         animate={
                           isRightSectionInView
@@ -357,9 +360,9 @@ export default function ContactUs(
                         }
                         transition={{ duration: 0.6, delay: 0.6 }}
                       >
-                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
                           <svg
-                            className="w-6 h-6 text-black"
+                            className="w-6 h-6 text-black transition-colors group-hover:text-white"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
