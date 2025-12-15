@@ -164,56 +164,59 @@ export default function Neighborhood() {
           )}
         </div>
 
-        {/* Card 1 */}
-        {neighborhoods[0] && (
-          <motion.div
-            style={{
-              ...{ y: card1Y, opacity: card1Opacity },
-              backgroundImage: `url('${neighborhoods[0].image}')`,
-            }}
-            className="absolute left-1/2 lg:left-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[94vw] sm:w-[90vw] md:w-[82vw] lg:w-[28vw] xl:w-[26vw] 2xl:w-[24vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
-          >
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
-            <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
-              {neighborhoods[0].name}: {neighborhoods[0].description}
-            </h3>
-          </motion.div>
-        )}
+        {/* Cards container – positioned similarly to original but with fixed gap */}
+        <div className="absolute left-1/2 -translate-x-1/2 lg:left-1/2 lg:-translate-x-1/2 top-[60%] md:top-full lg:flex lg:flex-row items-center justify-center gap-[6px] w-full max-w-[1220px]">
+          {/* Card 1 */}
+          {neighborhoods[0] && (
+            <motion.div
+              style={{
+                ...{ y: card1Y, opacity: card1Opacity },
+                backgroundImage: `url('${neighborhoods[0].image}')`,
+              }}
+              className="absolute left-1/2 -translate-x-1/2 w-full max-w-full lg:relative lg:left-auto lg:translate-x-0 lg:max-w-[400px] lg:basis-1/3 lg:flex-1 h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            >
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
+              <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
+                {neighborhoods[0].name}: {neighborhoods[0].description}
+              </h3>
+            </motion.div>
+          )}
 
-        {/* Card 2 */}
-        {neighborhoods[1] && (
-          <motion.div
-            style={{
-              ...{ y: card2Y, opacity: card2Opacity },
-              backgroundImage: `url('${neighborhoods[1].image}')`,
-            }}
-            className="absolute left-1/2 lg:left-1/2 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-1/2 w-[94vw] sm:w-[90vw] md:w-[82vw] lg:w-[28vw] xl:w-[26vw] 2xl:w-[24vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
-          >
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
-            <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
-              {neighborhoods[1].name}: {neighborhoods[1].description}
-            </h3>
-          </motion.div>
-        )}
+          {/* Card 2 */}
+          {neighborhoods[1] && (
+            <motion.div
+              style={{
+                ...{ y: card2Y, opacity: card2Opacity },
+                backgroundImage: `url('${neighborhoods[1].image}')`,
+              }}
+              className="absolute left-1/2 -translate-x-1/2 w-full max-w-full lg:relative lg:left-auto lg:translate-x-0 lg:max-w-[400px] lg:basis-1/3 lg:flex-1 h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            >
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
+              <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
+                {neighborhoods[1].name}: {neighborhoods[1].description}
+              </h3>
+            </motion.div>
+          )}
 
-        {/* Card 3 */}
-        {neighborhoods[2] && (
-          <motion.div
-            style={{
-              ...{ y: card3Y, opacity: card3Opacity },
-              backgroundImage: `url('${neighborhoods[2].image}')`,
-            }}
-            className="absolute left-1/2 lg:left-auto lg:right-24 top-[60%] md:top-full -translate-x-1/2 lg:-translate-x-0 w-[94vw] sm:w-[90vw] md:w-[82vw] lg:w-[28vw] xl:w-[26vw] 2xl:w-[24vw] h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
-          >
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
-            <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
-              {neighborhoods[2].name}: {neighborhoods[2].description}
-            </h3>
-          </motion.div>
-        )}
+          {/* Card 3 */}
+          {neighborhoods[2] && (
+            <motion.div
+              style={{
+                ...{ y: card3Y, opacity: card3Opacity },
+                backgroundImage: `url('${neighborhoods[2].image}')`,
+              }}
+              className="absolute left-1/2 -translate-x-1/2 w-full max-w-full lg:relative lg:left-auto lg:translate-x-0 lg:max-w-[400px] lg:basis-1/3 lg:flex-1 h-96 md:h-130 bg-white rounded-none shadow-xl flex items-end justify-center bg-cover bg-center bg-no-repeat z-10"
+            >
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-none"></div>
+              <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg urw-bold relative z-10 p-6 text-left">
+                {neighborhoods[2].name}: {neighborhoods[2].description}
+              </h3>
+            </motion.div>
+          )}
+        </div>
       </div>
     </section>
   );
