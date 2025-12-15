@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Varela_Round, Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -102,6 +102,19 @@ const urwGothic = localFont({
     },
   ],
   variable: "--font-urw-gothic",
+});
+
+// Varela Round font
+const varelaRound = Varela_Round({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-varela-round",
+});
+
+// Montserrat font
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -245,7 +258,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${sentient.variable} ${urwGothic.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${sentient.variable} ${urwGothic.variable} ${varelaRound.variable} ${montserrat.variable} antialiased`}
       >
         <HeadScripts rawHeader={rawHeader} structuredData={structuredData} />
         <BodyScripts gtmBodyScript={gtmBodyScript} />

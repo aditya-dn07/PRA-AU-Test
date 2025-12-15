@@ -9,7 +9,8 @@ export default defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
-      description: "The URL slug for this property page (auto-generated from title)",
+      description:
+        "The URL slug for this property page (auto-generated from title)",
       options: {
         source: "title",
         maxLength: 96,
@@ -65,7 +66,8 @@ export default defineType({
         {
           name: "twitterCardType",
           title: "Twitter Card Type",
-          description: '<meta name="twitter:card" content="summary_large_image" />',
+          description:
+            '<meta name="twitter:card" content="summary_large_image" />',
           type: "string",
           options: {
             list: [
@@ -119,7 +121,8 @@ export default defineType({
         {
           name: "robotsFollow",
           title: "Robots Meta (Search engine crawling instructions) - Follow",
-          description: "Search engine crawling instructions for following links",
+          description:
+            "Search engine crawling instructions for following links",
           type: "string",
           options: {
             list: [
@@ -312,10 +315,30 @@ export default defineType({
         {
           name: "about",
           title: "About Text",
-          type: "text",
-          description: "Description about the property",
+          type: "array",
+          of: [
+            {
+              type: "block",
+              styles: [
+                { title: "Normal", value: "normal" },
+                { title: "H3", value: "h3" },
+                { title: "H4", value: "h4" },
+              ],
+              lists: [{ title: "Bullet", value: "bullet" }],
+            },
+          ],
+          description: "Description about the property (Rich text editor)",
         },
       ],
+    },
+    {
+      name: "brochure",
+      title: "Brochure PDF",
+      type: "file",
+      options: {
+        accept: ".pdf",
+      },
+      description: "PDF brochure file for download",
     },
     {
       name: "townhouseFeaturesSection",
@@ -700,4 +723,3 @@ export default defineType({
     },
   },
 });
-

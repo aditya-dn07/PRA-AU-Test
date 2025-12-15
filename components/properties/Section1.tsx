@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { FaArrowRight } from "react-icons/fa";
 
 interface Unit {
   name: string;
@@ -26,6 +27,7 @@ interface Property {
   };
   units: Unit[];
   images?: string[];
+  brochureUrl?: string;
 }
 
 interface Section1Props {
@@ -54,6 +56,8 @@ export default function Section1({ property }: Section1Props) {
     email: "",
     phone: "",
   });
+  const [downloadSuccess, setDownloadSuccess] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
   const [isBookVisitModalOpen, setIsBookVisitModalOpen] = useState(false);
   const [bookVisitForm, setBookVisitForm] = useState({
     name: "",
@@ -110,6 +114,8 @@ export default function Section1({ property }: Section1Props) {
   const closeDownloadModal = () => {
     setIsDownloadModalOpen(false);
     setDownloadForm({ name: "", email: "", phone: "" });
+    setDownloadSuccess(false);
+    setDownloadError(null);
   };
 
   const handleDownloadFormChange = (field: string, value: string) => {
@@ -127,12 +133,66 @@ export default function Section1({ property }: Section1Props) {
     );
   };
 
-  const handleDownload = () => {
-    if (isDownloadFormValid()) {
-      // Here you can implement the actual download logic
-      console.log("Downloading brochure for:", downloadForm);
-      // For now, just close the modal
-      closeDownloadModal();
+  const handleDownload = async () => {
+    // Clear previous errors
+    setDownloadError(null);
+
+    if (!isDownloadFormValid()) {
+      return;
+    }
+
+    try {
+      // Always send email first
+      const emailResponse = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType: "download-brochure",
+          name: downloadForm.name,
+          email: downloadForm.email,
+          phone: downloadForm.phone,
+          propertyTitle: property.title,
+        }),
+      });
+
+      if (!emailResponse.ok) {
+        setDownloadError("Failed to submit your request. Please try again.");
+        return;
+      }
+
+      // Try to download PDF if available
+      if (property.brochureUrl) {
+        try {
+          const response = await fetch(property.brochureUrl);
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${property.title}-brochure.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+          document.body.removeChild(a);
+
+          // Show success message briefly, then close modal
+          setDownloadSuccess(true);
+
+          // Close modal after a brief delay to show success
+          setTimeout(() => {
+            closeDownloadModal();
+          }, 500);
+        } catch (downloadError) {
+          console.error("Error downloading brochure:", downloadError);
+          // Email was sent successfully, but PDF download failed
+          setDownloadError("Brochure is not available for this property.");
+        }
+      } else {
+        // Email was sent successfully, but no PDF available
+        setDownloadError("Brochure is not available for this property.");
+      }
+    } catch (error) {
+      console.error("Error in handleDownload:", error);
+      setDownloadError("Failed to process your request. Please try again.");
     }
   };
 
@@ -298,7 +358,7 @@ export default function Section1({ property }: Section1Props) {
                   </span>
                   <button
                     onClick={openDownloadModal}
-                    className="bg-[#ffcb05] text-gray-900 px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200"
+                    className="bg-[#f0c000] text-white px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#d9ad00] transition-colors duration-200"
                   >
                     Download
                   </button>
@@ -311,7 +371,7 @@ export default function Section1({ property }: Section1Props) {
                   </span>
                   <a
                     href="tel:+64272696357"
-                    className="bg-[#ffcb05] text-gray-900 px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200 inline-block"
+                    className="bg-[#f0c000] text-white px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#d9ad00] transition-colors duration-200 inline-block"
                   >
                     Enquire Now
                   </a>
@@ -324,7 +384,7 @@ export default function Section1({ property }: Section1Props) {
                   </span>
                   <button
                     onClick={openBookVisitModal}
-                    className="bg-[#ffcb05] text-gray-900 px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#e6b800] transition-colors duration-200"
+                    className="bg-[#f0c000] text-white px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#d9ad00] transition-colors duration-200"
                   >
                     Book a Visit
                   </button>
@@ -479,23 +539,91 @@ export default function Section1({ property }: Section1Props) {
       {isDownloadModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <motion.div
-            className="bg-white rounded-lg p-6 w-full max-w-md mx-auto"
+            className="bg-white rounded-2xl p-12 w-full max-w-2xl mx-auto relative shadow-2xl"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.2 }}
           >
-            {/* Modal Header */}
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-zinc-700 urw-bold">
-                Download Brochure
-              </h3>
-              <button
-                onClick={closeDownloadModal}
-                className="text-gray-400 hover:text-gray-600 transition-colors duration-200"
+            {/* Close Button */}
+            <button
+              onClick={closeDownloadModal}
+              className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition-colors duration-200"
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+
+            {/* Modal Title */}
+            <h3 className="text-2xl md:text-3xl font-light text-black text-center mb-10 varela-round">
+              Download Brochure
+            </h3>
+
+            {/* Form Fields */}
+            <div className="space-y-5 mb-8">
+              {/* Name Field */}
+              <input
+                type="text"
+                value={downloadForm.name}
+                onChange={(e) =>
+                  handleDownloadFormChange("name", e.target.value)
+                }
+                className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
+                placeholder="Full Name"
+              />
+
+              {/* Email Field */}
+              <input
+                type="email"
+                value={downloadForm.email}
+                onChange={(e) =>
+                  handleDownloadFormChange("email", e.target.value)
+                }
+                className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
+                placeholder="Email"
+              />
+
+              {/* Phone Field */}
+              <input
+                type="tel"
+                value={downloadForm.phone}
+                onChange={(e) =>
+                  handleDownloadFormChange("phone", e.target.value)
+                }
+                className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
+                placeholder="Phone"
+              />
+            </div>
+
+            {/* Download Button */}
+            <button
+              onClick={handleDownload}
+              className="w-full py-4 px-6 rounded-xl text-base md:text-lg montserrat font-light transition-all duration-200 flex items-center justify-center gap-3 bg-[#FFD700] text-white hover:bg-[#E6C200] cursor-pointer shadow-lg"
+            >
+              Download Brochure
+              <FaArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4" />
+            </button>
+
+            {/* Error Message */}
+            {downloadError && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-5 flex items-center justify-center gap-2 text-red-600"
               >
                 <svg
-                  className="w-6 h-6"
+                  className="w-5 h-5 md:w-6 md:h-6"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -503,76 +631,41 @@ export default function Section1({ property }: Section1Props) {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={2.5}
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
-              </button>
-            </div>
+                <span className="text-sm md:text-base font-medium">
+                  {downloadError}
+                </span>
+              </motion.div>
+            )}
 
-            {/* Form Fields */}
-            <div className="space-y-4 mb-6">
-              {/* Name Field */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  value={downloadForm.name}
-                  onChange={(e) =>
-                    handleDownloadFormChange("name", e.target.value)
-                  }
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
-                  placeholder="Enter your full name"
-                />
-              </div>
-
-              {/* Email Field */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  value={downloadForm.email}
-                  onChange={(e) =>
-                    handleDownloadFormChange("email", e.target.value)
-                  }
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
-                  placeholder="Enter your email address"
-                />
-              </div>
-
-              {/* Phone Field */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Phone Number *
-                </label>
-                <input
-                  type="tel"
-                  value={downloadForm.phone}
-                  onChange={(e) =>
-                    handleDownloadFormChange("phone", e.target.value)
-                  }
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
-                  placeholder="Enter your phone number"
-                />
-              </div>
-            </div>
-
-            {/* Download Button */}
-            <button
-              onClick={handleDownload}
-              disabled={!isDownloadFormValid()}
-              className={`w-full py-3 px-4 rounded-lg text-sm urw-bold transition-all duration-200 ${
-                isDownloadFormValid()
-                  ? "bg-[#ffcb05] text-gray-900 hover:bg-[#e6b800] cursor-pointer"
-                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
-              }`}
-            >
-              Download Brochure
-            </button>
+            {/* Success Message */}
+            {downloadSuccess && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-5 flex items-center justify-center gap-2 text-[#7C3AED]"
+              >
+                <svg
+                  className="w-5 h-5 md:w-6 md:h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.5}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span className="text-sm md:text-base font-medium">
+                  Your submission was successful.
+                </span>
+              </motion.div>
+            )}
           </motion.div>
         </div>
       )}

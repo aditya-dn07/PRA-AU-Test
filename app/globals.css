@@ -12,6 +12,8 @@
   --font-mono: var(--font-geist-mono);
   --font-sentient: var(--font-sentient);
   --font-urw-gothic: var(--font-urw-gothic);
+  --font-varela-round: var(--font-varela-round);
+  --font-montserrat: var(--font-montserrat);
   --breakpoint-md: 56.875rem; /* 910px */
 }
 
@@ -135,6 +137,20 @@ body {
 .urw-bold {
   font-family: var(--font-urw-gothic);
   font-weight: 600;
+  font-style: normal;
+}
+
+/* Varela Round Font Utility Class */
+.varela-round {
+  font-family: var(--font-varela-round);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Montserrat Font Utility Class */
+.montserrat {
+  font-family: var(--font-montserrat);
+  font-weight: 400;
   font-style: normal;
 }
 

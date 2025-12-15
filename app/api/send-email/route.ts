@@ -8,7 +8,8 @@ type FormType =
   | "contact-us"
   | "newsletter"
   | "sell-your-land"
-  | "become-contractor";
+  | "become-contractor"
+  | "download-brochure";
 
 interface BaseFormData {
   formType: FormType;
@@ -57,12 +58,20 @@ interface BecomeContractorFormData extends BaseFormData {
   additionalNotes?: string;
 }
 
+interface DownloadBrochureFormData extends BaseFormData {
+  formType: "download-brochure";
+  name: string;
+  phone: string;
+  propertyTitle?: string;
+}
+
 type FormData =
   | ContactFormData
   | ContactUsFormData
   | NewsletterFormData
   | SellYourLandFormData
-  | BecomeContractorFormData;
+  | BecomeContractorFormData
+  | DownloadBrochureFormData;
 
 // Helper function to escape HTML
 function escapeHtml(text: string | undefined): string {
@@ -304,6 +313,18 @@ function generateNotificationEmailHtml(formData: FormData): string {
       }
       break;
     }
+
+    case "download-brochure": {
+      const data = formData as DownloadBrochureFormData;
+      const contactInfo = `
+        ${createInfoRow("Name:", data.name)}
+        ${createInfoRow("Email:", data.email, true)}
+        ${createInfoRow("Phone:", data.phone, true)}
+        ${data.propertyTitle ? createInfoRow("Property:", data.propertyTitle) : ""}
+      `;
+      content += createSection("Contact Information", contactInfo);
+      break;
+    }
   }
 
   const introText =
@@ -389,6 +410,23 @@ function generateConfirmationEmailHtml(formData: FormData): string {
       subject = "Thank you for your contractor application - PRA Developments";
       break;
     }
+
+    case "download-brochure": {
+      const name =
+        (formData as DownloadBrochureFormData).name?.split(" ")[0] ||
+        "Valued Customer";
+      greeting = `Dear ${name},`;
+      message = `
+        <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+          Thank you for your interest in our property. We have received your request for the brochure and our team will get back to you shortly.
+        </p>
+        <p style="margin: 0 0 30px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+          We appreciate your interest in our properties and look forward to helping you find your dream home.
+        </p>
+      `;
+      subject = "Thank you for your brochure request - PRA Developments";
+      break;
+    }
   }
 
   return createEmailWrapper(
@@ -413,6 +451,7 @@ function getFormTitle(formType: FormType): string {
     newsletter: "NEW NEWSLETTER SUBSCRIPTION",
     "sell-your-land": "NEW LAND SALE INQUIRY",
     "become-contractor": "NEW CONTRACTOR APPLICATION",
+    "download-brochure": "NEW BROCHURE DOWNLOAD REQUEST",
   };
   return titles[formType];
 }
@@ -438,6 +477,12 @@ function getEmailSubject(formData: FormData): string {
       const data = formData as BecomeContractorFormData;
       return `New Contractor Application from ${data.companyName}`;
     }
+    case "download-brochure": {
+      const data = formData as DownloadBrochureFormData;
+      return `New Brochure Download Request from ${data.name}`;
+    }
+    default:
+      return "New Form Submission";
   }
 }
 
@@ -492,6 +537,12 @@ function validateFormData(formData: any): { valid: boolean; error?: string } {
           error:
             "Missing required fields: companyName, trade, firstName, lastName, phone, city, teamSize",
         };
+      }
+      break;
+    }
+    case "download-brochure": {
+      if (!formData.name || !formData.phone) {
+        return { valid: false, error: "Missing required fields: name, phone" };
       }
       break;
     }
@@ -621,5 +672,9 @@ function getConfirmationSubject(formData: FormData): string {
       return "Thank you for your land sale inquiry - PRA Developments";
     case "become-contractor":
       return "Thank you for your contractor application - PRA Developments";
+    case "download-brochure":
+      return "Thank you for your brochure request - PRA Developments";
+    default:
+      return "Thank you for contacting PRA Developments";
   }
 }

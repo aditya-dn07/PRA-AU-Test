@@ -42,27 +42,29 @@ export default function Neighborhood({ property }: NeighborhoodProps) {
   }
 
   return (
-    <section ref={ref} className="relative bg-[#bdcacb] py-16">
+    <section ref={ref} className="relative bg-[#C4D9D5] py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="flex flex-col lg:flex-row min-h-[600px]"
+          className="flex flex-col lg:flex-row"
         >
-          {/* Left Text Section - 40% */}
-          <div className="lg:w-2/5 bg-[#bdcacb flex items-center px-8 lg:pl-0 lg:pr-12 py-12">
+          {/* Left Text Section - 50% */}
+          <div className="lg:w-1/2 flex items-center px-8 lg:px-12 py-12 lg:py-16">
             <div className="w-full">
               {/* Small Title */}
               <div className="mb-6">
-                <span className="text-sm font-medium text-black uppercase tracking-[0.2em] urw-bold">
-                  NEIGHBORHOOD
-                </span>
-                <div className="w-16 h-0.5 bg-black mt-2"></div>
+                <div className="inline-block">
+                  <span className="text-sm font-medium text-zinc-700 uppercase tracking-[0.2em] urw-bold block mb-2">
+                    NEIGHBORHOOD
+                  </span>
+                  <div className="w-full h-[2px] bg-black"></div>
+                </div>
               </div>
 
               {/* Main Heading */}
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-800 mb-8 leading-tight urw-bold">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 mb-8 leading-tight urw-bold">
                 A vibrant neighborhood
               </h2>
 
@@ -73,8 +75,8 @@ export default function Neighborhood({ property }: NeighborhoodProps) {
             </div>
           </div>
 
-          {/* Right Image Section - 60% */}
-          <div className="lg:w-3/5 relative">
+          {/* Right Image Section - 50% */}
+          <div className="lg:w-1/2 relative min-h-[400px] lg:min-h-[600px]">
             <motion.div
               initial={{ opacity: 0, scale: 1.05 }}
               animate={
@@ -83,14 +85,14 @@ export default function Neighborhood({ property }: NeighborhoodProps) {
                   : { opacity: 0, scale: 1.05 }
               }
               transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-              className="relative w-full h-full min-h-[400px] lg:min-h-[600px]"
+              className="relative w-full h-full"
             >
               <Image
                 src={property.neighborhoodimage}
                 alt="Neighborhood view"
                 fill
                 className="object-cover"
-                sizes="(max-width: 910px) 100vw, (max-width: 1200px) 60vw, 60vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
             </motion.div>

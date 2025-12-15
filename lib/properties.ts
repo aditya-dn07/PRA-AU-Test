@@ -119,7 +119,7 @@ export interface Property {
     floorArea: number;
     price: number;
   }>;
-  about?: string;
+  about?: string | any[]; // Can be string (legacy) or array of blocks (rich text)
   neighborhoodimage?: string;
   neighborhoodtext?: string;
   images?: string[];
@@ -129,6 +129,7 @@ export interface Property {
   RecreationalActivities?: Array<{ name: string; distance_km: number }>;
   CityLinksAndTransportation?: Array<{ name: string; distance_km: number }>;
   bannerBackground?: string;
+  brochureUrl?: string;
 }
 
 // Property SEO Settings interface
@@ -204,9 +205,12 @@ interface SanityProperty {
     }>;
   };
   aboutSection?: {
-    about?: string;
+    about?: string | any[]; // Can be string (legacy) or array of blocks (rich text)
   };
   neighborhoodSection?: {
+    label?: string;
+    heading?: string;
+    description?: any; // Portable text blocks
     image?: {
       asset?: {
         _id?: string;
@@ -214,7 +218,7 @@ interface SanityProperty {
         url?: string;
       };
     };
-    text?: string;
+    text?: string; // Legacy field for backward compatibility
   };
   distancesSection?: {
     restaurants?: Array<{ name?: string; distance_km?: number }>;
@@ -222,6 +226,13 @@ interface SanityProperty {
     landmarks?: Array<{ name?: string; distance_km?: number }>;
     recreationalActivities?: Array<{ name?: string; distance_km?: number }>;
     cityLinksAndTransportation?: Array<{ name?: string; distance_km?: number }>;
+  };
+  brochure?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
   };
 }
 
@@ -281,7 +292,7 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
     }
   },
   aboutSection{
-    "about": pt::text(about)
+    about
   },
   neighborhoodSection{
     image{
@@ -291,7 +302,7 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
         url
       }
     },
-    "text": pt::text(text)
+    text
   },
   distancesSection{
     restaurants[]{
@@ -313,6 +324,13 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
     cityLinksAndTransportation[]{
       name,
       distance_km
+    }
+  },
+  brochure{
+    asset->{
+      _id,
+      _ref,
+      url
     }
   }
 }`;
@@ -394,9 +412,16 @@ export async function getPropertyBySlug(
           floorArea: unit.floorArea || 0,
           price: unit.price || 0,
         })) || [],
-      about: extractTextFromPortableText(sanityProperty.aboutSection?.about),
-      neighborhoodimage:
-        sanityProperty.neighborhoodSection?.image?.asset?.url || undefined,
+      about: sanityProperty.aboutSection?.about
+        ? Array.isArray(sanityProperty.aboutSection.about)
+          ? sanityProperty.aboutSection.about
+          : typeof sanityProperty.aboutSection.about === "string"
+            ? sanityProperty.aboutSection.about
+            : extractTextFromPortableText(sanityProperty.aboutSection.about)
+        : undefined,
+      neighborhoodimage: sanityProperty.neighborhoodSection?.image
+        ? getSanityImageUrl(sanityProperty.neighborhoodSection.image)
+        : undefined,
       neighborhoodtext: extractTextFromPortableText(
         sanityProperty.neighborhoodSection?.text
       ),
@@ -439,6 +464,7 @@ export async function getPropertyBySlug(
             distance_km: c.distance_km || 0,
           }))
           .filter((c) => c.name) || undefined,
+      brochureUrl: sanityProperty.brochure?.asset?.url || undefined,
     };
 
     return property;
