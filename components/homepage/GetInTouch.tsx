@@ -11,7 +11,7 @@ import {
 
 interface GetInTouchProps {
   heading?: string;
-  description?: string;
+  description?: string | any[] | null;
 }
 
 interface FormData {
@@ -449,7 +449,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
               </motion.h2>
 
               {/* Description */}
-              <motion.p
+              <motion.div
                 className="text-zinc-700 leading-relaxed text-base sm:text-lg md:text-xl lg:text-[22px] break-words overflow-wrap-anywhere w-full max-w-full text-left"
                 initial={{ opacity: 0, y: 50 }}
                 animate={
@@ -459,17 +459,65 @@ const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
                 }
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                {description || getInTouchSection?.description || (
-                  <>
-                    Get in touch today to explore our premium properties. As
-                    leading experts in{" "}
-                    <span className="sentient-medium-italic">
-                      Property Development Christchurch
-                    </span>
-                    , we&apos;ll help you find your dream home!
-                  </>
+                {Array.isArray(description) && description.length > 0 ? (
+                  description.map((block: any, blockIndex: number) => {
+                    if (block._type !== "block" || !block.children) {
+                      return null;
+                    }
+
+                    return (
+                      <p
+                        key={block._key || blockIndex}
+                        className="text-zinc-700 leading-relaxed text-base sm:text-lg md:text-xl lg:text-[22px] break-words overflow-wrap-anywhere w-full max-w-full text-left"
+                      >
+                        {block.children.map(
+                          (child: any, childIndex: number) => {
+                            if (child._type !== "span" || !child.text) {
+                              return null;
+                            }
+
+                            const marks = child.marks || [];
+                            const isBold = marks.includes("strong");
+                            const isItalic = marks.includes("em");
+
+                            if (isBold || isItalic) {
+                              return (
+                                <span
+                                  key={child._key || childIndex}
+                                  className={
+                                    isBold ? "font-bold" : isItalic ? "italic" : ""
+                                  }
+                                >
+                                  {child.text}
+                                </span>
+                              );
+                            }
+
+                            return (
+                              <span key={child._key || childIndex}>
+                                {child.text}
+                              </span>
+                            );
+                          }
+                        )}
+                      </p>
+                    );
+                  })
+                ) : (
+                  <p>
+                    {description || getInTouchSection?.description || (
+                      <>
+                        Get in touch today to explore our premium properties. As
+                        leading experts in{" "}
+                        <span className="sentient-medium-italic">
+                          Property Development Christchurch
+                        </span>
+                        , we&apos;ll help you find your dream home!
+                      </>
+                    )}
+                  </p>
                 )}
-              </motion.p>
+              </motion.div>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import type { PortableTextBlock } from "sanity";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import type { Metadata } from "next";
 
@@ -22,7 +23,7 @@ export interface SEOBoldVisionSection {
 export interface SEOLivingInCCSection {
   smallHeading?: string;
   mainHeading?: string;
-  bodyText?: string;
+  bodyText?: PortableTextBlock[] | null;
   image?: {
     asset?: {
       _id?: string;
@@ -49,7 +50,7 @@ export interface SEOWhyBuyCard {
 export interface SEOWhyBuySection {
   heading?: string;
   subHeading?: string;
-  introText?: string;
+  introText?: PortableTextBlock[] | null;
   cards?: SEOWhyBuyCard[];
 }
 
@@ -90,7 +91,7 @@ export interface SEOContactUsSection {
 
 export interface SEOGetInTouchSection {
   heading?: string;
-  description?: string;
+  description?: PortableTextBlock[] | null;
 }
 
 export interface SEOStrengthsCard {

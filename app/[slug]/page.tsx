@@ -85,7 +85,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const livingInCCSmallHeading =
     pageData.livingInCCSection?.smallHeading || "LIVING IN CHRISTCHURCH";
   const livingInCCMainHeading = pageData.livingInCCSection?.mainHeading || "";
-  const livingInCCBodyText = pageData.livingInCCSection?.bodyText || "";
+  const livingInCCBodyText = pageData.livingInCCSection?.bodyText;
   const livingInCCImageSrc = pageData.livingInCCSection?.image
     ? getSanityImageUrl(pageData.livingInCCSection.image)
     : "";

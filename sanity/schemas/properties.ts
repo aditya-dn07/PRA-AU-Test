@@ -306,7 +306,8 @@ export default defineType({
         {
           name: "bodyText",
           title: "Body Text",
-          type: "text",
+          type: "array",
+          of: [{ type: "block" }],
           description: "The body text content",
           validation: (Rule) => Rule.required(),
         },
@@ -427,7 +428,8 @@ export default defineType({
         {
           name: "introText",
           title: "Intro Text",
-          type: "text",
+          type: "array",
+          of: [{ type: "block" }],
           description: "Optional introductory text",
         },
         {
@@ -598,7 +600,8 @@ export default defineType({
         {
           name: "description",
           title: "Description",
-          type: "text",
+          type: "array",
+          of: [{ type: "block" }],
           description: "The description text for the Get In Touch section",
         },
       ],

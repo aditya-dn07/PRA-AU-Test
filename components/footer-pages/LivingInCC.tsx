@@ -1,20 +1,63 @@
-import React from 'react';
-import Image from 'next/image';
+import React from "react";
+import Image from "next/image";
 
 interface LivingInCCProps {
   smallHeading?: string;
   mainHeading?: string;
-  bodyText?: string;
+  bodyText?: string | any[] | null;
   imageSrc?: string;
   imageAlt?: string;
 }
+
+// Helper to render simple Portable Text blocks (supports bold/italic)
+const renderPortableText = (blocks: any[]): React.ReactNode => {
+  if (!blocks || !Array.isArray(blocks)) {
+    return null;
+  }
+
+  return blocks.map((block, blockIndex) => {
+    if (block._type !== "block" || !block.children) {
+      return null;
+    }
+
+    return (
+      <p
+        key={block._key || blockIndex}
+        className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light"
+      >
+        {block.children.map((child: any, childIndex: number) => {
+          if (child._type !== "span" || !child.text) {
+            return null;
+          }
+
+          const marks = child.marks || [];
+          const isBold = marks.includes("strong");
+          const isItalic = marks.includes("em");
+
+          if (isBold || isItalic) {
+            return (
+              <span
+                key={child._key || childIndex}
+                className={isBold ? "font-bold" : isItalic ? "italic" : ""}
+              >
+                {child.text}
+              </span>
+            );
+          }
+
+          return <span key={child._key || childIndex}>{child.text}</span>;
+        })}
+      </p>
+    );
+  });
+};
 
 const LivingInCC: React.FC<LivingInCCProps> = ({
   smallHeading = "LIVING IN CHRISTCHURCH",
   mainHeading = "Discover the Beat of Community Living",
   bodyText = "Exceptional Christchurch New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.",
   imageSrc,
-  imageAlt = "Christchurch landscape"
+  imageAlt = "Christchurch landscape",
 }) => {
   return (
     <div className="w-full bg-white py-16 px-4">
@@ -29,18 +72,24 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
               </h3>
               <div className="w-16 h-1 bg-yellow-400"></div>
             </div>
-            
+
             {/* Main heading */}
             <h1 className="text-4xl lg:text-6xl text-zinc-700 leading-tight urw-bold">
               {mainHeading}
             </h1>
-            
+
             {/* Body text */}
-            <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light">
-              {bodyText}
-            </p>
+            <div>
+              {Array.isArray(bodyText) && bodyText.length > 0
+                ? renderPortableText(bodyText as any[])
+                : (
+                    <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light">
+                      {bodyText}
+                    </p>
+                  )}
+            </div>
           </div>
-          
+
           {/* Right side - Image or Google Maps */}
           <div className="relative">
             {imageSrc ? (
