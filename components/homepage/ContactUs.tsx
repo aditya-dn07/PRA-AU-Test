@@ -245,7 +245,8 @@ export default function ContactUs(
               <div className="space-y-6 urw-bold">
                 {/* Email */}
                 {(email || contactUsSection?.contactInfo?.email) && (
-                  <motion.div
+                  <motion.a
+                    href={`mailto:${email || contactUsSection?.contactInfo?.email}`}
                     className="flex items-center space-x-4"
                     initial={{ opacity: 0, x: 50 }}
                     animate={
@@ -270,18 +271,16 @@ export default function ContactUs(
                         />
                       </svg>
                     </div>
-                    <a
-                      href={`mailto:${email || contactUsSection?.contactInfo?.email}`}
-                      className="text-white text-lg"
-                    >
+                    <span className="text-white text-lg">
                       {email || contactUsSection?.contactInfo?.email}
-                    </a>
-                  </motion.div>
+                    </span>
+                  </motion.a>
                 )}
 
                 {/* Phone */}
                 {(phone || contactUsSection?.contactInfo?.phone) && (
-                  <motion.div
+                  <motion.a
+                    href={`tel:${(phone || contactUsSection?.contactInfo?.phone || "").replace(/\s/g, "")}`}
                     className="flex items-center space-x-4"
                     initial={{ opacity: 0, x: 50 }}
                     animate={
@@ -306,13 +305,10 @@ export default function ContactUs(
                         />
                       </svg>
                     </div>
-                    <a
-                      href={`tel:${(phone || contactUsSection?.contactInfo?.phone || "").replace(/\s/g, "")}`}
-                      className="text-white text-lg"
-                    >
+                    <span className="text-white text-lg">
                       {phone || contactUsSection?.contactInfo?.phone}
-                    </a>
-                  </motion.div>
+                    </span>
+                  </motion.a>
                 )}
                 {/* Fallback if no contact info from Sanity */}
                 {!email &&
@@ -320,7 +316,8 @@ export default function ContactUs(
                   !contactUsSection?.contactInfo?.email &&
                   !contactUsSection?.contactInfo?.phone && (
                     <>
-                      <motion.div
+                      <motion.a
+                        href="mailto:paiman@pradevelopments.co.nz"
                         className="flex items-center space-x-4"
                         initial={{ opacity: 0, x: 50 }}
                         animate={
@@ -345,14 +342,12 @@ export default function ContactUs(
                             />
                           </svg>
                         </div>
-                        <a
-                          href="mailto:paiman@pradevelopments.co.nz"
-                          className="text-white text-lg"
-                        >
+                        <span className="text-white text-lg">
                           paiman@pradevelopments.co.nz
-                        </a>
-                      </motion.div>
-                      <motion.div
+                        </span>
+                      </motion.a>
+                      <motion.a
+                        href="tel:+64272696357"
                         className="flex items-center space-x-4"
                         initial={{ opacity: 0, x: 50 }}
                         animate={
@@ -377,13 +372,10 @@ export default function ContactUs(
                             />
                           </svg>
                         </div>
-                        <a
-                          href="tel:+64272696357"
-                          className="text-white text-lg"
-                        >
+                        <span className="text-white text-lg">
                           +64 27 269 6357
-                        </a>
-                      </motion.div>
+                        </span>
+                      </motion.a>
                     </>
                   )}
               </div>
