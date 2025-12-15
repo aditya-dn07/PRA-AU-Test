@@ -22,7 +22,6 @@ interface Property {
     floorArea: number;
     price: number;
   }>;
-  about?: string;
   neighborhoodimage?: string;
   neighborhoodtext?: string;
   images?: string[];

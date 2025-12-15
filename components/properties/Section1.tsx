@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -43,6 +44,8 @@ export default function Section1({ property }: Section1Props) {
     floorArea: 0,
     price: 0,
   };
+  const router = useRouter();
+
   const [selectedUnit, setSelectedUnit] = useState<Unit>(
     property.units && property.units.length > 0
       ? property.units[0]
@@ -65,7 +68,11 @@ export default function Section1({ property }: Section1Props) {
     email: "",
     date: "",
     time: "",
+    preference1: "",
+    preference2: "",
   });
+  const [bookVisitSubmitting, setBookVisitSubmitting] = useState(false);
+  const [bookVisitError, setBookVisitError] = useState<string | null>(null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -200px 0px" });
 
@@ -125,11 +132,20 @@ export default function Section1({ property }: Section1Props) {
     }));
   };
 
+  const isValidEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  };
+
+  const isValidPhone = (phone: string) => {
+    const digits = phone.replace(/[^\d]/g, "");
+    return digits.length >= 7 && digits.length <= 15;
+  };
+
   const isDownloadFormValid = () => {
     return (
       downloadForm.name.trim() !== "" &&
-      downloadForm.email.trim() !== "" &&
-      downloadForm.phone.trim() !== ""
+      isValidEmail(downloadForm.email) &&
+      isValidPhone(downloadForm.phone)
     );
   };
 
@@ -202,7 +218,15 @@ export default function Section1({ property }: Section1Props) {
 
   const closeBookVisitModal = () => {
     setIsBookVisitModalOpen(false);
-    setBookVisitForm({ name: "", phone: "", email: "", date: "", time: "" });
+    setBookVisitForm({
+      name: "",
+      phone: "",
+      email: "",
+      date: "",
+      time: "",
+      preference1: "",
+      preference2: "",
+    });
   };
 
   const handleBookVisitFormChange = (field: string, value: string) => {
@@ -215,19 +239,50 @@ export default function Section1({ property }: Section1Props) {
   const isBookVisitFormValid = () => {
     return (
       bookVisitForm.name.trim() !== "" &&
-      bookVisitForm.phone.trim() !== "" &&
-      bookVisitForm.email.trim() !== "" &&
+      isValidPhone(bookVisitForm.phone) &&
+      isValidEmail(bookVisitForm.email) &&
       bookVisitForm.date.trim() !== "" &&
       bookVisitForm.time.trim() !== ""
     );
   };
 
-  const handleBookVisit = () => {
-    if (isBookVisitFormValid()) {
-      // Here you can implement the actual booking logic
-      console.log("Booking visit for:", bookVisitForm);
-      // For now, just close the modal
+  const handleBookVisit = async () => {
+    if (!isBookVisitFormValid() || bookVisitSubmitting) {
+      return;
+    }
+
+    setBookVisitError(null);
+    setBookVisitSubmitting(true);
+
+    try {
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType: "book-visit",
+          name: bookVisitForm.name,
+          email: bookVisitForm.email,
+          phone: bookVisitForm.phone,
+          date: bookVisitForm.date,
+          time: bookVisitForm.time,
+          preference1: bookVisitForm.preference1 || undefined,
+          preference2: bookVisitForm.preference2 || undefined,
+          propertyTitle: property.title,
+        }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error || "Failed to submit your request.");
+      }
+
       closeBookVisitModal();
+      router.push("/thank-you");
+    } catch (error) {
+      console.error("Error submitting book visit form:", error);
+      setBookVisitError("Failed to submit your request. Please try again.");
+    } finally {
+      setBookVisitSubmitting(false);
     }
   };
 
@@ -434,8 +489,14 @@ export default function Section1({ property }: Section1Props) {
 
       {/* Carousel Modal */}
       {isCarouselOpen && property.images && (
-        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
-          <div className="relative max-w-6xl max-h-[90vh] w-full">
+        <div
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          onClick={closeCarousel}
+        >
+          <div
+            className="relative max-w-6xl max-h-[90vh] w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Close Button */}
             <button
               onClick={closeCarousel}
@@ -537,13 +598,17 @@ export default function Section1({ property }: Section1Props) {
 
       {/* Download Modal */}
       {isDownloadModalOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+          onClick={closeDownloadModal}
+        >
           <motion.div
             className="bg-white rounded-2xl p-12 w-full max-w-2xl mx-auto relative shadow-2xl"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.2 }}
+            onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
@@ -584,26 +649,42 @@ export default function Section1({ property }: Section1Props) {
               />
 
               {/* Email Field */}
-              <input
-                type="email"
-                value={downloadForm.email}
-                onChange={(e) =>
-                  handleDownloadFormChange("email", e.target.value)
-                }
-                className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
-                placeholder="Email"
-              />
+              <div>
+                <input
+                  type="email"
+                  value={downloadForm.email}
+                  onChange={(e) =>
+                    handleDownloadFormChange("email", e.target.value)
+                  }
+                  className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
+                  placeholder="Email"
+                />
+                {downloadForm.email &&
+                  !isValidEmail(downloadForm.email) && (
+                    <p className="mt-1 text-sm text-red-600">
+                      Please enter a valid email address.
+                    </p>
+                  )}
+              </div>
 
               {/* Phone Field */}
-              <input
-                type="tel"
-                value={downloadForm.phone}
-                onChange={(e) =>
-                  handleDownloadFormChange("phone", e.target.value)
-                }
-                className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
-                placeholder="Phone"
-              />
+              <div>
+                <input
+                  type="tel"
+                  value={downloadForm.phone}
+                  onChange={(e) =>
+                    handleDownloadFormChange("phone", e.target.value)
+                  }
+                  className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
+                  placeholder="Phone"
+                />
+                {downloadForm.phone &&
+                  !isValidPhone(downloadForm.phone) && (
+                    <p className="mt-1 text-sm text-red-600">
+                      Please enter a valid phone number.
+                    </p>
+                  )}
+              </div>
             </div>
 
             {/* Download Button */}
@@ -672,139 +753,180 @@ export default function Section1({ property }: Section1Props) {
 
       {/* Book a Visit Modal */}
       {isBookVisitModalOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={closeBookVisitModal}
+        >
           <motion.div
-            className="bg-white rounded-lg p-6 w-full max-w-md mx-auto"
+            className="relative mx-auto w-full max-w-4xl rounded-3xl bg-white p-8 md:p-12 shadow-2xl"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.2 }}
+            onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-zinc-700 urw-bold">
-                Book a Visit
-              </h3>
-              <button
-                onClick={closeBookVisitModal}
-                className="text-gray-400 hover:text-gray-600 transition-colors duration-200"
+            {/* Close Button */}
+            <button
+              onClick={closeBookVisitModal}
+              className="absolute right-6 top-6 text-gray-400 transition-colors duration-200 hover:text-gray-600"
+            >
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
               >
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            {/* Form Fields */}
-            <div className="space-y-4 mb-6">
-              {/* Name Field */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  value={bookVisitForm.name}
-                  onChange={(e) =>
-                    handleBookVisitFormChange("name", e.target.value)
-                  }
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
-                  placeholder="Enter your full name"
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
                 />
-              </div>
+              </svg>
+            </button>
 
-              {/* Phone Field */}
+            {/* Title */}
+            <h3 className="mb-8 text-center text-3xl font-semibold text-zinc-800 md:text-4xl urw-bold">
+              Book A Visit
+            </h3>
+
+            {/* Form Grid */}
+            <div className="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {/* Full Name */}
+              <input
+                type="text"
+                value={bookVisitForm.name}
+                onChange={(e) =>
+                  handleBookVisitFormChange("name", e.target.value)
+                }
+                placeholder="Full Name"
+                className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
+              />
+
+              {/* Phone */}
               <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Phone Number *
-                </label>
                 <input
                   type="tel"
                   value={bookVisitForm.phone}
                   onChange={(e) =>
                     handleBookVisitFormChange("phone", e.target.value)
                   }
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
-                  placeholder="Enter your phone number"
+                  placeholder="Phone"
+                  className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
                 />
+                {bookVisitForm.phone &&
+                  !isValidPhone(bookVisitForm.phone) && (
+                    <p className="mt-1 text-xs md:text-sm text-red-600">
+                      Please enter a valid phone number.
+                    </p>
+                  )}
               </div>
 
-              {/* Email Field */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  value={bookVisitForm.email}
-                  onChange={(e) =>
-                    handleBookVisitFormChange("email", e.target.value)
-                  }
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
-                  placeholder="Enter your email address"
-                />
-              </div>
+              {/* Date */}
+              <input
+                type="date"
+                value={bookVisitForm.date}
+                onChange={(e) =>
+                  handleBookVisitFormChange("date", e.target.value)
+                }
+                min={new Date().toISOString().split("T")[0]}
+                className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
+              />
 
-              {/* Date Field */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Preferred Date *
-                </label>
-                <input
-                  type="date"
-                  value={bookVisitForm.date}
-                  onChange={(e) =>
-                    handleBookVisitFormChange("date", e.target.value)
-                  }
-                  min={new Date().toISOString().split("T")[0]}
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
-                />
-              </div>
-
-              {/* Time Field */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2 urw-bold">
-                  Preferred Time *
-                </label>
+              {/* Select time */}
+              <div className="relative">
                 <select
                   value={bookVisitForm.time}
                   onChange={(e) =>
                     handleBookVisitFormChange("time", e.target.value)
                   }
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ffcb05] focus:border-transparent outline-none transition-all duration-200"
+                  className="w-full appearance-none rounded-xl border-none bg-gray-100 p-4 pr-10 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
                 >
-                  <option value="">Select a time</option>
+                  <option value="">Select time</option>
                   {generateTimeOptions().map((time, index) => (
                     <option key={index} value={time}>
                       {time}
                     </option>
                   ))}
                 </select>
+                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-500">
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </span>
+              </div>
+
+              {/* Preference 1 */}
+              <input
+                type="text"
+                value={bookVisitForm.preference1}
+                onChange={(e) =>
+                  handleBookVisitFormChange("preference1", e.target.value)
+                }
+                placeholder="Preference 1"
+                className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
+              />
+
+              {/* Preference 2 */}
+              <input
+                type="text"
+                value={bookVisitForm.preference2}
+                onChange={(e) =>
+                  handleBookVisitFormChange("preference2", e.target.value)
+                }
+                placeholder="Preference 2"
+                className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
+              />
+
+              {/* Email - full width */}
+              <div className="md:col-span-2">
+                <input
+                  type="email"
+                  value={bookVisitForm.email}
+                  onChange={(e) =>
+                    handleBookVisitFormChange("email", e.target.value)
+                  }
+                  placeholder="Email"
+                  className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
+                />
+                {bookVisitForm.email &&
+                  !isValidEmail(bookVisitForm.email) && (
+                    <p className="mt-1 text-xs md:text-sm text-red-600">
+                      Please enter a valid email address.
+                    </p>
+                  )}
               </div>
             </div>
 
             {/* Book Visit Button */}
             <button
               onClick={handleBookVisit}
-              disabled={!isBookVisitFormValid()}
-              className={`w-full py-3 px-4 rounded-lg text-sm urw-bold transition-all duration-200 ${
-                isBookVisitFormValid()
-                  ? "bg-[#ffcb05] text-gray-900 hover:bg-[#e6b800] cursor-pointer"
-                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
+              disabled={!isBookVisitFormValid() || bookVisitSubmitting}
+              className={`mx-auto flex w-full max-w-xs items-center justify-center gap-3 rounded-full py-4 px-6 text-sm md:text-base urw-bold transition-all duration-200 bg-[#ffcb05] text-white ${
+                isBookVisitFormValid() && !bookVisitSubmitting
+                  ? "hover:bg-[#e6b800] cursor-pointer"
+                  : "opacity-70 cursor-not-allowed"
               }`}
             >
-              Book Visit
+              {bookVisitSubmitting ? "Booking..." : "Book A Visit"}
+              <FaArrowRight className="h-4 w-4" />
             </button>
+
+            {bookVisitError && (
+              <p className="mt-4 text-center text-sm text-red-600">
+                {bookVisitError}
+              </p>
+            )}
           </motion.div>
         </div>
       )}

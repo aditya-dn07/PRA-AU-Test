@@ -9,7 +9,8 @@ type FormType =
   | "newsletter"
   | "sell-your-land"
   | "become-contractor"
-  | "download-brochure";
+  | "download-brochure"
+  | "book-visit";
 
 interface BaseFormData {
   formType: FormType;
@@ -65,13 +66,25 @@ interface DownloadBrochureFormData extends BaseFormData {
   propertyTitle?: string;
 }
 
+interface BookVisitFormData extends BaseFormData {
+  formType: "book-visit";
+  name: string;
+  phone: string;
+  date: string;
+  time: string;
+  preference1?: string;
+  preference2?: string;
+  propertyTitle?: string;
+}
+
 type FormData =
   | ContactFormData
   | ContactUsFormData
   | NewsletterFormData
   | SellYourLandFormData
   | BecomeContractorFormData
-  | DownloadBrochureFormData;
+  | DownloadBrochureFormData
+  | BookVisitFormData;
 
 // Helper function to escape HTML
 function escapeHtml(text: string | undefined): string {
@@ -325,6 +338,25 @@ function generateNotificationEmailHtml(formData: FormData): string {
       content += createSection("Contact Information", contactInfo);
       break;
     }
+
+    case "book-visit": {
+      const data = formData as BookVisitFormData;
+      const contactInfo = `
+        ${createInfoRow("Name:", data.name)}
+        ${createInfoRow("Email:", data.email, true)}
+        ${createInfoRow("Phone:", data.phone, true)}
+        ${data.propertyTitle ? createInfoRow("Property:", data.propertyTitle) : ""}
+      `;
+      const visitDetails = `
+        ${createInfoRow("Preferred Date:", data.date)}
+        ${createInfoRow("Preferred Time:", data.time)}
+        ${data.preference1 ? createInfoRow("Preference 1:", data.preference1) : ""}
+        ${data.preference2 ? createInfoRow("Preference 2:", data.preference2) : ""}
+      `;
+      content += createSection("Contact Information", contactInfo);
+      content += createSection("Visit Details", visitDetails);
+      break;
+    }
   }
 
   const introText =
@@ -427,6 +459,23 @@ function generateConfirmationEmailHtml(formData: FormData): string {
       subject = "Thank you for your brochure request - PRA Developments";
       break;
     }
+
+    case "book-visit": {
+      const name =
+        (formData as BookVisitFormData).name?.split(" ")[0] ||
+        "Valued Customer";
+      greeting = `Dear ${name},`;
+      message = `
+        <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+          Thank you for booking a visit with PRA Developments. We have received your preferred date and time and our team will confirm your appointment shortly.
+        </p>
+        <p style="margin: 0 0 30px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+          We look forward to showing you around and answering any questions you may have about the property.
+        </p>
+      `;
+      subject = "Thank you for booking a visit - PRA Developments";
+      break;
+    }
   }
 
   return createEmailWrapper(
@@ -452,6 +501,7 @@ function getFormTitle(formType: FormType): string {
     "sell-your-land": "NEW LAND SALE INQUIRY",
     "become-contractor": "NEW CONTRACTOR APPLICATION",
     "download-brochure": "NEW BROCHURE DOWNLOAD REQUEST",
+    "book-visit": "NEW BOOK A VISIT REQUEST",
   };
   return titles[formType];
 }
@@ -480,6 +530,10 @@ function getEmailSubject(formData: FormData): string {
     case "download-brochure": {
       const data = formData as DownloadBrochureFormData;
       return `New Brochure Download Request from ${data.name}`;
+    }
+    case "book-visit": {
+      const data = formData as BookVisitFormData;
+      return `New Book A Visit Request from ${data.name}`;
     }
     default:
       return "New Form Submission";
@@ -543,6 +597,20 @@ function validateFormData(formData: any): { valid: boolean; error?: string } {
     case "download-brochure": {
       if (!formData.name || !formData.phone) {
         return { valid: false, error: "Missing required fields: name, phone" };
+      }
+      break;
+    }
+    case "book-visit": {
+      if (
+        !formData.name ||
+        !formData.phone ||
+        !formData.date ||
+        !formData.time
+      ) {
+        return {
+          valid: false,
+          error: "Missing required fields: name, phone, date, time",
+        };
       }
       break;
     }
@@ -674,6 +742,8 @@ function getConfirmationSubject(formData: FormData): string {
       return "Thank you for your contractor application - PRA Developments";
     case "download-brochure":
       return "Thank you for your brochure request - PRA Developments";
+    case "book-visit":
+      return "Thank you for booking a visit - PRA Developments";
     default:
       return "Thank you for contacting PRA Developments";
   }
