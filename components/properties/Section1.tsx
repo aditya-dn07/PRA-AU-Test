@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { FaArrowRight } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { FaArrowRight, FaPlus } from "react-icons/fa";
 
 interface Unit {
   name: string;
@@ -87,7 +86,6 @@ export default function Section1({ property }: Section1Props) {
 
   const openCarousel = () => {
     setIsCarouselOpen(true);
-    setCurrentImageIndex(0);
   };
 
   const closeCarousel = () => {
@@ -286,6 +284,21 @@ export default function Section1({ property }: Section1Props) {
     }
   };
 
+  // Auto-advance the hero image slider on the right when multiple images exist
+  useEffect(() => {
+    if (!property.images || property.images.length <= 1 || isCarouselOpen) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) =>
+        prev === property.images!.length - 1 ? 0 : prev + 1
+      );
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [property.images, isCarouselOpen]);
+
   // Generate time options from 8 AM to 5 PM
   const generateTimeOptions = () => {
     const times = [];
@@ -456,19 +469,66 @@ export default function Section1({ property }: Section1Props) {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           >
             <div
-              className="relative h-64 md:h-[500px] rounded-lg overflow-hidden shadow-lg cursor-pointer hover:shadow-xl transition-shadow duration-300"
+              className="group relative h-72 md:h-[520px] cursor-pointer overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-xl"
               onClick={openCarousel}
             >
-              <Image
-                src={
-                  property.images && property.images.length > 0
-                    ? property.images[0]
-                    : property.image
-                }
-                alt={property.title}
-                fill
-                className="object-cover"
-              />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentImageIndex}
+                  className="relative h-full w-full"
+                  initial={{ opacity: 0, x: 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -40 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                >
+                  <Image
+                    src={
+                      property.images && property.images.length > 0
+                        ? property.images[currentImageIndex]
+                        : property.image
+                    }
+                    alt={property.title}
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Center hover + icon with subtle zoom handled above */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div className="opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-lg">
+                    <FaPlus className="h-5 w-5" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Slider navigation (only when multiple images exist) */}
+              {property.images && property.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      prevImage();
+                    }}
+                    className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
+                  >
+                    <FaArrowRight className="h-4 w-4 -rotate-180" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      nextImage();
+                    }}
+                    className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
+                  >
+                    <FaArrowRight className="h-4 w-4" />
+                  </button>
+                </>
+              )}
               {/* Status Badge */}
               {/* <div className={`absolute top-6 left-6 text-white px-4 py-2 rounded text-sm urw-bold ${
                 property.status === 'for-sale' ? 'bg-green-600' : 'bg-red-600'
@@ -530,40 +590,16 @@ export default function Section1({ property }: Section1Props) {
             {/* Navigation Buttons */}
             <button
               onClick={prevImage}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-colors duration-200"
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 rounded-full bg-white p-3 text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
             >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
+              <FaArrowRight className="h-5 w-5 -rotate-180" />
             </button>
 
             <button
               onClick={nextImage}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-colors duration-200"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 rounded-full bg-white p-3 text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
             >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
+              <FaArrowRight className="h-5 w-5" />
             </button>
 
             {/* Image Counter */}
