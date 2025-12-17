@@ -24,6 +24,7 @@ export interface SEOLivingInCCSection {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: PortableTextBlock[] | null;
+  displayType?: "image" | "map";
   image?: {
     asset?: {
       _id?: string;
@@ -32,6 +33,7 @@ export interface SEOLivingInCCSection {
     };
   };
   imageAlt?: string;
+  mapIframeUrl?: string;
 }
 
 export interface SEOWhyBuyCard {
@@ -192,6 +194,7 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     smallHeading,
     mainHeading,
     bodyText,
+    displayType,
     image{
       asset->{
         _id,
@@ -199,7 +202,8 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
         url
       }
     },
-    imageAlt
+    imageAlt,
+    mapIframeUrl
   },
   whyBuySection{
     heading,

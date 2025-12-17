@@ -86,11 +86,14 @@ export default async function SEOSlugPage({ params }: PageParams) {
     pageData.livingInCCSection?.smallHeading || "LIVING IN CHRISTCHURCH";
   const livingInCCMainHeading = pageData.livingInCCSection?.mainHeading || "";
   const livingInCCBodyText = pageData.livingInCCSection?.bodyText;
+  const livingInCCDisplayType =
+    pageData.livingInCCSection?.displayType || "image";
   const livingInCCImageSrc = pageData.livingInCCSection?.image
     ? getSanityImageUrl(pageData.livingInCCSection.image)
     : "";
   const livingInCCImageAlt =
     pageData.livingInCCSection?.imageAlt || "Christchurch landscape";
+  const livingInCCMapIframeUrl = pageData.livingInCCSection?.mapIframeUrl;
 
   // Determine Properties section data
   const propertiesSmallHeading = pageData.propertiesSection?.smallHeading;
@@ -225,8 +228,10 @@ export default async function SEOSlugPage({ params }: PageParams) {
         smallHeading={livingInCCSmallHeading}
         mainHeading={livingInCCMainHeading}
         bodyText={livingInCCBodyText}
+        displayType={livingInCCDisplayType}
         imageSrc={livingInCCImageSrc}
         imageAlt={livingInCCImageAlt}
+        mapIframeUrl={livingInCCMapIframeUrl}
       />
       <BenefitsProperties
         smallHeading={strengthsSmallHeading}

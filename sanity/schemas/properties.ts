@@ -312,6 +312,21 @@ export default defineType({
           validation: (Rule) => Rule.required(),
         },
         {
+          name: "displayType",
+          title: "Display Type",
+          type: "string",
+          description: "Choose whether to display an image or a map",
+          options: {
+            list: [
+              { title: "Image", value: "image" },
+              { title: "Map (iframe)", value: "map" },
+            ],
+            layout: "radio",
+          },
+          initialValue: "image",
+          validation: (Rule) => Rule.required(),
+        },
+        {
           name: "image",
           title: "Image",
           type: "image",
@@ -319,7 +334,15 @@ export default defineType({
             hotspot: true,
           },
           description: "Upload an image for this section",
-          validation: (Rule) => Rule.required(),
+          hidden: ({ parent }) => parent?.displayType === "map",
+          validation: (Rule) =>
+            Rule.custom((value, context) => {
+              const parent = context.parent as { displayType?: string };
+              if (parent?.displayType === "image" && !value) {
+                return "Image is required when Display Type is Image";
+              }
+              return true;
+            }),
         },
         {
           name: "imageAlt",
@@ -327,6 +350,23 @@ export default defineType({
           type: "string",
           description: "Alt text for the image",
           initialValue: "Christchurch landscape",
+          hidden: ({ parent }) => parent?.displayType === "map",
+        },
+        {
+          name: "mapIframeUrl",
+          title: "Map Iframe URL or HTML",
+          type: "text",
+          description:
+            "Paste the iframe embed code (full HTML) or just the URL from Google Maps or other map services. The URL will be automatically extracted if you paste the full iframe HTML.",
+          hidden: ({ parent }) => parent?.displayType === "image",
+          validation: (Rule) =>
+            Rule.custom((value, context) => {
+              const parent = context.parent as { displayType?: string };
+              if (parent?.displayType === "map" && !value) {
+                return "Map Iframe URL or HTML is required when Display Type is Map";
+              }
+              return true;
+            }),
         },
       ],
     },

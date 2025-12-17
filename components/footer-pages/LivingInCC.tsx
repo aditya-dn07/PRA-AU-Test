@@ -5,9 +5,33 @@ interface LivingInCCProps {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: string | any[] | null;
+  displayType?: "image" | "map";
   imageSrc?: string;
   imageAlt?: string;
+  mapIframeUrl?: string;
 }
+
+// Helper to extract URL from iframe HTML or return the URL if already a URL
+const extractIframeUrl = (input: string | undefined): string | undefined => {
+  if (!input) return undefined;
+
+  // If it's already a URL (starts with http:// or https://), return it
+  if (
+    input.trim().startsWith("http://") ||
+    input.trim().startsWith("https://")
+  ) {
+    return input.trim();
+  }
+
+  // Try to extract URL from iframe HTML
+  const srcMatch = input.match(/src=["']([^"']+)["']/i);
+  if (srcMatch && srcMatch[1]) {
+    return srcMatch[1];
+  }
+
+  // If no match found, return the original input (fallback)
+  return input.trim();
+};
 
 // Helper to render simple Portable Text blocks (supports bold/italic)
 const renderPortableText = (blocks: any[]): React.ReactNode => {
@@ -56,8 +80,10 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
   smallHeading = "LIVING IN CHRISTCHURCH",
   mainHeading = "Discover the Beat of Community Living",
   bodyText = "Exceptional Christchurch New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.",
+  displayType = "image",
   imageSrc,
   imageAlt = "Christchurch landscape",
+  mapIframeUrl,
 }) => {
   return (
     <div className="w-full bg-white py-16 px-4">
@@ -80,19 +106,32 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
 
             {/* Body text */}
             <div>
-              {Array.isArray(bodyText) && bodyText.length > 0
-                ? renderPortableText(bodyText as any[])
-                : (
-                    <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light">
-                      {bodyText}
-                    </p>
-                  )}
+              {Array.isArray(bodyText) && bodyText.length > 0 ? (
+                renderPortableText(bodyText as any[])
+              ) : (
+                <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light">
+                  {bodyText}
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Right side - Image or Google Maps */}
+          {/* Right side - Image or Map */}
           <div className="relative">
-            {imageSrc ? (
+            {displayType === "map" && mapIframeUrl ? (
+              <div className="relative w-full h-[300px] md:h-[500px] rounded-lg overflow-hidden shadow-lg">
+                <iframe
+                  src={extractIframeUrl(mapIframeUrl)}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={imageAlt || "Map"}
+                />
+              </div>
+            ) : imageSrc ? (
               <div className="relative w-full h-[300px] md:h-[500px] rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src={imageSrc}
@@ -102,20 +141,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
                   priority
                 />
               </div>
-            ) : (
-              <div className="relative w-full h-[300px] md:h-[500px] rounded-lg overflow-hidden shadow-lg">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2895.5!2d172.6362!3d-43.5321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d318a8c8c8c8c8c%3A0x8c8c8c8c8c8c8c8c!2sChristchurch%2C%20New%20Zealand!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Christchurch, New Zealand Map"
-                />
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
       </div>
