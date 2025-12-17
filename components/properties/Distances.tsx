@@ -18,11 +18,12 @@ interface DistancesProps {
 
 export default function Distances({ property }: DistancesProps) {
   // Check if property has any distance-related data
-  const hasDistanceData = property.Restaurants?.length || 
-                        property.Shopping?.length || 
-                        property.Landmarks?.length || 
-                        property.RecreationalActivities?.length || 
-                        property.CityLinksAndTransportation?.length;
+  const hasDistanceData =
+    property.Restaurants?.length ||
+    property.Shopping?.length ||
+    property.Landmarks?.length ||
+    property.RecreationalActivities?.length ||
+    property.CityLinksAndTransportation?.length;
 
   // If no distance data exists, don't render the component
   if (!hasDistanceData) {
@@ -35,32 +36,47 @@ export default function Distances({ property }: DistancesProps) {
       id: "restaurants",
       title: "Restaurants",
       image: "/properties/distances/1.webp",
-      entries: property.Restaurants?.map(item => `${item.name} - ${item.distance_km}km`) || []
+      entries:
+        property.Restaurants?.map(
+          (item) => `${item.name} - ${item.distance_km}km`
+        ) || [],
     },
     {
       id: "shopping",
       title: "Shopping",
       image: "/properties/distances/2.webp",
-      entries: property.Shopping?.map(item => `${item.name} - ${item.distance_km}km`) || []
+      entries:
+        property.Shopping?.map(
+          (item) => `${item.name} - ${item.distance_km}km`
+        ) || [],
     },
     {
       id: "landmarks",
       title: "Landmarks",
       image: "/properties/distances/3.webp",
-      entries: property.Landmarks?.map(item => `${item.name} - ${item.distance_km}km`) || []
+      entries:
+        property.Landmarks?.map(
+          (item) => `${item.name} - ${item.distance_km}km`
+        ) || [],
     },
     {
       id: "recreation",
       title: "Recreation",
       image: "/properties/distances/4.webp",
-      entries: property.RecreationalActivities?.map(item => `${item.name} - ${item.distance_km}km`) || []
+      entries:
+        property.RecreationalActivities?.map(
+          (item) => `${item.name} - ${item.distance_km}km`
+        ) || [],
     },
     {
       id: "transportation",
       title: "Transportation",
       image: "/properties/distances/5.webp",
-      entries: property.CityLinksAndTransportation?.map(item => `${item.name} - ${item.distance_km}km`) || []
-    }
+      entries:
+        property.CityLinksAndTransportation?.map(
+          (item) => `${item.name} - ${item.distance_km}km`
+        ) || [],
+    },
   ];
   return (
     <section className="py-20 bg-gray-50">
@@ -92,16 +108,16 @@ export default function Distances({ property }: DistancesProps) {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 className="relative h-96 w-full rounded-2xl shadow-xl overflow-hidden cursor-pointer group"
-                whileHover={{ 
+                whileHover={{
                   scale: 1.02,
-                  transition: { duration: 0.3 }
+                  transition: { duration: 0.3 },
                 }}
               >
                 {/* Card Background Image */}
-                <div 
+                <div
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                   style={{
-                    backgroundImage: `url(${card.image})`
+                    backgroundImage: `url(${card.image})`,
                   }}
                 >
                   {/* Gradient Overlay */}
@@ -110,12 +126,19 @@ export default function Distances({ property }: DistancesProps) {
 
                 {/* Card Content */}
                 <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                  <h3 className="text-3xl md:text-4xl font-bold mb-4 urw-bold">{card.title}</h3>
-                  <div className="space-y-2">
+                  <h3 className="text-3xl md:text-4xl font-bold mb-4 urw-bold">
+                    {card.title}
+                  </h3>
+                  <ul className="space-y-2 list-disc list-inside">
                     {card.entries.map((entry, entryIndex) => (
-                      <p key={entryIndex} className="text-lg opacity-90 sentient-light">{entry}</p>
+                      <li
+                        key={entryIndex}
+                        className="text-lg opacity-90 sentient-light"
+                      >
+                        {entry}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 {/* Card Border */}
