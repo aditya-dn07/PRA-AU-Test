@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { GoArrowRight } from "react-icons/go";
 
 interface StrengthsCard {
   icon?: string;
@@ -220,6 +222,17 @@ const BenefitsNewDevelopments = (
               </p>
             </div>
           ))}
+        </div>
+
+        {/* CTA Button */}
+        <div className="flex justify-center mt-12">
+          <Link
+            href="/contact-us"
+            className="bg-yellow-400 text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
+          >
+            Contact Us
+            <GoArrowRight className="text-2xl mb-0.5" />
+          </Link>
         </div>
       </div>
     </section>
