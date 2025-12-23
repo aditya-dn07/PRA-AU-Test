@@ -144,11 +144,11 @@ export default function Properties(
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="mb-16">
-          {/* Small Title - Left Aligned */}
-          <div className="mb-6 flex flex-col items-start">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+          {/* Small Title - Centered */}
+          <div className="mb-6 flex flex-col items-center">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold text-center">
               {smallHeading || propertiesSection?.subtitle || "Properties"}
-              <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
+              <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
             </h3>
           </div>
 
