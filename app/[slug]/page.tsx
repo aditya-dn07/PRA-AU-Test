@@ -224,26 +224,30 @@ export default async function SEOSlugPage({ params }: PageParams) {
         phone={contactUsPhone}
         images={contactUsImages}
       />
-      <LivingInCC
-        smallHeading={livingInCCSmallHeading}
-        mainHeading={livingInCCMainHeading}
-        bodyText={livingInCCBodyText}
-        displayType={livingInCCDisplayType}
-        imageSrc={livingInCCImageSrc}
-        imageAlt={livingInCCImageAlt}
-        mapIframeUrl={livingInCCMapIframeUrl}
-      />
+      {pageData.livingInCCSection?.showSection !== false && (
+        <LivingInCC
+          smallHeading={livingInCCSmallHeading}
+          mainHeading={livingInCCMainHeading}
+          bodyText={livingInCCBodyText}
+          displayType={livingInCCDisplayType}
+          imageSrc={livingInCCImageSrc}
+          imageAlt={livingInCCImageAlt}
+          mapIframeUrl={livingInCCMapIframeUrl}
+        />
+      )}
       <BenefitsProperties
         smallHeading={strengthsSmallHeading}
         mainHeading={strengthsMainHeading}
         cards={strengthsCards}
       />
-      <WhyBuy
-        heading={whyBuyHeading}
-        subHeading={whyBuySubHeading}
-        introText={whyBuyIntroText}
-        cards={whyBuyCards}
-      />
+      {pageData.whyBuySection?.showSection !== false && (
+        <WhyBuy
+          heading={whyBuyHeading}
+          subHeading={whyBuySubHeading}
+          introText={whyBuyIntroText}
+          cards={whyBuyCards}
+        />
+      )}
       <FAQ
         page={faqPage}
         customTitle={faqCustomTitle}

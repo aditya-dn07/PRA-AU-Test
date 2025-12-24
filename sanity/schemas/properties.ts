@@ -288,20 +288,43 @@ export default defineType({
       type: "object",
       fields: [
         {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          description: "Toggle to show or hide this section on the page",
+          initialValue: true,
+        },
+        {
           name: "smallHeading",
           title: "Small Heading",
           type: "string",
           description:
             "The small uppercase heading (e.g., 'LIVING IN CHRISTCHURCH')",
           initialValue: "LIVING IN CHRISTCHURCH",
-          validation: (Rule) => Rule.required(),
+          hidden: ({ parent }) => parent?.showSection === false,
+          validation: (Rule) =>
+            Rule.custom((value, context) => {
+              const parent = context.parent as { showSection?: boolean };
+              if (parent?.showSection !== false && !value) {
+                return "Small Heading is required";
+              }
+              return true;
+            }),
         },
         {
           name: "mainHeading",
           title: "Main Heading",
           type: "string",
           description: "The main heading text",
-          validation: (Rule) => Rule.required(),
+          hidden: ({ parent }) => parent?.showSection === false,
+          validation: (Rule) =>
+            Rule.custom((value, context) => {
+              const parent = context.parent as { showSection?: boolean };
+              if (parent?.showSection !== false && !value) {
+                return "Main Heading is required";
+              }
+              return true;
+            }),
         },
         {
           name: "bodyText",
@@ -309,7 +332,15 @@ export default defineType({
           type: "array",
           of: [{ type: "block" }],
           description: "The body text content",
-          validation: (Rule) => Rule.required(),
+          hidden: ({ parent }) => parent?.showSection === false,
+          validation: (Rule) =>
+            Rule.custom((value, context) => {
+              const parent = context.parent as { showSection?: boolean };
+              if (parent?.showSection !== false && !value) {
+                return "Body Text is required";
+              }
+              return true;
+            }),
         },
         {
           name: "displayType",
@@ -324,7 +355,15 @@ export default defineType({
             layout: "radio",
           },
           initialValue: "image",
-          validation: (Rule) => Rule.required(),
+          hidden: ({ parent }) => parent?.showSection === false,
+          validation: (Rule) =>
+            Rule.custom((value, context) => {
+              const parent = context.parent as { showSection?: boolean };
+              if (parent?.showSection !== false && !value) {
+                return "Display Type is required";
+              }
+              return true;
+            }),
         },
         {
           name: "image",
@@ -334,11 +373,19 @@ export default defineType({
             hotspot: true,
           },
           description: "Upload an image for this section",
-          hidden: ({ parent }) => parent?.displayType === "map",
+          hidden: ({ parent }) =>
+            parent?.showSection === false || parent?.displayType === "map",
           validation: (Rule) =>
             Rule.custom((value, context) => {
-              const parent = context.parent as { displayType?: string };
-              if (parent?.displayType === "image" && !value) {
+              const parent = context.parent as {
+                showSection?: boolean;
+                displayType?: string;
+              };
+              if (
+                parent?.showSection !== false &&
+                parent?.displayType === "image" &&
+                !value
+              ) {
                 return "Image is required when Display Type is Image";
               }
               return true;
@@ -350,7 +397,8 @@ export default defineType({
           type: "string",
           description: "Alt text for the image",
           initialValue: "Christchurch landscape",
-          hidden: ({ parent }) => parent?.displayType === "map",
+          hidden: ({ parent }) =>
+            parent?.showSection === false || parent?.displayType === "map",
         },
         {
           name: "mapIframeUrl",
@@ -358,11 +406,19 @@ export default defineType({
           type: "text",
           description:
             "Paste the iframe embed code (full HTML) or just the URL from Google Maps or other map services. The URL will be automatically extracted if you paste the full iframe HTML.",
-          hidden: ({ parent }) => parent?.displayType === "image",
+          hidden: ({ parent }) =>
+            parent?.showSection === false || parent?.displayType === "image",
           validation: (Rule) =>
             Rule.custom((value, context) => {
-              const parent = context.parent as { displayType?: string };
-              if (parent?.displayType === "map" && !value) {
+              const parent = context.parent as {
+                showSection?: boolean;
+                displayType?: string;
+              };
+              if (
+                parent?.showSection !== false &&
+                parent?.displayType === "map" &&
+                !value
+              ) {
                 return "Map Iframe URL or HTML is required when Display Type is Map";
               }
               return true;
@@ -453,17 +509,26 @@ export default defineType({
       type: "object",
       fields: [
         {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          description: "Toggle to show or hide this section on the page",
+          initialValue: true,
+        },
+        {
           name: "heading",
           title: "Heading",
           type: "string",
           description:
             "The main heading (e.g., 'Why Buy Properties for Sale in Christchurch')",
+          hidden: ({ parent }) => parent?.showSection === false,
         },
         {
           name: "subHeading",
           title: "Sub Heading",
           type: "string",
           description: "Optional sub heading text",
+          hidden: ({ parent }) => parent?.showSection === false,
         },
         {
           name: "introText",
@@ -471,6 +536,7 @@ export default defineType({
           type: "array",
           of: [{ type: "block" }],
           description: "Optional introductory text",
+          hidden: ({ parent }) => parent?.showSection === false,
         },
         {
           name: "cards",
@@ -484,13 +550,37 @@ export default defineType({
                   name: "title",
                   title: "Card Title",
                   type: "string",
-                  validation: (Rule) => Rule.required(),
+                  validation: (Rule) =>
+                    Rule.custom((value, context) => {
+                      const sectionParent = context.document?.whyBuySection as {
+                        showSection?: boolean;
+                      } | null;
+                      if (
+                        sectionParent?.showSection !== false &&
+                        !value
+                      ) {
+                        return "Card Title is required";
+                      }
+                      return true;
+                    }),
                 },
                 {
                   name: "description",
                   title: "Description",
                   type: "text",
-                  validation: (Rule) => Rule.required(),
+                  validation: (Rule) =>
+                    Rule.custom((value, context) => {
+                      const sectionParent = context.document?.whyBuySection as {
+                        showSection?: boolean;
+                      } | null;
+                      if (
+                        sectionParent?.showSection !== false &&
+                        !value
+                      ) {
+                        return "Description is required";
+                      }
+                      return true;
+                    }),
                 },
                 {
                   name: "image",
@@ -500,7 +590,19 @@ export default defineType({
                     hotspot: true,
                   },
                   description: "Upload an image for this card",
-                  validation: (Rule) => Rule.required(),
+                  validation: (Rule) =>
+                    Rule.custom((value, context) => {
+                      const sectionParent = context.document?.whyBuySection as {
+                        showSection?: boolean;
+                      } | null;
+                      if (
+                        sectionParent?.showSection !== false &&
+                        !value
+                      ) {
+                        return "Image is required";
+                      }
+                      return true;
+                    }),
                 },
                 {
                   name: "imageAlt",
@@ -519,6 +621,7 @@ export default defineType({
           ],
           description:
             "Optional custom cards. If not provided, default cards will be used.",
+          hidden: ({ parent }) => parent?.showSection === false,
         },
       ],
     },

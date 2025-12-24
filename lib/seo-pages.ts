@@ -21,6 +21,7 @@ export interface SEOBoldVisionSection {
 }
 
 export interface SEOLivingInCCSection {
+  showSection?: boolean;
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: PortableTextBlock[] | null;
@@ -50,6 +51,7 @@ export interface SEOWhyBuyCard {
 }
 
 export interface SEOWhyBuySection {
+  showSection?: boolean;
   heading?: string;
   subHeading?: string;
   introText?: PortableTextBlock[] | null;
@@ -191,6 +193,7 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     text
   },
   livingInCCSection{
+    showSection,
     smallHeading,
     mainHeading,
     bodyText,
@@ -206,6 +209,7 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     mapIframeUrl
   },
   whyBuySection{
+    showSection,
     heading,
     subHeading,
     introText,
