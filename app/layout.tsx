@@ -7,6 +7,7 @@ import { getSanityImageUrl } from "@/lib/sanity-image";
 import HeadScripts from "@/components/SEO/HeadScripts";
 import BodyScripts from "@/components/SEO/BodyScripts";
 import FooterWrapper from "@/components/FooterWrapper";
+import { parseRawHTMLForMetadata } from "@/lib/parse-raw-html";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -177,6 +178,21 @@ export async function generateMetadata(): Promise<Metadata> {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
 
+  // Parse rawHeader HTML to extract meta tags
+  const rawHeader =
+    siteSettings?.rawHeader && typeof siteSettings.rawHeader === "string"
+      ? siteSettings.rawHeader
+      : typeof siteSettings?.rawHeader === "object" &&
+          siteSettings?.rawHeader !== null &&
+          "code" in siteSettings.rawHeader &&
+          siteSettings.rawHeader.code
+        ? siteSettings.rawHeader.code
+        : undefined;
+
+  const rawHTMLMetadata = rawHeader
+    ? parseRawHTMLForMetadata(rawHeader)
+    : {};
+
   return {
     title,
     description,
@@ -208,6 +224,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: ogImageUrl ? [ogImageUrl] : undefined,
     },
     icons,
+    ...rawHTMLMetadata,
   };
 }
 
