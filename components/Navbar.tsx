@@ -499,7 +499,7 @@ export default function Navbar() {
                   alt={logoAlt}
                   width={400}
                   height={400}
-                  className="h-5 md:h-14 w-auto"
+                  className="h-10 md:h-14 w-auto"
                 />
               </Link>
             </div>
