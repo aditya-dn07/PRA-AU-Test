@@ -185,111 +185,114 @@ export default function Properties(
                       slideIndex * itemsPerSlide,
                       (slideIndex + 1) * itemsPerSlide
                     )
-                    .map((property, cardIndex) => (
-                      <motion.div
-                        key={property._id}
-                        className="bg-white rounded-lg overflow-hidden shadow-sm relative group"
-                        initial={{ opacity: 0, y: 100 }}
-                        animate={
-                          isInView
-                            ? { opacity: 1, y: 0 }
-                            : { opacity: 0, y: 100 }
-                        }
-                        transition={{
-                          duration: 0.6,
-                          delay: cardIndex * 0.1,
-                          ease: "easeOut",
-                        }}
-                        onMouseEnter={() => handleMouseEnter(property._id)}
-                        onMouseLeave={handleMouseLeave}
-                      >
-                        {/* Property Image */}
-                        <div className="relative h-64 md:h-80">
-                          <Image
-                            src={getSanityImageUrl(property.mainImage)}
-                            alt={property.title}
-                            fill
-                            className="object-cover"
-                          />
-                          {/* For Sale Badge */}
-                          <div className="absolute bottom-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm urw-bold">
-                            For Sale
-                          </div>
+                    .map((property, cardIndex) => {
+                      const propertySlug =
+                        property.slug ||
+                        property.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, "");
+                      const propertyUrl = `/properties/${propertySlug}`;
 
-                          {/* Explore Button - Desktop Only */}
-                          {!isMobile && (
-                            <div
-                              className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-                                hoveredCard === property._id
-                                  ? "opacity-100 scale-100"
-                                  : "opacity-0 scale-75"
-                              }`}
-                            >
-                              <Link
-                                href={`/properties/${
-                                  property.slug ||
-                                  property.title
-                                    .toLowerCase()
-                                    .replace(/\s+/g, "-")
-                                    .replace(/,/g, "")
-                                }`}
-                                className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center"
-                              >
-                                <span className="font-sans font-light">
-                                  EXPLORE
-                                </span>
-                                {hoveredCard === property._id && (
-                                  <motion.span
-                                    initial={{ x: -2, opacity: 0, scale: 1 }}
-                                    animate={{ x: 2, opacity: 1, scale: 1.3 }}
-                                    transition={{
-                                      duration: 0.4,
-                                      delay: 0.05,
-                                      ease: "easeOut",
-                                    }}
-                                    className="font-light ml-0.5"
-                                  >
-                                    <GoArrowRight />
-                                  </motion.span>
-                                )}
-                              </Link>
+                      return (
+                        <Link
+                          key={property._id}
+                          href={propertyUrl}
+                          className="block"
+                        >
+                          <motion.div
+                            className="bg-white rounded-lg overflow-hidden shadow-sm relative group cursor-pointer"
+                            initial={{ opacity: 0, y: 100 }}
+                            animate={
+                              isInView
+                                ? { opacity: 1, y: 0 }
+                                : { opacity: 0, y: 100 }
+                            }
+                            transition={{
+                              duration: 0.6,
+                              delay: cardIndex * 0.1,
+                              ease: "easeOut",
+                            }}
+                            onMouseEnter={() => handleMouseEnter(property._id)}
+                            onMouseLeave={handleMouseLeave}
+                          >
+                            {/* Property Image */}
+                            <div className="relative h-64 md:h-80">
+                              <Image
+                                src={getSanityImageUrl(property.mainImage)}
+                                alt={property.title}
+                                fill
+                                className="object-cover"
+                              />
+                              {/* For Sale Badge */}
+                              <div className="absolute bottom-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm urw-bold z-10">
+                                For Sale
+                              </div>
+
+                              {/* Explore Button - Desktop Only */}
+                              {!isMobile && (
+                                <div
+                                  className={`absolute inset-0 flex items-center justify-center transition-all duration-300 pointer-events-none ${
+                                    hoveredCard === property._id
+                                      ? "opacity-100 scale-100"
+                                      : "opacity-0 scale-75"
+                                  }`}
+                                >
+                                  <div className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center">
+                                    <span className="font-sans font-light">
+                                      EXPLORE
+                                    </span>
+                                    {hoveredCard === property._id && (
+                                      <motion.span
+                                        initial={{ x: -2, opacity: 0, scale: 1 }}
+                                        animate={{ x: 2, opacity: 1, scale: 1.3 }}
+                                        transition={{
+                                          duration: 0.4,
+                                          delay: 0.05,
+                                          ease: "easeOut",
+                                        }}
+                                        className="font-light ml-0.5"
+                                      >
+                                        <GoArrowRight />
+                                      </motion.span>
+                                    )}
+                                  </div>
+                                </div>
+                              )}
                             </div>
-                          )}
-                        </div>
 
-                        {/* Property Details */}
-                        <div className="p-6 text-center">
-                          {/* Property Title */}
-                          <h3 className="text-3xl font-bold text-zinc-700 mb-4 urw-bold">
-                            {property.title}
-                          </h3>
+                            {/* Property Details */}
+                            <div className="p-6 text-center">
+                              {/* Property Title */}
+                              <h3 className="text-3xl font-bold text-zinc-700 mb-4 urw-bold">
+                                {property.title}
+                              </h3>
 
-                          {/* Property Specs */}
-                          <div className="bg-white border border-zinc-200 rounded-full px-4 py-2 inline-block urw-bold">
-                            <div className="flex items-center space-x-4 text-sm text-zinc-700">
-                              <span>
-                                Bed{" "}
-                                <span className="font-bold">
-                                  {property.specs?.beds}
-                                </span>
-                              </span>
-                              <span>
-                                Bath{" "}
-                                <span className="font-bold">
-                                  {property.specs?.baths}
-                                </span>
-                              </span>
-                              <span>
-                                Carpark{" "}
-                                <span className="font-bold">
-                                  {property.specs?.carparks}
-                                </span>
-                              </span>
+                              {/* Property Specs */}
+                              <div className="bg-white border border-zinc-200 rounded-full px-4 py-2 inline-block urw-bold">
+                                <div className="flex items-center space-x-4 text-sm text-zinc-700">
+                                  <span>
+                                    Bed{" "}
+                                    <span className="font-bold">
+                                      {property.specs?.beds}
+                                    </span>
+                                  </span>
+                                  <span>
+                                    Bath{" "}
+                                    <span className="font-bold">
+                                      {property.specs?.baths}
+                                    </span>
+                                  </span>
+                                  <span>
+                                    Carpark{" "}
+                                    <span className="font-bold">
+                                      {property.specs?.carparks}
+                                    </span>
+                                  </span>
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))}
+                          </motion.div>
+                        </Link>
+                      );
+                    })}
                 </div>
               </div>
             ))}
