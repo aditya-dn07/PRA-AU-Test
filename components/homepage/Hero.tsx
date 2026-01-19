@@ -355,7 +355,7 @@ export default function Hero() {
         </div>
       )}
 
-      <section className="relative h-[700px] md:min-h-screen flex flex-col overflow-hidden">
+      <section className="relative h-[900px] md:h-[1100px] lg:min-h-screen flex flex-col overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -509,10 +509,10 @@ export default function Hero() {
         </nav>
 
         {/* Main Content */}
-        <div className="relative z-10 flex-1 flex items-center justify-center text-center text-white px-4 max-w-4xl mx-auto">
-          <div>
-            <motion.h1
-              className="text-5xl md:text-9xl font-bold mt-6 urw-bold flex items-center justify-center gap-4 flex-wrap"
+        <div className="relative z-10 flex-1 flex items-center justify-center text-center text-white px-4 max-w-6xl mx-auto">
+          <div className="w-full">
+            <motion.div
+              className="flex flex-col items-center justify-center mt-6"
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -521,51 +521,141 @@ export default function Hero() {
                 delay: 0.5,
               }}
             >
-              {heroSection?.title || "The PRA Standard"}
-              <button
-                onClick={() => {
-                  if (heroSection?.ctaLink) {
-                    if (heroSection.ctaLink.startsWith("#")) {
-                      const section = document.getElementById(
-                        heroSection.ctaLink.substring(1)
-                      );
-                      if (section) {
-                        section.scrollIntoView({ behavior: "smooth" });
+              {/* Split title intelligently and display with "Standard of" and "Living" */}
+              {(() => {
+                const title = heroSection?.title || "Perth Property Developers with a Belmont Focus";
+                const titleParts = title.split("\n");
+                
+                // If title has newlines, use them; otherwise split by "with" or "a" for natural breaks
+                let line1 = titleParts[0] || title;
+                let line2 = titleParts[1] || "";
+                
+                // If no newlines, try to split intelligently
+                if (titleParts.length === 1) {
+                  const words = title.split(" ");
+                  // Try to find a good split point (after "with" or before "a")
+                  const withIndex = words.findIndex(w => w.toLowerCase() === "with");
+                  const aIndex = words.findIndex(w => w.toLowerCase() === "a");
+                  
+                  if (withIndex !== -1 && withIndex < words.length - 1) {
+                    // Split after "with"
+                    line1 = words.slice(0, withIndex + 1).join(" ");
+                    line2 = words.slice(withIndex + 1).join(" ") + " Standard of";
+                  } else if (aIndex !== -1 && aIndex > 0) {
+                    // Split before "a"
+                    line1 = words.slice(0, aIndex).join(" ");
+                    line2 = words.slice(aIndex).join(" ") + " Standard of";
+                  } else {
+                    // Default: split roughly in half
+                    const mid = Math.ceil(words.length / 2);
+                    line1 = words.slice(0, mid).join(" ");
+                    line2 = words.slice(mid).join(" ") + " Standard of";
+                  }
+                } else if (titleParts.length === 2) {
+                  line1 = titleParts[0];
+                  line2 = titleParts[1] + " Standard of";
+                } else {
+                  line1 = titleParts[0];
+                  line2 = titleParts.slice(1).join(" ") + " Standard of";
+                }
+                
+                return (
+                  <>
+                    {/* Title Line 1 */}
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold urw-bold w-full text-center mb-0 leading-tight">
+                      {line1}
+                    </h1>
+
+                    {/* Title Line 2: with "Standard of" */}
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold urw-bold w-full text-center mb-0 mt-2 md:mt-3 leading-tight">
+                      {line2}
+                    </h1>
+
+                    {/* Title Line 3: "Living" with button inline */}
+                    <div className="flex items-center justify-center gap-3 md:gap-5 mt-2 md:mt-3 flex-wrap">
+                      <h1 className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold urw-bold leading-tight">
+                        Living
+                      </h1>
+                      <button
+                  onClick={() => {
+                    if (heroSection?.ctaLink) {
+                      if (heroSection.ctaLink.startsWith("#")) {
+                        const section = document.getElementById(
+                          heroSection.ctaLink.substring(1)
+                        );
+                        if (section) {
+                          section.scrollIntoView({ behavior: "smooth" });
+                        }
+                      } else {
+                        window.location.href = heroSection.ctaLink;
                       }
                     } else {
-                      window.location.href = heroSection.ctaLink;
+                      const propertiesSection =
+                        document.getElementById("properties-section");
+                      if (propertiesSection) {
+                        propertiesSection.scrollIntoView({ behavior: "smooth" });
+                      }
                     }
-                  } else {
-                    const propertiesSection =
-                      document.getElementById("properties-section");
-                    if (propertiesSection) {
-                      propertiesSection.scrollIntoView({ behavior: "smooth" });
-                    }
-                  }
-                }}
-                className="relative overflow-hidden rounded-full px-14 py-8 hover:scale-105 transition-all duration-300 urw-bold text-2xl md:text-4xl text-white border-2 border-white inline-flex items-center justify-center cursor-pointer"
-              >
-                {/* YouTube Video Background */}
-                <div className="absolute inset-0 z-0 overflow-hidden">
-                  <iframe
-                    src={
-                      heroSection?.youtubeVideoUrl ||
-                      "https://www.youtube.com/embed/avOLvTqsERY?autoplay=1&mute=1&loop=1&playlist=avOLvTqsERY&controls=0&showinfo=0&rel=0&iv_load_policy=3&fs=0&modestbranding=1"
-                    }
-                    className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[250%] h-[250%]"
-                    allow="autoplay; encrypted-media"
-                    allowFullScreen
-                    style={{ pointerEvents: "none" }}
-                  />
-                </div>
-                {/* Dark overlay for text readability */}
-                <div className="absolute inset-0 bg-black/40 z-10"></div>
-                {/* Button text */}
-                <span className="relative z-20" style={{ fontSize: "1.5rem" }}>
-                  {heroSection?.ctaText || "Explore Now"}
-                </span>
-              </button>
-            </motion.h1>
+                  }}
+                  className="relative overflow-hidden rounded-full px-6 py-4 md:px-10 md:py-6 hover:scale-105 transition-all duration-300 urw-bold text-sm md:text-lg lg:text-xl text-white border-2 border-white inline-flex items-center justify-center cursor-pointer flex-shrink-0"
+                >
+                  {/* YouTube Video Background */}
+                  <div className="absolute inset-0 z-0 overflow-hidden rounded-full">
+                    <iframe
+                      src={
+                        heroSection?.youtubeVideoUrl ||
+                        "https://www.youtube.com/embed/avOLvTqsERY?autoplay=1&mute=1&loop=1&playlist=avOLvTqsERY&controls=0&showinfo=0&rel=0&iv_load_policy=3&fs=0&modestbranding=1"
+                      }
+                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[250%] h-[250%]"
+                      allow="autoplay; encrypted-media"
+                      allowFullScreen
+                      style={{ pointerEvents: "none" }}
+                    />
+                  </div>
+                  {/* Dark overlay for text readability */}
+                  <div className="absolute inset-0 bg-black/40 z-10 rounded-full"></div>
+                  {/* Button text */}
+                  <span className="relative z-20 uppercase tracking-wider">
+                    {heroSection?.ctaText || "Explore Now"}
+                  </span>
+                      </button>
+                    </div>
+                  </>
+                );
+              })()}
+
+              {/* Subheadline Section */}
+              {heroSection?.subheadline && (
+                <motion.h2
+                  className="text-xl md:text-2xl lg:text-3xl mt-8 md:mt-12 text-white/90 font-light max-w-3xl mx-auto text-center"
+                  initial={{ y: 50, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 1,
+                    ease: "easeOut",
+                    delay: 0.8,
+                  }}
+                >
+                  {heroSection.subheadline}
+                </motion.h2>
+              )}
+
+              {/* Subtitle Section */}
+              {heroSection?.subtitle && (
+                <motion.p
+                  className="text-base md:text-lg lg:text-xl mt-6 md:mt-8 text-white/90 max-w-2xl mx-auto"
+                  initial={{ y: 50, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 1,
+                    ease: "easeOut",
+                    delay: 1,
+                  }}
+                >
+                  {heroSection.subtitle}
+                </motion.p>
+              )}
+            </motion.div>
           </div>
         </div>
       </section>

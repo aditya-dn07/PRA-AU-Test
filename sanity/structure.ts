@@ -83,6 +83,15 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("homeWelcomeSection")
                 ),
 
+              // What We Do Section
+              Sapi.listItem()
+                .title("What We Do Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("whatWeDoSection")
+                    .documentId("whatWeDoSection")
+                ),
+
               // Cost Value Interest Section
               Sapi.listItem()
                 .title("Cost Value Interest Section")

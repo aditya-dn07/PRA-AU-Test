@@ -12,9 +12,11 @@ import { getSanityImageUrl } from "@/lib/sanity-image";
 export default function CostValueInterest() {
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
   const [costValueInterestSection, setCostValueInterestSection] =
     useState<CostValueInterestSectionData | null>(null);
+  const [animatedPrice, setAnimatedPrice] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
     const fetchCostValueInterestSection = async () => {
@@ -27,6 +29,61 @@ export default function CostValueInterest() {
     };
     fetchCostValueInterestSection();
   }, []);
+
+  // Counter animation for property price
+  useEffect(() => {
+    if (isInView && !hasAnimated) {
+      // Small delay to ensure the section is fully visible
+      const timeoutId = setTimeout(() => {
+        // Use the price from Sanity or fallback to default
+        const priceString =
+          costValueInterestSection?.averagePropertyPrice || "$769,984";
+        
+        // Extract numeric value from price string (e.g., "$769,984" -> 769984)
+        const numericValue = parseInt(priceString.replace(/[^0-9]/g, ""), 10);
+
+        if (isNaN(numericValue) || numericValue === 0) {
+          // If we can't parse, just show the original string
+          return;
+        }
+
+        // Start animation
+        setHasAnimated(true);
+        setAnimatedPrice(0); // Start from 0
+
+        const duration = 2000; // 2 seconds
+        const steps = 60; // Number of animation steps
+        const increment = numericValue / steps;
+        const stepDuration = duration / steps;
+
+        let currentStep = 0;
+        let timer: NodeJS.Timeout | null = null;
+        
+        timer = setInterval(() => {
+          currentStep++;
+          const currentValue = Math.min(
+            Math.floor(increment * currentStep),
+            numericValue
+          );
+          setAnimatedPrice(currentValue);
+
+          if (currentStep >= steps || currentValue >= numericValue) {
+            setAnimatedPrice(numericValue);
+            if (timer) clearInterval(timer);
+          }
+        }, stepDuration);
+      }, 100); // 100ms delay
+
+      return () => {
+        clearTimeout(timeoutId);
+      };
+    }
+  }, [isInView, hasAnimated, costValueInterestSection?.averagePropertyPrice]);
+
+  // Format number with commas and currency symbol
+  const formatPrice = (value: number): string => {
+    return `$${value.toLocaleString("en-US")}`;
+  };
   return (
     <section
       ref={ref}
@@ -102,7 +159,9 @@ export default function CostValueInterest() {
           {/* Average Property Price */}
           <div className="text-left cost-value-column">
             <div className="text-4xl md:text-3xl lg:text-5xl font-bold text-white mb-8 md:mb-36 urw-bold cost-value-number">
-              {costValueInterestSection?.averagePropertyPrice || "$769,984"}
+              {isInView && hasAnimated && animatedPrice > 0
+                ? formatPrice(animatedPrice)
+                : costValueInterestSection?.averagePropertyPrice || "$769,984"}
             </div>
             <div className="text-md md:text-sm lg:text-lg text-white leading-tight mb-4 md:mb-8 cost-value-label">
               <div>Average Property</div>

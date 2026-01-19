@@ -1,7 +1,14 @@
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Lazy initialization - only create Resend instance when needed
+function getResendClient() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+  return new Resend(apiKey);
+}
 
 type FormType =
   | "contact"
@@ -652,6 +659,21 @@ export async function POST(request: NextRequest) {
     const isTestMode =
       fromEmail === "onboarding@resend.dev" ||
       fromEmail.includes("onboarding@resend.dev");
+
+    // Check if Resend is configured
+    const resend = getResendClient();
+    if (!resend) {
+      console.warn("Resend API key not configured. Email functionality disabled.");
+      // Return success but log that email wasn't sent
+      return NextResponse.json(
+        {
+          message: "Form submitted successfully (email service not configured)",
+          data: null,
+          confirmationSent: false,
+        },
+        { status: 200 }
+      );
+    }
 
     // Generate notification email HTML
     const notificationHtml = generateNotificationEmailHtml(formData);

@@ -17,6 +17,7 @@ import homeTestimonialsSection from "./homeTestimonialsSection";
 import homeLatestBlogsSection from "./homeLatestBlogsSection";
 import homeFAQSection from "./homeFAQSection";
 import homeGetInTouchSection from "./homeGetInTouchSection";
+import whatWeDoSection from "./whatWeDoSection";
 import aboutSEOSettings from "./aboutSEOSettings";
 import aboutBannerSection from "./aboutBannerSection";
 import aboutTwoImageSection from "./aboutTwoImageSection";
@@ -90,6 +91,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   homeLatestBlogsSection,
   homeFAQSection,
   homeGetInTouchSection,
+  whatWeDoSection,
   aboutSEOSettings,
   aboutBannerSection,
   aboutTwoImageSection,

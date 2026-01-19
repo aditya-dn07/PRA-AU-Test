@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "../components/homepage/Hero";
 import Welcome from "../components/homepage/Welcome";
+import WhatWeDo from "../components/homepage/WhatWeDo";
 import AboutUs from "../components/homepage/AboutUs";
 import WhyChooseUs from "../components/homepage/WhyChooseUs";
 import Neighborhood from "../components/homepage/Neighborhood";
@@ -36,6 +37,7 @@ export default async function Home() {
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Hero />
       <Welcome />
+      <WhatWeDo />
       <CostValueInterest />
       <Properties />
       <FeaturedProperties />

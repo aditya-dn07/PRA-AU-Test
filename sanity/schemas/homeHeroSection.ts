@@ -12,6 +12,12 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     },
     {
+      name: "subheadline",
+      title: "Subheadline",
+      description: "Large text displayed below the main title",
+      type: "text",
+    },
+    {
       name: "subtitle",
       title: "Subtitle",
       type: "text",

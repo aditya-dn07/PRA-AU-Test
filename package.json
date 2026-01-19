@@ -10,6 +10,7 @@
     "seed:properties-from-json": "tsx scripts/seed-properties-from-json.ts",
     "seed:hero": "tsx scripts/seed-hero-section.ts",
     "seed:welcome": "tsx scripts/seed-welcome-section.ts",
+    "seed:what-we-do": "tsx scripts/seed-what-we-do-section.ts",
     "seed:cost-value-interest": "tsx scripts/seed-cost-value-interest-section.ts",
     "seed:properties": "tsx scripts/seed-properties-section.ts",
     "seed:featured-properties": "tsx scripts/seed-featured-properties-section.ts",

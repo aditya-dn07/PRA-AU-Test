@@ -55,7 +55,6 @@ const renderPortableText = (blocks: BlockContent[]): React.ReactNode => {
 };
 
 export default function Welcome() {
-  const [isHovered, setIsHovered] = useState(false);
   const [welcomeSection, setWelcomeSection] =
     useState<WelcomeSectionData | null>(null);
 
@@ -73,19 +72,9 @@ export default function Welcome() {
 
   return (
     <>
-      <section
-        className="relative min-h-screen flex flex-col md:flex-row py-16 overflow-hidden"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
+      <section className="relative min-h-screen flex flex-col md:flex-row py-16 overflow-hidden">
         {/* Left Half - Text Content */}
-        <div
-          className={`flex-1 flex items-center justify-center bg-white px-8 order-1 md:order-1 transition-all duration-1000 ease-out ${
-            isHovered
-              ? "md:opacity-100 md:translate-x-0"
-              : "md:opacity-0 md:translate-x-[-100px]"
-          }`}
-        >
+        <div className="flex-1 flex items-center justify-center bg-white px-8 order-1 md:order-1">
           <div className="max-w-xl">
             {/* Small Title */}
             <div className="mb-6">
@@ -203,13 +192,7 @@ export default function Welcome() {
         <div className="hidden md:block absolute left-1/2 top-10 bottom-10 w-px transform bg-gray-300 -translate-x-1/2"></div>
 
         {/* Right Half - Images */}
-        <div
-          className={`flex-1 flex items-center justify-center px-8 order-2 md:order-2 transition-all duration-1000 ease-out delay-300 ${
-            isHovered
-              ? "md:opacity-100 md:translate-x-0"
-              : "md:opacity-0 md:translate-x-[100px]"
-          }`}
-        >
+        <div className="flex-1 flex items-center justify-center px-8 order-2 md:order-2">
           <div className="max-w-xl w-full space-y-6">
             {/* First Image */}
             {welcomeSection?.images && welcomeSection.images.length > 0 && (

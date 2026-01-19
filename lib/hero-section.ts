@@ -2,6 +2,7 @@ import { client } from "@/sanity/lib/client";
 
 export interface HeroSectionData {
   title?: string;
+  subheadline?: string;
   subtitle?: string;
   image?: {
     asset?: {
@@ -17,6 +18,7 @@ export interface HeroSectionData {
 
 const HERO_QUERY = `*[_type == "homeHeroSection" && _id == "homeHeroSection"][0]{
   title,
+  subheadline,
   subtitle,
   image{
     asset->{
