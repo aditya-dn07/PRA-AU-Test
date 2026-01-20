@@ -727,6 +727,78 @@ export const structure = (Sapi: StructureBuilder) =>
 
               Sapi.divider(),
 
+              // Hero Section
+              Sapi.listItem()
+                .title("Hero Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesHeroSection")
+                    .documentId("propertiesHeroSection")
+                ),
+
+              // Intro Section
+              Sapi.listItem()
+                .title("Intro Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesIntroSection")
+                    .documentId("propertiesIntroSection")
+                ),
+
+              // Belmont Focus Section
+              Sapi.listItem()
+                .title("Belmont Focus Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesBelmontFocusSection")
+                    .documentId("propertiesBelmontFocusSection")
+                ),
+
+              // Property Types Explainer Section
+              Sapi.listItem()
+                .title("Property Types Explainer Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesTypesExplainerSection")
+                    .documentId("propertiesTypesExplainerSection")
+                ),
+
+              // Off-Plan & Turnkey Section
+              Sapi.listItem()
+                .title("Off-Plan & Turnkey Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesOffPlanTurnkeySection")
+                    .documentId("propertiesOffPlanTurnkeySection")
+                ),
+
+              // Buyer Pathways Section
+              Sapi.listItem()
+                .title("Buyer Pathways Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesBuyerPathwaysSection")
+                    .documentId("propertiesBuyerPathwaysSection")
+                ),
+
+              // FAQs Section
+              Sapi.listItem()
+                .title("FAQs Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesFAQsSection")
+                    .documentId("propertiesFAQsSection")
+                ),
+
+              // Final CTA Section
+              Sapi.listItem()
+                .title("Final CTA Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesFinalCTASection")
+                    .documentId("propertiesFinalCTASection")
+                ),
+
               // Banner Section
               Sapi.listItem()
                 .title("Banner Section")

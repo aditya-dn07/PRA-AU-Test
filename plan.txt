@@ -1,0 +1,38 @@
+Hero section ✅
+Big title: "Properties for Sale in Perth"
+Subheading text
+Two buttons: "View Available Properties" and "Contact for Pricing"
+Intro section✅
+Heading: "Find the Right Property for Your Needs"
+Paragraph explaining Perth properties
+Property filters
+Filter buttons: Status, Suburb, Type, Bedrooms, Buyer Type
+Filters the property list below
+Property grid (improve existing)
+Show price on each card
+Add suburb and property type
+Better card layout
+Belmont section
+Heading: "Properties in Belmont, Perth"
+Text about Belmont
+Bullet points
+Button: "Explore Belmont Properties"
+Property types section
+Heading: "What Types of Properties Do We Offer?"
+Two boxes: Townhouses and Houses with descriptions
+Off-the-plan section
+Heading: "Move-In Ready & Off-the-Plan Options"
+Text explaining both options
+Key points list
+Links
+Buyer pathways section
+Heading: "Choose the Path That Fits You"
+Two tiles: First-Home Buyers and Investors
+Each with description and button
+FAQs
+Use existing FAQ component
+Show property-specific questions
+Final CTA section
+Heading: "Ready to Find the Right Property in Perth?"
+Text
+Two buttons: "View Available Properties" and "Contact PRA Developments"

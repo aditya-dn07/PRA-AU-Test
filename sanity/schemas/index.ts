@@ -61,6 +61,14 @@ import privacyPolicyBannerSection from "./privacyPolicyBannerSection";
 import privacyPolicyContentSection from "./privacyPolicyContentSection";
 import propertiesSEOSettings from "./propertiesSEOSettings";
 import propertiesBannerSection from "./propertiesBannerSection";
+import propertiesHeroSection from "./propertiesHeroSection";
+import propertiesIntroSection from "./propertiesIntroSection";
+import propertiesBelmontFocusSection from "./propertiesBelmontFocusSection";
+import propertiesTypesExplainerSection from "./propertiesTypesExplainerSection";
+import propertiesOffPlanTurnkeySection from "./propertiesOffPlanTurnkeySection";
+import propertiesBuyerPathwaysSection from "./propertiesBuyerPathwaysSection";
+import propertiesFAQsSection from "./propertiesFAQsSection";
+import propertiesFinalCTASection from "./propertiesFinalCTASection";
 import portfolioSEOSettings from "./portfolioSEOSettings";
 import portfolioBannerSection from "./portfolioBannerSection";
 import contactUsSEOSettings from "./contactUsSEOSettings";
@@ -135,6 +143,14 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   privacyPolicyContentSection,
   propertiesSEOSettings,
   propertiesBannerSection,
+  propertiesHeroSection,
+  propertiesIntroSection,
+  propertiesBelmontFocusSection,
+  propertiesTypesExplainerSection,
+  propertiesOffPlanTurnkeySection,
+  propertiesBuyerPathwaysSection,
+  propertiesFAQsSection,
+  propertiesFinalCTASection,
   portfolioSEOSettings,
   portfolioBannerSection,
   contactUsSEOSettings,
