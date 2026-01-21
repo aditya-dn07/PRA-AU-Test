@@ -341,6 +341,85 @@ export default defineType({
       description: "PDF brochure file for download",
     },
     {
+      name: "buildUpdatesSection",
+      title: "Build Updates Section",
+      type: "object",
+      fields: [
+        {
+          name: "content",
+          title: "Content",
+          type: "array",
+          of: [
+            {
+              type: "block",
+              styles: [
+                { title: "Normal", value: "normal" },
+                { title: "H3", value: "h3" },
+                { title: "H4", value: "h4" },
+              ],
+              lists: [{ title: "Bullet", value: "bullet" }],
+            },
+          ],
+          description: "Text content displayed above the image gallery",
+        },
+        {
+          name: "images",
+          title: "Build Update Images",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "image",
+                  title: "Image",
+                  type: "image",
+                  options: {
+                    hotspot: true,
+                  },
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "category",
+                  title: "Category",
+                  type: "string",
+                  options: {
+                    list: [
+                      { title: "Building", value: "Building" },
+                      { title: "Interior", value: "Interior" },
+                      { title: "Environment", value: "Environment" },
+                    ],
+                  },
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "alt",
+                  title: "Alt Text",
+                  type: "string",
+                  description: "Alternative text for the image",
+                },
+              ],
+              preview: {
+                select: {
+                  title: "category",
+                  media: "image",
+                  alt: "alt",
+                },
+                prepare({ title, media, alt }) {
+                  return {
+                    title: title || "Uncategorized",
+                    subtitle: alt || "Build update image",
+                    media: media,
+                  };
+                },
+              },
+            },
+          ],
+          description: "Images organized by category (Building, Interior, Environment)",
+        },
+      ],
+    },
+    {
       name: "townhouseFeaturesSection",
       title: "Townhouse Features Section",
       type: "object",

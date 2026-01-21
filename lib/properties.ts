@@ -130,6 +130,14 @@ export interface Property {
   CityLinksAndTransportation?: Array<{ name: string; distance_km: number }>;
   bannerBackground?: string;
   brochureUrl?: string;
+  buildUpdatesSection?: {
+    content?: any[]; // Portable text blocks
+    images?: Array<{
+      image?: string;
+      category?: string;
+      alt?: string;
+    }>;
+  };
 }
 
 // Property SEO Settings interface
@@ -234,6 +242,21 @@ interface SanityProperty {
       url?: string;
     };
   };
+  buildUpdatesSection?: {
+    content?: any[]; // Portable text blocks
+    images?: Array<{
+      image?: {
+        asset?: {
+          _id?: string;
+          _ref?: string;
+          url?: string;
+        };
+        alt?: string;
+      };
+      category?: string;
+      alt?: string;
+    }>;
+  };
 }
 
 const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][0]{
@@ -331,6 +354,21 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
       _id,
       _ref,
       url
+    }
+  },
+  buildUpdatesSection{
+    content,
+    images[]{
+      image{
+        asset->{
+          _id,
+          _ref,
+          url
+        },
+        alt
+      },
+      category,
+      alt
     }
   }
 }`;
@@ -465,6 +503,17 @@ export async function getPropertyBySlug(
           }))
           .filter((c) => c.name) || undefined,
       brochureUrl: sanityProperty.brochure?.asset?.url || undefined,
+      buildUpdatesSection: sanityProperty.buildUpdatesSection
+        ? {
+            content: sanityProperty.buildUpdatesSection.content || undefined,
+            images:
+              sanityProperty.buildUpdatesSection.images?.map((img) => ({
+                image: img.image?.asset?.url || "",
+                category: img.category || "Building",
+                alt: img.alt || img.image?.alt || "",
+              })) || undefined,
+          }
+        : undefined,
     };
 
     return property;

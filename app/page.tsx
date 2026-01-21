@@ -7,6 +7,8 @@ import WhyChooseUs from "../components/homepage/WhyChooseUs";
 import Neighborhood from "../components/homepage/Neighborhood";
 import CostValueInterest from "../components/homepage/CostValueInterest";
 import Properties from "../components/homepage/Properties";
+import HomeContactSection from "../components/homepage/HomeContactSection";
+import BuildingPhilosophy from "../components/homepage/BuildingPhilosophy";
 import FeaturedProperties from "../components/homepage/FeaturedProperties";
 import ContactUs from "../components/homepage/ContactUs";
 import Marquee from "../components/homepage/Marquee";
@@ -40,6 +42,8 @@ export default async function Home() {
       <WhatWeDo />
       <CostValueInterest />
       <Properties />
+      <HomeContactSection />
+      <BuildingPhilosophy />
       <FeaturedProperties />
       <ContactUs />
       <Neighborhood />

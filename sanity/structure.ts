@@ -110,6 +110,24 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("homePropertiesSection")
                 ),
 
+              // Home Contact Section
+              Sapi.listItem()
+                .title("Home Contact Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("homeContactSection")
+                    .documentId("homeContactSection")
+                ),
+
+              // Building Philosophy Section
+              Sapi.listItem()
+                .title("Building Philosophy Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("buildingPhilosophySection")
+                    .documentId("buildingPhilosophySection")
+                ),
+
               // Featured Properties Section
               Sapi.listItem()
                 .title("Featured Properties Section")

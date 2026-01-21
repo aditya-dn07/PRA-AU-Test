@@ -4,6 +4,7 @@ import Link from "next/link";
 import propertiesData from "@/data/properties.json";
 import { notFound } from "next/navigation";
 import Section1 from "@/components/properties/Section1";
+import BuildUpdates from "@/components/properties/BuildUpdates";
 import AboutProperty from "@/components/properties/AboutProperty";
 import Townhouse from "@/components/properties/Townhouse";
 import Neighborhood from "@/components/properties/Neighborhood";
@@ -187,6 +188,9 @@ export default async function PropertyPage({
       
       {/* AboutProperty Component */}
       <AboutProperty property={property} />
+
+      {/* Build Updates Section */}
+      <BuildUpdates property={property} />
 
       {/* Townhouse Component */}
       <Townhouse />
