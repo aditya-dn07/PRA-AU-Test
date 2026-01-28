@@ -54,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Property Developers in Christchurch | PRA Developments",
-    "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia."
+    "Welcome to PRA Developments..., a dynamic, family-owned real estate development firm operating across New Zealand and Australia."
   );
 }
 
