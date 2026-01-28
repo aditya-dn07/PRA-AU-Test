@@ -9,15 +9,105 @@ export interface BlogContentBlock {
   caption?: string;
 }
 
+/** Category slugs used by the blog landing filter bar (UI-only, not indexable pages). */
+export const BLOG_CATEGORY_FILTERS = [
+  { label: "All Articles", value: "" },
+  { label: "First‑Home Buyers", value: "first-home-buyers" },
+  { label: "Townhouses", value: "townhouses" },
+  { label: "Belmont & Perth Locations", value: "belmont-perth-locations" },
+  { label: "Off‑the‑Plan", value: "off-the-plan" },
+  { label: "Investment & Market Insights", value: "investment-market-insights" },
+] as const;
+
 export interface BlogSummary {
   slug: string;
   title: string;
   image: string;
   excerpt?: string;
+  category?: string;
+}
+
+/** One row in Section 5 (Why It Matters / Key Benefits): image left, optional yellow subheading + paragraph right. */
+export interface BlogKeyBenefitItem {
+  heading?: string;
+  text?: string;
+  image?: string;
+}
+
+export interface BlogKeyBenefitsSection {
+  title?: string;
+  items?: BlogKeyBenefitItem[];
+}
+
+/** One block in Section 6 (Key Features / Checklist): H3 + points/description + image. */
+export interface BlogKeyFeatureItem {
+  heading?: string;
+  points?: string[];
+  description?: string;
+  image?: string;
+}
+
+export interface BlogKeyFeaturesSection {
+  title?: string;
+  items?: BlogKeyFeatureItem[];
+}
+
+/** One block in Section 7 (Limitations / Considerations): accordion item with title, body, icon. */
+export interface BlogLimitationItem {
+  title?: string;
+  body?: string;
+  icon?: "warning" | "wrench" | "info" | "none";
+}
+
+export interface BlogLimitationsSection {
+  title?: string;
+  intro?: string;
+  items?: BlogLimitationItem[];
+}
+
+/** One card in Section 8 (How to Get the Most Value / Tips): icon, title, description. */
+export interface BlogTipItem {
+  title?: string;
+  description?: string;
+  icon?: string;
+}
+
+export interface BlogTipsSection {
+  title?: string;
+  items?: BlogTipItem[];
+}
+
+/** Section 9 (Conclusion): heading + body in a distinct styled block. */
+export interface BlogConclusionSection {
+  title?: string;
+  body?: string;
+}
+
+/** Section 10 (Author / Business Info): company name, address, email, phone, services link. */
+export interface BlogAuthorBusinessBlock {
+  companyName?: string;
+  address?: string;
+  email?: string;
+  phone?: string;
+  servicesLinkUrl?: string;
+  servicesLinkLabel?: string;
+}
+
+/** One item in Section 11 (Related Blog Links): slug and title from referenced blog. */
+export interface BlogRelatedLink {
+  slug?: string;
+  title?: string;
 }
 
 export interface Blog extends BlogSummary {
   content: BlogContentBlock[];
+  keyBenefitsSection?: BlogKeyBenefitsSection | null;
+  keyFeaturesSection?: BlogKeyFeaturesSection | null;
+  limitationsSection?: BlogLimitationsSection | null;
+  tipsSection?: BlogTipsSection | null;
+  conclusionSection?: BlogConclusionSection | null;
+  authorBusinessBlock?: BlogAuthorBusinessBlock | null;
+  relatedBlogLinks?: BlogRelatedLink[] | null;
   seo?: {
     metaTitle?: string;
     metaDescription?: string;
@@ -46,6 +136,7 @@ const ALL_BLOGS_QUERY = `*[_type == "blog"] | order(publishedAt desc, _createdAt
   "slug": slug.current,
   title,
   excerpt,
+  category,
   "image": mainImage.asset->url
 }`;
 
@@ -64,6 +155,56 @@ const BLOG_BY_SLUG_QUERY = `*[_type == "blog" && slug.current == $slug][0]{
     ),
     alt,
     caption
+  },
+  keyBenefitsSection{
+    title,
+    items[]{
+      heading,
+      text,
+      "image": image.asset->url
+    }
+  },
+  keyFeaturesSection{
+    title,
+    items[]{
+      heading,
+      points,
+      description,
+      "image": image.asset->url
+    }
+  },
+  limitationsSection{
+    title,
+    intro,
+    items[]{
+      title,
+      body,
+      icon
+    }
+  },
+  tipsSection{
+    title,
+    items[]{
+      title,
+      description,
+      "icon": icon.asset->url
+    }
+  },
+  conclusionSection{
+    title,
+    body
+  },
+  authorBusinessBlock{
+    companyName,
+    address,
+    email,
+    phone,
+    servicesLinkUrl,
+    servicesLinkLabel
+  },
+  "relatedBlogLinks": relatedBlogLinks[]->{
+    "slug": slug.current,
+    title
   },
   seo{
     metaTitle,

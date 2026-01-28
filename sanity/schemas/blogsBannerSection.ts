@@ -9,7 +9,15 @@ export default defineType({
       name: "title",
       title: "Banner Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
+      description: "Optional override for banner title (page uses a fixed H1 for SEO).",
+    },
+    {
+      name: "introText",
+      title: "Intro Text",
+      type: "text",
+      rows: 3,
+      description:
+        "2–3 lines under the H1. Default: Practical guides, market insights, and buyer education from PRA Developments — focused on Perth, with a strong emphasis on Belmont and surrounding suburbs.",
     },
     {
       name: "backgroundImage",

@@ -53,6 +53,11 @@ import sellYourLandHowItWorksSection from "./sellYourLandHowItWorksSection";
 import sellYourLandContactFormSection from "./sellYourLandContactFormSection";
 import blogsSEOSettings from "./blogsSEOSettings";
 import blogsBannerSection from "./blogsBannerSection";
+import blogsCategoryFiltersSection from "./blogsCategoryFiltersSection";
+import blogsFeaturedArticlesSection from "./blogsFeaturedArticlesSection";
+import blogsInternalCtaSection from "./blogsInternalCtaSection";
+import blogsSidebarSection from "./blogsSidebarSection";
+import blogsFooterCtaSection from "./blogsFooterCtaSection";
 import resourcesSEOSettings from "./resourcesSEOSettings";
 import resourcesBannerSection from "./resourcesBannerSection";
 import resourcesContentSection from "./resourcesContentSection";
@@ -141,6 +146,11 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   sellYourLandContactFormSection,
   blogsSEOSettings,
   blogsBannerSection,
+  blogsCategoryFiltersSection,
+  blogsFeaturedArticlesSection,
+  blogsInternalCtaSection,
+  blogsSidebarSection,
+  blogsFooterCtaSection,
   resourcesSEOSettings,
   resourcesBannerSection,
   resourcesContentSection,

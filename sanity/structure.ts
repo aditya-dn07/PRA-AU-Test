@@ -562,6 +562,61 @@ export const structure = (Sapi: StructureBuilder) =>
 
               Sapi.divider(),
 
+              // Category Filters (sticky filter bar labels — edit here)
+              Sapi.listItem()
+                .title("Category Filters")
+                .child(
+                  Sapi.document()
+                    .schemaType("blogsCategoryFiltersSection")
+                    .documentId("blogsCategoryFiltersSection")
+                ),
+
+              Sapi.divider(),
+
+              // Featured Articles (3 large pinned cards at top)
+              Sapi.listItem()
+                .title("Featured Articles")
+                .child(
+                  Sapi.document()
+                    .schemaType("blogsFeaturedArticlesSection")
+                    .documentId("blogsFeaturedArticlesSection")
+                ),
+
+              Sapi.divider(),
+
+              // Internal CTA Block (mid-page)
+              Sapi.listItem()
+                .title("Internal CTA Block")
+                .child(
+                  Sapi.document()
+                    .schemaType("blogsInternalCtaSection")
+                    .documentId("blogsInternalCtaSection")
+                ),
+
+              Sapi.divider(),
+
+              // Blog Sidebar (desktop) / Inline (mobile)
+              Sapi.listItem()
+                .title("Blog Sidebar")
+                .child(
+                  Sapi.document()
+                    .schemaType("blogsSidebarSection")
+                    .documentId("blogsSidebarSection")
+                ),
+
+              Sapi.divider(),
+
+              // Blog Footer CTA (strong)
+              Sapi.listItem()
+                .title("Blog Footer CTA")
+                .child(
+                  Sapi.document()
+                    .schemaType("blogsFooterCtaSection")
+                    .documentId("blogsFooterCtaSection")
+                ),
+
+              Sapi.divider(),
+
               // Blog Posts
               Sapi.listItem()
                 .title("Blog Posts")

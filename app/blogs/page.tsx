@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import Image from "next/image";
-import { GoArrowRight } from "react-icons/go";
-import { getAllBlogs } from "@/lib/blogs";
-import { getBlogsPageData, type BlogsBannerSection } from "@/lib/blogs-page";
+import { getAllBlogs, BLOG_CATEGORY_FILTERS } from "@/lib/blogs";
+import {
+  getBlogsPageData,
+  type BlogsBannerSection,
+  type BlogCategoryFilterItem,
+} from "@/lib/blogs-page";
+import BlogCategoryFiltersAndGrid from "@/components/blogs/BlogCategoryFiltersAndGrid";
+import BlogsInternalCta from "@/components/blogs/BlogsInternalCta";
+import BlogsSidebar from "@/components/blogs/BlogsSidebar";
+import BlogsFooterCta from "@/components/blogs/BlogsFooterCta";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import {
   getPageSEOSettings,
@@ -29,96 +35,96 @@ export default async function BlogsPage() {
   ]);
 
   const banner: BlogsBannerSection | null | undefined = pageData?.bannerSection;
-  const bannerTitle = banner?.title || "Our Blogs";
   const breadcrumbLabel = banner?.breadcrumbLabel || "Blogs";
   const bannerBackground =
     (banner?.backgroundImage && getSanityImageUrl(banner.backgroundImage)) ||
     "/blogs/banner-bg.webp";
 
+  // Hero / Intro: edit title & intro in Sanity → Blogs Page → Blogs Page Sections → Banner Section
+  const heroTitle =
+    banner?.title || "Property & Townhouse Insights for Perth Buyers";
+  const heroIntro =
+    banner?.introText ||
+    "Practical guides, market insights, and buyer education from PRA Developments — focused on Perth, with a strong emphasis on Belmont and surrounding suburbs.";
+
+  // Category filter bar: from Sanity (Blogs Page → Category Filters) or fallback
+  const categoryFilters: { label: string; value: string }[] =
+    pageData?.categoryFiltersSection?.filters?.length
+      ? pageData.categoryFiltersSection.filters.map((f: BlogCategoryFilterItem) => ({
+          label: f.label ?? "",
+          value: f.value ?? "",
+        }))
+      : BLOG_CATEGORY_FILTERS.map((f) => ({ label: f.label, value: f.value }));
+
+  // Featured / Pinned Articles: from Sanity (Blogs Page → Featured Articles)
+  const featuredArticles = pageData?.featuredArticlesSection ?? null;
+  // Internal CTA: from Sanity (Blogs Page → Internal CTA Block)
+  const internalCta = pageData?.internalCtaSection ?? null;
+  // Sidebar: from Sanity (Blogs Page → Blog Sidebar) — desktop: columns, mobile: inline
+  const sidebar = pageData?.sidebarSection ?? null;
+  // Footer CTA: from Sanity (Blogs Page → Blog Footer CTA)
+  const footerCta = pageData?.footerCtaSection ?? null;
+
   return (
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
-      
-      {/* Banner Section */}
-      <section 
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
+
+      {/* Section 1: Hero / Intro — content and bottom line clearly separated */}
+      <section
+        className="relative min-h-[36vh] md:min-h-[44vh] w-full bg-cover bg-center bg-no-repeat flex flex-col"
         style={{
-          backgroundImage: `url('${bannerBackground}')`
+          backgroundImage: `url('${bannerBackground}')`,
         }}
       >
-        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            {bannerTitle}
-          </h1>
-        </div>
-        
-        {/* Bottom Section with Divider and Breadcrumb */}
-        <div className="absolute bottom-0 left-0 right-0 pb-8">
-          {/* Divider Line */}
-          <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-          
-          {/* Breadcrumb */}
-          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
-            <Link href="/" className="block relative group">
-              <span className="relative z-10">Home</span>
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <span className="text-gray-300">/</span>
-            <span>{breadcrumbLabel}</span>
-          </nav>
-        </div>
-      </section>
+        {/* Overlay + main content: centered, with plenty of space above the line */}
+        <div className="absolute inset-0 bg-black/40 flex flex-col">
+          <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-20 pb-8">
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl urw-bold text-white mb-5 md:mb-6 leading-tight">
+                {heroTitle}
+              </h1>
+              <p className="text-white/95 text-lg md:text-xl sentient-light leading-relaxed max-w-3xl mx-auto">
+                {heroIntro}
+              </p>
+            </div>
+          </div>
 
-      {/* Blogs Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-
-          {/* Blog Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {blogCards.map((blog) => (
-              <div
-                key={blog.slug}
-                className="bg-white overflow-hidden group"
-              >
-                {/* Blog Image */}
-                <div className="relative h-64 md:h-96 overflow-hidden">
-                  <Image
-                    src={blog.image}
-                    alt={blog.title}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-
-                {/* Blog Content */}
-                <div className="py-6 px-0">
-                  {/* Blog Title */}
-                  <h3 className="text-xl md:text-2xl font-bold mb-4 urw-bold leading-tight" style={{ color: '#303030' }}>
-                    {blog.title}
-                  </h3>
-
-                  {/* Blog Excerpt */}
-                  <p className="text-zinc-700 text-lg mb-6 line-clamp-3 sentient-light">
-                    {blog.excerpt}
-                  </p>
-
-                  {/* Read More Link */}
-                  <Link
-                    href={`/blogs/${blog.slug}`}
-                    className="inline-flex items-center gap-2 text-zinc-700 hover:text-zinc-900 transition-colors sentient-bold text-base border-b border-zinc-700 hover:border-zinc-900"
-                    style={{ borderBottomWidth: '0.5px' }}
-                  >
-                    Read More
-                    <GoArrowRight className="text-amber-800" />
-                  </Link>
-                </div>
-              </div>
-            ))}
+          {/* Bottom strip: divider + breadcrumb — separated from subtitle */}
+          <div className="shrink-0 pt-6 md:pt-8 pb-6 md:pb-8 px-4">
+            <div className="w-full h-px bg-white/30 mb-4 md:mb-5" />
+            <nav className="flex items-center justify-center gap-2 text-white text-sm">
+              <Link href="/" className="block relative group">
+                <span className="relative z-10">Home</span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full" />
+              </Link>
+              <span className="text-gray-300">/</span>
+              <span>{breadcrumbLabel}</span>
+            </nav>
           </div>
         </div>
       </section>
 
+      {/* Section 2: Sticky Filters + Featured Articles + Blog Grid */}
+      <section className="py-0 px-4 sm:px-6 lg:px-8 bg-white">
+        <BlogCategoryFiltersAndGrid
+          blogs={blogCards}
+          filters={categoryFilters}
+          featuredArticles={featuredArticles}
+        />
+      </section>
+
+      {/* Section 5: Internal CTA Block (mid-page — converts blog traffic into leads) */}
+      <BlogsInternalCta data={internalCta} />
+
+      {/* Section 6: Blog Sidebar (desktop) / Inline (mobile) — Popular Articles, Quick Links, Lead Magnet */}
+      <BlogsSidebar data={sidebar} />
+
+      {/* Section 8: Blog Footer CTA (strong) — Ready to Buy or Invest, Request Pricing & Availability */}
+      <BlogsFooterCta data={footerCta} />
+
+      {/* Bottom spacing */}
+      <section className="bg-white pb-16" aria-hidden="true" />
     </>
   );
 }

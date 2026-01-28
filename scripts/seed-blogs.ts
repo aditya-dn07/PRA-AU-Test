@@ -242,7 +242,9 @@ async function seedBlogs() {
     const blogsBannerData: any = {
       _id: "blogsBannerSection",
       _type: "blogsBannerSection",
-      title: "Our Blogs",
+      title: "Property & Townhouse Insights for Perth Buyers",
+      introText:
+        "Practical guides, market insights, and buyer education from PRA Developments — focused on Perth, with a strong emphasis on Belmont and surrounding suburbs.",
       breadcrumbLabel: "Blogs",
     };
 
@@ -250,12 +252,96 @@ async function seedBlogs() {
       blogsBannerData.backgroundImage = createImageReference(bannerImageAssetId);
     }
 
+    const blogsCategoryFiltersData = {
+      _id: "blogsCategoryFiltersSection",
+      _type: "blogsCategoryFiltersSection",
+      filters: [
+        { _key: "all", label: "All Articles", value: "" },
+        { _key: "first-home", label: "First‑Home Buyers", value: "first-home-buyers" },
+        { _key: "townhouses", label: "Townhouses", value: "townhouses" },
+        { _key: "belmont", label: "Belmont & Perth Locations", value: "belmont-perth-locations" },
+        { _key: "off-plan", label: "Off‑the‑Plan", value: "off-the-plan" },
+        { _key: "investment", label: "Investment & Market Insights", value: "investment-market-insights" },
+      ],
+    };
+
+    const blogsFeaturedArticlesData = {
+      _id: "blogsFeaturedArticlesSection",
+      _type: "blogsFeaturedArticlesSection",
+      title: "Featured Articles",
+      articles: [
+        {
+          _key: "belmont",
+          title: "Is Belmont a Good Suburb to Buy in Perth?",
+          url: "/locations/belmont/",
+        },
+        {
+          _key: "townhouse",
+          title: "Townhouse vs House in Perth: What Should Buyers Choose?",
+          url: "/perth-townhouse-developers/",
+        },
+        {
+          _key: "off-plan",
+          title: "Buying Off‑the‑Plan in Perth: Risks & Protections",
+          url: "/buying-off-the-plan/",
+        },
+      ],
+    };
+
+    const blogsInternalCtaData = {
+      _id: "blogsInternalCtaSection",
+      _type: "blogsInternalCtaSection",
+      title: "Looking for Homes in Belmont or Perth?",
+      text: "Explore our current projects or speak with our team about available and upcoming homes.",
+      primaryButtonLabel: "View Projects",
+      primaryButtonUrl: "/properties",
+      secondaryButtonLabel: "Contact PRA",
+      secondaryButtonUrl: "/contact-us",
+    };
+
+    const blogsSidebarData = {
+      _id: "blogsSidebarSection",
+      _type: "blogsSidebarSection",
+      popularArticlesTitle: "Popular Articles",
+      popularArticles: [
+        { _key: "1", title: "Is Belmont a Good Suburb to Buy in Perth?", url: "/locations/belmont/" },
+        { _key: "2", title: "Townhouse vs House in Perth: What Should Buyers Choose?", url: "/perth-townhouse-developers/" },
+        { _key: "3", title: "Buying Off‑the‑Plan in Perth: Risks & Protections", url: "/buying-off-the-plan/" },
+        { _key: "4", title: "First‑Home Buyer Guide to Perth Property", url: "/blogs" },
+        { _key: "5", title: "Belmont & Perth Suburbs: Where to Buy", url: "/properties" },
+      ],
+      quickLinksTitle: "Quick Links",
+      quickLinks: [
+        { _key: "1", label: "Perth Property Developers", url: "/properties" },
+        { _key: "2", label: "Belmont Townhouses", url: "/properties" },
+        { _key: "3", label: "Off‑the‑Plan Guide", url: "/how-we-build" },
+        { _key: "4", label: "First‑Home Buyer Guide", url: "/properties" },
+      ],
+      leadMagnetTitle: "Download First‑Home Buyer Checklist (Perth)",
+      leadMagnetButtonLabel: "Download Checklist",
+      leadMagnetUrl: "/contact-us",
+    };
+
+    const blogsFooterCtaData = {
+      _id: "blogsFooterCtaSection",
+      _type: "blogsFooterCtaSection",
+      heading: "Ready to Buy or Invest in Perth?",
+      text: "Our team can help you understand pricing, availability and the right option for your situation.",
+      buttonLabel: "Request Pricing & Availability",
+      buttonUrl: "/contact-us",
+    };
+
     await Promise.all([
       client.createOrReplace(blogsSeoData),
       client.createOrReplace(blogsBannerData),
+      client.createOrReplace(blogsCategoryFiltersData as any),
+      client.createOrReplace(blogsFeaturedArticlesData as any),
+      client.createOrReplace(blogsInternalCtaData as any),
+      client.createOrReplace(blogsSidebarData as any),
+      client.createOrReplace(blogsFooterCtaData as any),
     ]);
 
-    console.log("✅ Blogs page SEO & Banner seeded successfully!");
+    console.log("✅ Blogs page SEO, Banner, Category Filters, Featured Articles, Internal CTA, Sidebar & Footer CTA seeded successfully!");
   } catch (error) {
     console.error("Error seeding blogs:", error);
     process.exit(1);
