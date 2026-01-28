@@ -8,10 +8,11 @@ import Neighborhood from "../components/homepage/Neighborhood";
 import CostValueInterest from "../components/homepage/CostValueInterest";
 import Properties from "../components/homepage/Properties";
 import HomeContactSection from "../components/homepage/HomeContactSection";
-import BuildingPhilosophy from "../components/homepage/BuildingPhilosophy";
-import FeaturedProperties from "../components/homepage/FeaturedProperties";
-import ContactUs from "../components/homepage/ContactUs";
-import Marquee from "../components/homepage/Marquee";
+import StandardInclusions from "../components/homepage/StandardInclusions";
+import OffPlanConfidence from "../components/homepage/OffPlanConfidence";
+import HowWeWork from "../components/homepage/HowWeWork";
+import OurBuildingPhilosophy from "../components/homepage/OurBuildingPhilosophy";
+import BuyerPathways from "../components/homepage/BuyerPathways";
 import Testimonials from "../components/Testimonials";
 import LatestBlogs from "../components/homepage/LatestBlogs";
 import FAQ from "../components/FAQ";
@@ -21,6 +22,32 @@ import {
   convertSEOSettingsToMetadata,
 } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
+import { getHeroSection } from "@/lib/hero-section";
+import { getHeaderSettings } from "@/lib/header-settings";
+import { getWelcomeSection } from "@/lib/welcome-section";
+import { getWhatWeDoSection } from "@/lib/what-we-do-section";
+import { getCostValueInterestSection } from "@/lib/cost-value-interest-section";
+import { getPropertiesSection } from "@/lib/properties-section";
+import { getPropertiesForSale } from "@/lib/properties";
+import { getHomeContactSection } from "@/lib/home-contact-section";
+import { getBuildingPhilosophySection } from "@/lib/building-philosophy-section";
+import { getHomeBuyerPathwaysSection } from "@/lib/buyer-pathways-section";
+import { getStandardInclusionsSection } from "@/lib/standard-inclusions-section";
+import { getOffPlanConfidenceSection } from "@/lib/off-plan-confidence-section";
+import { getHomeHowWeWorkSection } from "@/lib/home-how-we-work-section";
+import { getWhyChooseUsSection } from "@/lib/why-choose-us-section";
+import { getNeighborhoodSection } from "@/lib/neighborhood-section";
+import { getAboutUsSection } from "@/lib/about-us-section";
+import { getTestimonialsSection } from "@/lib/testimonials-section";
+import { getLatestBlogsSection } from "@/lib/blogs";
+import { getFAQSection } from "@/lib/faq-section";
+import { getGetInTouchSection } from "@/lib/get-in-touch-section";
+import type { FAQProps } from "@/components/FAQ";
+import type { GetInTouchProps } from "@/components/homepage/GetInTouch";
+
+// Ensure home page is always server-rendered with fresh Sanity data (no static cache / flash of old content)
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   const seoSettings = await getPageSEOSettings("homeSEOSettings");
@@ -32,28 +59,55 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const seoSettings = await getPageSEOSettings("homeSEOSettings");
+  const [seoSettings, heroData, headerData, welcomeData, whatWeDoData, costValueData, propertiesSectionData, propertiesForSale, homeContactData, buildingPhilosophyData, buyerPathwaysData, standardInclusionsData, offPlanData, howWeWorkData, whyChooseUsData, neighborhoodData, aboutUsData, testimonialsData, latestBlogsData, faqData, getInTouchData] =
+    await Promise.all([
+      getPageSEOSettings("homeSEOSettings"),
+      getHeroSection(),
+      getHeaderSettings(),
+      getWelcomeSection(),
+      getWhatWeDoSection(),
+      getCostValueInterestSection(),
+      getPropertiesSection(),
+      getPropertiesForSale(),
+      getHomeContactSection(),
+      getBuildingPhilosophySection(),
+      getHomeBuyerPathwaysSection(),
+      getStandardInclusionsSection(),
+      getOffPlanConfidenceSection(),
+      getHomeHowWeWorkSection(),
+      getWhyChooseUsSection(),
+      getNeighborhoodSection(),
+      getAboutUsSection(),
+      getTestimonialsSection(),
+      getLatestBlogsSection(),
+      getFAQSection(),
+      getGetInTouchSection(),
+    ]);
 
   return (
     <div className="sentient-light">
       <PageStructuredData structuredData={seoSettings?.structuredData} />
-      <Hero />
-      <Welcome />
-      <WhatWeDo />
-      <CostValueInterest />
-      <Properties />
-      <HomeContactSection />
-      <BuildingPhilosophy />
-      <FeaturedProperties />
-      <ContactUs />
-      <Neighborhood />
-      <WhyChooseUs />
-      <Marquee />
-      <AboutUs />
-      <Testimonials />
-      <LatestBlogs />
-      <FAQ />
-      <GetInTouch />
+      <Hero initialHeroData={heroData} initialHeaderData={headerData} />
+      <Welcome initialData={welcomeData} />
+      <WhatWeDo initialData={whatWeDoData} />
+      <CostValueInterest initialData={costValueData} />
+      <Properties
+        initialSectionData={propertiesSectionData}
+        initialProperties={propertiesForSale}
+      />
+      <HomeContactSection initialData={homeContactData} />
+      <OurBuildingPhilosophy initialData={buildingPhilosophyData} />
+      <BuyerPathways initialData={buyerPathwaysData} />
+      <StandardInclusions initialData={standardInclusionsData} />
+      <OffPlanConfidence initialData={offPlanData} />
+      <HowWeWork initialData={howWeWorkData} />
+      <WhyChooseUs initialData={whyChooseUsData} />
+      <Neighborhood initialData={neighborhoodData} />
+      <AboutUs initialData={aboutUsData} />
+      <Testimonials initialData={testimonialsData} />
+      <LatestBlogs initialData={latestBlogsData} />
+      <FAQ {...({ initialData: faqData } as FAQProps)} />
+      <GetInTouch {...({ initialData: getInTouchData } as GetInTouchProps)} />
     </div>
   );
 }

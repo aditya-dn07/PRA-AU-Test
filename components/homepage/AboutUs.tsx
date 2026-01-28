@@ -8,21 +8,18 @@ import {
 } from "@/lib/about-us-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function AboutUs() {
+interface AboutUsProps {
+  initialData?: AboutUsSectionData | null;
+}
+
+export default function AboutUs({ initialData }: AboutUsProps = {}) {
   const [aboutUsSection, setAboutUsSection] =
-    useState<AboutUsSectionData | null>(null);
+    useState<AboutUsSectionData | null>(initialData ?? null);
 
   useEffect(() => {
-    const fetchAboutUsSection = async () => {
-      try {
-        const data = await getAboutUsSection();
-        setAboutUsSection(data);
-      } catch (error) {
-        console.error("Failed to fetch about us section:", error);
-      }
-    };
-    fetchAboutUsSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getAboutUsSection().then(setAboutUsSection).catch(console.error);
+  }, [initialData]);
 
   // Get images from Sanity (first image = middle, second image = side)
   const middleImage = aboutUsSection?.images && aboutUsSection.images.length > 0

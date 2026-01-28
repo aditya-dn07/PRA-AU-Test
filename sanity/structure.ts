@@ -128,31 +128,40 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("buildingPhilosophySection")
                 ),
 
-              // Featured Properties Section
+              // Buyer Pathways Section
               Sapi.listItem()
-                .title("Featured Properties Section")
+                .title("Buyer Pathways Section")
                 .child(
                   Sapi.document()
-                    .schemaType("homeFeaturedPropertiesSection")
-                    .documentId("homeFeaturedPropertiesSection")
+                    .schemaType("homeBuyerPathwaysSection")
+                    .documentId("homeBuyerPathwaysSection")
                 ),
 
-              // Contact Us Section
+              // Standard Inclusions (Value) Section
               Sapi.listItem()
-                .title("Contact Us Section")
+                .title("Standard Inclusions (Value) Section")
                 .child(
                   Sapi.document()
-                    .schemaType("homeContactUsSection")
-                    .documentId("homeContactUsSection")
+                    .schemaType("homeStandardInclusionsSection")
+                    .documentId("homeStandardInclusionsSection")
                 ),
 
-              // Neighborhood Section
+              // Off-the-Plan Confidence Section
               Sapi.listItem()
-                .title("Neighborhood Section")
+                .title("Off-the-Plan Confidence Section")
                 .child(
                   Sapi.document()
-                    .schemaType("homeNeighborhoodSection")
-                    .documentId("homeNeighborhoodSection")
+                    .schemaType("homeOffPlanConfidenceSection")
+                    .documentId("homeOffPlanConfidenceSection")
+                ),
+
+              // How We Work (Process) Section
+              Sapi.listItem()
+                .title("How We Work (Process) Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("homeHowWeWorkSection")
+                    .documentId("homeHowWeWorkSection")
                 ),
 
               // Why Choose Us Section
@@ -164,13 +173,13 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("homeWhyChooseUsSection")
                 ),
 
-              // Marquee Section
+              // Neighborhood Section
               Sapi.listItem()
-                .title("Marquee Section")
+                .title("Neighborhood Section")
                 .child(
                   Sapi.document()
-                    .schemaType("homeMarqueeSection")
-                    .documentId("homeMarqueeSection")
+                    .schemaType("homeNeighborhoodSection")
+                    .documentId("homeNeighborhoodSection")
                 ),
 
               // About Us Section

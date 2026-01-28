@@ -58,10 +58,16 @@ const defaultTestimonials: Testimonial[] = [
   },
 ];
 
-export default function Testimonials() {
+interface TestimonialsProps {
+  initialData?: TestimonialsSectionData | null;
+}
+
+export default function Testimonials({
+  initialData,
+}: TestimonialsProps = {}) {
   const [testimonialsSection, setTestimonialsSection] =
-    useState<TestimonialsSectionData | null>(null);
-  const [currentTestimonial, setCurrentTestimonial] = useState(1); // Start at index 1 (second testimonial)
+    useState<TestimonialsSectionData | null>(initialData ?? null);
+  const [currentTestimonial, setCurrentTestimonial] = useState(1);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [mouseStart, setMouseStart] = useState<number | null>(null);
@@ -72,16 +78,11 @@ export default function Testimonials() {
   const autoScrollRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    const fetchTestimonialsSection = async () => {
-      try {
-        const data = await getTestimonialsSection();
-        setTestimonialsSection(data);
-      } catch (error) {
-        console.error("Failed to fetch testimonials section:", error);
-      }
-    };
-    fetchTestimonialsSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getTestimonialsSection()
+      .then(setTestimonialsSection)
+      .catch(console.error);
+  }, [initialData]);
 
   // Map Sanity testimonials to component format
   const testimonials: Testimonial[] =

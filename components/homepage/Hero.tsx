@@ -15,10 +15,21 @@ import {
 import { getHeroSection, HeroSectionData } from "@/lib/hero-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function Hero() {
-  const [headerSettings, setHeaderSettings] =
-    useState<HeaderSettingsData | null>(null);
-  const [heroSection, setHeroSection] = useState<HeroSectionData | null>(null);
+interface HeroProps {
+  initialHeroData?: HeroSectionData | null;
+  initialHeaderData?: HeaderSettingsData | null;
+}
+
+export default function Hero({
+  initialHeroData,
+  initialHeaderData,
+}: HeroProps = {}) {
+  const [headerSettings, setHeaderSettings] = useState<HeaderSettingsData | null>(
+    initialHeaderData ?? null
+  );
+  const [heroSection, setHeroSection] = useState<HeroSectionData | null>(
+    initialHeroData ?? null
+  );
   const [openDropdownIndex, setOpenDropdownIndex] = useState<number | null>(
     null
   );
@@ -34,31 +45,17 @@ export default function Hero() {
   const buttonRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
   const dropdownTimeouts = useRef<{ [key: string]: NodeJS.Timeout | null }>({});
 
-  // Fetch header settings on mount
+  // Fetch header settings only when not provided from server
   useEffect(() => {
-    const fetchHeaderSettings = async () => {
-      try {
-        const settings = await getHeaderSettings();
-        setHeaderSettings(settings);
-      } catch (error) {
-        console.error("Failed to fetch header settings:", error);
-      }
-    };
-    fetchHeaderSettings();
-  }, []);
+    if (initialHeaderData !== undefined) return;
+    getHeaderSettings().then(setHeaderSettings).catch(console.error);
+  }, [initialHeaderData]);
 
-  // Fetch hero section data on mount
+  // Fetch hero section only when not provided from server
   useEffect(() => {
-    const fetchHeroSection = async () => {
-      try {
-        const heroData = await getHeroSection();
-        setHeroSection(heroData);
-      } catch (error) {
-        console.error("Failed to fetch hero section:", error);
-      }
-    };
-    fetchHeroSection();
-  }, []);
+    if (initialHeroData !== undefined) return;
+    getHeroSection().then(setHeroSection).catch(console.error);
+  }, [initialHeroData]);
 
   // Fallback values (current hardcoded data)
   const defaultSettings: HeaderSettingsData = useMemo(
@@ -164,7 +161,10 @@ export default function Hero() {
     []
   );
 
-  const settings = headerSettings || defaultSettings;
+  // Prefer server-passed data for first paint to avoid flash of fallback content/images
+  const displayHero = initialHeroData ?? heroSection;
+  const displayHeader = initialHeaderData ?? headerSettings;
+  const settings = displayHeader || defaultSettings;
   const navigationLinks = settings.navigationLinks || [];
   const callUsButton = settings.callUsButton || {
     enabled: true,
@@ -360,14 +360,15 @@ export default function Hero() {
         <div className="absolute inset-0 z-0">
           <Image
             src={
-              heroSection?.image
-                ? getSanityImageUrl(heroSection.image) || "/homepage/hero.webp"
+              displayHero?.image
+                ? getSanityImageUrl(displayHero.image) || "/homepage/hero.webp"
                 : "/homepage/hero.webp"
             }
             alt="Hero Background"
             fill
             className="object-cover"
             priority
+            fetchPriority="high"
           />
           {/* Overlay for better text readability */}
           <div className="absolute inset-0 bg-black/40"></div>
@@ -523,7 +524,7 @@ export default function Hero() {
             >
               {/* Split title intelligently and display with "Standard of" and "Living" */}
               {(() => {
-                const title = heroSection?.title || "Perth Property Developers with a Belmont Focus";
+                const title = displayHero?.title || "Perth Property Developers with a Belmont Focus";
                 const titleParts = title.split("\n");
                 
                 // If title has newlines, use them; otherwise split by "with" or "a" for natural breaks
@@ -578,16 +579,16 @@ export default function Hero() {
                       </h1>
                       <button
                   onClick={() => {
-                    if (heroSection?.ctaLink) {
-                      if (heroSection.ctaLink.startsWith("#")) {
+                    if (displayHero?.ctaLink) {
+                      if (displayHero.ctaLink.startsWith("#")) {
                         const section = document.getElementById(
-                          heroSection.ctaLink.substring(1)
+                          displayHero.ctaLink.substring(1)
                         );
                         if (section) {
                           section.scrollIntoView({ behavior: "smooth" });
                         }
                       } else {
-                        window.location.href = heroSection.ctaLink;
+                        window.location.href = displayHero.ctaLink;
                       }
                     } else {
                       const propertiesSection =
@@ -603,7 +604,7 @@ export default function Hero() {
                   <div className="absolute inset-0 z-0 overflow-hidden rounded-full">
                     <iframe
                       src={
-                        heroSection?.youtubeVideoUrl ||
+                        displayHero?.youtubeVideoUrl ||
                         "https://www.youtube.com/embed/avOLvTqsERY?autoplay=1&mute=1&loop=1&playlist=avOLvTqsERY&controls=0&showinfo=0&rel=0&iv_load_policy=3&fs=0&modestbranding=1"
                       }
                       className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[250%] h-[250%]"
@@ -616,7 +617,7 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-black/40 z-10 rounded-full"></div>
                   {/* Button text */}
                   <span className="relative z-20 uppercase tracking-wider">
-                    {heroSection?.ctaText || "Explore Now"}
+                    {displayHero?.ctaText || "Explore Now"}
                   </span>
                       </button>
                     </div>
@@ -625,7 +626,7 @@ export default function Hero() {
               })()}
 
               {/* Subheadline Section */}
-              {heroSection?.subheadline && (
+              {displayHero?.subheadline && (
                 <motion.h2
                   className="text-xl md:text-2xl lg:text-3xl mt-8 md:mt-12 text-white/90 font-light max-w-3xl mx-auto text-center"
                   initial={{ y: 50, opacity: 0 }}
@@ -636,12 +637,12 @@ export default function Hero() {
                     delay: 0.8,
                   }}
                 >
-                  {heroSection.subheadline}
+                  {displayHero.subheadline}
                 </motion.h2>
               )}
 
               {/* Subtitle Section */}
-              {heroSection?.subtitle && (
+              {displayHero?.subtitle && (
                 <motion.p
                   className="text-base md:text-lg lg:text-xl mt-6 md:mt-8 text-white/90 max-w-2xl mx-auto"
                   initial={{ y: 50, opacity: 0 }}
@@ -652,7 +653,7 @@ export default function Hero() {
                     delay: 1,
                   }}
                 >
-                  {heroSection.subtitle}
+                  {displayHero.subtitle}
                 </motion.p>
               )}
             </motion.div>

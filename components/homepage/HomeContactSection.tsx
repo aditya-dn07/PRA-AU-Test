@@ -10,24 +10,22 @@ import {
 } from "@/lib/home-contact-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function HomeContactSection() {
+interface HomeContactSectionProps {
+  initialData?: HomeContactSectionData | null;
+}
+
+export default function HomeContactSection({
+  initialData,
+}: HomeContactSectionProps = {}) {
   const [contactData, setContactData] =
-    useState<HomeContactSectionData | null>(null);
+    useState<HomeContactSectionData | null>(initialData ?? null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -100px 0px" });
 
   useEffect(() => {
-    const fetchContactData = async () => {
-      try {
-        const data = await getHomeContactSection();
-        setContactData(data);
-      } catch (error) {
-        console.error("Failed to fetch home contact section:", error);
-      }
-    };
-
-    fetchContactData();
-  }, []);
+    if (initialData !== undefined) return;
+    getHomeContactSection().then(setContactData).catch(console.error);
+  }, [initialData]);
 
   // Fallback content
   const heading = contactData?.heading || "CONTACT US";

@@ -54,21 +54,21 @@ const renderPortableText = (blocks: BlockContent[]): React.ReactNode => {
   });
 };
 
-export default function Welcome() {
+interface WelcomeProps {
+  initialData?: WelcomeSectionData | null;
+}
+
+export default function Welcome({ initialData }: WelcomeProps = {}) {
   const [welcomeSection, setWelcomeSection] =
-    useState<WelcomeSectionData | null>(null);
+    useState<WelcomeSectionData | null>(initialData ?? null);
 
   useEffect(() => {
-    const fetchWelcomeSection = async () => {
-      try {
-        const data = await getWelcomeSection();
-        setWelcomeSection(data);
-      } catch (error) {
-        console.error("Failed to fetch welcome section:", error);
-      }
-    };
-    fetchWelcomeSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getWelcomeSection().then(setWelcomeSection).catch(console.error);
+  }, [initialData]);
+
+  // Prefer server-passed data for first paint to avoid flash of fallback content/images
+  const display = initialData ?? welcomeSection;
 
   return (
     <>
@@ -79,32 +79,32 @@ export default function Welcome() {
             {/* Small Title */}
             <div className="mb-6">
               <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
-                {welcomeSection?.smallTitle || "Welcome to PRA Developments"}
+                {display?.smallTitle || "Welcome to PRA Developments"}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
               </h3>
             </div>
 
             {/* Main Heading */}
             <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
-              {welcomeSection?.heading ||
+              {display?.heading ||
                 "Find a Home that Elevates Your Lifestyle"}
             </h2>
 
             {/* Paragraphs */}
             <div className="space-y-6 text-gray-700">
-              {welcomeSection?.paragraphs &&
-              welcomeSection.paragraphs.length > 0 ? (
+              {display?.paragraphs &&
+              display.paragraphs.length > 0 ? (
                 // Check if paragraphs are block content (new format) or strings (old format)
-                typeof welcomeSection.paragraphs[0] === "object" &&
-                "_type" in welcomeSection.paragraphs[0] ? (
+                typeof display.paragraphs[0] === "object" &&
+                "_type" in display.paragraphs[0] ? (
                   // Render block content with rich text support
                   renderPortableText(
-                    welcomeSection.paragraphs as BlockContent[]
+                    display.paragraphs as BlockContent[]
                   )
                 ) : (
                   // Render plain text (backward compatibility)
-                  (welcomeSection.paragraphs as string[]).map(
-                    (paragraph, index) => (
+                  (display.paragraphs as string[]).map(
+                    (paragraph: string, index: number) => (
                       <p
                         key={index}
                         className="text-lg md:text-[22px] leading-relaxed sentient-light"
@@ -148,10 +148,10 @@ export default function Welcome() {
             </div>
 
             {/* Explore More Button */}
-            <Link href={welcomeSection?.ctaLink || "/properties"}>
+            <Link href={display?.ctaLink || "/properties"}>
               <div className="mt-8 mb-8 md:mb-0">
                 <button className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase group flex items-center gap-2">
-                  <span>{welcomeSection?.ctaText || "Explore More"}</span>
+                  <span>{display?.ctaText || "Explore More"}</span>
                   <div className="relative overflow-hidden">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -195,11 +195,11 @@ export default function Welcome() {
         <div className="flex-1 flex items-center justify-center px-8 order-2 md:order-2">
           <div className="max-w-xl w-full space-y-6">
             {/* First Image */}
-            {welcomeSection?.images && welcomeSection.images.length > 0 && (
+            {display?.images && display.images.length > 0 && (
               <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src={
-                    getSanityImageUrl(welcomeSection.images[0]) ||
+                    getSanityImageUrl(display.images[0]) ||
                     "/homepage/welcome/house1.webp"
                   }
                   alt="Beautiful Home 1"
@@ -208,8 +208,8 @@ export default function Welcome() {
                 />
               </div>
             )}
-            {(!welcomeSection?.images ||
-              welcomeSection.images.length === 0) && (
+            {(!display?.images ||
+              display.images.length === 0) && (
               <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src="/homepage/welcome/house1.webp"
@@ -221,11 +221,11 @@ export default function Welcome() {
             )}
 
             {/* Second Image */}
-            {welcomeSection?.images && welcomeSection.images.length > 1 && (
+            {display?.images && display.images.length > 1 && (
               <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src={
-                    getSanityImageUrl(welcomeSection.images[1]) ||
+                    getSanityImageUrl(display.images[1]) ||
                     "/homepage/welcome/house2.webp"
                   }
                   alt="Beautiful Home 2"
@@ -234,7 +234,7 @@ export default function Welcome() {
                 />
               </div>
             )}
-            {(!welcomeSection?.images || welcomeSection.images.length <= 1) && (
+            {(!display?.images || display.images.length <= 1) && (
               <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src="/homepage/welcome/house2.webp"

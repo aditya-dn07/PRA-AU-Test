@@ -12,32 +12,28 @@ interface FAQItem {
   answer: string;
 }
 
-interface FAQProps {
+export interface FAQProps {
   page?: keyof typeof faqData;
   customTitle?: string;
   customQuestions?: FAQItem[];
+  initialData?: FAQSectionData | null;
 }
 
-const FAQ: React.FC<FAQProps> = ({ 
-  page = "general", 
-  customTitle, 
-  customQuestions 
+const FAQ: React.FC<FAQProps> = ({
+  page = "general",
+  customTitle,
+  customQuestions,
+  initialData,
 }) => {
   const [expandedItem, setExpandedItem] = useState<number | null>(null);
-  const [faqSection, setFAQSection] = useState<FAQSectionData | null>(null);
+  const [faqSection, setFAQSection] = useState<FAQSectionData | null>(
+    initialData ?? null
+  );
 
-  // Fetch FAQ section data from Sanity
   useEffect(() => {
-    const fetchFAQSection = async () => {
-      try {
-        const data = await getFAQSection();
-        setFAQSection(data);
-      } catch (error) {
-        console.error("Failed to fetch FAQ section:", error);
-      }
-    };
-    fetchFAQSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getFAQSection().then(setFAQSection).catch(console.error);
+  }, [initialData]);
 
   // Determine which FAQs to display
   const getFAQItems = (): FAQItem[] => {

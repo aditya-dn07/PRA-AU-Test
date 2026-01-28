@@ -9,26 +9,27 @@ import {
 } from "@/lib/cost-value-interest-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function CostValueInterest() {
+interface CostValueInterestProps {
+  initialData?: CostValueInterestSectionData | null;
+}
+
+export default function CostValueInterest({
+  initialData,
+}: CostValueInterestProps = {}) {
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px" });
   const [costValueInterestSection, setCostValueInterestSection] =
-    useState<CostValueInterestSectionData | null>(null);
+    useState<CostValueInterestSectionData | null>(initialData ?? null);
   const [animatedPrice, setAnimatedPrice] = useState(0);
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
-    const fetchCostValueInterestSection = async () => {
-      try {
-        const data = await getCostValueInterestSection();
-        setCostValueInterestSection(data);
-      } catch (error) {
-        console.error("Failed to fetch cost value interest section:", error);
-      }
-    };
-    fetchCostValueInterestSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getCostValueInterestSection()
+      .then(setCostValueInterestSection)
+      .catch(console.error);
+  }, [initialData]);
 
   // Counter animation for property price
   useEffect(() => {

@@ -9,21 +9,18 @@ import {
 } from "@/lib/what-we-do-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function WhatWeDo() {
+interface WhatWeDoProps {
+  initialData?: WhatWeDoSectionData | null;
+}
+
+export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
   const [whatWeDoSection, setWhatWeDoSection] =
-    useState<WhatWeDoSectionData | null>(null);
+    useState<WhatWeDoSectionData | null>(initialData ?? null);
 
   useEffect(() => {
-    const fetchWhatWeDoSection = async () => {
-      try {
-        const data = await getWhatWeDoSection();
-        setWhatWeDoSection(data);
-      } catch (error) {
-        console.error("Failed to fetch What We Do section:", error);
-      }
-    };
-    fetchWhatWeDoSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getWhatWeDoSection().then(setWhatWeDoSection).catch(console.error);
+  }, [initialData]);
 
   // Default services data
   const defaultServices = [

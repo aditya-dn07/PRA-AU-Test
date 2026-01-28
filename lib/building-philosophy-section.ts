@@ -9,6 +9,7 @@ export interface BuildingPhilosophyFeature {
     };
   };
   title: string;
+  description?: string;
 }
 
 export interface BuildingPhilosophySectionData {
@@ -18,6 +19,7 @@ export interface BuildingPhilosophySectionData {
   features: Array<{
     icon?: string;
     title: string;
+    description?: string;
   }>;
   linkText: string;
   linkUrl: string;
@@ -35,7 +37,8 @@ const BUILDING_PHILOSOPHY_QUERY = `*[_type == "buildingPhilosophySection" && _id
         url
       }
     },
-    title
+    title,
+    description
   },
   linkText,
   linkUrl
@@ -53,10 +56,12 @@ export async function getBuildingPhilosophySection(): Promise<
       sectionTitle: data.sectionTitle,
       heading: data.heading,
       bodyText: data.bodyText,
-      features: data.features?.map((feature: BuildingPhilosophyFeature) => ({
-        icon: feature.icon?.asset?.url || "",
-        title: feature.title,
-      })) || [],
+      features:
+        data.features?.map((feature: BuildingPhilosophyFeature) => ({
+          icon: feature.icon?.asset?.url || "",
+          title: feature.title,
+          description: feature.description,
+        })) || [],
       linkText: data.linkText,
       linkUrl: data.linkUrl,
     };

@@ -9,9 +9,10 @@ import {
   GetInTouchSectionData,
 } from "@/lib/get-in-touch-section";
 
-interface GetInTouchProps {
+export interface GetInTouchProps {
   heading?: string;
   description?: string | any[] | null;
+  initialData?: GetInTouchSectionData | null;
 }
 
 interface FormData {
@@ -24,10 +25,14 @@ interface FormData {
   message: string;
 }
 
-const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
+const GetInTouch: React.FC<GetInTouchProps> = ({
+  heading,
+  description,
+  initialData,
+}) => {
   const router = useRouter();
   const [getInTouchSection, setGetInTouchSection] =
-    useState<GetInTouchSectionData | null>(null);
+    useState<GetInTouchSectionData | null>(initialData ?? null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "error" | null;
@@ -73,13 +78,11 @@ const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
       ? getInTouchSection.formFields.buyerTypes
       : defaultBuyerTypes;
 
-  // Fetch Get In Touch section data from Sanity
   useEffect(() => {
-    const fetchGetInTouchSection = async () => {
-      try {
-        const data = await getGetInTouchSection();
+    if (initialData !== undefined) return;
+    getGetInTouchSection()
+      .then((data) => {
         setGetInTouchSection(data);
-        // Update formData defaults when data is loaded
         if (
           data?.formFields?.residenceTypes &&
           data.formFields.residenceTypes.length > 0
@@ -98,12 +101,9 @@ const GetInTouch: React.FC<GetInTouchProps> = ({ heading, description }) => {
             buyerType: data.formFields!.buyerTypes![0],
           }));
         }
-      } catch (error) {
-        console.error("Failed to fetch Get In Touch section:", error);
-      }
-    };
-    fetchGetInTouchSection();
-  }, []);
+      })
+      .catch(console.error);
+  }, [initialData]);
 
   const rightSectionRef = useRef(null);
   const isRightSectionInView = useInView(rightSectionRef, {

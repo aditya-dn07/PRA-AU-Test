@@ -9,21 +9,18 @@ import {
 } from "@/lib/why-choose-us-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function WhyChooseUs() {
+interface WhyChooseUsProps {
+  initialData?: WhyChooseUsSectionData | null;
+}
+
+export default function WhyChooseUs({ initialData }: WhyChooseUsProps = {}) {
   const [whyChooseUsSection, setWhyChooseUsSection] =
-    useState<WhyChooseUsSectionData | null>(null);
+    useState<WhyChooseUsSectionData | null>(initialData ?? null);
 
   useEffect(() => {
-    const fetchWhyChooseUsSection = async () => {
-      try {
-        const data = await getWhyChooseUsSection();
-        setWhyChooseUsSection(data);
-      } catch (error) {
-        console.error("Failed to fetch why choose us section:", error);
-      }
-    };
-    fetchWhyChooseUsSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getWhyChooseUsSection().then(setWhyChooseUsSection).catch(console.error);
+  }, [initialData]);
 
   // Default features (fallback)
   const defaultFeatures = [

@@ -50,6 +50,12 @@ export default defineType({
               type: "string",
               validation: (Rule) => Rule.required(),
             },
+            {
+              name: "description",
+              title: "Description",
+              type: "text",
+              description: "Optional short description under the title",
+            },
           ],
           preview: {
             select: {

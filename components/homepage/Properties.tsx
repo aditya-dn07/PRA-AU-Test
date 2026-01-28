@@ -15,11 +15,16 @@ import { GoArrowRight } from "react-icons/go";
 interface PropertiesProps {
   smallHeading?: string;
   mainHeading?: string;
+  initialSectionData?: PropertiesSectionData | null;
+  initialProperties?: HomeProperty[];
 }
 
-export default function Properties(
-  { smallHeading, mainHeading }: PropertiesProps = {} as PropertiesProps
-) {
+export default function Properties({
+  smallHeading,
+  mainHeading,
+  initialSectionData,
+  initialProperties,
+}: PropertiesProps = {} as PropertiesProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, {
@@ -27,42 +32,24 @@ export default function Properties(
     margin: "0px 0px -500px 0px",
   });
 
-  // Touch/swipe state
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
-
-  // Hover state for explore button
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
   const [propertiesSection, setPropertiesSection] =
-    useState<PropertiesSectionData | null>(null);
-  const [properties, setProperties] = useState<HomeProperty[]>([]);
+    useState<PropertiesSectionData | null>(initialSectionData ?? null);
+  const [properties, setProperties] = useState<HomeProperty[]>(
+    initialProperties ?? []
+  );
 
-  // Fetch properties section data on mount
   useEffect(() => {
-    const fetchPropertiesSection = async () => {
-      try {
-        const data = await getPropertiesSection();
-        setPropertiesSection(data);
-      } catch (error) {
-        console.error("Failed to fetch properties section:", error);
-      }
-    };
-    fetchPropertiesSection();
-  }, []);
+    if (initialSectionData !== undefined) return;
+    getPropertiesSection().then(setPropertiesSection).catch(console.error);
+  }, [initialSectionData]);
 
-  // Fetch properties that are for sale from Sanity
   useEffect(() => {
-    const fetchProperties = async () => {
-      try {
-        const data = await getPropertiesForSale();
-        setProperties(data);
-      } catch (error) {
-        console.error("Failed to fetch properties:", error);
-      }
-    };
-
-    fetchProperties();
-  }, []);
+    if (initialProperties !== undefined) return;
+    getPropertiesForSale().then(setProperties).catch(console.error);
+  }, [initialProperties]);
 
   // Calculate total slides based on screen size
   const [isMobile, setIsMobile] = useState(false);

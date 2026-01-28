@@ -52,26 +52,25 @@ const renderPortableText = (blocks: any[]): React.ReactNode => {
   });
 };
 
-export default function Neighborhood() {
+interface NeighborhoodProps {
+  initialData?: NeighborhoodSectionData | null;
+}
+
+export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
   const ref = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
   const [neighborhoodSection, setNeighborhoodSection] =
-    useState<NeighborhoodSectionData | null>(null);
+    useState<NeighborhoodSectionData | null>(initialData ?? null);
 
   useEffect(() => {
-    const fetchNeighborhoodSection = async () => {
-      try {
-        const data = await getNeighborhoodSection();
-        setNeighborhoodSection(data);
-      } catch (error) {
-        console.error("Failed to fetch neighborhood section:", error);
-      }
-    };
-    fetchNeighborhoodSection();
-  }, []);
+    if (initialData !== undefined) return;
+    getNeighborhoodSection()
+      .then(setNeighborhoodSection)
+      .catch(console.error);
+  }, [initialData]);
 
   // Default neighborhoods (fallback)
   const defaultNeighborhoods = [

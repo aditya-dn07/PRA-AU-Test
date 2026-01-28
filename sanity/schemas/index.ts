@@ -19,6 +19,10 @@ import homeFAQSection from "./homeFAQSection";
 import homeGetInTouchSection from "./homeGetInTouchSection";
 import homeContactSection from "./homeContactSection";
 import buildingPhilosophySection from "./buildingPhilosophySection";
+import homeBuyerPathwaysSection from "./homeBuyerPathwaysSection";
+import homeStandardInclusionsSection from "./homeStandardInclusionsSection";
+import homeOffPlanConfidenceSection from "./homeOffPlanConfidenceSection";
+import homeHowWeWorkSection from "./homeHowWeWorkSection";
 import whatWeDoSection from "./whatWeDoSection";
 import aboutSEOSettings from "./aboutSEOSettings";
 import aboutBannerSection from "./aboutBannerSection";
@@ -103,6 +107,10 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   homeGetInTouchSection,
   homeContactSection,
   buildingPhilosophySection,
+  homeBuyerPathwaysSection,
+  homeStandardInclusionsSection,
+  homeOffPlanConfidenceSection,
+  homeHowWeWorkSection,
   whatWeDoSection,
   aboutSEOSettings,
   aboutBannerSection,

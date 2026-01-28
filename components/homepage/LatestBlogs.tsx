@@ -3,28 +3,36 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { getLatestBlogsSection } from "@/lib/latest-blogs-section";
-import { LatestBlogsSectionData, BlogSummary } from "@/lib/blogs";
+import {
+  getLatestBlogsSection,
+  LatestBlogsSectionData,
+  BlogSummary,
+} from "@/lib/blogs";
 
-const LatestBlogs: React.FC = () => {
+interface LatestBlogsProps {
+  initialData?: LatestBlogsSectionData | null;
+}
+
+const LatestBlogs: React.FC<LatestBlogsProps> = ({
+  initialData,
+} = {}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [blogCards, setBlogCards] = useState<BlogSummary[]>([]);
+  const [blogCards, setBlogCards] = useState<BlogSummary[]>(
+    initialData?.blogs ?? []
+  );
   const [latestBlogsSection, setLatestBlogsSection] =
-    useState<LatestBlogsSectionData | null>(null);
+    useState<LatestBlogsSectionData | null>(initialData ?? null);
   const router = useRouter();
 
   useEffect(() => {
-    const fetchLatestBlogsSection = async () => {
-      try {
-        const data = await getLatestBlogsSection();
+    if (initialData !== undefined) return;
+    getLatestBlogsSection()
+      .then((data) => {
         setLatestBlogsSection(data);
         setBlogCards(data.blogs);
-      } catch (error) {
-        console.error("Failed to fetch latest blogs section:", error);
-      }
-    };
-    fetchLatestBlogsSection();
-  }, []);
+      })
+      .catch(console.error);
+  }, [initialData]);
 
   const nextCard = () => {
     setCurrentIndex((prev) => (prev + 1) % blogCards.length);
