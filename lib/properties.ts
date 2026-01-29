@@ -46,7 +46,7 @@ export interface HomeProperty {
   _id: string;
   slug: string;
   title: string;
-  status: "for-sale" | "sold-out";
+  status: "for-sale" | "sold-out" | "coming-soon";
   mainImage?: {
     asset?: {
       _id?: string;

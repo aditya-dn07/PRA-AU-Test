@@ -1,9 +1,10 @@
 "use client";
 
 import Banner from "@/components/footer-pages/Banner";
-import BoldVision from "@/components/footer-pages/BoldVision";
 import QuickAnswerSection from "@/components/footer-pages/QuickAnswerSection";
 import WhyTownhousesSection from "@/components/footer-pages/WhyTownhousesSection";
+import TypesOfTownhousesSection from "@/components/footer-pages/TypesOfTownhousesSection";
+import TownhousesForYou from "@/components/footer-pages/TownhousesForYou";
 import CostValueInterest from "@/components/homepage/CostValueInterest";
 import BuildingFeatures from "@/components/footer-pages/BuildingFeatures";
 import Properties from "@/components/homepage/Properties";
@@ -19,6 +20,7 @@ import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
 import LivingInCC from "@/components/footer-pages/LivingInCC";
 import WhyBuy from "@/components/footer-pages/WhyBuy";
+import Testimonials from "@/components/Testimonials";
 import type {
   SEOPageData,
   SEOOffPlanConfidenceSection,
@@ -100,6 +102,64 @@ export default function SEOSlugPageContent({
         ? defaultQuickAnswer
         : undefined;
 
+  // Why Townhouses Popularity (forSale only): two-column section like WHY TOWNHOUSES
+  const whyTownhousesPopularityRaw = pageData.whyTownhousesPopularitySection;
+  const defaultWhyTownhousesPopularity = {
+    showSection: true,
+    smallHeading: "WHY TOWNHOUSES",
+    heading: "Why Townhouses Are Growing in Popularity in Perth",
+    bodyText:
+      "Demand for Perth townhouses for sale has surged in recent years. Homebuyers are gravitating toward townhouses because they offer:",
+    benefits: [
+      "Modern, functional layouts without the upkeep of a large block",
+      "Affordable alternatives to standalone homes",
+      "Great appeal for downsizers, young families, and professionals",
+      "Strong rental interest from Perth's growing population",
+      "Convenient locations close to shops, schools, and transport",
+    ],
+    closingText:
+      "With rising Perth property demand, townhouses have become a smart long-term lifestyle and investment choice.",
+    ctaLabel: "EXPLORE RESIDENCES",
+    ctaUrl: "/properties",
+  };
+  const whyTownhousesPopularitySection =
+    whyTownhousesPopularityRaw?.heading != null
+      ? whyTownhousesPopularityRaw
+      : !isDeveloperPage
+        ? defaultWhyTownhousesPopularity
+        : undefined;
+
+  // Types of Townhouses (forSale only): image left, content right with H3 subsections
+  const typesOfTownhousesRaw = pageData.typesOfTownhousesSection;
+  const defaultTypesOfTownhouses = {
+    showSection: true,
+    smallHeading: "TYPES",
+    heading: "Types of Townhouses Available in Perth",
+    bodyText: "",
+    items: [
+      {
+        title: "Off-the-Plan Townhouses",
+        description: "Benefits, risks, and suitability.",
+      },
+      {
+        title: "New & Completed Townhouses",
+        description: "Move-in ready advantages.",
+      },
+      {
+        title: "Strata vs Survey-Strata Townhouses",
+        description: "Ownership structure comparison.",
+      },
+    ],
+    ctaLabel: "INQUIRE NOW",
+    ctaUrl: "/contact-us",
+  };
+  const typesOfTownhousesSection =
+    typesOfTownhousesRaw?.heading != null
+      ? typesOfTownhousesRaw
+      : !isDeveloperPage
+        ? defaultTypesOfTownhouses
+        : undefined;
+
   // Why Townhouses: use Sanity when present; for developer pages show default when missing
   const whyTownhousesRaw = pageData.whyTownhousesSection;
   const defaultWhyTownhouses = {
@@ -125,6 +185,109 @@ export default function SEOSlugPageContent({
       : isDeveloperPage
         ? defaultWhyTownhouses
         : undefined;
+
+  // Why Buy Ready-Made (forSale only): same layout as Building Features
+  const whyBuyReadyMadeRaw = pageData.whyBuyReadyMadeSection;
+  const defaultWhyBuyReadyMade = {
+    showSection: true,
+    sectionTitle: "WHY READY-MADE",
+    heading: "Why Buy a Ready-Made Townhouse?",
+    features: [
+      {
+        title: "No construction risk or delays",
+        description:
+          "Skip the build phase and avoid delays, weather hold-ups and construction risk. Move in when you're ready.",
+        icon: "",
+      },
+      {
+        title: "Clear timelines to settlement",
+        description:
+          "Settlement dates are known in advance so you can plan your move, finance and handover with certainty.",
+        icon: "",
+      },
+      {
+        title: "Certainty around final price",
+        description:
+          "The price you agree is the price you pay. No surprises from variations or cost overruns during construction.",
+        icon: "",
+      },
+      {
+        title: "Ability to inspect the finished product",
+        description:
+          "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes.",
+        icon: "",
+      },
+    ],
+  };
+  const whyBuyReadyMadeSection =
+    whyBuyReadyMadeRaw?.heading != null
+      ? {
+          ...whyBuyReadyMadeRaw,
+          features: whyBuyReadyMadeRaw.features?.map((f) => ({
+            title: f.title || "",
+            description: f.description || "",
+            icon: f.image ? getSanityImageUrl(f.image) : "",
+          })),
+        }
+      : !isDeveloperPage
+        ? defaultWhyBuyReadyMade
+        : undefined;
+
+  // Townhouses For You (forSale only): curated property cards linking to property pages
+  const townhousesForYouRaw = pageData.townhousesForYouSection;
+  const townhousesForYouProperties: HomeProperty[] =
+    (townhousesForYouRaw?.propertyRefs ?? [])
+      .filter(
+        (p): p is NonNullable<typeof p> =>
+          p != null && (p._id != null || p.slug != null)
+      )
+      .map((p) => ({
+        _id: p._id ?? "",
+        slug: p.slug ?? "",
+        title: p.title ?? "",
+        status: (p.status ?? "for-sale") as HomeProperty["status"],
+        mainImage: p.mainImage,
+        specs: p.specs,
+      }));
+  const townhousesForYouSection =
+    townhousesForYouRaw?.heading != null
+      ? {
+          ...townhousesForYouRaw,
+          propertyRefs: townhousesForYouProperties,
+        }
+      : undefined;
+
+  // Who Are These Townhouses Ideal For? (forSale only) – same layout as strengths, reuse BenefitsProperties
+  const townhousesIdealForRaw = pageData.townhousesIdealForSection;
+  const defaultTownhousesIdealFor = {
+    showSection: true,
+    smallHeading: "WHO THEY'RE FOR",
+    mainHeading: "Who Are These Townhouses Ideal For?",
+    bodyText: "Our Perth townhouses are ideal for:",
+    cards: [
+      { title: "First-home buyers entering the market", description: "Ideal for first-home buyers looking to enter the Perth market with a quality, low-maintenance home.", icon: "default" },
+      { title: "Investors seeking strong rental appeal", description: "Strong rental demand and yields make our townhouses an attractive option for investors.", icon: "default" },
+      { title: "Downsizers wanting low-maintenance living", description: "Downsize without compromising on quality—low maintenance and modern living in one.", icon: "default" },
+      { title: "Professionals wanting proximity to transport and amenities", description: "Well-located townhouses close to transport, schools, and amenities for busy professionals.", icon: "default" },
+    ],
+  };
+  const townhousesIdealForSection =
+    townhousesIdealForRaw?.mainHeading != null
+      ? townhousesIdealForRaw
+      : !isDeveloperPage
+        ? defaultTownhousesIdealFor
+        : undefined;
+  const townhousesIdealForCards: Array<StrengthsCard> | undefined =
+    townhousesIdealForSection?.cards
+      ?.filter(
+        (c): c is { title: string; description: string; icon?: string } =>
+          !!c.title && !!c.description && c.description.trim().length > 0
+      )
+      .map((c) => ({
+        title: c.title,
+        description: c.description,
+        icon: c.icon ?? "default",
+      }));
 
   // Building Features: use Sanity when present; for developer pages show default when missing
   const buildingFeaturesRaw = pageData.buildingFeaturesSection;
@@ -168,13 +331,12 @@ export default function SEOSlugPageContent({
         ? defaultBuildingFeatures
         : undefined;
 
-  const boldVisionHeading = pageData.boldVisionSection?.heading || "";
-  const boldVisionText = pageData.boldVisionSection?.text || "";
-
   const livingInCCSmallHeading =
     pageData.livingInCCSection?.smallHeading || "LIVING IN PERTH";
   const livingInCCMainHeading = pageData.livingInCCSection?.mainHeading || "";
   const livingInCCBodyText = pageData.livingInCCSection?.bodyText;
+  const livingInCCListItems = pageData.livingInCCSection?.listItems;
+  const livingInCCClosingText = pageData.livingInCCSection?.closingText;
   const livingInCCDisplayType =
     pageData.livingInCCSection?.displayType || "image";
   const livingInCCImageSrc = pageData.livingInCCSection?.image
@@ -215,21 +377,15 @@ export default function SEOSlugPageContent({
   const contactUsResolved =
     contactUsRaw?.heading != null || contactUsRaw?.email != null
       ? contactUsRaw
-      : isDeveloperPage
-        ? defaultContactUs
-        : contactUsRaw;
-  const contactUsSmallHeading = isDeveloperPage
-    ? (contactUsResolved?.smallHeading ?? defaultContactUs.smallHeading)
-    : contactUsRaw?.smallHeading;
-  const contactUsHeading = isDeveloperPage
-    ? (contactUsResolved?.heading ?? defaultContactUs.heading)
-    : contactUsRaw?.heading;
-  const contactUsEmail = isDeveloperPage
-    ? (contactUsResolved?.email ?? defaultContactUs.email)
-    : contactUsRaw?.email;
-  const contactUsPhone = isDeveloperPage
-    ? (contactUsResolved?.phone ?? defaultContactUs.phone)
-    : contactUsRaw?.phone;
+      : defaultContactUs;
+  const contactUsSmallHeading =
+    contactUsResolved?.smallHeading ?? defaultContactUs.smallHeading;
+  const contactUsHeading =
+    contactUsResolved?.heading ?? defaultContactUs.heading;
+  const contactUsEmail =
+    contactUsResolved?.email ?? defaultContactUs.email;
+  const contactUsPhone =
+    contactUsResolved?.phone ?? defaultContactUs.phone;
   const contactUsImagesRaw = pageData.contactUsSection?.images;
   const contactUsImages: Array<ContactUsImage> | undefined = contactUsImagesRaw
     ? contactUsImagesRaw
@@ -354,6 +510,125 @@ export default function SEOSlugPageContent({
         }
       : undefined;
 
+  // How We Work (for-sale only): 4-step process below Contact Us
+  const howWeWorkSectionRaw = pageData.howWeWorkSection;
+  const defaultHowWeWorkSection = {
+    showSection: true,
+    sectionLabel: "HOW WE WORK",
+    heading: "How We Work",
+    steps: [
+      {
+        title: "View Available Townhouses",
+        description:
+          "Explore our current and upcoming townhouses for sale, with clear details on layout, inclusions, pricing, and availability.",
+      },
+      {
+        title: "Review the Property",
+        description:
+          "Buyers can review floorplans and inspect completed or near-complete townhouses to understand exactly what is included in the purchase.",
+      },
+      {
+        title: "Secure the Townhouse",
+        description:
+          "Once selected, a contract for sale is prepared, allowing buyers to proceed with finance and legal review.",
+      },
+      {
+        title: "Settlement & Handover",
+        description:
+          "At settlement, ownership is transferred and the townhouse is ready to move into or rent out.",
+      },
+    ],
+  };
+  const howWeWorkSectionResolved =
+    howWeWorkSectionRaw?.heading != null || (howWeWorkSectionRaw?.steps?.length ?? 0) > 0
+      ? howWeWorkSectionRaw
+      : !isDeveloperPage
+        ? defaultHowWeWorkSection
+        : undefined;
+  const howWeWorkForSaleData =
+    howWeWorkSectionResolved?.showSection !== false && howWeWorkSectionResolved
+      ? {
+          sectionLabel:
+            howWeWorkSectionResolved.sectionLabel ?? defaultHowWeWorkSection.sectionLabel,
+          heading:
+            howWeWorkSectionResolved.heading ?? defaultHowWeWorkSection.heading,
+          steps:
+            (howWeWorkSectionResolved.steps?.length ?? 0) > 0
+              ? howWeWorkSectionResolved.steps!
+                  .filter(
+                    (s): s is { title: string; description: string } =>
+                      typeof s?.title === "string" && typeof s?.description === "string"
+                  )
+                  .map((s) => ({ title: s.title, description: s.description }))
+              : defaultHowWeWorkSection.steps,
+        }
+      : undefined;
+
+  // What Makes PRA Different (for-sale only) – same layout as What Sets Us Apart, 6 cards
+  const whatMakesPRADifferentRaw = pageData.whatMakesPRADifferentSection;
+  const defaultWhatMakesPRADifferent = {
+    showSection: true,
+    smallHeading: "BUILDING DREAMS, ONE HOME AT A TIME",
+    mainHeading: "What Makes PRA Townhouse Developments Different?",
+    bodyText:
+      "At PRA Developments, we take pride in delivering high-quality, architecturally designed townhouses that enhance neighbourhoods and stand the test of time.",
+    cards: [
+      {
+        title: "Build Quality",
+        description:
+          "Premium materials, strict workmanship standards, and enduring construction.",
+        icon: "not-equal",
+      },
+      {
+        title: "Modern Designs",
+        description:
+          "Open-plan layouts, natural light, premium finishes, and spaces designed for real living.",
+        icon: "paint-house",
+      },
+      {
+        title: "Strong Locations Across Perth",
+        description:
+          "We develop in sought-after, well-connected suburbs with strong lifestyle and growth potential.",
+        icon: "default",
+      },
+      {
+        title: "Energy-Efficient Homes",
+        description:
+          "Our new townhouses for sale in Perth include sustainable features designed to reduce energy use and improve long-term comfort.",
+        icon: "bulb-gear",
+      },
+      {
+        title: "A Trusted Local Developer",
+        description:
+          "With years of experience, PRA Developments has built a reputation for transparency, reliability, and exceptional delivery.",
+        icon: "man-bulb",
+      },
+      {
+        title: "Competitive Prices",
+        description:
+          "Buy our Townhouses for Sale in Perth and enjoy exceptional value. Enhance your lifestyle with our great prices in prime locations, without compromising on quality.",
+        icon: "document-dollor",
+      },
+    ],
+  };
+  const whatMakesPRADifferentSection =
+    whatMakesPRADifferentRaw?.mainHeading != null
+      ? whatMakesPRADifferentRaw
+      : !isDeveloperPage
+        ? defaultWhatMakesPRADifferent
+        : undefined;
+  const whatMakesPRADifferentCards: Array<StrengthsCard> | undefined =
+    whatMakesPRADifferentSection?.cards
+      ?.filter(
+        (c): c is { title: string; description: string; icon?: string } =>
+          !!c.title && !!c.description && c.description.trim().length > 0
+      )
+      .map((c) => ({
+        title: c.title,
+        description: c.description,
+        icon: c.icon ?? "default",
+      }));
+
   // Final CTA (developer pages only) – last section before footer
   const finalCtaRaw = pageData.finalCtaSection;
   const defaultFinalCta = {
@@ -449,7 +724,8 @@ export default function SEOSlugPageContent({
         }
         breadcrumbLabel={bannerBreadcrumbLabel}
       />
-      {quickAnswerSection?.showSection !== false &&
+      {pageData.pageVariant !== "forSale" &&
+        quickAnswerSection?.showSection !== false &&
         quickAnswerSection?.heading && (
           <QuickAnswerSection
             smallHeading={
@@ -459,7 +735,128 @@ export default function SEOSlugPageContent({
             text={quickAnswerSection.text || ""}
           />
         )}
-      {whyTownhousesSection?.showSection !== false &&
+      {pageData.pageVariant === "forSale" &&
+        whyTownhousesPopularitySection?.showSection !== false &&
+        whyTownhousesPopularitySection?.heading &&
+        (whyTownhousesPopularitySection.benefits?.length ?? 0) > 0 && (
+          <WhyTownhousesSection
+            smallHeading={
+              whyTownhousesPopularitySection.smallHeading || "WHY TOWNHOUSES"
+            }
+            heading={whyTownhousesPopularitySection.heading}
+            bodyText={whyTownhousesPopularitySection.bodyText || ""}
+            closingText={whyTownhousesPopularitySection.closingText}
+            benefits={whyTownhousesPopularitySection.benefits || []}
+            ctaLabel={whyTownhousesPopularitySection.ctaLabel || "EXPLORE RESIDENCES"}
+            ctaUrl={whyTownhousesPopularitySection.ctaUrl || "/properties"}
+          />
+        )}
+      {pageData.pageVariant === "forSale" &&
+        typesOfTownhousesSection?.showSection !== false &&
+        typesOfTownhousesSection?.heading &&
+        (typesOfTownhousesSection.items?.length ?? 0) > 0 && (
+          <TypesOfTownhousesSection
+            smallHeading={
+              typesOfTownhousesSection.smallHeading || "TYPES"
+            }
+            heading={typesOfTownhousesSection.heading}
+            bodyText={typesOfTownhousesSection.bodyText}
+            imageSrc={
+              typesOfTownhousesSection &&
+              "image" in typesOfTownhousesSection &&
+              typesOfTownhousesSection.image
+                ? getSanityImageUrl(typesOfTownhousesSection.image)
+                : undefined
+            }
+            imageAlt="Types of townhouses in Perth"
+            items={typesOfTownhousesSection.items || []}
+            ctaLabel={typesOfTownhousesSection.ctaLabel || "INQUIRE NOW"}
+            ctaUrl={typesOfTownhousesSection.ctaUrl || "/contact-us"}
+          />
+        )}
+      {pageData.pageVariant === "forSale" &&
+        whyBuyReadyMadeSection?.showSection !== false &&
+        whyBuyReadyMadeSection?.heading &&
+        (whyBuyReadyMadeSection.features?.length ?? 0) > 0 && (
+          <BuildingFeatures
+            initialData={{
+              sectionTitle: whyBuyReadyMadeSection.sectionTitle ?? "WHY READY-MADE",
+              heading: whyBuyReadyMadeSection.heading ?? "",
+              features: (whyBuyReadyMadeSection.features ?? []).map((f) => ({
+                title: f.title ?? "",
+                description: f.description ?? "",
+                icon: f.icon ?? "",
+              })),
+            }}
+          />
+        )}
+      {pageData.pageVariant === "forSale" &&
+        townhousesForYouSection?.showSection !== false &&
+        townhousesForYouSection?.heading &&
+        townhousesForYouProperties.length > 0 && (
+          <TownhousesForYou
+            smallHeading={
+              townhousesForYouSection.smallHeading || "TOWNHOUSES FOR YOU"
+            }
+            heading={townhousesForYouSection.heading}
+            properties={townhousesForYouProperties}
+          />
+        )}
+      {pageData.pageVariant === "forSale" &&
+        townhousesIdealForSection?.showSection !== false &&
+        townhousesIdealForSection?.mainHeading &&
+        (townhousesIdealForCards?.length ?? 0) > 0 && (
+          <BenefitsProperties
+            smallHeading={
+              townhousesIdealForSection.smallHeading || "WHO THEY'RE FOR"
+            }
+            mainHeading={townhousesIdealForSection.mainHeading}
+            bodyText={townhousesIdealForSection.bodyText}
+            cards={townhousesIdealForCards}
+          />
+        )}
+      {pageData.pageVariant === "forSale" && (
+        <ContactUs
+          smallHeading={contactUsSmallHeading}
+          heading={contactUsHeading}
+          email={contactUsEmail}
+          phone={contactUsPhone}
+          images={contactUsImages}
+        />
+      )}
+      {pageData.pageVariant === "forSale" && howWeWorkForSaleData && (
+        <HowWeWork initialData={howWeWorkForSaleData} />
+      )}
+      {pageData.pageVariant === "forSale" &&
+        whatMakesPRADifferentSection?.showSection !== false &&
+        whatMakesPRADifferentSection?.mainHeading &&
+        (whatMakesPRADifferentCards?.length ?? 0) > 0 && (
+          <BenefitsProperties
+            smallHeading={
+              whatMakesPRADifferentSection.smallHeading ||
+              "BUILDING DREAMS, ONE HOME AT A TIME"
+            }
+            mainHeading={whatMakesPRADifferentSection.mainHeading}
+            bodyText={whatMakesPRADifferentSection.bodyText}
+            cards={whatMakesPRADifferentCards}
+          />
+        )}
+      {pageData.pageVariant === "forSale" &&
+        pageData.livingInCCSection?.showSection !== false && (
+          <LivingInCC
+            smallHeading={livingInCCSmallHeading}
+            mainHeading={livingInCCMainHeading}
+            bodyText={livingInCCBodyText}
+            listItems={livingInCCListItems}
+            closingText={livingInCCClosingText}
+            displayType={livingInCCDisplayType}
+            imageSrc={livingInCCImageSrc}
+            imageAlt={livingInCCImageAlt}
+            mapIframeUrl={livingInCCMapIframeUrl}
+          />
+        )}
+      {pageData.pageVariant === "developer" &&
+        whyTownhousesSection?.showSection !== false &&
         whyTownhousesSection?.heading &&
         (whyTownhousesSection.benefits?.length ?? 0) > 0 && (
           <WhyTownhousesSection
@@ -477,36 +874,35 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "developer" && (
         <BuildingFeatures initialData={buildingFeaturesSection ?? undefined} />
       )}
-      {pageData.pageVariant !== "developer" && (
-        <BoldVision heading={boldVisionHeading} text={boldVisionText} />
-      )}
       {pageData.pageVariant === "developer" &&
-      currentTownhouseDevelopmentsSection?.showSection !== false ? (
-        <Properties
-          smallHeading={
-            currentTownhouseDevelopmentsSection?.smallHeading ||
-            "CURRENT TOWNHOUSE DEVELOPMENTS IN PERTH"
-          }
-          mainHeading={
-            currentTownhouseDevelopmentsSection?.heading ||
-            "Our Townhouse Projects"
-          }
-          bodyText={currentTownhouseDevelopmentsSection?.bodyText}
-          initialProperties={initialProperties}
-        />
-      ) : (
-        <Properties
-          smallHeading={propertiesSmallHeading}
-          mainHeading={propertiesMainHeading}
+        (currentTownhouseDevelopmentsSection?.showSection !== false ? (
+          <Properties
+            smallHeading={
+              currentTownhouseDevelopmentsSection?.smallHeading ||
+              "CURRENT TOWNHOUSE DEVELOPMENTS IN PERTH"
+            }
+            mainHeading={
+              currentTownhouseDevelopmentsSection?.heading ||
+              "Our Townhouse Projects"
+            }
+            bodyText={currentTownhouseDevelopmentsSection?.bodyText}
+            initialProperties={initialProperties}
+          />
+        ) : (
+          <Properties
+            smallHeading={propertiesSmallHeading}
+            mainHeading={propertiesMainHeading}
+          />
+        ))}
+      {pageData.pageVariant === "developer" && (
+        <ContactUs
+          smallHeading={contactUsSmallHeading}
+          heading={contactUsHeading}
+          email={contactUsEmail}
+          phone={contactUsPhone}
+          images={contactUsImages}
         />
       )}
-      <ContactUs
-        smallHeading={contactUsSmallHeading}
-        heading={contactUsHeading}
-        email={contactUsEmail}
-        phone={contactUsPhone}
-        images={contactUsImages}
-      />
       {pageData.pageVariant === "developer" &&
         homeownersInvestorsSection?.showSection !== false && (
           <HomeownersInvestorsSection
@@ -565,41 +961,10 @@ export default function SEOSlugPageContent({
           )}
         </>
       )}
-      {/* For-sale pages: LivingInCC, Benefits, WhyBuy, FAQ, GetInTouch */}
+      {/* For-sale pages: only Testimonials, FAQ, GetInTouch CTA (sections you asked for; LivingInCC above after What Makes PRA) */}
       {pageData.pageVariant !== "developer" && (
         <>
-          {pageData.livingInCCSection?.showSection !== false && (
-            <LivingInCC
-              smallHeading={livingInCCSmallHeading}
-              mainHeading={livingInCCMainHeading}
-              bodyText={livingInCCBodyText}
-              displayType={livingInCCDisplayType}
-              imageSrc={livingInCCImageSrc}
-              imageAlt={livingInCCImageAlt}
-              mapIframeUrl={livingInCCMapIframeUrl}
-            />
-          )}
-          <BenefitsProperties
-            smallHeading={strengthsSmallHeading}
-            mainHeading={strengthsMainHeading}
-            cards={strengthsCards}
-          />
-          {showHomeownersAndInvestorsTable && (
-            <section
-              className="mx-auto max-w-7xl px-4 py-12"
-              aria-label="Homeowners and Investors Table"
-            >
-              {/* Placeholder: add HomeownersAndInvestorsTable component when design is ready */}
-            </section>
-          )}
-          {pageData.whyBuySection?.showSection !== false && (
-            <WhyBuy
-              heading={whyBuyHeading}
-              subHeading={whyBuySubHeading}
-              introText={whyBuyIntroText}
-              cards={whyBuyCards}
-            />
-          )}
+          <Testimonials />
           <FAQ
             page={faqPage}
             customTitle={faqCustomTitle}

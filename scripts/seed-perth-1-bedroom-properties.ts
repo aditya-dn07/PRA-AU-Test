@@ -1,0 +1,437 @@
+/**
+ * Seed the "Perth 1 Bedroom Properties" sales page from dummy data.
+ * Slug: perth-1-bedroom-properties (forSale page). Hero/banner only for now.
+ * Data: data/perth-1-bedroom-properties.json. Banner image from public folder.
+ *
+ * Run: pnpm seed:perth-1-bedroom-properties
+ * Then visit: http://localhost:3000/perth-1-bedroom-properties
+ */
+
+import { createClient } from "@sanity/client";
+import { config } from "dotenv";
+import { readFile } from "fs/promises";
+import { basename, join } from "path";
+
+config();
+
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+const apiToken = process.env.SANITY_API_TOKEN;
+
+if (!projectId || !dataset || !apiToken) {
+  throw new Error(
+    "Missing NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET, or SANITY_API_TOKEN"
+  );
+}
+
+const client = createClient({
+  projectId,
+  dataset,
+  apiVersion: "2024-01-01",
+  useCdn: false,
+  token: apiToken,
+});
+
+const DATA_PATH = join(
+  process.cwd(),
+  "data",
+  "perth-1-bedroom-properties.json"
+);
+
+type SeedData = {
+  slug: string;
+  pageVariant: "developer" | "forSale";
+  seoSettings: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords?: string[];
+  };
+  bannerSection: {
+    title?: string;
+    heading: string;
+    subheading?: string;
+    trustSignals?: string[];
+    breadcrumbLabel?: string;
+    backgroundImagePath?: string;
+  };
+  whyTownhousesPopularitySection?: {
+    showSection?: boolean;
+    smallHeading?: string;
+    heading: string;
+    bodyText?: string;
+    benefits?: string[];
+    closingText?: string;
+    ctaLabel?: string;
+    ctaUrl?: string;
+  };
+  typesOfTownhousesSection?: {
+    showSection?: boolean;
+    smallHeading?: string;
+    heading: string;
+    bodyText?: string;
+    imagePath?: string;
+    items?: Array<{ title?: string; description?: string }>;
+    ctaLabel?: string;
+    ctaUrl?: string;
+  };
+  whyBuyReadyMadeSection?: {
+    showSection?: boolean;
+    sectionTitle?: string;
+    heading: string;
+    features?: Array<{
+      title?: string;
+      description?: string;
+      imagePath?: string;
+    }>;
+  };
+  townhousesForYouSection?: {
+    showSection?: boolean;
+    smallHeading?: string;
+    heading: string;
+  };
+  townhousesIdealForSection?: {
+    showSection?: boolean;
+    smallHeading?: string;
+    mainHeading: string;
+    bodyText?: string;
+    cards?: Array<{
+      title: string;
+      description: string;
+      icon?: string;
+    }>;
+  };
+  howWeWorkSection?: {
+    showSection?: boolean;
+    sectionLabel?: string;
+    heading: string;
+    steps?: Array<{ title: string; description: string }>;
+  };
+  whatMakesPRADifferentSection?: {
+    showSection?: boolean;
+    smallHeading?: string;
+    mainHeading: string;
+    bodyText?: string;
+    cards?: Array<{
+      title: string;
+      description: string;
+      icon?: string;
+    }>;
+  };
+  livingInCCSection?: {
+    showSection?: boolean;
+    smallHeading?: string;
+    mainHeading: string;
+    bodyText?: string;
+    listItems?: string[];
+    closingText?: string;
+    displayType?: "image" | "map";
+    imagePath?: string;
+    imageAlt?: string;
+    mapIframeUrl?: string;
+  };
+};
+
+function textToBlocks(text: string) {
+  if (!text || !String(text).trim()) return [];
+  return [
+    {
+      _type: "block" as const,
+      _key: "block-0",
+      style: "normal",
+      markDefs: [],
+      children: [
+        { _type: "span" as const, _key: "span-0", text: String(text).trim(), marks: [] },
+      ],
+    },
+  ];
+}
+
+async function uploadImageToSanity(imagePath: string): Promise<string> {
+  const imageBuffer = await readFile(imagePath);
+  const filename = basename(imagePath);
+  const asset = await client.assets.upload("image", imageBuffer, {
+    filename,
+  });
+  return asset._id;
+}
+
+async function seedPerth1BedroomProperties() {
+  console.log("Loading dummy data from data/perth-1-bedroom-properties.json...");
+  const raw = await readFile(DATA_PATH, "utf-8");
+  const data: SeedData = JSON.parse(raw);
+
+  const slug = data.slug?.trim() || "perth-1-bedroom-properties";
+  const docId = `seoPage-${slug}`;
+
+  console.log(`Seeding sales page with slug: "${slug}" (pageVariant: forSale)`);
+
+  // Upload banner background from public folder
+  let bannerImageRef: { _type: "image"; asset: { _type: "reference"; _ref: string } } | undefined;
+  const imagePath = data.bannerSection?.backgroundImagePath;
+  if (imagePath) {
+    const fullPath = join(process.cwd(), "public", imagePath);
+    try {
+      console.log("Uploading banner image from public/", imagePath);
+      const assetId = await uploadImageToSanity(fullPath);
+      bannerImageRef = {
+        _type: "image",
+        asset: { _type: "reference", _ref: assetId },
+      };
+    } catch (err) {
+      console.warn("Could not upload banner image, using default in app:", err);
+    }
+  }
+
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
+  const pageUrl = `${baseUrl}/${slug}`;
+
+  const structuredData = JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: data.seoSettings.metaTitle,
+      description: data.seoSettings.metaDescription,
+      url: pageUrl,
+    },
+    null,
+    2
+  );
+
+  // Types of Townhouses section: optional image upload
+  let typesOfTownhousesPayload:
+    | {
+        showSection: boolean;
+        smallHeading: string;
+        heading: string;
+        bodyText: string;
+        image?: { _type: "image"; asset: { _type: "reference"; _ref: string } };
+        items: Array<{ title?: string; description?: string }>;
+        ctaLabel: string;
+        ctaUrl: string;
+      }
+    | undefined;
+  if (data.typesOfTownhousesSection) {
+    const sec = data.typesOfTownhousesSection;
+    let typesImageRef: { _type: "image"; asset: { _type: "reference"; _ref: string } } | undefined;
+    if (sec.imagePath) {
+      const fullPath = join(process.cwd(), "public", sec.imagePath);
+      try {
+        const assetId = await uploadImageToSanity(fullPath);
+        typesImageRef = {
+          _type: "image",
+          asset: { _type: "reference", _ref: assetId },
+        };
+      } catch {
+        // optional image
+      }
+    }
+    typesOfTownhousesPayload = {
+      showSection: sec.showSection ?? true,
+      smallHeading: sec.smallHeading ?? "TYPES",
+      heading: sec.heading,
+      bodyText: sec.bodyText ?? "",
+      ...(typesImageRef && { image: typesImageRef }),
+      items: sec.items ?? [],
+      ctaLabel: sec.ctaLabel ?? "INQUIRE NOW",
+      ctaUrl: sec.ctaUrl ?? "/contact-us",
+    };
+  }
+
+  // Why Buy Ready-Made section: upload feature images from public
+  type ReadyMadeFeature = {
+    _type: "object";
+    _key: string;
+    title: string;
+    description: string;
+    image?: { _type: "image"; asset: { _type: "reference"; _ref: string } };
+  };
+  let whyBuyReadyMadePayload:
+    | {
+        showSection: boolean;
+        sectionTitle: string;
+        heading: string;
+        features: ReadyMadeFeature[];
+      }
+    | undefined;
+  if (data.whyBuyReadyMadeSection?.heading) {
+    const sec = data.whyBuyReadyMadeSection;
+    const features: ReadyMadeFeature[] = [];
+    for (let i = 0; i < (sec.features?.length ?? 0); i++) {
+      const f = sec.features![i];
+      let imageRef: { _type: "image"; asset: { _type: "reference"; _ref: string } } | undefined;
+      if (f.imagePath) {
+        const fullPath = join(process.cwd(), "public", f.imagePath);
+        try {
+          const assetId = await uploadImageToSanity(fullPath);
+          imageRef = {
+            _type: "image",
+            asset: { _type: "reference", _ref: assetId },
+          };
+        } catch {
+          // optional per-feature image
+        }
+      }
+      features.push({
+        _type: "object",
+        _key: `ready-made-${i}`,
+        title: f.title ?? "",
+        description: f.description ?? "",
+        ...(imageRef && { image: imageRef }),
+      });
+    }
+    whyBuyReadyMadePayload = {
+      showSection: sec.showSection ?? true,
+      sectionTitle: sec.sectionTitle ?? "WHY READY-MADE",
+      heading: sec.heading,
+      features,
+    };
+  }
+
+  // Living in Perth section: optional image upload
+  let livingInCCPayload:
+    | {
+        livingInCCSection: {
+          showSection: boolean;
+          smallHeading: string;
+          mainHeading: string;
+          bodyText: { _type: string; _key: string; style: string; markDefs: unknown[]; children: unknown[] }[];
+          listItems: string[];
+          closingText: string;
+          displayType: string;
+          image?: { _type: "image"; asset: { _type: "reference"; _ref: string } };
+          imageAlt: string;
+          mapIframeUrl?: string;
+        };
+      }
+    | undefined;
+  if (data.livingInCCSection?.mainHeading) {
+    const sec = data.livingInCCSection;
+    let livingInCCImageRef: { _type: "image"; asset: { _type: "reference"; _ref: string } } | undefined;
+    if (sec.displayType !== "map" && sec.imagePath) {
+      const fullPath = join(process.cwd(), "public", sec.imagePath);
+      try {
+        console.log("Uploading Living in Perth image from public/", sec.imagePath);
+        const assetId = await uploadImageToSanity(fullPath);
+        livingInCCImageRef = {
+          _type: "image",
+          asset: { _type: "reference", _ref: assetId },
+        };
+      } catch (err) {
+        console.warn("Could not upload Living in Perth image:", err);
+      }
+    }
+    livingInCCPayload = {
+      livingInCCSection: {
+        showSection: sec.showSection ?? true,
+        smallHeading: sec.smallHeading ?? "LIVING IN PERTH",
+        mainHeading: sec.mainHeading,
+        bodyText: textToBlocks(sec.bodyText ?? ""),
+        listItems: sec.listItems ?? [],
+        closingText: sec.closingText ?? "",
+        displayType: sec.displayType ?? "image",
+        ...(livingInCCImageRef && { image: livingInCCImageRef }),
+        imageAlt: sec.imageAlt ?? "Location image",
+        ...(sec.displayType === "map" && sec.mapIframeUrl && { mapIframeUrl: sec.mapIframeUrl }),
+      },
+    };
+  }
+
+  const payload = {
+    _id: docId,
+    _type: "seoAndOtherPages" as const,
+    slug: { _type: "slug" as const, current: slug },
+    pageVariant: data.pageVariant || "forSale",
+    seoSettings: {
+      metaTitle: data.seoSettings.metaTitle,
+      metaDescription: data.seoSettings.metaDescription,
+      canonicalUrl: pageUrl,
+      robotsIndex: "index",
+      robotsFollow: "follow",
+      twitterCardType: "summary_large_image",
+      structuredData,
+      keywords: data.seoSettings.keywords || [],
+    },
+    bannerSection: {
+      title: data.bannerSection.title ?? "",
+      heading: data.bannerSection.heading,
+      subheading: data.bannerSection.subheading,
+      trustSignals: data.bannerSection.trustSignals,
+      breadcrumbLabel: data.bannerSection.breadcrumbLabel,
+      ...(bannerImageRef && { backgroundImage: bannerImageRef }),
+    },
+    ...(data.whyTownhousesPopularitySection && {
+      whyTownhousesPopularitySection: {
+        showSection:
+          data.whyTownhousesPopularitySection.showSection ?? true,
+        smallHeading:
+          data.whyTownhousesPopularitySection.smallHeading ?? "WHY TOWNHOUSES",
+        heading: data.whyTownhousesPopularitySection.heading,
+        bodyText: data.whyTownhousesPopularitySection.bodyText ?? "",
+        benefits: data.whyTownhousesPopularitySection.benefits ?? [],
+        closingText: data.whyTownhousesPopularitySection.closingText ?? "",
+        ctaLabel:
+          data.whyTownhousesPopularitySection.ctaLabel ?? "EXPLORE RESIDENCES",
+        ctaUrl:
+          data.whyTownhousesPopularitySection.ctaUrl ?? "/properties",
+      },
+    }),
+    ...(typesOfTownhousesPayload && {
+      typesOfTownhousesSection: typesOfTownhousesPayload,
+    }),
+    ...(whyBuyReadyMadePayload && {
+      whyBuyReadyMadeSection: whyBuyReadyMadePayload,
+    }),
+    ...(data.townhousesForYouSection?.heading && {
+      townhousesForYouSection: {
+        showSection: data.townhousesForYouSection.showSection ?? true,
+        smallHeading:
+          data.townhousesForYouSection.smallHeading ?? "TOWNHOUSES FOR YOU",
+        heading: data.townhousesForYouSection.heading,
+        propertyRefs: [],
+      },
+    }),
+    ...(data.townhousesIdealForSection?.mainHeading && {
+      townhousesIdealForSection: {
+        showSection: data.townhousesIdealForSection.showSection ?? true,
+        smallHeading:
+          data.townhousesIdealForSection.smallHeading ?? "WHO THEY'RE FOR",
+        mainHeading: data.townhousesIdealForSection.mainHeading,
+        bodyText: data.townhousesIdealForSection.bodyText ?? "",
+        cards: data.townhousesIdealForSection.cards ?? [],
+      },
+    }),
+    ...(data.howWeWorkSection?.heading && {
+      howWeWorkSection: {
+        showSection: data.howWeWorkSection.showSection ?? true,
+        sectionLabel: data.howWeWorkSection.sectionLabel ?? "HOW WE WORK",
+        heading: data.howWeWorkSection.heading,
+        steps: data.howWeWorkSection.steps ?? [],
+      },
+    }),
+    ...(data.whatMakesPRADifferentSection?.mainHeading && {
+      whatMakesPRADifferentSection: {
+        showSection: data.whatMakesPRADifferentSection.showSection ?? true,
+        smallHeading:
+          data.whatMakesPRADifferentSection.smallHeading ??
+          "BUILDING DREAMS, ONE HOME AT A TIME",
+        mainHeading: data.whatMakesPRADifferentSection.mainHeading,
+        bodyText: data.whatMakesPRADifferentSection.bodyText ?? "",
+        cards: data.whatMakesPRADifferentSection.cards ?? [],
+      },
+    }),
+    ...livingInCCPayload,
+  };
+
+  console.log("Upserting document into Sanity...");
+  await client.createOrReplace(payload);
+  console.log("Perth 1 Bedroom Properties page seeded successfully.");
+  console.log("Visit:", pageUrl);
+}
+
+seedPerth1BedroomProperties()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error("Fatal error:", err);
+    process.exit(1);
+  });

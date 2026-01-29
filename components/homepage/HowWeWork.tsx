@@ -61,9 +61,8 @@ export default function HowWeWork({ initialData }: HowWeWorkProps = {}) {
           {heading}
         </motion.h2>
 
-        {/* Steps with connector (match sell-your-land How It Works layout) */}
+        {/* Steps with connector (bending arc like 3-step and sell-your-land) */}
         <div className="relative">
-          {/* Dotted connector line: same width as grid, passes through center of each circle (3 steps) */}
           <div className="pointer-events-none absolute left-0 right-0 top-0 h-24">
             <svg
               className="hidden md:block w-full h-full"
@@ -71,20 +70,36 @@ export default function HowWeWork({ initialData }: HowWeWorkProps = {}) {
               preserveAspectRatio="none"
               aria-hidden
             >
-              {/* 1→2: arc goes UP; 2→3: arc goes DOWN (y smaller = up, y larger = down) */}
-              <path
-                d="M 167 48 C 333 12, 500 12, 500 48 C 500 84, 667 84, 833 48"
-                stroke="#d4d4d8"
-                strokeWidth="3"
-                fill="none"
-                strokeDasharray="6 10"
-                strokeLinecap="round"
-              />
+              {steps.length >= 4 ? (
+                <path
+                  d="M 125 48 C 250 12, 250 12, 375 48 C 500 84, 500 84, 625 48 C 750 12, 750 12, 875 48"
+                  stroke="#d4d4d8"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeDasharray="6 10"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M 167 48 C 333 12, 500 12, 500 48 C 500 84, 667 84, 833 48"
+                  stroke="#d4d4d8"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeDasharray="6 10"
+                  strokeLinecap="round"
+                />
+              )}
             </svg>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-8 relative z-10 items-start">
-            {steps.slice(0, 3).map((step, index) => (
+          <div
+            className={`grid grid-cols-1 gap-8 lg:gap-8 relative z-10 items-start ${
+              steps.length >= 4
+                ? "md:grid-cols-2 lg:grid-cols-4"
+                : "md:grid-cols-3"
+            }`}
+          >
+            {steps.slice(0, steps.length >= 4 ? 4 : 3).map((step, index) => (
               <motion.div
                 key={index}
                 className="text-center flex flex-col items-center"

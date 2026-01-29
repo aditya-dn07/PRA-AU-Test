@@ -48,6 +48,7 @@
     "seed:seo-pages": "tsx scripts/seed-seo-pages.ts",
     "seed:townhouses-in-perth": "tsx scripts/seed-townhouses-in-perth.ts",
     "seed:perth-townhouse-developers": "tsx scripts/seed-perth-townhouse-developers.ts",
+    "seed:perth-1-bedroom-properties": "tsx scripts/seed-perth-1-bedroom-properties.ts",
     "seed:seo-and-other-pages": "tsx scripts/seed-seo-and-other-pages.ts",
     "scrape:old-website": "tsx scripts/scrape-old-website.ts",
     "scrape:and-seed": "tsx scripts/scrape-and-seed-seo-page.ts"

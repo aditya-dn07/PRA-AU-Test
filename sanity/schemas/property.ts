@@ -187,6 +187,7 @@ export default defineType({
           options: {
             list: [
               { title: "For Sale", value: "for-sale" },
+              { title: "Coming Soon", value: "coming-soon" },
               { title: "Sold Out", value: "sold-out" },
             ],
           },

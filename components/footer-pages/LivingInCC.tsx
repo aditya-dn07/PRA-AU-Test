@@ -5,6 +5,10 @@ interface LivingInCCProps {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: string | any[] | null;
+  /** Optional bullet list (e.g. Coastal charm, Excellent schools). Rendered after bodyText when provided. */
+  listItems?: string[];
+  /** Optional closing paragraph after listItems. */
+  closingText?: string;
   displayType?: "image" | "map";
   imageSrc?: string;
   imageAlt?: string;
@@ -80,6 +84,8 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
   smallHeading = "LIVING IN CHRISTCHURCH",
   mainHeading = "Discover the Beat of Community Living",
   bodyText = "Exceptional Christchurch New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.",
+  listItems,
+  closingText,
   displayType = "image",
   imageSrc,
   imageAlt = "Christchurch landscape",
@@ -109,11 +115,30 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
               {Array.isArray(bodyText) && bodyText.length > 0 ? (
                 renderPortableText(bodyText as any[])
               ) : (
-                <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light">
-                  {bodyText}
-                </p>
+                bodyText && (
+                  <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light">
+                    {bodyText}
+                  </p>
+                )
               )}
             </div>
+            {/* Optional bullet list */}
+            {listItems && listItems.length > 0 && (
+              <ul className="list-none space-y-2 text-lg md:text-[22px] text-gray-600 sentient-light">
+                {listItems.map((item, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-yellow-500 mt-1.5 shrink-0">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {/* Optional closing paragraph */}
+            {closingText && (
+              <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light pt-2">
+                {closingText}
+              </p>
+            )}
           </div>
 
           {/* Right side - Image or Map */}

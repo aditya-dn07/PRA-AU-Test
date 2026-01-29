@@ -1,0 +1,204 @@
+{
+  "slug": "perth-1-bedroom-properties",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "1 Bedroom Properties for Sale in Perth | PRA Developments",
+    "metaDescription": "Browse 1 bedroom properties for sale in Perth. PRA Developments offers quality 1-bedroom townhouses and units in Perth and Belmont. View listings and book a visit.",
+    "keywords": [
+      "1 bedroom properties Perth",
+      "1 bedroom townhouses Perth",
+      "1 bedroom for sale Perth",
+      "PRA Developments",
+      "Belmont 1 bedroom"
+    ]
+  },
+  "bannerSection": {
+    "title": "Properties for Sale",
+    "heading": "1 Bedroom Properties for Sale in Perth",
+    "subheading": "Discover quality 1-bedroom townhouses and units in Perth and Belmont. Fixed-price, ready-made homes with premium inclusions.",
+    "trustSignals": [
+      "Fixed-Price Contracts",
+      "Australian-Standard Warranties",
+      "Ready-Made & Off-the-Plan"
+    ],
+    "breadcrumbLabel": "1 Bedroom Properties in Perth",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "WHY TOWNHOUSES",
+    "heading": "Why Townhouses Are Growing in Popularity in Perth",
+    "bodyText": "Demand for Perth townhouses for sale has surged in recent years. Homebuyers are gravitating toward townhouses because they offer:",
+    "benefits": [
+      "Modern, functional layouts without the upkeep of a large block",
+      "Affordable alternatives to standalone homes",
+      "Great appeal for downsizers, young families, and professionals",
+      "Strong rental interest from Perth's growing population",
+      "Convenient locations close to shops, schools, and transport"
+    ],
+    "closingText": "With rising Perth property demand, townhouses have become a smart long-term lifestyle and investment choice.",
+    "ctaLabel": "EXPLORE RESIDENCES",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Types of Townhouses Available in Perth",
+    "bodyText": "",
+    "imagePath": "homepage/properties/house1.webp",
+    "items": [
+      {
+        "title": "Off-the-Plan Townhouses",
+        "description": "Benefits, risks, and suitability."
+      },
+      {
+        "title": "New & Completed Townhouses",
+        "description": "Move-in ready advantages."
+      },
+      {
+        "title": "Strata vs Survey-Strata Townhouses",
+        "description": "Ownership structure comparison."
+      }
+    ],
+    "ctaLabel": "INQUIRE NOW",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "Why Buy a Ready-Made Townhouse?",
+    "features": [
+      {
+        "title": "No construction risk or delays",
+        "description": "Skip the build phase and avoid delays, weather hold-ups and construction risk. Move in when you're ready.",
+        "imagePath": "heiglight_section/game-room.jpg"
+      },
+      {
+        "title": "Clear timelines to settlement",
+        "description": "Settlement dates are known in advance so you can plan your move, finance and handover with certainty.",
+        "imagePath": "heiglight_section/play.jpg"
+      },
+      {
+        "title": "Certainty around final price",
+        "description": "The price you agree is the price you pay. No surprises from variations or cost overruns during construction.",
+        "imagePath": "heiglight_section/sauna.jpg"
+      },
+      {
+        "title": "Ability to inspect the finished product",
+        "description": "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes.",
+        "imagePath": "homepage/featuredproperties/house1.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "TOWNHOUSES FOR YOU",
+    "heading": "Townhouses For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Who Are These Townhouses Ideal For?",
+    "bodyText": "Our Perth townhouses are ideal for:",
+    "cards": [
+      {
+        "title": "First-home buyers entering the market",
+        "description": "Ideal for first-home buyers looking to enter the Perth market with a quality, low-maintenance home.",
+        "icon": "default"
+      },
+      {
+        "title": "Investors seeking strong rental appeal",
+        "description": "Strong rental demand and yields make our townhouses an attractive option for investors.",
+        "icon": "default"
+      },
+      {
+        "title": "Downsizers wanting low-maintenance living",
+        "description": "Downsize without compromising on quality—low maintenance and modern living in one.",
+        "icon": "default"
+      },
+      {
+        "title": "Professionals wanting proximity to transport and amenities",
+        "description": "Well-located townhouses close to transport, schools, and amenities for busy professionals.",
+        "icon": "default"
+      }
+    ]
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "HOW WE WORK",
+    "heading": "How We Work",
+    "steps": [
+      {
+        "title": "View Available Townhouses",
+        "description": "Explore our current and upcoming townhouses for sale, with clear details on layout, inclusions, pricing, and availability."
+      },
+      {
+        "title": "Review the Property",
+        "description": "Buyers can review floorplans and inspect completed or near-complete townhouses to understand exactly what is included in the purchase."
+      },
+      {
+        "title": "Secure the Townhouse",
+        "description": "Once selected, a contract for sale is prepared, allowing buyers to proceed with finance and legal review."
+      },
+      {
+        "title": "Settlement & Handover",
+        "description": "At settlement, ownership is transferred and the townhouse is ready to move into or rent out."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "BUILDING DREAMS, ONE HOME AT A TIME",
+    "mainHeading": "What Makes PRA Townhouse Developments Different?",
+    "bodyText": "At PRA Developments, we take pride in delivering high-quality, architecturally designed townhouses that enhance neighbourhoods and stand the test of time.",
+    "cards": [
+      {
+        "title": "Build Quality",
+        "description": "Premium materials, strict workmanship standards, and enduring construction.",
+        "icon": "not-equal"
+      },
+      {
+        "title": "Modern Designs",
+        "description": "Open-plan layouts, natural light, premium finishes, and spaces designed for real living.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Strong Locations Across Perth",
+        "description": "We develop in sought-after, well-connected suburbs with strong lifestyle and growth potential.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy-Efficient Homes",
+        "description": "Our new townhouses for sale in Perth include sustainable features designed to reduce energy use and improve long-term comfort.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "A Trusted Local Developer",
+        "description": "With years of experience, PRA Developments has built a reputation for transparency, reliability, and exceptional delivery.",
+        "icon": "man-bulb"
+      },
+      {
+        "title": "Competitive Prices",
+        "description": "Buy our Townhouses for Sale in Perth and enjoy exceptional value. Enhance your lifestyle with our great prices in prime locations, without compromising on quality.",
+        "icon": "document-dollor"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Coastal Vibes, Community Spirit",
+    "bodyText": "Perth offers a lifestyle unmatched in Australia — beautiful beaches, green parks, modern amenities, and a thriving multicultural community. Our Perth townhouses for sale are located in carefully selected suburbs that offer:",
+    "listItems": [
+      "Coastal charm",
+      "Excellent schools",
+      "Transport convenience",
+      "Vibrant shopping and dining",
+      "Strong community spirit"
+    ],
+    "closingText": "It's the perfect balance of urban convenience and relaxed living.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Perth beach and coastline"
+  }
+}

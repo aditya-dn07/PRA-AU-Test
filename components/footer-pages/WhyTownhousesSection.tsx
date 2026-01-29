@@ -9,6 +9,8 @@ interface LandmarkSectionProps {
   smallHeading: string;
   heading: string;
   bodyText: string;
+  /** Optional closing paragraph below bodyText. */
+  closingText?: string;
   /** Use stats when provided (value + label per column). */
   stats?: Stat[];
   /** When stats is not provided, benefits (strings) are shown as 1, 2, 3… with label = benefit. */
@@ -21,6 +23,7 @@ const LandmarkSection = ({
   smallHeading,
   heading,
   bodyText,
+  closingText,
   stats: statsProp,
   benefits = [],
   ctaLabel = "Explore Residences",
@@ -49,9 +52,16 @@ const LandmarkSection = ({
               {heading}
             </h3>
             
-            <p className="text-lg text-zinc-500 leading-relaxed mb-10 max-w-sm">
+            <p className="text-lg text-zinc-500 leading-relaxed mb-4 max-w-sm">
               {bodyText}
             </p>
+            {closingText ? (
+              <p className="text-lg text-zinc-500 leading-relaxed mb-10 max-w-sm">
+                {closingText}
+              </p>
+            ) : (
+              <div className="mb-10" />
+            )}
 
             <Link
               href={ctaUrl}

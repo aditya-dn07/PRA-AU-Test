@@ -11,6 +11,8 @@ interface StrengthsCard {
 interface BenefitsPropertiesProps {
   smallHeading?: string;
   mainHeading?: string;
+  /** Optional intro paragraph below main heading (e.g. Our Perth townhouses are ideal for:) */
+  bodyText?: string;
   cards?: Array<{
     title?: string;
     description?: string;
@@ -66,6 +68,7 @@ const BenefitsNewDevelopments = (
   {
     smallHeading,
     mainHeading,
+    bodyText,
     cards,
   }: BenefitsPropertiesProps = {} as BenefitsPropertiesProps
 ) => {
@@ -172,9 +175,16 @@ const BenefitsNewDevelopments = (
           {sanitizedSmallHeading || "Our Strengths & Commitments"}
         </h2>
         <div className="w-16 mx-auto h-1 bg-yellow-400 mt-2"></div>
-        <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-12 urw-bold mt-12">
+        <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-6 urw-bold mt-12">
           {sanitizedMainHeading || "What Sets Us Apart"}
         </h2>
+        {bodyText ? (
+          <p className="text-lg text-zinc-600 text-center max-w-2xl mx-auto mb-12 sentient-light">
+            {sanitizeText(bodyText)}
+          </p>
+        ) : (
+          <div className="mb-12" />
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {benefits.map((benefit, index) => (

@@ -293,6 +293,206 @@ export default defineType({
       ],
     },
     {
+      name: "whyTownhousesPopularitySection",
+      title: "Why Townhouses Growing in Popularity (Sales pages only)",
+      type: "object",
+      description:
+        "Two-column section: left = sub-heading, title, intro, CTA; right = benefits list. Shown on for-sale pages (e.g. perth-1-bedroom-properties).",
+      hidden: ({ document }) => document?.pageVariant === "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          description: "Uppercase label (e.g. WHY TOWNHOUSES)",
+          initialValue: "WHY TOWNHOUSES",
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          description: "Main section heading (e.g. Why Townhouses Are Growing in Popularity in Perth)",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "bodyText",
+          title: "Intro Paragraph",
+          type: "text",
+          description: "Paragraph below the heading (e.g. Demand for Perth townhouses for sale...)",
+        },
+        {
+          name: "benefits",
+          title: "Benefits / Bullet Points",
+          type: "array",
+          of: [{ type: "string" }],
+          description: "List of reasons (shown in right column)",
+        },
+        {
+          name: "closingText",
+          title: "Closing Paragraph",
+          type: "text",
+          description: "Optional closing sentence (e.g. With rising Perth property demand...)",
+        },
+        {
+          name: "ctaLabel",
+          title: "CTA Button Label",
+          type: "string",
+          initialValue: "EXPLORE RESIDENCES",
+        },
+        {
+          name: "ctaUrl",
+          title: "CTA Button URL",
+          type: "string",
+          initialValue: "/properties",
+        },
+      ],
+    },
+    {
+      name: "typesOfTownhousesSection",
+      title: "Types of Townhouses Section (Sales pages only)",
+      type: "object",
+      description:
+        "Two-column section: left = image; right = label, heading, intro, H3 subsections (title + description), CTA. Matches Award-winning design layout.",
+      hidden: ({ document }) => document?.pageVariant === "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading (Label)",
+          type: "string",
+          description: "Uppercase label above main heading (e.g. TYPES)",
+          initialValue: "TYPES",
+        },
+        {
+          name: "heading",
+          title: "Main Heading",
+          type: "string",
+          description: "Section title (e.g. Types of Townhouses Available in Perth)",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "bodyText",
+          title: "Intro Paragraph",
+          type: "text",
+          description: "Optional paragraph below the main heading",
+        },
+        {
+          name: "image",
+          title: "Left Column Image",
+          type: "image",
+          options: { hotspot: true },
+          description: "Image shown on the left (e.g. townhouse building)",
+        },
+        {
+          name: "items",
+          title: "Townhouse Types (H3 subsections)",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "title",
+                  title: "Subheading (H3)",
+                  type: "string",
+                  description: "e.g. Off-the-Plan Townhouses",
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                  description: "e.g. Benefits, risks, and suitability.",
+                },
+              ],
+            },
+          ],
+          validation: (Rule) => Rule.max(6),
+        },
+        {
+          name: "ctaLabel",
+          title: "CTA Label",
+          type: "string",
+          initialValue: "INQUIRE NOW",
+        },
+        {
+          name: "ctaUrl",
+          title: "CTA URL",
+          type: "string",
+          initialValue: "/contact-us",
+        },
+      ],
+    },
+    {
+      name: "whyBuyReadyMadeSection",
+      title: "Why Buy Ready-Made Section (Sales pages only)",
+      type: "object",
+      description:
+        "Same layout as Building Features: label, main heading, then feature cards (image + title + description). Replaces generic benefits for ready-made townhouses.",
+      hidden: ({ document }) => document?.pageVariant === "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "sectionTitle",
+          title: "Section Title (Left Label)",
+          type: "string",
+          description: "Uppercase label above main heading (e.g. WHY READY-MADE)",
+          initialValue: "WHY READY-MADE",
+        },
+        {
+          name: "heading",
+          title: "Main Heading",
+          type: "string",
+          description: "e.g. Why Buy a Ready-Made Townhouse?",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "features",
+          title: "Benefits / Features",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "image",
+                  title: "Image",
+                  type: "image",
+                  options: { hotspot: true },
+                },
+                {
+                  name: "title",
+                  title: "Title",
+                  type: "string",
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                },
+              ],
+            },
+          ],
+          validation: (Rule) => Rule.max(6),
+        },
+      ],
+    },
+    {
       name: "buildingFeaturesSection",
       title: "Building Features Section (Developer pages only)",
       type: "object",
@@ -345,6 +545,130 @@ export default defineType({
             },
           ],
           validation: (Rule) => Rule.max(3),
+        },
+      ],
+    },
+    {
+      name: "townhousesForYouSection",
+      title: "Townhouses For You Section (Sales pages only)",
+      type: "object",
+      description:
+        "Curated property cards linking to their property pages. Uses existing project card style.",
+      hidden: ({ document }) => document?.pageVariant === "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading (Label)",
+          type: "string",
+          description: "Uppercase label above main heading (e.g. TOWNHOUSES FOR YOU)",
+          initialValue: "TOWNHOUSES FOR YOU",
+        },
+        {
+          name: "heading",
+          title: "Main Heading",
+          type: "string",
+          description: "e.g. Townhouses For You",
+          initialValue: "Townhouses For You",
+        },
+        {
+          name: "propertyRefs",
+          title: "Properties",
+          type: "array",
+          description: "Select properties to show. Cards link to each property page.",
+          of: [
+            {
+              type: "reference",
+              to: [{ type: "property" }],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "townhousesIdealForSection",
+      title: "Who Are These Townhouses Ideal For? (Sales pages only)",
+      type: "object",
+      description:
+        "Same layout as Our Strengths: label, main heading, intro text, then cards (icon + title + description).",
+      hidden: ({ document }) => document?.pageVariant === "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading (Label)",
+          type: "string",
+          description: "Uppercase label (e.g. WHO THEY'RE FOR)",
+          initialValue: "WHO THEY'RE FOR",
+        },
+        {
+          name: "mainHeading",
+          title: "Main Heading",
+          type: "string",
+          description: "e.g. Who Are These Townhouses Ideal For?",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "bodyText",
+          title: "Intro Text",
+          type: "text",
+          description: "Optional intro (e.g. Our Perth townhouses are ideal for:)",
+        },
+        {
+          name: "cards",
+          title: "Cards",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "title",
+                  title: "Card Title",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                  description: "Short description for the card.",
+                },
+                {
+                  name: "icon",
+                  title: "Icon",
+                  type: "string",
+                  options: {
+                    list: [
+                      { title: "Default", value: "default" },
+                      { title: "User", value: "user" },
+                      { title: "Paint House", value: "paint-house" },
+                      { title: "Not Equal", value: "not-equal" },
+                      { title: "Document Dollar", value: "document-dollor" },
+                      { title: "Magnify Money", value: "magnify-money" },
+                      { title: "Man Bulb", value: "man-bulb" },
+                      { title: "Stopwatch", value: "stopwatch" },
+                      { title: "Bulb Gear", value: "bulb-gear" },
+                      { title: "Custom Knob", value: "custom-knob" },
+                      { title: "Download", value: "download" },
+                      { title: "Node Chain", value: "node-chain" },
+                    ],
+                  },
+                  initialValue: "default",
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -678,6 +1002,141 @@ export default defineType({
       ],
     },
     {
+      name: "howWeWorkSection",
+      title: "How We Work Section (Sales pages only)",
+      type: "object",
+      description:
+        "4-step process section. Same layout as How We Work (label, heading, numbered steps).",
+      hidden: ({ document }) => document?.pageVariant === "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "sectionLabel",
+          title: "Section Label",
+          type: "string",
+          description: "Uppercase label (e.g. HOW WE WORK)",
+          initialValue: "HOW WE WORK",
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          description: "Main section heading",
+          initialValue: "How We Work",
+        },
+        {
+          name: "steps",
+          title: "Steps",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                { name: "title", title: "Title", type: "string" },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                },
+              ],
+              preview: {
+                select: { title: "title" },
+                prepare: ({ title }) => ({ title: title || "Step" }),
+              },
+            },
+          ],
+          validation: (Rule) => Rule.max(6),
+        },
+      ],
+    },
+    {
+      name: "whatMakesPRADifferentSection",
+      title: "What Makes PRA Different Section (Sales pages only)",
+      type: "object",
+      description:
+        "Same layout as What Sets Us Apart: label, main heading, intro, then cards (icon + title + description). 6 cards in 2x3 grid.",
+      hidden: ({ document }) => document?.pageVariant === "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading (Label)",
+          type: "string",
+          description: "Uppercase label (e.g. BUILDING DREAMS, ONE HOME AT A TIME)",
+          initialValue: "BUILDING DREAMS, ONE HOME AT A TIME",
+        },
+        {
+          name: "mainHeading",
+          title: "Main Heading",
+          type: "string",
+          description: "e.g. What Makes PRA Townhouse Developments Different?",
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: "bodyText",
+          title: "Intro Text",
+          type: "text",
+          description: "Paragraph below main heading",
+        },
+        {
+          name: "cards",
+          title: "Cards",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "title",
+                  title: "Card Title",
+                  type: "string",
+                  validation: (Rule) => Rule.required(),
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                },
+                {
+                  name: "icon",
+                  title: "Icon",
+                  type: "string",
+                  options: {
+                    list: [
+                      { title: "Default", value: "default" },
+                      { title: "User", value: "user" },
+                      { title: "Paint House", value: "paint-house" },
+                      { title: "Not Equal", value: "not-equal" },
+                      { title: "Document Dollar", value: "document-dollor" },
+                      { title: "Magnify Money", value: "magnify-money" },
+                      { title: "Man Bulb", value: "man-bulb" },
+                      { title: "Stopwatch", value: "stopwatch" },
+                      { title: "Bulb Gear", value: "bulb-gear" },
+                      { title: "Custom Knob", value: "custom-knob" },
+                      { title: "Download", value: "download" },
+                      { title: "Node Chain", value: "node-chain" },
+                    ],
+                  },
+                  initialValue: "default",
+                },
+              ],
+            },
+          ],
+          validation: (Rule) => Rule.max(6),
+        },
+      ],
+    },
+    {
       name: "finalCtaSection",
       title: "Final CTA (Developer pages only)",
       type: "object",
@@ -793,6 +1252,22 @@ export default defineType({
               }
               return true;
             }),
+        },
+        {
+          name: "listItems",
+          title: "List Items",
+          type: "array",
+          of: [{ type: "string" }],
+          description:
+            "Optional bullet points (e.g. Coastal charm, Excellent schools). Shown after body text.",
+          hidden: ({ parent }) => parent?.showSection === false,
+        },
+        {
+          name: "closingText",
+          title: "Closing Text",
+          type: "text",
+          description: "Optional closing paragraph after the list items.",
+          hidden: ({ parent }) => parent?.showSection === false,
         },
         {
           name: "displayType",

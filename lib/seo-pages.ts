@@ -40,6 +40,87 @@ export interface SEOWhyTownhousesSection {
   closingText?: string;
 }
 
+export interface SEOWhyTownhousesPopularitySection {
+  showSection?: boolean;
+  smallHeading?: string;
+  heading?: string;
+  bodyText?: string;
+  benefits?: string[];
+  closingText?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+}
+
+export interface SEOTypesOfTownhousesSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  heading?: string;
+  bodyText?: string;
+  image?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  items?: Array<{
+    title?: string;
+    description?: string;
+  }>;
+  ctaLabel?: string;
+  ctaUrl?: string;
+}
+
+export interface SEOWhyBuyReadyMadeSection {
+  showSection?: boolean;
+  sectionTitle?: string;
+  heading?: string;
+  features?: Array<{
+    image?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    };
+    title?: string;
+    description?: string;
+    icon?: string;
+  }>;
+}
+
+export interface SEOTownhousesIdealForSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  mainHeading?: string;
+  bodyText?: string;
+  cards?: Array<{
+    title?: string;
+    description?: string;
+    icon?: string;
+  }>;
+}
+
+export interface SEOTownhousesForYouSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  heading?: string;
+  propertyRefs?: Array<{
+    _id?: string;
+    slug?: string;
+    title?: string;
+    status?: "for-sale" | "sold-out" | "coming-soon";
+    mainImage?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    };
+    specs?: { beds?: string; baths?: string; carparks?: string };
+  }>;
+}
+
 export interface SEOCurrentTownhouseDevelopmentsSection {
   showSection?: boolean;
   smallHeading?: string;
@@ -69,6 +150,8 @@ export interface SEOLivingInCCSection {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: PortableTextBlock[] | null;
+  listItems?: string[];
+  closingText?: string;
   displayType?: "image" | "map";
   image?: {
     asset?: {
@@ -178,6 +261,25 @@ export interface SEOBuyingProcessSection {
   steps?: SEOBuyingProcessStep[];
 }
 
+export interface SEOHowWeWorkSection {
+  showSection?: boolean;
+  sectionLabel?: string;
+  heading?: string;
+  steps?: SEOBuyingProcessStep[];
+}
+
+export interface SEOWhatMakesPRADifferentSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  mainHeading?: string;
+  bodyText?: string;
+  cards?: Array<{
+    title?: string;
+    description?: string;
+    icon?: string;
+  }>;
+}
+
 export interface SEOFinalCtaSection {
   showSection?: boolean;
   heading?: string;
@@ -239,6 +341,11 @@ export interface SEOPageData {
   bannerSection?: SEOBannerSection;
   quickAnswerSection?: SEOQuickAnswerSection;
   whyTownhousesSection?: SEOWhyTownhousesSection;
+  whyTownhousesPopularitySection?: SEOWhyTownhousesPopularitySection;
+  typesOfTownhousesSection?: SEOTypesOfTownhousesSection;
+  whyBuyReadyMadeSection?: SEOWhyBuyReadyMadeSection;
+  townhousesForYouSection?: SEOTownhousesForYouSection;
+  townhousesIdealForSection?: SEOTownhousesIdealForSection;
   buildingFeaturesSection?: SEOBuildingFeaturesSection;
   currentTownhouseDevelopmentsSection?: SEOCurrentTownhouseDevelopmentsSection;
   boldVisionSection?: SEOBoldVisionSection;
@@ -250,6 +357,8 @@ export interface SEOPageData {
   homeownersInvestorsSection?: SEOHomeownersInvestorsSection;
   offPlanConfidenceSection?: SEOOffPlanConfidenceSection;
   buyingProcessSection?: SEOBuyingProcessSection;
+  howWeWorkSection?: SEOHowWeWorkSection;
+  whatMakesPRADifferentSection?: SEOWhatMakesPRADifferentSection;
   finalCtaSection?: SEOFinalCtaSection;
   getInTouchSection?: SEOGetInTouchSection;
   strengthsSection?: SEOStrengthsSection;
@@ -313,6 +422,81 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     benefits,
     closingText
   },
+  whyTownhousesPopularitySection{
+    showSection,
+    smallHeading,
+    heading,
+    bodyText,
+    benefits,
+    closingText,
+    ctaLabel,
+    ctaUrl
+  },
+  typesOfTownhousesSection{
+    showSection,
+    smallHeading,
+    heading,
+    bodyText,
+    image{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    items[]{
+      title,
+      description
+    },
+    ctaLabel,
+    ctaUrl
+  },
+  whyBuyReadyMadeSection{
+    showSection,
+    sectionTitle,
+    heading,
+    features[]{
+      image{
+        asset->{
+          _id,
+          _ref,
+          url
+        }
+      },
+      title,
+      description
+    }
+  },
+  townhousesForYouSection{
+    showSection,
+    smallHeading,
+    heading,
+    propertyRefs[]->{
+      _id,
+      "slug": slug.current,
+      "title": bannerSection.title,
+      "status": propertyDetails.status,
+      "mainImage": propertyDetails.mainImage{
+        asset->{
+          _id,
+          _ref,
+          url
+        }
+      },
+      "specs": propertyDetails.specs
+    }
+  },
+  townhousesIdealForSection{
+    showSection,
+    smallHeading,
+    mainHeading,
+    bodyText,
+    cards[]{
+      title,
+      description,
+      icon
+    }
+  },
   buildingFeaturesSection{
     showSection,
     sectionTitle,
@@ -344,6 +528,8 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     smallHeading,
     mainHeading,
     bodyText,
+    listItems,
+    closingText,
     displayType,
     image{
       asset->{
@@ -437,6 +623,26 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     steps[]{
       title,
       description
+    }
+  },
+  howWeWorkSection{
+    showSection,
+    sectionLabel,
+    heading,
+    steps[]{
+      title,
+      description
+    }
+  },
+  whatMakesPRADifferentSection{
+    showSection,
+    smallHeading,
+    mainHeading,
+    bodyText,
+    cards[]{
+      title,
+      description,
+      icon
     }
   },
   finalCtaSection{
