@@ -81,7 +81,7 @@ async function seedContactUsPage() {
 
     // === SEO SETTINGS ===
     const metaDescription =
-      "Get in touch with PRA Developments. Contact us for inquiries about our premium property developments in New Zealand. We're here to help with your property needs.";
+      "Get in touch with PRA Developments. Contact us for inquiries about our premium property developments in Australia. We're here to help with your property needs.";
 
     const seoStructuredData = JSON.stringify(
       {
@@ -89,26 +89,27 @@ async function seedContactUsPage() {
         "@type": "ContactPage",
         name: "Contact Us | PRA Developments",
         description: metaDescription,
-        url: "https://pradevelopments.co.nz/contact-us",
+        url: "https://pradevelopments.com.au/contact-us",
         mainEntity: {
           "@type": "Organization",
           name: "PRA Developments",
           address: {
             "@type": "PostalAddress",
-            addressLocality: "Christchurch",
-            addressCountry: "New Zealand",
+            addressLocality: "Perth",
+            addressRegion: "WA",
+            addressCountry: "Australia",
           },
           contactPoint: [
             {
               "@type": "ContactPoint",
-              telephone: "+64 27 269 6357",
-              email: "paiman@pradevelopments.co.nz",
+              telephone: "+61 424 715 722",
+              email: "paiman@pradevelopments.com.au",
               contactType: "General Inquiries",
             },
             {
               "@type": "ContactPoint",
-              telephone: "+64 27 247 0511",
-              email: "arman@pradevelopments.co.nz",
+              telephone: "+61 412 040 520",
+              email: "zia@pradevelopments.com.au",
               contactType: "General Inquiries",
             },
           ],
@@ -123,7 +124,7 @@ async function seedContactUsPage() {
       _type: "contactUsSEOSettings",
       metaTitle: "Contact Us | PRA Developments",
       metaDescription,
-      canonicalUrl: "https://pradevelopments.co.nz/contact-us",
+      canonicalUrl: "https://pradevelopments.com.au/contact-us",
       ogTitle: "Contact Us | PRA Developments",
       ogDescription: metaDescription,
       ogImage: bannerBgId ? imageRef(bannerBgId) : undefined,
@@ -156,27 +157,27 @@ async function seedContactUsPage() {
       _type: "contactUsInfoSection",
       address: {
         label: "ADDRESS",
-        location: "Christchurch (New Zealand)",
+        location: "Perth, Australia",
       },
       generalInquiries: {
         label: "GENERAL INQUIRIES",
         contacts: [
           {
-            phone: "+64 27 269 6357",
-            email: "paiman@pradevelopments.co.nz",
+            phone: "+61 424 715 722",
+            email: "paiman@pradevelopments.com.au",
           },
           {
-            phone: "+64 27 247 0511",
-            email: "arman@pradevelopments.co.nz",
+            phone: "+61 412 040 520",
+            email: "zia@pradevelopments.com.au",
           },
         ],
       },
       businessHours: {
-        label: "BUSINESS HOURS",
+        label: "OPERATING HOURS",
         hours: [
           {
             dayRange: "Monday - Friday",
-            time: "8 AM - 6 PM",
+            time: "8 AM - 7 PM",
           },
           {
             dayRange: "Saturday",
@@ -190,13 +191,14 @@ async function seedContactUsPage() {
       },
     };
 
-    // === MAP SECTION ===
+    // === MAP SECTION (Perth, Western Australia: -31.959326, 115.873263, zoom 13) ===
+    const perthMapEmbedUrl =
+      "https://www.google.com/maps?ll=-31.959326,115.873263&z=13&t=m&hl=en-US&gl=US&mapclient=embed&q=Perth+Western+Australia+Australia&output=embed";
     const mapData = {
       _id: "contactUsMapSection",
       _type: "contactUsMapSection",
-      mapEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2895.1234567890!2d172.62856!3d-43.527758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDMxJzM5LjkiUyAxNzLCsDM3JzQyLjgiRQ!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus",
-      mapTitle: "PRA Developments Location - Christchurch, New Zealand",
+      mapEmbedUrl: perthMapEmbedUrl,
+      mapTitle: "PRA Developments Location - Perth, Australia",
       mapHeight: 650,
     };
 

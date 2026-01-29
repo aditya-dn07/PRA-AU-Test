@@ -36,10 +36,18 @@ export interface HowWeBuildBuildingProcessSection {
   heading?: string;
 }
 
+export interface HowWeBuildCTASection {
+  heading?: string;
+  subtitle?: string;
+  email?: string;
+  phone?: string;
+}
+
 export interface HowWeBuildPageData {
   bannerSection?: HowWeBuildBannerSection | null;
   buildingProcessSection?: HowWeBuildBuildingProcessSection | null;
   phasesSection?: HowWeBuildPhasesSection | null;
+  ctaSection?: HowWeBuildCTASection | null;
 }
 
 const HOW_WE_BUILD_PAGE_QUERY = `{
@@ -71,6 +79,12 @@ const HOW_WE_BUILD_PAGE_QUERY = `{
         }
       }
     }
+  },
+  "ctaSection": *[_type == "howWeBuildCTASection" && _id == "howWeBuildCTASection"][0]{
+    heading,
+    subtitle,
+    email,
+    phone
   }
 }`;
 

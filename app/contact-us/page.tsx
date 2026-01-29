@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Contact Us | PRA Developments",
-    "Get in touch with PRA Developments. Contact us for inquiries about our premium property developments in New Zealand. We're here to help with your property needs."
+    "Get in touch with PRA Developments. Contact us for inquiries about our premium property developments in Australia. We're here to help with your property needs."
   );
 }
 
@@ -33,25 +33,28 @@ export default async function ContactUsPage() {
 
   // Contact info data with fallbacks
   const addressLabel = pageData?.infoSection?.address?.label || "ADDRESS";
-  const addressLocation = pageData?.infoSection?.address?.location || "Christchurch (New Zealand)";
-  
-  const inquiriesLabel = pageData?.infoSection?.generalInquiries?.label || "GENERAL INQUIRIES";
+  const addressLocation =
+    pageData?.infoSection?.address?.location || "Perth, Australia";
+
+  const inquiriesLabel =
+    pageData?.infoSection?.generalInquiries?.label || "GENERAL INQUIRIES";
   const contacts = pageData?.infoSection?.generalInquiries?.contacts || [
     {
-      phone: "+64 27 269 6357",
-      email: "paiman@pradevelopments.co.nz",
+      phone: "+61 424 715 722",
+      email: "paiman@pradevelopments.com.au",
     },
     {
-      phone: "+64 27 247 0511",
-      email: "arman@pradevelopments.co.nz",
+      phone: "+61 412 040 520",
+      email: "zia@pradevelopments.com.au",
     },
   ];
 
-  const hoursLabel = pageData?.infoSection?.businessHours?.label || "BUSINESS HOURS";
+  const hoursLabel =
+    pageData?.infoSection?.businessHours?.label || "OPERATING HOURS";
   const hours = pageData?.infoSection?.businessHours?.hours || [
     {
       dayRange: "Monday - Friday",
-      time: "8 AM - 6 PM",
+      time: "8 AM - 7 PM",
     },
     {
       dayRange: "Saturday",
@@ -63,10 +66,14 @@ export default async function ContactUsPage() {
     },
   ];
 
-  // Map data with fallbacks
-  const mapEmbedUrl = pageData?.mapSection?.mapEmbedUrl || 
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2895.1234567890!2d172.62856!3d-43.527758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDMxJzM5LjkiUyAxNzLCsDM3JzQyLjgiRQ!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus";
-  const mapTitle = pageData?.mapSection?.mapTitle || "PRA Developments Location - Christchurch, New Zealand";
+  // Map data with fallbacks (Perth, Western Australia: -31.959326, 115.873263, zoom 13)
+  const defaultPerthMapEmbed =
+    "https://www.google.com/maps?ll=-31.959326,115.873263&z=13&t=m&hl=en-US&gl=US&mapclient=embed&q=Perth+Western+Australia+Australia&output=embed";
+  const mapEmbedUrl =
+    pageData?.mapSection?.mapEmbedUrl || defaultPerthMapEmbed;
+  const mapTitle =
+    pageData?.mapSection?.mapTitle ||
+    "PRA Developments Location - Perth, Australia";
   const mapHeight = pageData?.mapSection?.mapHeight || 650;
 
   return (

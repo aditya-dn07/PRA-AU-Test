@@ -150,8 +150,8 @@ async function seedSellYourLandPage() {
       heading: "Sell Your Land to Us",
       description:
         "Are you looking to sell your land? Look no further! At PRA Developments we are actively seeking land for sale and would love to discuss opportunities with you. Reach out to us and start the conversation today.",
-      email: "paiman@pradevelopments.co.nz",
-      phone: "+64 27 269 6357",
+      email: "paiman@pradevelopments.com.au",
+      phone: "+61 424 715 722",
       image: {
         _type: "image",
         asset: {

@@ -18,8 +18,8 @@ const RaisingTheBar: React.FC<RaisingTheBarProps> = ({ data }) => {
   const description =
     data?.description ||
     "Our team at PRA Developments believes in having partnerships with contractors and customers which is built on trust. Our vision is to create a more thriving landscape, ensuring attention to detail, and catering to the needs of both our clients and contractors.";
-  const email = data?.email || "paiman@pradevelopments.co.nz";
-  const phone = data?.phone || "+64 27 269 6357";
+  const email = data?.email || "paiman@pradevelopments.com.au";
+  const phone = data?.phone || "+61 424 715 722";
 
   return (
     <section ref={sectionRef} className="py-16 px-4 bg-[#f6f1ea]">

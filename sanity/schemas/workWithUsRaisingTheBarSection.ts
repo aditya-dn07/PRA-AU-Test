@@ -25,12 +25,14 @@ export default defineType({
       type: "string",
       description: "Email contact information",
       validation: (Rule) => Rule.email(),
+      initialValue: "paiman@pradevelopments.com.au",
     },
     {
       name: "phone",
       title: "Phone Number",
       type: "string",
       description: "Phone contact information",
+      initialValue: "+61 424 715 722",
     },
   ],
 });

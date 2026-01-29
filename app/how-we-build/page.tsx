@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import Testimonials from "@/components/Testimonials";
+import HowWeBuildCTA from "@/components/how-we-build/HowWeBuildCTA";
 import {
   getHowWeBuildPageData,
   type HowWeBuildBannerSection,
@@ -556,6 +557,10 @@ export default function HowWeBuildPage() {
           </div>
         </section>
       </div>
+
+      {/* Ready to Make the Shift CTA Section — below phases, above testimonials */}
+      <HowWeBuildCTA data={data?.ctaSection} />
+
       <div
         ref={(el: HTMLElement | null) => {
           testimonialsRef.current = el;

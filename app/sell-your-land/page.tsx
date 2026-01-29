@@ -80,8 +80,8 @@ export default function SellYourLandPage() {
   const mainDescription =
     mainContent?.description ||
     "Are you looking to sell your land? Look no further! At PRA Developments we are actively seeking land for sale and would love to discuss opportunities with you. Reach out to us and start the conversation today.";
-  const email = mainContent?.email || "paiman@pradevelopments.co.nz";
-  const phone = mainContent?.phone || "+64 27 269 6357";
+  const email = mainContent?.email || "paiman@pradevelopments.com.au";
+  const phone = mainContent?.phone || "+61 424 715 722";
   const mainImageSrc =
     (mainContent?.image && getSanityImageUrl(mainContent.image)) ||
     "/sellyourland/section1.webp";

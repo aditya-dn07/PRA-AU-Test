@@ -72,11 +72,11 @@ async function seedPortfolioPage() {
     });
 
     const baseUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+      process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
 
     // === SEO SETTINGS ===
     const portfolioDescription =
-      "View our portfolio of completed and sold-out properties. Explore successful developments by PRA Developments across New Zealand and Australia.";
+      "View our portfolio of completed and current properties. Explore successful developments by PRA Developments across Australia.";
 
     const seoData = {
       _id: "portfolioSEOSettings",

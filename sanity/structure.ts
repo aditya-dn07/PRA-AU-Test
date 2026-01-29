@@ -481,6 +481,15 @@ export const structure = (Sapi: StructureBuilder) =>
                     .schemaType("howWeBuildPhasesSection")
                     .documentId("howWeBuildPhasesSection")
                 ),
+
+              // Ready to Make the Shift CTA Section
+              Sapi.listItem()
+                .title("Ready to Make the Shift CTA Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("howWeBuildCTASection")
+                    .documentId("howWeBuildCTASection")
+                ),
             ])
         ),
 

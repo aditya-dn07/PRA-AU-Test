@@ -155,7 +155,7 @@ async function seedWorkWithUsPage() {
       description:
         "At PRA Developments we are continuously looking for dedicated and skilled builders and contractors to help us bring our visions to life. So, if you are a construction professional committed to excellence and quality, we invite you to register your company's interest with us. Please take a moment to complete the form below, and our team will get back to you soon.",
       callToActionButtonText: "CALL NOW",
-      phoneNumber: "+64 27 269 6357",
+      phoneNumber: "+61 424 715 722",
     };
 
     // === RAISING THE BAR SECTION ===
@@ -165,8 +165,8 @@ async function seedWorkWithUsPage() {
       heading: "Raising the bar in construction through trusted relationships",
       description:
         "Our team at PRA Developments believes in having partnerships with contractors and customers which is built on trust. Our vision is to create a more thriving landscape, ensuring attention to detail, and catering to the needs of both our clients and contractors.",
-      email: "paiman@pradevelopments.co.nz",
-      phone: "+64 27 269 6357",
+      email: "paiman@pradevelopments.com.au",
+      phone: "+61 424 715 722",
     };
 
     // Upsert all documents

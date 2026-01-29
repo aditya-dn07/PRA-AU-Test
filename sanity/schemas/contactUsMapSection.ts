@@ -17,7 +17,7 @@ export default defineType({
       title: "Map Title",
       type: "string",
       description: "Title attribute for the map iframe (for accessibility)",
-      initialValue: "PRA Developments Location - Christchurch, New Zealand",
+      initialValue: "PRA Developments Location - Perth, Australia",
     },
     {
       name: "mapHeight",

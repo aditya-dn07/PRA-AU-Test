@@ -71,7 +71,7 @@ async function seedTeamPage() {
 
     // === SEO SETTINGS ===
     const metaDescription =
-      "Meet the executive team behind PRA Developments, including CEO Paiman Nazari and CFO Arman Nazari, leading premium real estate projects across New Zealand.";
+      "Meet the executive team behind PRA Developments, including CEO Paiman Nazari and CFO Arman Nazari, leading premium real estate projects across Australia.";
 
     const seoData = {
       _id: "teamSEOSettings",
@@ -136,8 +136,8 @@ async function seedTeamPage() {
               _ref: ceoImageId,
             },
           },
-          phone: "+64 27 269 6357",
-          email: "paiman@pradevelopments.co.nz",
+          phone: "+61 424 715 722",
+          email: "paiman@pradevelopments.com.au",
         },
         {
           _type: "object",
@@ -150,8 +150,8 @@ async function seedTeamPage() {
               _ref: cfoImageId,
             },
           },
-          phone: "+64 27 247 0511",
-          email: "arman@pradevelopments.co.nz",
+          phone: "+61 424 247 051",
+          email: "arman@pradevelopments.com.au",
         },
       ],
     };

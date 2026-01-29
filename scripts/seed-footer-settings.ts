@@ -63,8 +63,8 @@ async function seedFooterSettings() {
       location: "Perth, Western Australia",
       contacts: [
         {
-          phoneNumber: "+61 8 1234 5678",
-          email: "info@pradevelopments.com.au",
+          phoneNumber: "+61 424 715 722",
+          email: "paiman@pradevelopments.com.au",
         },
       ],
       socialMediaLinks: [

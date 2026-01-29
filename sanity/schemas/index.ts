@@ -48,6 +48,7 @@ import howWeBuildSEOSettings from "./howWeBuildSEOSettings";
 import howWeBuildBannerSection from "./howWeBuildBannerSection";
 import howWeBuildBuildingProcessSection from "./howWeBuildBuildingProcessSection";
 import howWeBuildPhasesSection from "./howWeBuildPhasesSection";
+import howWeBuildCTASection from "./howWeBuildCTASection";
 import sellYourLandSEOSettings from "./sellYourLandSEOSettings";
 import sellYourLandBannerSection from "./sellYourLandBannerSection";
 import sellYourLandMainContentSection from "./sellYourLandMainContentSection";
@@ -143,6 +144,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   howWeBuildBannerSection,
   howWeBuildBuildingProcessSection,
   howWeBuildPhasesSection,
+  howWeBuildCTASection,
   sellYourLandSEOSettings,
   sellYourLandBannerSection,
   sellYourLandMainContentSection,

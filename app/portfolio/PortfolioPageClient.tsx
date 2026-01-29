@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { getSoldOutProperties, HomeProperty } from "@/lib/properties";
+import { getPortfolioProperties, HomeProperty } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import { GoArrowRight } from "react-icons/go";
 import type { PortfolioBannerSection } from "@/lib/portfolio-page";
@@ -24,14 +24,14 @@ export default function PortfolioPageClient({
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
 
-  // Fetch sold-out properties from Sanity on mount
+  // Fetch portfolio properties (sold-out + for-sale) from Sanity on mount
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const soldOutProperties = await getSoldOutProperties();
-        setProperties(soldOutProperties);
+        const portfolioProperties = await getPortfolioProperties();
+        setProperties(portfolioProperties);
       } catch (error) {
-        console.error("Failed to fetch sold-out properties:", error);
+        console.error("Failed to fetch portfolio properties:", error);
       }
     };
 
@@ -103,13 +103,29 @@ export default function PortfolioPageClient({
       {/* Properties Section */}
       <section ref={ref} className="relative h-auto bg-white py-16 px-8">
         <div className="max-w-7xl mx-auto">
+          {/* Section intro when we have properties */}
+          {properties.length > 0 && (
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4">
+                Our Developments
+              </h2>
+              <p className="text-lg text-zinc-600 sentient-light max-w-2xl mx-auto">
+                Completed projects and current developments across Australia.
+              </p>
+            </div>
+          )}
+
           {/* Properties Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {properties.map((property, index) => {
               const propertySlug =
                 property.slug ||
-                property.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, "");
+                property.title
+                  .toLowerCase()
+                  .replace(/\s+/g, "-")
+                  .replace(/,/g, "");
               const propertyUrl = `/properties/${propertySlug}`;
+              const isSoldOut = property.status === "sold-out";
 
               return (
                 <Link
@@ -143,9 +159,15 @@ export default function PortfolioPageClient({
                         className="object-cover"
                       />
                       {/* Status Badge */}
-                      <div className="absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold bg-red-600 z-10">
-                        Sold Out
-                      </div>
+                      {isSoldOut ? (
+                        <div className="absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold bg-red-600 z-10">
+                          Sold Out
+                        </div>
+                      ) : (
+                        <div className="absolute bottom-4 left-4 text-zinc-800 px-3 py-1 rounded text-sm urw-bold bg-[#ffcb05] z-10">
+                          Available
+                        </div>
+                      )}
 
                       {/* Explore Button - Desktop Only */}
                       {!isMobile && (
@@ -213,6 +235,31 @@ export default function PortfolioPageClient({
               );
             })}
           </div>
+
+          {/* Empty state when no properties in Sanity */}
+          {properties.length === 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.5 }}
+              className="text-center py-16 px-6"
+            >
+              <h2 className="text-2xl md:text-3xl font-bold text-zinc-700 urw-bold mb-4">
+                Our Developments
+              </h2>
+              <p className="text-lg text-zinc-600 sentient-light max-w-xl mx-auto mb-8">
+                View our completed and current developments across Australia.
+                Properties will appear here once added to the portfolio.
+              </p>
+              <Link
+                href="/properties"
+                className="inline-flex items-center gap-2 bg-[#ffcb05] text-zinc-800 font-semibold py-3 px-6 rounded-full hover:bg-[#e6b800] transition-colors urw-bold"
+              >
+                View available properties
+                <GoArrowRight className="w-5 h-5" />
+              </Link>
+            </motion.div>
+          )}
         </div>
       </section>
     </>

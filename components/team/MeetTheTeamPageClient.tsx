@@ -40,8 +40,8 @@ export default function MeetTheTeamPageClient({
                 url: "/meettheteam/ceo.webp",
               },
             },
-            phone: "+64 27 269 6357",
-            email: "paiman@pradevelopments.co.nz",
+            phone: "+61 424 715 722",
+            email: "paiman@pradevelopments.com.au",
           },
           {
             name: "Arman Nazari",
@@ -51,8 +51,8 @@ export default function MeetTheTeamPageClient({
                 url: "/meettheteam/cfo.webp",
               },
             },
-            phone: "+64 27 247 0511",
-            email: "arman@pradevelopments.co.nz",
+            phone: "+61 424 247 051",
+            email: "arman@pradevelopments.com.au",
           },
         ];
 

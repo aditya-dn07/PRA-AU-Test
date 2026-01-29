@@ -69,7 +69,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
     heading: "Address",
     location: "Perth, Western Australia",
     contacts: [
-      { phoneNumber: "+61 8 1234 5678", email: "info@pradevelopments.com.au" },
+      { phoneNumber: "+61 424 715 722", email: "paiman@pradevelopments.com.au" },
     ],
     socialMediaLinks: [
       { platform: "facebook", url: "https://www.facebook.com/pradevelopments?mibextid=9R9pXO" },

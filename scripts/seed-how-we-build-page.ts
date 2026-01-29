@@ -227,6 +227,17 @@ async function seedHowWeBuildPage() {
       ],
     };
 
+    // === READY TO MAKE THE SHIFT CTA SECTION ===
+    const ctaSectionData = {
+      _id: "howWeBuildCTASection",
+      _type: "howWeBuildCTASection",
+      heading: "Ready to make the shift?",
+      subtitle:
+        "Contact us and begin your journey towards owning your dream house today!",
+      email: "paiman@pradevelopments.com.au",
+      phone: "+61 424 715 722",
+    };
+
     // Upsert all documents
     // eslint-disable-next-line no-console
     console.log("Upserting How We Build documents into Sanity...");
@@ -236,6 +247,7 @@ async function seedHowWeBuildPage() {
       client.createOrReplace(bannerData),
       client.createOrReplace(buildingProcessData),
       client.createOrReplace(phasesData),
+      client.createOrReplace(ctaSectionData),
     ]);
 
     // eslint-disable-next-line no-console

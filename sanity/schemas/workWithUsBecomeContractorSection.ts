@@ -31,6 +31,7 @@ export default defineType({
       title: "Phone Number",
       type: "string",
       description: "Phone number for the call to action button",
+      initialValue: "+61 424 715 722",
     },
   ],
 });
