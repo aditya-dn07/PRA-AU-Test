@@ -22,7 +22,7 @@ export default defineType({
           name: "location",
           title: "Location",
           type: "string",
-          description: "Location text (e.g., 'Christchurch, New Zealand')",
+          description: "Location text (e.g., 'Perth, Western Australia')",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -37,7 +37,7 @@ export default defineType({
                   name: "phoneNumber",
                   title: "Phone Number",
                   type: "string",
-                  description: "Phone number in tel: format (e.g., '+64272696357')",
+                  description: "Phone number in tel: format (e.g., '+61 8 1234 5678')",
                 },
                 {
                   name: "email",

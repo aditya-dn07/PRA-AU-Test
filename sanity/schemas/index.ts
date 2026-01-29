@@ -31,6 +31,8 @@ import aboutContentSection from "./aboutContentSection";
 import aboutPremiumDevelopmentsSection from "./aboutPremiumDevelopmentsSection";
 import aboutTestimonialsSection from "./aboutTestimonialsSection";
 import aboutCTASection from "./aboutCTASection";
+import aboutSalesProcessSection from "./aboutSalesProcessSection";
+import aboutPromiseSection from "./aboutPromiseSection";
 import teamSEOSettings from "./teamSEOSettings";
 import teamBannerSection from "./teamBannerSection";
 import teamExecutiveTeamSection from "./teamExecutiveTeamSection";
@@ -124,6 +126,8 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   aboutPremiumDevelopmentsSection,
   aboutTestimonialsSection,
   aboutCTASection,
+  aboutSalesProcessSection,
+  aboutPromiseSection,
   teamSEOSettings,
   teamBannerSection,
   teamExecutiveTeamSection,

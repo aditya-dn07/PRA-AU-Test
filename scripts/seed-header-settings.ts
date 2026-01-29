@@ -319,7 +319,7 @@ async function seedHeaderSettings() {
       navigationLinks: sidebarNavigationLinks,
       contactLink: {
         label: "Contact Us",
-        url: "/contact",
+        url: "/contact-us",
         isExternal: false,
       },
     };
@@ -353,7 +353,7 @@ async function seedHeaderSettings() {
       callUsButton: existingDoc?.callUsButton || {
         enabled: true,
         label: "CALL US",
-        phoneNumber: "+64272696357",
+        phoneNumber: "+61 8 1234 5678",
       },
       // Add sidebar data (will update if exists, add if doesn't)
       sidebar: sidebarData,

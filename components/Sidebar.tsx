@@ -63,7 +63,7 @@ const Sidebar = () => {
       ],
       contactLink: {
         label: "Contact Us",
-        url: "/contact",
+        url: "/contact-us",
         isExternal: false,
       },
     }),
@@ -78,7 +78,7 @@ const Sidebar = () => {
   const navigationLinks = settings.navigationLinks || [];
   const contactLink = settings.contactLink || {
     label: "Contact Us",
-    url: "/contact",
+    url: "/contact-us",
     isExternal: false,
   };
 
@@ -132,7 +132,7 @@ const Sidebar = () => {
         {/* Contact Us Link */}
         <div className="mt-auto">
           <Link
-            href={contactLink.url || "/contact"}
+            href={contactLink.url || "/contact-us"}
             target={contactLink.isExternal ? "_blank" : undefined}
             rel={contactLink.isExternal ? "noopener noreferrer" : undefined}
             className="text-white text-lg md:text-2xl font-light hover:text-gray-200 transition-colors urw-bold"

@@ -151,12 +151,12 @@ async function seedAboutPage() {
       rightImageAlt: "Team working in modern office setting",
     };
 
-    // === CONTENT SECTION ===
+    // === CONTENT SECTION (Who we are – PRA DEVELOPMENTS) ===
     const contentData = {
       _id: "aboutContentSection",
       _type: "aboutContentSection",
       smallTitle: "PRA DEVELOPMENTS",
-      heading: "About Us",
+      heading: "Who we are.",
       mainImage: {
         _type: "image",
         asset: {
@@ -170,21 +170,13 @@ async function seedAboutPage() {
       paragraphs: [
         {
           _type: "object",
-          text: "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake.",
-        },
-        {
-          _type: "object",
-          text: "Our number one focus is our customers. We believe that real estate is more than just property—it’s about building communities and forging lasting relationships. That’s why we are committed to understanding your unique needs and exceeding your expectations at every turn.",
+          text: "PRA Developments is a dynamic, family-owned real estate development firm operating in New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake. We believe in building communities and forging lasting relationships, and our number one focus is our customers.",
         },
       ],
       additionalParagraphs: [
         {
           _type: "object",
-          text: "At PRA Developments, we specialise in developing premium quality homes in sought-after locations only. We meticulously select projects that offer the highest standards of living, ensuring that each home we build is a masterpiece of design and functionality. Our commitment to quality means we pay attention to every detail, from the materials we choose to the craftsmanship we employ.",
-        },
-        {
-          _type: "object",
-          text: "Join us at PRA Developments as we continue to shape the landscapes of New Zealand and Australia, delivering quality, integrity, and unparalleled service in all that we do.",
+          text: "At PRA Developments, we specialise in developing premium quality homes in sought-after locations. We meticulously select projects that offer the highest standards of living, ensuring that each home we build is a masterpiece of design and functionality. Our commitment to quality means we pay attention to every detail—from the materials we choose to the craftsmanship we employ—and we take pride in shaping landscapes across New Zealand and Australia by delivering quality, integrity, and unparalleled service.",
         },
       ],
       ctaButtonText: "Schedule an Appointment",
@@ -208,6 +200,60 @@ async function seedAboutPage() {
       imageAlt: "Premium townhouses by PRA Developments",
     };
 
+    // === SALES PROCESS SECTION ===
+    const salesProcessData = {
+      _id: "aboutSalesProcessSection",
+      _type: "aboutSalesProcessSection",
+      heading: "Sales Process",
+      steps: [
+        {
+          _type: "object",
+          title: "Contact",
+          description:
+            "At this stage, you will be able to get in touch with us regarding any of our upcoming properties that are advertised. We have many upcoming projects that you can enquire about.",
+          icon: "contact",
+        },
+        {
+          _type: "object",
+          title: "Sales Agreement",
+          description:
+            "Once you have decided on the right property for you, the next step is to write a sales agreement with our agent (offer). We recommend your solicitor to look over the agreement before you sign any documents to ensure that you fully understand the terms and conditions of the agreement. You can then ask the agent to add any conditions or alterations that your solicitor has recommended to your offer/agreement for us to consider.",
+          icon: "agreement",
+        },
+        {
+          _type: "object",
+          title: "Conditions Satisfied",
+          description:
+            "If you chose to add conditions to your agreement eg. Finance, Insurance or Due Diligence clauses. These will need to be satisfied by the agreed date in the sales agreement (offer). Once you have satisfied these conditions your solicitor will confirm the contract as unconditional with our solicitor. The agreed deposit amount in the sales agreement is now due to be paid.",
+          icon: "check",
+        },
+        {
+          _type: "object",
+          title: "Settlement Day",
+          description:
+            "This is the day that the remaining balance of funds for the property is paid. Once we have the confirmation, our agent will release the keys to you so you can move in and enjoy your new home. This generally happens 10 working days from the code of compliance and/or title being issued. You are also entitled to do a 'pre settlement inspection' within 3 working days of settlement taking place to make sure everything is as it should be.",
+          icon: "settlement",
+        },
+      ],
+    };
+
+    // === OUR PROMISE SECTION ===
+    const promiseData = {
+      _id: "aboutPromiseSection",
+      _type: "aboutPromiseSection",
+      heading: "Our Promise",
+      content:
+        "At PRA Developments we are proud to provide a unique selection of premium-quality properties to our buyers in desirable locations. Our properties are located in the prime neighbourhoods of the country and offer luxury living with stunning views. We carefully choose our locations so that you find convenience and are part of incredible communities. We make sure that we use only the best materials when it comes to developing your property. We work with a network of trusted construction companies who are guaranteed to produce premium quality homes and townhouses. From the foundations to the roofing and everything in between, PRA Developments are constructed from the best building materials available. Combining top quality construction with skilled tradespeople means your investment will look and feel great and stand the test of time.",
+      image: {
+        _type: "image",
+        asset: {
+          _type: "reference",
+          _ref: premiumImageId,
+        },
+      },
+      imageAlt: "PRA Developments premium townhouse",
+    };
+
     // === CTA SECTION (Button + Newsletter) ===
     const ctaData = {
       _id: "aboutCTASection",
@@ -227,6 +273,8 @@ async function seedAboutPage() {
       client.createOrReplace(bannerData),
       client.createOrReplace(twoImageData),
       client.createOrReplace(contentData),
+      client.createOrReplace(salesProcessData),
+      client.createOrReplace(promiseData),
       client.createOrReplace(premiumData),
       client.createOrReplace(ctaData),
     ]);

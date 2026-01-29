@@ -139,7 +139,7 @@ export default function Navbar() {
       callUsButton: {
         enabled: true,
         label: "CALL US",
-        phoneNumber: "+64272696357",
+        phoneNumber: "+61 8 1234 5678",
       },
     }),
     []

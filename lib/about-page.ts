@@ -54,8 +54,25 @@ export interface AboutContentSection {
   ctaButtonLink?: string;
 }
 
-export interface AboutPremiumDevelopmentsSection {
+export interface AboutCTASection {
+  buttonText?: string;
+  buttonLink?: string;
+  newsletterText?: string;
+}
+
+export interface AboutSalesProcessStep {
   title?: string;
+  description?: string;
+  icon?: string;
+}
+
+export interface AboutSalesProcessSection {
+  heading?: string;
+  steps?: AboutSalesProcessStep[];
+}
+
+export interface AboutPromiseSection {
+  heading?: string;
   content?: string;
   image?: {
     asset?: {
@@ -67,17 +84,12 @@ export interface AboutPremiumDevelopmentsSection {
   imageAlt?: string;
 }
 
-export interface AboutCTASection {
-  buttonText?: string;
-  buttonLink?: string;
-  newsletterText?: string;
-}
-
 export interface AboutPageData {
   bannerSection?: AboutBannerSection | null;
   twoImageSection?: AboutTwoImageSection | null;
   contentSection?: AboutContentSection | null;
-  premiumDevelopmentsSection?: AboutPremiumDevelopmentsSection | null;
+  salesProcessSection?: AboutSalesProcessSection | null;
+  promiseSection?: AboutPromiseSection | null;
   ctaSection?: AboutCTASection | null;
 }
 
@@ -133,8 +145,16 @@ const ABOUT_PAGE_QUERY = `{
     ctaButtonText,
     ctaButtonLink
   },
-  "premiumDevelopmentsSection": *[_type == "aboutPremiumDevelopmentsSection" && _id == "aboutPremiumDevelopmentsSection"][0]{
-    title,
+  "salesProcessSection": *[_type == "aboutSalesProcessSection" && _id == "aboutSalesProcessSection"][0]{
+    heading,
+    steps[]{
+      title,
+      description,
+      icon
+    }
+  },
+  "promiseSection": *[_type == "aboutPromiseSection" && _id == "aboutPromiseSection"][0]{
+    heading,
     content,
     image{
       asset->{

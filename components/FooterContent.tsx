@@ -64,13 +64,12 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
       console.log("[FooterContent] Using provided footer data:", initialFooterData);
     }
   }, [initialFooterData]);
-  // Fallback values to maintain UI if data is not available
+  // Fallback values to maintain UI if data is not available (Australia – no Christchurch / .nz)
   const addressSection = footerData?.addressSection || {
     heading: "Address",
-    location: "Christchurch, New Zealand",
+    location: "Perth, Western Australia",
     contacts: [
-      { phoneNumber: "+64272696357", email: "paiman@pradevelopments.co.nz" },
-      { phoneNumber: "+64272470511", email: "arman@pradevelopments.co.nz" },
+      { phoneNumber: "+61 8 1234 5678", email: "info@pradevelopments.com.au" },
     ],
     socialMediaLinks: [
       { platform: "facebook", url: "https://www.facebook.com/pradevelopments?mibextid=9R9pXO" },
@@ -97,21 +96,21 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
       heading: undefined,
       topMargin: true,
       links: [
-        { label: "Off the Plan", url: "/off-the-plan-properties-in-christchurch" },
-        { label: "Townhouses", url: "/townhouses-in-christchurch" },
+        { label: "Off the Plan", url: "/off-the-plan-properties-in-perth" },
+        { label: "Townhouses", url: "/townhouses-in-perth" },
         { label: "Properties", url: "/properties" },
-        { label: "New Build Homes", url: "/new-build-homes-in-christchurch" },
-        { label: "2-Bedroom Houses in Christchurch", url: "/2-bedroom-houses-in-christchurch" },
+        { label: "New Build Homes", url: "/new-build-homes-in-perth" },
+        { label: "2-Bedroom Houses", url: "/2-bedroom-houses-in-perth" },
       ],
     },
     {
       heading: undefined,
       topMargin: true,
       links: [
-        { label: "Investment Properties", url: "/investment-properties-in-christchurch" },
+        { label: "Investment Properties", url: "/investment-properties-in-perth" },
         { label: "Terraced Houses", url: "#" },
-        { label: "New Developments", url: "/new-developments-in-christchurch" },
-        { label: "Properties In Christchurch", url: "/properties-in-christchurch" },
+        { label: "New Developments", url: "/new-developments-in-perth" },
+        { label: "Properties In Perth", url: "/properties-in-perth" },
       ],
     },
   ];

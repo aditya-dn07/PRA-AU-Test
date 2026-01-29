@@ -56,19 +56,15 @@ async function seedFooterSettings() {
     console.log("Dataset:", dataset || "MISSING");
     console.log("API Token present:", !!apiToken);
 
-    // Create address section
+    // Create address section (Australia – Perth; no Christchurch or .nz)
     console.log("\n=== Creating Address Section ===");
     const addressSection = {
       heading: "Address",
-      location: "Christchurch, New Zealand",
+      location: "Perth, Western Australia",
       contacts: [
         {
-          phoneNumber: "+64272696357",
-          email: "paiman@pradevelopments.co.nz",
-        },
-        {
-          phoneNumber: "+64272470511",
-          email: "arman@pradevelopments.co.nz",
+          phoneNumber: "+61 8 1234 5678",
+          email: "info@pradevelopments.com.au",
         },
       ],
       socialMediaLinks: [
@@ -137,7 +133,7 @@ async function seedFooterSettings() {
         links: [
           {
             label: "Off the Plan",
-            url: "/off-the-plan-properties-in-christchurch",
+            url: "/off-the-plan-properties-in-perth",
             isExternal: false,
           },
           {
@@ -152,12 +148,12 @@ async function seedFooterSettings() {
           },
           {
             label: "New Build Homes",
-            url: "/new-build-homes-in-christchurch",
+            url: "/new-build-homes-in-perth",
             isExternal: false,
           },
           {
-            label: "2-Bedroom Houses in Christchurch",
-            url: "/2-bedroom-houses-in-christchurch",
+            label: "2-Bedroom Houses",
+            url: "/2-bedroom-houses-in-perth",
             isExternal: false,
           },
         ],
@@ -168,7 +164,7 @@ async function seedFooterSettings() {
         links: [
           {
             label: "Investment Properties",
-            url: "/investment-properties-in-christchurch",
+            url: "/investment-properties-in-perth",
             isExternal: false,
           },
           {
@@ -178,12 +174,12 @@ async function seedFooterSettings() {
           },
           {
             label: "New Developments",
-            url: "/new-developments-in-christchurch",
+            url: "/new-developments-in-perth",
             isExternal: false,
           },
           {
-            label: "Properties In Christchurch",
-            url: "/properties-in-christchurch",
+            label: "Properties In Perth",
+            url: "/properties-in-perth",
             isExternal: false,
           },
         ],

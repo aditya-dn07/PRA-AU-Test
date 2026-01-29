@@ -281,13 +281,22 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("aboutContentSection")
                 ),
 
-              // Premium Developments Section
+              // Sales Process Section
               Sapi.listItem()
-                .title("Premium Developments Section")
+                .title("Sales Process Section")
                 .child(
                   Sapi.document()
-                    .schemaType("aboutPremiumDevelopmentsSection")
-                    .documentId("aboutPremiumDevelopmentsSection")
+                    .schemaType("aboutSalesProcessSection")
+                    .documentId("aboutSalesProcessSection")
+                ),
+
+              // Our Promise Section
+              Sapi.listItem()
+                .title("Our Promise Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("aboutPromiseSection")
+                    .documentId("aboutPromiseSection")
                 ),
             ])
         ),
