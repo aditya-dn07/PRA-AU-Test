@@ -26,6 +26,15 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
+    templates: (prev) => [
+      ...prev,
+      {
+        id: "seo-developer-page",
+        title: "Developer page (e.g. Perth Townhouse Developers)",
+        schemaType: "seoAndOtherPages",
+        value: { pageVariant: "developer" },
+      },
+    ],
   },
 });
 

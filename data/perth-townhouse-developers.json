@@ -1,0 +1,187 @@
+{
+  "slug": "perth-townhouse-developers",
+  "pageVariant": "developer",
+  "seoSettings": {
+    "metaTitle": "Perth Townhouse Developers | PRA Developments",
+    "metaDescription": "PRA Developments are leading Perth townhouse developers. Quality new townhouse projects across Perth and Belmont for homeowners and investors.",
+    "keywords": [
+      "Perth townhouse developers",
+      "townhouse developers Perth",
+      "PRA Developments",
+      "new townhouses Perth",
+      "Belmont townhouse developers"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "Townhouse Developers in Perth Offering Ready-Made Homes",
+    "subheading": "PRA Developments is a Perth‑based townhouse developer delivering thoughtfully designed, fixed‑price townhouses with premium inclusions",
+    "trustSignals": [
+      "Fixed‑Price Contracts",
+      "Australian‑Standard Warranties",
+      "Proven Track Record"
+    ],
+    "breadcrumbLabel": "Townhouse Developers in Perth"
+  },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Townhouse Developers in Perth",
+    "text": "PRA Developments is a trusted townhouse developer in Perth, delivering high-quality, ready-made homes in well-connected suburbs. Our developments are designed for owner-occupiers and investors seeking modern layouts, fixed pricing, and long-term value backed by Australian building standards."
+  },
+  "whyTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "WHY TOWNHOUSES",
+    "heading": "Why Townhouses Are a Smart Choice in Perth",
+    "bodyText": "Townhouses offer an ideal balance between affordability, lifestyle and long‑term value — especially in inner and middle‑ring Perth suburbs.",
+    "benefitsLabel": "Benefits of Perth Townhouses:",
+    "benefits": [
+      "Lower maintenance than standalone houses",
+      "Strong rental demand",
+      "Efficient land use in growing suburbs",
+      "Ideal for first‑home buyers and investors",
+      "Modern designs with premium finishes"
+    ],
+    "closingText": "As experienced townhouse developers in Perth, we ensure every project is positioned for both liveability and long‑term performance."
+  },
+  "buildingFeaturesSection": {
+    "showSection": true,
+    "sectionTitle": "BUILDING FEATURES",
+    "heading": "A thoughtfully designed world of functional spaces and breathtaking details",
+    "features": [
+      {
+        "title": "World-class Amenities",
+        "description": "With world-class private amenities and services right at your fingertips, and residents-only access to premium facilities.",
+        "imageFilename": "game-room.jpg"
+      },
+      {
+        "title": "Luxury Lifestyle",
+        "description": "Experience life in one of the most innovative, well-connected and exciting neighborhoods — designed for those who demand more.",
+        "imageFilename": "play.jpg"
+      },
+      {
+        "title": "Brilliantly Designed Interiors",
+        "description": "Every detail is thoughtfully considered, featuring high-end finishes and functional spaces that redefine modern luxury living.",
+        "imageFilename": "sauna.jpg"
+      }
+    ]
+  },
+  "currentTownhouseDevelopmentsSection": {
+    "showSection": true,
+    "smallHeading": "CURRENT TOWNHOUSE DEVELOPMENTS IN PERTH",
+    "heading": "Our Townhouse Projects",
+    "bodyText": "Our current focus is delivering premium townhouses in Belmont, one of Perth's most in‑demand locations."
+  },
+  "boldVisionSection": {
+    "heading": "Quality Townhouse Development in Perth",
+    "text": "PRA Developments is one of Perth's trusted townhouse developers. We deliver well-designed townhouse projects in Perth and Belmont, with a focus on build quality, liveability and long-term value for homeowners and investors."
+  },
+  "propertiesSection": {
+    "smallHeading": "Properties",
+    "mainHeading": "Explore Our Townhouse Developments"
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Contact us today to book a visit and take the first step towards discovering your perfect house.",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "homeownersInvestorsSection": {
+    "showSection": true,
+    "leftHeading": "Townhouses for Homeowners and Investors",
+    "leftSubheading": "Suitable for living or investing",
+    "leftBody": "Our townhouse developments in Perth are suitable for a range of buyers. Owner-occupiers value the practical layouts, modern finishes and completed presentation. Investors benefit from properties designed for rental demand and low ongoing maintenance.\n\nWe consider location, local demand and long-term usability when planning each development. This helps ensure the townhouses remain attractive to future buyers and tenants alike.",
+    "rightHeading": "Why PRA Developments",
+    "rightSubheading": "Quality townhouses across Perth",
+    "rightBody": "PRA Developments is a Perth-based townhouse developer focused on Belmont and surrounding suburbs. We deliver fixed-price, ready-made homes with premium inclusions and Australian-standard warranties.\n\nOur website showcases current projects, floor plans and pricing. Browse our townhouse developments, book a visit or get in touch to discuss your next home or investment."
+  },
+  "offPlanConfidenceSection": {
+    "showSection": true,
+    "smallHeading": "OFF‑THE‑PLAN CONFIDENCE (OBJECTION HANDLING)",
+    "heading": "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence",
+    "bodyText": "We understand that buyers can be cautious about off‑the‑plan purchases. That's why we focus on transparency, documentation and trust.",
+    "listTitle": "How We Reduce Risk:",
+    "listItems": [
+      "Fixed‑price contracts",
+      "Clear construction timelines",
+      "Australian‑standard warranties",
+      "Proven delivery track record",
+      "Full plans and approvals shared upfront"
+    ],
+    "ctaLabel": "INQUIRE NOW",
+    "ctaUrl": "/contact-us",
+    "imageFilename": "house1.webp",
+    "imageAlt": "Modern townhouse development in Perth"
+  },
+  "buyingProcessSection": {
+    "showSection": true,
+    "sectionLabel": "PROCESS (CONVERSION SECTION)",
+    "heading": "Our Simple Buying Process",
+    "steps": [
+      {
+        "title": "Step 1 – Enquire",
+        "description": "Speak with our team about availability, pricing and timelines."
+      },
+      {
+        "title": "Step 2 – Review & Agreement",
+        "description": "We provide clear contracts with transparent conditions."
+      },
+      {
+        "title": "Step 3 – Settlement & Handover",
+        "description": "Your townhouse is delivered exactly as promised."
+      }
+    ]
+  },
+  "finalCtaSection": {
+    "showSection": true,
+    "heading": "Looking for Trusted Townhouse Developers in Perth?",
+    "content": "Explore our current townhouse developments or speak with our team today to understand your best options in Belmont and surrounding Perth suburbs.",
+    "primaryCtaText": "👉 View Available Townhouses",
+    "primaryCtaLink": "#properties-section",
+    "secondaryCtaText": "👉 Contact PRA Developments",
+    "secondaryCtaLink": "/contact-us"
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Why Perth is a Great Place to Build & Buy",
+    "bodyText": "Perth offers strong demand for quality townhouses, excellent transport and amenities, and a lifestyle that suits both owner-occupiers and investors. Our townhouse developments are positioned in established suburbs with proven appeal.",
+    "displayType": "image",
+    "imageAlt": "Perth townhouse development"
+  },
+  "whyBuySection": {
+    "showSection": true,
+    "heading": "Why Choose PRA as Your Townhouse Developer",
+    "subHeading": "Experience, quality and transparency",
+    "cards": []
+  },
+  "faqSection": {
+    "faqType": "predefined",
+    "pageIdentifier": "townhouse"
+  },
+  "getInTouchSection": {
+    "heading": "Get in Touch",
+    "description": "Ready to work with Perth townhouse developers you can trust? Contact PRA Developments to discuss your project or view our current developments."
+  },
+  "strengthsSection": {
+    "smallHeading": "Our Strengths & Commitments",
+    "mainHeading": "What Sets Us Apart",
+    "cards": [
+      {
+        "title": "Proven Experience",
+        "description": "Track record of delivering townhouse projects across Perth.",
+        "icon": "default"
+      },
+      {
+        "title": "Quality Build",
+        "description": "Premium materials and craftsmanship in every project.",
+        "icon": "default"
+      },
+      {
+        "title": "Transparent Process",
+        "description": "Clear communication from concept to handover.",
+        "icon": "default"
+      }
+    ]
+  }
+}

@@ -9,13 +9,24 @@ import {
 } from "@/lib/featured-properties-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function FeaturedProperties() {
+interface FeaturedPropertiesProps {
+  /** Server-provided or default data (e.g. for developer pages). When set, used instead of client fetch. */
+  initialData?: FeaturedPropertiesSectionData | null;
+}
+
+export default function FeaturedProperties({
+  initialData,
+}: FeaturedPropertiesProps = {}) {
   const rightSectionRef = useRef(null);
-  const isRightSectionInView = useInView(rightSectionRef, { once: true, margin: "-100px" });
+  const isRightSectionInView = useInView(rightSectionRef, {
+    once: true,
+    margin: "-100px",
+  });
   const [featuredPropertiesSection, setFeaturedPropertiesSection] =
-    useState<FeaturedPropertiesSectionData | null>(null);
+    useState<FeaturedPropertiesSectionData | null>(initialData ?? null);
 
   useEffect(() => {
+    if (initialData !== undefined) return;
     const fetchFeaturedPropertiesSection = async () => {
       try {
         const data = await getFeaturedPropertiesSection();
@@ -25,7 +36,7 @@ export default function FeaturedProperties() {
       }
     };
     fetchFeaturedPropertiesSection();
-  }, []);
+  }, [initialData]);
 
   // Fallback sections if Sanity data is not available
   const defaultSections = [
@@ -55,16 +66,23 @@ export default function FeaturedProperties() {
     }
   ];
 
-  const sections = featuredPropertiesSection?.sections && featuredPropertiesSection.sections.length > 0
-    ? featuredPropertiesSection.sections.map((section, index) => ({
-        id: index + 1,
-        title: section.title || defaultSections[index]?.title || "",
-        image: section.image
-          ? getSanityImageUrl(section.image) || defaultSections[index]?.image || ""
-          : defaultSections[index]?.image || "",
-        description: section.description || defaultSections[index]?.description || "",
-      }))
-    : defaultSections;
+  const resolvedSection = featuredPropertiesSection ?? undefined;
+  const sections =
+    resolvedSection?.sections && resolvedSection.sections.length > 0
+      ? resolvedSection.sections.map((section, index) => ({
+          id: index + 1,
+          title: section.title || defaultSections[index]?.title || "",
+          image: section.image
+            ? getSanityImageUrl(section.image) ||
+              defaultSections[index]?.image ||
+              ""
+            : defaultSections[index]?.image || "",
+          description:
+            section.description ||
+            defaultSections[index]?.description ||
+            "",
+        }))
+      : defaultSections;
 
   return (
     <section className="relative min-h-screen bg-white py-16 px-8">
@@ -117,7 +135,7 @@ export default function FeaturedProperties() {
                 transition={{ duration: 0.6, delay: 0 }}
               >
                 <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
-                  {featuredPropertiesSection?.smallTitle || "Featured Properties"}
+                  {resolvedSection?.smallTitle || "Featured Properties"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
                 </h3>
               </motion.div>
@@ -129,7 +147,7 @@ export default function FeaturedProperties() {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                {featuredPropertiesSection?.heading || "Step Inside Your Future Home"}
+                {resolvedSection?.heading || "Step Inside Your Future Home"}
               </motion.h2>
 
               {/* Descriptive Text */}
@@ -139,29 +157,34 @@ export default function FeaturedProperties() {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                {featuredPropertiesSection?.description || "Discover modern luxury on Cashel Street – five beautifully designed units, featuring sleek aesthetics and versatile layouts in Christchurch's vibrant CBD."}
+                {resolvedSection?.description ||
+                  "Discover modern luxury on Cashel Street – five beautifully designed units, featuring sleek aesthetics and versatile layouts in Christchurch's vibrant CBD."}
               </motion.p>
 
               {/* Property Image */}
-              {featuredPropertiesSection?.heroImage && (
-                <motion.div 
+              {resolvedSection?.heroImage && (
+                <motion.div
                   className="relative h-80 md:h-80 rounded-lg overflow-hidden shadow-lg"
                   initial={{ opacity: 0, y: 50 }}
-                  animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                  animate={
+                    isRightSectionInView
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 50 }
+                  }
                   transition={{ duration: 0.6, delay: 0.6 }}
                 >
                   <Image
                     src={
-                      getSanityImageUrl(featuredPropertiesSection.heroImage) ||
+                      getSanityImageUrl(resolvedSection.heroImage) ||
                       "/homepage/featuredproperties/house1.webp"
                     }
-                    alt="Featured Property on Cashel Street"
+                    alt="Featured property"
                     fill
                     className="object-cover"
                   />
                 </motion.div>
               )}
-              {!featuredPropertiesSection?.heroImage && (
+              {!resolvedSection?.heroImage && (
                 <motion.div 
                   className="relative h-80 md:h-80 rounded-lg overflow-hidden shadow-lg"
                   initial={{ opacity: 0, y: 50 }}

@@ -781,13 +781,38 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
-      // SEO and Other Pages → Multiple SEO Pages
+      // Developer Pages → perth-townhouse-developers, perth-homes-developers, belmont-property-developers, etc.
       Sapi.divider(),
       Sapi.listItem()
+        .id("developer-pages")
+        .title("Developer Pages")
+        .schemaType("seoAndOtherPages")
+        .child(
+          Sapi.documentList()
+            .title("Developer Pages")
+            .schemaType("seoAndOtherPages")
+            .filter('_type == "seoAndOtherPages" && pageVariant == "developer"')
+            .defaultOrdering([
+              { field: "bannerSection.heading", direction: "asc" },
+            ])
+            .initialValueTemplates([
+              Sapi.initialValueTemplateItem("seo-developer-page"),
+            ])
+        ),
+
+      // SEO and Other Pages → For-sale / location pages (townhouses for sale, etc.)
+      Sapi.listItem()
+        .id("seo-and-other-pages")
         .title("SEO and Other Pages")
         .schemaType("seoAndOtherPages")
         .child(
-          Sapi.documentTypeList("seoAndOtherPages").title("SEO and Other Pages")
+          Sapi.documentList()
+            .title("SEO and Other Pages")
+            .schemaType("seoAndOtherPages")
+            .filter(
+              '_type == "seoAndOtherPages" && (pageVariant != "developer" || !defined(pageVariant))'
+            )
+            .defaultOrdering([{ field: "slug.current", direction: "asc" }])
         ),
 
       // Properties Page → Sections

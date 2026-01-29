@@ -18,6 +18,28 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     },
     {
+      name: "pageVariant",
+      title: "Page Structure",
+      type: "string",
+      description:
+        "Developer pages (e.g. perth-townhouse-developers) use the developer structure without 'Homeowners and Investors Table'. For-sale pages use the full structure.",
+      options: {
+        list: [
+          {
+            title: "For Sale (townhouses/properties for sale)",
+            value: "forSale",
+          },
+          {
+            title: "Developer (townhouse/home developers)",
+            value: "developer",
+          },
+        ],
+        layout: "radio",
+      },
+      initialValue: "forSale",
+      validation: (Rule) => Rule.required(),
+    },
+    {
       name: "seoSettings",
       title: "SEO Settings",
       type: "object",
@@ -158,12 +180,214 @@ export default defineType({
           description:
             "Optional background image. If not provided, default banner image will be used.",
         },
+        {
+          name: "subheading",
+          title: "Subheading",
+          type: "text",
+          description:
+            "Optional subheading below the main heading (e.g. for developer hero).",
+        },
+        {
+          name: "trustSignals",
+          title: "Trust Signals",
+          type: "array",
+          of: [{ type: "string" }],
+          description:
+            "Optional list of trust signals shown with checkmarks (e.g. Fixed‑Price Contracts, Australian‑Standard Warranties).",
+        },
+        {
+          name: "breadcrumbLabel",
+          title: "Breadcrumb Label",
+          type: "string",
+          description:
+            "Optional. Shown as 'Home • {Breadcrumb Label}' at bottom of hero. If empty, breadcrumb is hidden.",
+        },
+      ],
+    },
+    {
+      name: "quickAnswerSection",
+      title: "Quick Answer / AI Summary Section",
+      type: "object",
+      description:
+        "Optional section below the hero (e.g. for developer pages). Styled like Bold Vision.",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          description: "Uppercase label on the left (e.g. QUICK ANSWER)",
+          initialValue: "QUICK ANSWER",
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          description: "Main heading for the section",
+        },
+        {
+          name: "text",
+          title: "Text",
+          type: "text",
+          description: "Body paragraph (AI summary / quick answer)",
+        },
+      ],
+    },
+    {
+      name: "whyTownhousesSection",
+      title: "Why Townhouses Section (Developer pages only)",
+      type: "object",
+      description:
+        "Section below Quick Answer on developer pages. Left: heading + intro; right: benefits list.",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          description: "Uppercase label (e.g. WHY TOWNHOUSES)",
+          initialValue: "WHY TOWNHOUSES",
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          description: "Main section heading",
+        },
+        {
+          name: "bodyText",
+          title: "Intro Paragraph",
+          type: "text",
+          description: "Paragraph below the heading",
+        },
+        {
+          name: "benefitsLabel",
+          title: "Benefits List Label",
+          type: "string",
+          initialValue: "Benefits of Perth Townhouses:",
+        },
+        {
+          name: "benefits",
+          title: "Benefits",
+          type: "array",
+          of: [{ type: "string" }],
+          description: "List of benefit items",
+        },
+        {
+          name: "closingText",
+          title: "Closing Paragraph",
+          type: "text",
+          description: "Optional paragraph after intro (e.g. As experienced townhouse developers...)",
+        },
+      ],
+    },
+    {
+      name: "buildingFeaturesSection",
+      title: "Building Features Section (Developer pages only)",
+      type: "object",
+      description: "Section with 3 feature cards (images + text).",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "sectionTitle",
+          title: "Section Title (Left Label)",
+          type: "string",
+          initialValue: "BUILDING FEATURES",
+        },
+        {
+          name: "heading",
+          title: "Main Heading (Right Side)",
+          type: "string",
+          description: "Large heading text",
+        },
+        {
+          name: "features",
+          title: "Features",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "image",
+                  title: "Image",
+                  type: "image",
+                  options: { hotspot: true },
+                },
+                {
+                  name: "title",
+                  title: "Title",
+                  type: "string",
+                },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                },
+              ],
+            },
+          ],
+          validation: (Rule) => Rule.max(3),
+        },
+      ],
+    },
+    {
+      name: "currentTownhouseDevelopmentsSection",
+      title: "Current Townhouse Developments (Developer pages only)",
+      type: "object",
+      description:
+        "Section header above the property cards. Uses the same property cards as 'Explore Our Properties'.",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading",
+          type: "string",
+          initialValue: "CURRENT TOWNHOUSE DEVELOPMENTS IN PERTH",
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          initialValue: "Our Townhouse Projects",
+        },
+        {
+          name: "bodyText",
+          title: "Body Text",
+          type: "text",
+          description: "Intro paragraph below the heading",
+        },
       ],
     },
     {
       name: "boldVisionSection",
       title: "Bold Vision Section",
       type: "object",
+      description: "Hidden on developer pages (they use Quick Answer + Why Townhouses instead).",
+      hidden: ({ document }) => document?.pageVariant === "developer",
       fields: [
         {
           name: "heading",
@@ -218,7 +442,7 @@ export default defineType({
           type: "string",
           description: "The main heading text",
           initialValue:
-            "Contact us today to schedule a viewing and take the first step towards your dream house.",
+            "Contact us today to book a visit and take the first step towards discovering your perfect house.",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -226,7 +450,7 @@ export default defineType({
           title: "Email Address",
           type: "string",
           description: "Contact email address",
-          initialValue: "paiman@pradevelopments.co.nz",
+          initialValue: "paiman@pradevelopments.com.au",
           validation: (Rule) => Rule.email(),
         },
         {
@@ -234,7 +458,7 @@ export default defineType({
           title: "Phone Number",
           type: "string",
           description: "Contact phone number",
-          initialValue: "+64 27 269 6357",
+          initialValue: "+61 424 715 722",
         },
         {
           name: "images",
@@ -283,9 +507,237 @@ export default defineType({
       ],
     },
     {
+      name: "homeownersInvestorsSection",
+      title: "Townhouses for Homeowners and Investors (Developer pages only)",
+      type: "object",
+      description:
+        "Two-tile section: left and right content divided by a vertical line.",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "leftHeading",
+          title: "Left – Main Heading",
+          type: "string",
+          initialValue: "Townhouses for Homeowners and Investors",
+        },
+        {
+          name: "leftSubheading",
+          title: "Left – Subheading (H2)",
+          type: "string",
+          initialValue: "Suitable for living or investing",
+        },
+        {
+          name: "leftBody",
+          title: "Left – Body Copy",
+          type: "text",
+          description: "110–130 words recommended",
+        },
+        {
+          name: "rightHeading",
+          title: "Right – Main Heading",
+          type: "string",
+        },
+        {
+          name: "rightSubheading",
+          title: "Right – Subheading (H2)",
+          type: "string",
+        },
+        {
+          name: "rightBody",
+          title: "Right – Body Copy",
+          type: "text",
+        },
+      ],
+    },
+    {
+      name: "offPlanConfidenceSection",
+      title: "Off-the-Plan Confidence (Developer pages only)",
+      type: "object",
+      description:
+        "Image left, copy right: objection-handling section for off-the-plan townhouse buying.",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "smallHeading",
+          title: "Small Heading (Label)",
+          type: "string",
+          initialValue: "OFF‑THE‑PLAN CONFIDENCE (OBJECTION HANDLING)",
+        },
+        {
+          name: "heading",
+          title: "Main Heading",
+          type: "string",
+          initialValue:
+            "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence",
+        },
+        {
+          name: "bodyText",
+          title: "Body Text",
+          type: "text",
+        },
+        {
+          name: "listTitle",
+          title: "List Title",
+          type: "string",
+          initialValue: "How We Reduce Risk:",
+        },
+        {
+          name: "listItems",
+          title: "List Items",
+          type: "array",
+          of: [{ type: "string" }],
+          description: "Bullet points (e.g. Fixed‑price contracts, Clear construction timelines)",
+        },
+        {
+          name: "ctaLabel",
+          title: "CTA Label",
+          type: "string",
+          initialValue: "INQUIRE NOW",
+        },
+        {
+          name: "ctaUrl",
+          title: "CTA URL",
+          type: "string",
+          initialValue: "/contact-us",
+        },
+        {
+          name: "image",
+          title: "Left Image",
+          type: "image",
+          options: { hotspot: true },
+          description: "Building / development image for left column",
+        },
+        {
+          name: "imageAlt",
+          title: "Image Alt Text",
+          type: "string",
+        },
+      ],
+    },
+    {
+      name: "buyingProcessSection",
+      title: "Process / Buying Process (Developer pages only)",
+      type: "object",
+      description:
+        "3-step buying process section. Uses same layout as How We Work.",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "sectionLabel",
+          title: "Section Label",
+          type: "string",
+          initialValue: "PROCESS (CONVERSION SECTION)",
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          initialValue: "Our Simple Buying Process",
+        },
+        {
+          name: "steps",
+          title: "Steps",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                { name: "title", title: "Title", type: "string" },
+                {
+                  name: "description",
+                  title: "Description",
+                  type: "text",
+                },
+              ],
+              preview: {
+                select: { title: "title" },
+                prepare: ({ title }) => ({ title: title || "Step" }),
+              },
+            },
+          ],
+          validation: (Rule) => Rule.max(3),
+        },
+      ],
+    },
+    {
+      name: "finalCtaSection",
+      title: "Final CTA (Developer pages only)",
+      type: "object",
+      description:
+        "Last section before footer: heading, body, two CTA buttons.",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "showSection",
+          title: "Show Section",
+          type: "boolean",
+          initialValue: true,
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          initialValue:
+            "Looking for Trusted Townhouse Developers in Perth?",
+        },
+        {
+          name: "content",
+          title: "Content",
+          type: "text",
+          initialValue:
+            "Explore our current townhouse developments or speak with our team today to understand your best options in Belmont and surrounding Perth suburbs.",
+        },
+        {
+          name: "primaryCtaText",
+          title: "Primary CTA Text",
+          type: "string",
+          initialValue: "👉 View Available Townhouses",
+        },
+        {
+          name: "primaryCtaLink",
+          title: "Primary CTA Link",
+          type: "string",
+          initialValue: "#properties-section",
+          description: "Use #properties-section to scroll to properties on page, or /properties for properties page",
+        },
+        {
+          name: "secondaryCtaText",
+          title: "Secondary CTA Text",
+          type: "string",
+          initialValue: "👉 Contact PRA Developments",
+        },
+        {
+          name: "secondaryCtaLink",
+          title: "Secondary CTA Link",
+          type: "string",
+          initialValue: "/contact-us",
+        },
+      ],
+    },
+    {
       name: "livingInCCSection",
       title: "Living In Christchurch Section",
       type: "object",
+      description: "Not used on developer pages (they use FAQ + Final CTA before footer).",
+      hidden: ({ document }) => document?.pageVariant === "developer",
       fields: [
         {
           name: "showSection",
@@ -430,6 +882,8 @@ export default defineType({
       name: "strengthsSection",
       title: "Our Strengths & Commitments Section",
       type: "object",
+      description: "Not used on developer pages.",
+      hidden: ({ document }) => document?.pageVariant === "developer",
       fields: [
         {
           name: "smallHeading",
@@ -507,6 +961,8 @@ export default defineType({
       name: "whyBuySection",
       title: "Why Buy Section",
       type: "object",
+      description: "Not used on developer pages.",
+      hidden: ({ document }) => document?.pageVariant === "developer",
       fields: [
         {
           name: "showSection",
@@ -732,6 +1188,8 @@ export default defineType({
       name: "getInTouchSection",
       title: "Get In Touch Section",
       type: "object",
+      description: "Not used on developer pages (they use Final CTA before footer).",
+      hidden: ({ document }) => document?.pageVariant === "developer",
       fields: [
         {
           name: "heading",

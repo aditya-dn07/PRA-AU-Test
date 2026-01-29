@@ -13,11 +13,55 @@ export interface SEOBannerSection {
       url?: string;
     };
   };
+  subheading?: string;
+  trustSignals?: string[];
+  breadcrumbLabel?: string;
 }
 
 export interface SEOBoldVisionSection {
   heading?: string;
   text?: string;
+}
+
+export interface SEOQuickAnswerSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  heading?: string;
+  text?: string;
+}
+
+export interface SEOWhyTownhousesSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  heading?: string;
+  bodyText?: string;
+  benefitsLabel?: string;
+  benefits?: string[];
+  closingText?: string;
+}
+
+export interface SEOCurrentTownhouseDevelopmentsSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  heading?: string;
+  bodyText?: string;
+}
+
+export interface SEOBuildingFeaturesSection {
+  showSection?: boolean;
+  sectionTitle?: string;
+  heading?: string;
+  features?: Array<{
+    image?: {
+      asset?: {
+        _id?: string;
+        _ref?: string;
+        url?: string;
+      };
+    };
+    title?: string;
+    description?: string;
+  }>;
 }
 
 export interface SEOLivingInCCSection {
@@ -93,6 +137,57 @@ export interface SEOContactUsSection {
   images?: SEOContactUsImage[];
 }
 
+export interface SEOHomeownersInvestorsSection {
+  showSection?: boolean;
+  leftHeading?: string;
+  leftSubheading?: string;
+  leftBody?: string;
+  rightHeading?: string;
+  rightSubheading?: string;
+  rightBody?: string;
+}
+
+export interface SEOOffPlanConfidenceSection {
+  showSection?: boolean;
+  smallHeading?: string;
+  heading?: string;
+  bodyText?: string;
+  listTitle?: string;
+  listItems?: string[];
+  ctaLabel?: string;
+  ctaUrl?: string;
+  image?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  imageAlt?: string;
+}
+
+export interface SEOBuyingProcessStep {
+  title?: string;
+  description?: string;
+}
+
+export interface SEOBuyingProcessSection {
+  showSection?: boolean;
+  sectionLabel?: string;
+  heading?: string;
+  steps?: SEOBuyingProcessStep[];
+}
+
+export interface SEOFinalCtaSection {
+  showSection?: boolean;
+  heading?: string;
+  content?: string;
+  primaryCtaText?: string;
+  primaryCtaLink?: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
+}
+
 export interface SEOGetInTouchSection {
   heading?: string;
   description?: PortableTextBlock[] | null;
@@ -110,11 +205,14 @@ export interface SEOStrengthsSection {
   cards?: SEOStrengthsCard[];
 }
 
+export type SEOPageVariant = "developer" | "forSale";
+
 export interface SEOPageData {
   _id: string;
   slug?: {
     current?: string;
   };
+  pageVariant?: SEOPageVariant;
   seoSettings?: {
     metaTitle?: string;
     metaDescription?: string;
@@ -139,12 +237,20 @@ export interface SEOPageData {
     keywords?: string[];
   };
   bannerSection?: SEOBannerSection;
+  quickAnswerSection?: SEOQuickAnswerSection;
+  whyTownhousesSection?: SEOWhyTownhousesSection;
+  buildingFeaturesSection?: SEOBuildingFeaturesSection;
+  currentTownhouseDevelopmentsSection?: SEOCurrentTownhouseDevelopmentsSection;
   boldVisionSection?: SEOBoldVisionSection;
   livingInCCSection?: SEOLivingInCCSection;
   whyBuySection?: SEOWhyBuySection;
   faqSection?: SEOFAQSection;
   propertiesSection?: SEOPropertiesSection;
   contactUsSection?: SEOContactUsSection;
+  homeownersInvestorsSection?: SEOHomeownersInvestorsSection;
+  offPlanConfidenceSection?: SEOOffPlanConfidenceSection;
+  buyingProcessSection?: SEOBuyingProcessSection;
+  finalCtaSection?: SEOFinalCtaSection;
   getInTouchSection?: SEOGetInTouchSection;
   strengthsSection?: SEOStrengthsSection;
 }
@@ -154,6 +260,7 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
   slug{
     current
   },
+  pageVariant,
   seoSettings{
     metaTitle,
     metaDescription,
@@ -186,7 +293,47 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
         _ref,
         url
       }
+    },
+    subheading,
+    trustSignals,
+    breadcrumbLabel
+  },
+  quickAnswerSection{
+    showSection,
+    smallHeading,
+    heading,
+    text
+  },
+  whyTownhousesSection{
+    showSection,
+    smallHeading,
+    heading,
+    bodyText,
+    benefitsLabel,
+    benefits,
+    closingText
+  },
+  buildingFeaturesSection{
+    showSection,
+    sectionTitle,
+    heading,
+    features[]{
+      image{
+        asset->{
+          _id,
+          _ref,
+          url
+        }
+      },
+      title,
+      description
     }
+  },
+  currentTownhouseDevelopmentsSection{
+    showSection,
+    smallHeading,
+    heading,
+    bodyText
   },
   boldVisionSection{
     heading,
@@ -255,6 +402,51 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
       },
       direction
     }
+  },
+  homeownersInvestorsSection{
+    showSection,
+    leftHeading,
+    leftSubheading,
+    leftBody,
+    rightHeading,
+    rightSubheading,
+    rightBody
+  },
+  offPlanConfidenceSection{
+    showSection,
+    smallHeading,
+    heading,
+    bodyText,
+    listTitle,
+    listItems,
+    ctaLabel,
+    ctaUrl,
+    image{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    imageAlt
+  },
+  buyingProcessSection{
+    showSection,
+    sectionLabel,
+    heading,
+    steps[]{
+      title,
+      description
+    }
+  },
+  finalCtaSection{
+    showSection,
+    heading,
+    content,
+    primaryCtaText,
+    primaryCtaLink,
+    secondaryCtaText,
+    secondaryCtaLink
   },
   getInTouchSection{
     heading,

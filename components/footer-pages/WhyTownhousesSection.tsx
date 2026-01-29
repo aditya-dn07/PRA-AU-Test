@@ -1,0 +1,95 @@
+import Link from "next/link";
+
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface LandmarkSectionProps {
+  smallHeading: string;
+  heading: string;
+  bodyText: string;
+  /** Use stats when provided (value + label per column). */
+  stats?: Stat[];
+  /** When stats is not provided, benefits (strings) are shown as 1, 2, 3… with label = benefit. */
+  benefits?: string[];
+  ctaLabel?: string;
+  ctaUrl?: string;
+}
+
+const LandmarkSection = ({
+  smallHeading,
+  heading,
+  bodyText,
+  stats: statsProp,
+  benefits = [],
+  ctaLabel = "Explore Residences",
+  ctaUrl = "#",
+}: LandmarkSectionProps) => {
+  // Support both stats (value+label) and benefits (string[]) from parent/Sanity
+  const stats: Stat[] =
+    statsProp && statsProp.length > 0
+      ? statsProp
+      : benefits.map((label, i) => ({ value: String(i + 1), label }));
+  return (
+    <section className="bg-[#F9F7F5] py-20 px-6 lg:px-16 border-b border-zinc-200">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+          
+          {/* Left Side: Content */}
+          <div className="lg:col-span-5 flex flex-col pr-12 pb-12 lg:pb-0">
+            <div className="inline-block w-fit mb-6">
+              <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
+                {smallHeading}
+              </h2>
+              <div className="h-[2px] bg-[#B4C3C7] mt-1 w-full" />
+            </div>
+            
+            <h3 className="text-5xl md:text-6xl font-medium text-[#8C766C] leading-[1.1] mb-8 tracking-tight">
+              {heading}
+            </h3>
+            
+            <p className="text-lg text-zinc-500 leading-relaxed mb-10 max-w-sm">
+              {bodyText}
+            </p>
+
+            <Link
+              href={ctaUrl}
+              className="text-[11px] uppercase tracking-[0.2em] text-zinc-900 font-bold underline underline-offset-[6px] hover:text-zinc-600 transition-colors inline-flex items-center gap-3"
+            >
+              {ctaLabel}
+              <span className="text-lg" aria-hidden>→</span>
+            </Link>
+          </div>
+
+          {/* Right Side: Stats with vertical dividers */}
+          <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-3">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className={`
+                  flex flex-col justify-between px-8 py-4 min-h-[300px]
+                  border-l border-zinc-300 first:border-l-zinc-300
+                  ${index === 0 ? "lg:border-l" : "border-l"}
+                `}
+              >
+                {/* Number */}
+                <span className="text-6xl md:text-7xl font-light text-zinc-400 tracking-tighter">
+                  {stat.value}
+                </span>
+                
+                {/* Description - Aligned to bottom */}
+                <p className="text-sm md:text-base text-zinc-500 leading-snug max-w-[140px] mb-4">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default LandmarkSection;

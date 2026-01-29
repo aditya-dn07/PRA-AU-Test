@@ -15,6 +15,7 @@ import { GoArrowRight } from "react-icons/go";
 interface PropertiesProps {
   smallHeading?: string;
   mainHeading?: string;
+  bodyText?: string;
   initialSectionData?: PropertiesSectionData | null;
   initialProperties?: HomeProperty[];
 }
@@ -22,6 +23,7 @@ interface PropertiesProps {
 export default function Properties({
   smallHeading,
   mainHeading,
+  bodyText,
   initialSectionData,
   initialProperties,
 }: PropertiesProps = {} as PropertiesProps) {
@@ -147,6 +149,11 @@ export default function Properties({
                 "Explore Our Properties"}
             </h2>
           </div>
+          {bodyText && (
+            <p className="mt-6 text-center text-lg text-zinc-600 sentient-light max-w-3xl mx-auto leading-relaxed">
+              {bodyText}
+            </p>
+          )}
         </div>
 
         {/* Properties Carousel */}

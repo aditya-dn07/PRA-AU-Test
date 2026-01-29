@@ -142,7 +142,7 @@ async function seedFooterSettings() {
           },
           {
             label: "Townhouses",
-            url: "/townhouses-in-christchurch",
+            url: "/townhouses-in-perth",
             isExternal: false,
           },
           {

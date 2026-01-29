@@ -1,33 +1,23 @@
 import Navbar from "@/components/Navbar";
-import Banner from "@/components/footer-pages/Banner";
-import BoldVision from "@/components/footer-pages/BoldVision";
-import Properties from "@/components/homepage/Properties";
-import ContactUs from "@/components/homepage/ContactUs";
-import BenefitsProperties from "@/components/footer-pages/BenifitsProperties";
-import FAQ from "@/components/FAQ";
-import GetInTouch from "@/components/homepage/GetInTouch";
-import LivingInCC from "@/components/footer-pages/LivingInCC";
-import WhyBuy from "@/components/footer-pages/WhyBuy";
-
-import { notFound } from "next/navigation";
-import faqData from "@/data/faq.json";
+import PageStructuredData from "@/components/SEO/PageStructuredData";
+import SEOSlugPageContent from "@/components/seo-pages/SEOSlugPageContent";
 import {
   getSEOPageBySlug,
   getAllSEOPageSlugs,
-  SEOPageData,
   convertSEOAndOtherPageToMetadata,
-  SEOWhyBuyCard,
 } from "@/lib/seo-pages";
-import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getCostValueInterestSection } from "@/lib/cost-value-interest-section";
+import {
+  getFeaturedPropertiesSection,
+  type FeaturedPropertiesSectionData,
+} from "@/lib/featured-properties-section";
+import { getPropertiesForSale } from "@/lib/properties";
+import {
+  getWhyChooseUsSection,
+  type WhyChooseUsSectionData,
+} from "@/lib/why-choose-us-section";
 import type { Metadata } from "next";
-import PageStructuredData from "@/components/SEO/PageStructuredData";
-
-type WhyBuyCard = {
-  title: string;
-  description: string;
-  imageSrc: string;
-  imageAlt: string;
-};
+import { notFound } from "next/navigation";
 
 type PageParams = {
   params: Promise<{ slug: string }>;
@@ -70,136 +60,44 @@ export default async function SEOSlugPage({ params }: PageParams) {
     notFound();
   }
 
-  // Determine banner data
-  const bannerTitle = pageData.bannerSection?.title || "";
-  const bannerHeading = pageData.bannerSection?.heading || "";
-  const bannerBackground = pageData.bannerSection?.backgroundImage
-    ? getSanityImageUrl(pageData.bannerSection.backgroundImage)
-    : "/footer/banner-bg.webp";
+  // Developer pages (e.g. perth-townhouse-developers) never show "Homeowners and Investors Table".
+  // For-sale pages do (when we add that section).
+  const showHomeownersAndInvestorsTable =
+    pageData.pageVariant !== "developer";
 
-  // Determine BoldVision data
-  const boldVisionHeading = pageData.boldVisionSection?.heading || "";
-  const boldVisionText = pageData.boldVisionSection?.text || "";
+  // Cost Value section: same Sanity document as homepage (homeCostValueInterestSection). Image from public/homepage/cost-value-interest.webp via seed.
+  const costValueData =
+    pageData.pageVariant === "developer"
+      ? await getCostValueInterestSection()
+      : null;
 
-  // Determine LivingInCC data
-  const livingInCCSmallHeading =
-    pageData.livingInCCSection?.smallHeading || "LIVING IN CHRISTCHURCH";
-  const livingInCCMainHeading = pageData.livingInCCSection?.mainHeading || "";
-  const livingInCCBodyText = pageData.livingInCCSection?.bodyText;
-  const livingInCCDisplayType =
-    pageData.livingInCCSection?.displayType || "image";
-  const livingInCCImageSrc = pageData.livingInCCSection?.image
-    ? getSanityImageUrl(pageData.livingInCCSection.image)
-    : "";
-  const livingInCCImageAlt =
-    pageData.livingInCCSection?.imageAlt || "Christchurch landscape";
-  const livingInCCMapIframeUrl = pageData.livingInCCSection?.mapIframeUrl;
+  // Properties for developer pages: one section "Current Townhouse Developments" with property cards.
+  const initialProperties =
+    pageData.pageVariant === "developer"
+      ? await getPropertiesForSale()
+      : undefined;
 
-  // Determine Properties section data
-  const propertiesSmallHeading = pageData.propertiesSection?.smallHeading;
-  const propertiesMainHeading = pageData.propertiesSection?.mainHeading;
+  // Featured Properties for developer pages: use global Sanity doc or Perth dummy when empty.
+  const featuredPropertiesRaw =
+    pageData.pageVariant === "developer"
+      ? await getFeaturedPropertiesSection()
+      : null;
+  const featuredPropertiesData: FeaturedPropertiesSectionData | null =
+    featuredPropertiesRaw ??
+    (pageData.pageVariant === "developer"
+      ? {
+          smallTitle: "Featured Properties",
+          heading: "Step Inside Your Future Home",
+          description:
+            "Discover modern townhouse living in Perth – thoughtfully designed units with premium finishes, versatile layouts and strong appeal for owner-occupiers and investors in Belmont and beyond.",
+        }
+      : null);
 
-  // Determine ContactUs section data
-  const contactUsSmallHeading = pageData.contactUsSection?.smallHeading;
-  const contactUsHeading = pageData.contactUsSection?.heading;
-  const contactUsEmail = pageData.contactUsSection?.email;
-  const contactUsPhone = pageData.contactUsSection?.phone;
-  const contactUsImagesRaw = pageData.contactUsSection?.images;
-  // Transform SEOContactUsImage[] to ContactUsImage[] format
-  type ContactUsImage = {
-    image?: {
-      asset?: {
-        _id?: string;
-        _ref?: string;
-        url?: string;
-      };
-    };
-    direction?: string;
-  };
-  const contactUsImages: Array<ContactUsImage> | undefined = contactUsImagesRaw
-    ? contactUsImagesRaw
-        .filter(
-          (img): img is ContactUsImage =>
-            img.image !== undefined && img.image.asset !== undefined
-        )
-        .map((img) => ({
-          image: img.image,
-          direction: img.direction || "EAST",
-        }))
-    : undefined;
-
-  // Determine GetInTouch section data
-  const getInTouchHeading = pageData.getInTouchSection?.heading;
-  const getInTouchDescription = pageData.getInTouchSection?.description;
-
-  // Determine Strengths section data
-  const strengthsSmallHeading = pageData.strengthsSection?.smallHeading;
-  const strengthsMainHeading = pageData.strengthsSection?.mainHeading;
-  const strengthsCardsRaw = pageData.strengthsSection?.cards;
-  // Filter and transform SEOStrengthsCard[] to StrengthsCard[] by ensuring all required fields are present
-  type StrengthsCard = {
-    title?: string;
-    description?: string;
-    icon?: string;
-  };
-  const strengthsCards: Array<StrengthsCard> | undefined = strengthsCardsRaw
-    ? strengthsCardsRaw
-        .filter(
-          (card): card is StrengthsCard =>
-            card.title !== undefined &&
-            card.description !== undefined &&
-            card.description.trim().length > 0
-        )
-        .map((card) => ({
-          title: card.title!,
-          description: card.description!,
-          icon: card.icon || "default",
-        }))
-    : undefined;
-
-  // Determine WhyBuy data
-  const whyBuyHeading =
-    pageData.whyBuySection?.heading || `Why Buy ${bannerHeading}`;
-  const whyBuySubHeading = pageData.whyBuySection?.subHeading || ``;
-  const whyBuyIntroText = pageData.whyBuySection?.introText;
-  const whyBuyCardsRaw = pageData.whyBuySection?.cards;
-  // Filter and transform SEOWhyBuyCard[] to WhyBuyCard[] by ensuring all required fields are present
-  const whyBuyCards: Array<WhyBuyCard> | undefined = whyBuyCardsRaw
-    ? whyBuyCardsRaw
-        .filter(
-          (card: SEOWhyBuyCard): card is SEOWhyBuyCard =>
-            card.title !== undefined &&
-            card.description !== undefined &&
-            card.image !== undefined &&
-            card.image.asset !== undefined &&
-            card.imageAlt !== undefined
-        )
-        .map((card: SEOWhyBuyCard) => ({
-          title: card.title!,
-          description: card.description!,
-          imageSrc: getSanityImageUrl(card.image!),
-          imageAlt: card.imageAlt!,
-        }))
-    : undefined;
-
-  // Determine FAQ data
-  let faqPage: keyof typeof faqData = "general";
-  let faqCustomTitle: string | undefined;
-  let faqCustomQuestions:
-    | Array<{ id: number; question: string; answer: string }>
-    | undefined;
-
-  if (pageData.faqSection) {
-    if (pageData.faqSection.faqType === "predefined") {
-      faqPage =
-        (pageData.faqSection.pageIdentifier as keyof typeof faqData) ||
-        "general";
-    } else if (pageData.faqSection.faqType === "custom") {
-      faqPage = "general"; // Fallback page for custom FAQ
-      faqCustomTitle = pageData.faqSection.customTitle;
-      faqCustomQuestions = pageData.faqSection.customQuestions;
-    }
-  }
+  // Why Choose Us for developer pages: use global Sanity doc (homeWhyChooseUsSection).
+  const whyChooseUsData: WhyChooseUsSectionData | null =
+    pageData.pageVariant === "developer"
+      ? await getWhyChooseUsSection()
+      : null;
 
   return (
     <div>
@@ -207,55 +105,13 @@ export default async function SEOSlugPage({ params }: PageParams) {
         structuredData={pageData?.seoSettings?.structuredData}
       />
       <Navbar />
-      <Banner
-        title={bannerTitle}
-        heading={bannerHeading}
-        backgroundImage={bannerBackground}
-      />
-      <BoldVision heading={boldVisionHeading} text={boldVisionText} />
-      <Properties
-        smallHeading={propertiesSmallHeading}
-        mainHeading={propertiesMainHeading}
-      />
-      <ContactUs
-        smallHeading={contactUsSmallHeading}
-        heading={contactUsHeading}
-        email={contactUsEmail}
-        phone={contactUsPhone}
-        images={contactUsImages}
-      />
-      {pageData.livingInCCSection?.showSection !== false && (
-        <LivingInCC
-          smallHeading={livingInCCSmallHeading}
-          mainHeading={livingInCCMainHeading}
-          bodyText={livingInCCBodyText}
-          displayType={livingInCCDisplayType}
-          imageSrc={livingInCCImageSrc}
-          imageAlt={livingInCCImageAlt}
-          mapIframeUrl={livingInCCMapIframeUrl}
-        />
-      )}
-      <BenefitsProperties
-        smallHeading={strengthsSmallHeading}
-        mainHeading={strengthsMainHeading}
-        cards={strengthsCards}
-      />
-      {pageData.whyBuySection?.showSection !== false && (
-        <WhyBuy
-          heading={whyBuyHeading}
-          subHeading={whyBuySubHeading}
-          introText={whyBuyIntroText}
-          cards={whyBuyCards}
-        />
-      )}
-      <FAQ
-        page={faqPage}
-        customTitle={faqCustomTitle}
-        customQuestions={faqCustomQuestions}
-      />
-      <GetInTouch
-        heading={getInTouchHeading}
-        description={getInTouchDescription}
+      <SEOSlugPageContent
+        pageData={pageData}
+        showHomeownersAndInvestorsTable={showHomeownersAndInvestorsTable}
+        costValueData={costValueData}
+        initialProperties={initialProperties}
+        featuredPropertiesData={featuredPropertiesData}
+        whyChooseUsData={whyChooseUsData}
       />
     </div>
   );
