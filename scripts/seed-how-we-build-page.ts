@@ -88,14 +88,14 @@ async function seedHowWeBuildPage() {
 
     // === SEO SETTINGS ===
     const metaDescription =
-      "Discover how PRA Developments builds premium-quality homes in Christchurch through a carefully planned, five-phase process from land selection to ongoing support.";
+      "Discover how PRA Developments builds premium-quality homes in Perth through a carefully planned, five-phase process from land selection to ongoing support.";
 
     const seoData = {
       _id: "howWeBuildSEOSettings",
       _type: "howWeBuildSEOSettings",
       metaTitle: "How We Build | PRA Developments",
       metaDescription,
-      canonicalUrl: "https://pradevelopments.co.nz/how-we-build",
+      canonicalUrl: "https://pradevelopments.com.au/how-we-build",
       ogTitle: "How We Build | PRA Developments",
       ogDescription: metaDescription,
       ogImage: {
@@ -115,7 +115,7 @@ async function seedHowWeBuildPage() {
           "@type": "WebPage",
           name: "How We Build | PRA Developments",
           description: metaDescription,
-          url: "https://pradevelopments.co.nz/how-we-build",
+          url: "https://pradevelopments.com.au/how-we-build",
         },
         null,
         2,
@@ -141,7 +141,7 @@ async function seedHowWeBuildPage() {
     const buildingProcessData = {
       _id: "howWeBuildBuildingProcessSection",
       _type: "howWeBuildBuildingProcessSection",
-      heading: "Our Building Process in Christchurch",
+      heading: "Our Building Process in Perth",
     };
 
     // === PHASES SECTION ===
@@ -155,7 +155,7 @@ async function seedHowWeBuildPage() {
           title: "Phase 1: Selecting the Finest Land",
           shortTitle: "Selecting the Finest Land",
           description:
-            "We begin by picking premium quality land in Christchurch, ensuring that it meets our high standards. The most important thing we look for when purchasing a land is the potential for it to become more valuable over time for the person who will own it in the future. We also ensure that we choose premium locations so that our homes fit perfectly with their surroundings.",
+            "We begin by picking premium quality land in Perth, ensuring that it meets our high standards. The most important thing we look for when purchasing a land is the potential for it to become more valuable over time for the person who will own it in the future. We also ensure that we choose premium locations so that our homes fit perfectly with their surroundings.",
           images: phase1ImageIds.map((id) => ({
             _type: "image",
             asset: {
@@ -170,7 +170,7 @@ async function seedHowWeBuildPage() {
           title: "Phase 2: From Ideas to Blueprints",
           shortTitle: "From Ideas to Blueprints",
           description:
-            "At this stage our skilled architects bring their visions to life. They create designs that maximise space and complement the land's beauty, taking into account the local environment and regulations in Christchurch to ensure your home is not only stunning but also compliant. This phase ensures we're all set before the construction begins.",
+            "At this stage our skilled architects bring their visions to life. They create designs that maximise space and complement the land's beauty, taking into account the local environment and regulations in Perth to ensure your home is not only stunning but also compliant. This phase ensures we're all set before the construction begins.",
           images: phase2ImageIds.map((id) => ({
             _type: "image",
             asset: {
@@ -200,7 +200,7 @@ async function seedHowWeBuildPage() {
           title: "Phase 4: Inspection and Handover to Happy Owner",
           shortTitle: "Inspection and Handover",
           description:
-            "Before we hand over the keys, we conduct a thorough inspection to ensure everything is perfect. We address any last-minute details and make sure you're satisfied with the result. Once everything is approved, it's time to celebrate as we hand over the keys to your premium-quality home in Christchurch.",
+            "Before we hand over the keys, we conduct a thorough inspection to ensure everything is perfect. We address any last-minute details and make sure you're satisfied with the result. Once everything is approved, it's time to celebrate as we hand over the keys to your premium-quality home in Perth.",
           images: phase4ImageIds.map((id) => ({
             _type: "image",
             asset: {

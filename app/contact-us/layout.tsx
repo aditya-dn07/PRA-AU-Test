@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Since there's no contactSEOSettings, use default metadata
   return {
     title: "Contact Us | PRA Developments",
-    description: "Get in touch with PRA Developments. Contact us for property inquiries, land sales, or general questions about our developments in Christchurch.",
+    description: "Get in touch with PRA Developments. Contact us for property inquiries, land sales, or general questions about our developments in Perth.",
   };
 }
 

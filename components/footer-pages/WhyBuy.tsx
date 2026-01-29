@@ -10,7 +10,7 @@ type WhyBuyCard = {
 };
 
 type WhyBuyProps = {
-  heading: string; // e.g., "Townhouses in Christchurch"
+  heading: string; // e.g., "Townhouses in Perth"
   introText?: string | any[] | null;
   subHeading?: string;
   cards?: Array<WhyBuyCard>;
@@ -71,7 +71,7 @@ export default function WhyBuy({
       description:
         "Situated between the Southern Alps and the Pacific, our addresses place you close to transport, parks, retail and top schools—bringing the best of the city within easy reach.",
       imageSrc: "/footer/livingincc/townhouse.webp",
-      imageAlt: "Christchurch prime location",
+      imageAlt: "Perth prime location",
     },
     {
       title: "Premium Build Quality",

@@ -4,21 +4,21 @@ const BenefitsInvestment = () => {
   const benefits = [
     {
       icon: "inline",
-      title: "Kiwi Owned",
+      title: "Australian Owned",
       description:
-        "As a proudly Kiwi-owned business, we specialise in Investment Properties for Sale in Christchurch, focussing on contemporary designs and sustainability, ensuring you find the perfect property.",
+        "As a proudly Australian-owned business, we specialise in Investment Properties for Sale in Perth, focussing on contemporary designs and sustainability, ensuring you find the perfect property.",
     },
     {
       icon: "/footer/icons2/2.svg",
       title: "Modern Design",
       description:
-        "Our Christchurch Investment Property offers modern designs, with innovative layouts and sleek finishes, creating appealing spaces, making these properties perfect for contemporary living and investment.",
+        "Our Perth Investment Property offers modern designs, with innovative layouts and sleek finishes, creating appealing spaces, making these properties perfect for contemporary living and investment.",
     },
     {
       icon: "/footer/icons2/3.svg",
       title: "Unparalleled Quality",
       description:
-        "With premium fixtures, durable construction, and thorough attention to detail, our Investment Properties in Christchurch feature high-quality finishes, promising lasting value.",
+        "With premium fixtures, durable construction, and thorough attention to detail, our Investment Properties in Perth feature high-quality finishes, promising lasting value.",
     },
     {
       icon: "/footer/icons2/4.svg",
@@ -36,7 +36,7 @@ const BenefitsInvestment = () => {
       icon: "/footer/icons2/6.svg",
       title: "Competitive Prices",
       description:
-        "Our Investment Properties for Sale in Christchurch offer exceptional value, with competitively priced, prime location homes, designed for low-maintenance living and uncompromised quality.",
+        "Our Investment Properties for Sale in Perth offer exceptional value, with competitively priced, prime location homes, designed for low-maintenance living and uncompromised quality.",
     },
   ];
 

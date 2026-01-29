@@ -710,7 +710,7 @@ export function convertSEOAndOtherPageToMetadata(
   const ogImageUrl = seo?.ogImage ? getSanityImageUrl(seo.ogImage) : undefined;
   const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || title;
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
 
   return {
     title: title || undefined,

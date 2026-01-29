@@ -10,7 +10,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "The main heading for the building process section",
-      initialValue: "Our Building Process in Christchurch",
+      initialValue: "Our Building Process in Perth",
       validation: (Rule) => Rule.required(),
     },
   ],

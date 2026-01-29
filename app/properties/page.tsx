@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Properties | PRA Developments",
-    "Explore our premium properties for sale in New Zealand and Australia. Browse available homes, townhouses, and developments from PRA Developments."
+    "Explore our premium properties for sale in Perth and Western Australia. Browse available homes, townhouses, and developments from PRA Developments."
   );
 }
 

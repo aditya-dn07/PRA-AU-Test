@@ -88,8 +88,8 @@ async function seedMediaPage() {
       "@type": "WebPage",
       name: "Media | PRA Developments",
       description:
-        "Stay updated with the latest news, articles, and media coverage about PRA Developments and our premium property projects in New Zealand and Australia.",
-      url: "https://pradevelopments.co.nz/media",
+        "Stay updated with the latest news, articles, and media coverage about PRA Developments and our premium property projects in Perth and Western Australia.",
+      url: "https://pradevelopments.com.au/media",
       mainEntity: {
         "@type": "CollectionPage",
         name: "Media",
@@ -101,8 +101,8 @@ async function seedMediaPage() {
       _type: "mediaSEOSettings",
       metaTitle: "Media | PRA Developments",
       metaDescription:
-        "Stay updated with the latest news, articles, and media coverage about PRA Developments and our premium property projects in New Zealand and Australia.",
-      canonicalUrl: "https://pradevelopments.co.nz/media",
+        "Stay updated with the latest news, articles, and media coverage about PRA Developments and our premium property projects in Perth and Western Australia.",
+      canonicalUrl: "https://pradevelopments.com.au/media",
       ogTitle: "Media | PRA Developments",
       ogDescription:
         "Stay updated with the latest news, articles, and media coverage about PRA Developments and our premium property projects.",

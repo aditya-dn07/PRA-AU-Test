@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const baseUrl = "https://pradevelopments.co.nz";
+const baseUrl = "https://pradevelopments.com.au";
 
 export async function GET() {
   const llmsTxt = `# PRA Developments - LLMs.txt
@@ -12,7 +12,7 @@ PRA Developments is a dynamic, family-owned real estate development firm operati
 ${baseUrl}
 
 ## Contact
-- Email: paiman@pradevelopments.co.nz
+- Email: paiman@pradevelopments.com.au
 - Phone: +64 27 269 6357
 - Location: Christchurch, New Zealand
 

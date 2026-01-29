@@ -75,21 +75,21 @@ const BenefitsNewDevelopments = (
   const defaultBenefits: StrengthsCard[] = [
     {
       icon: "inline",
-      title: "Kiwi Owned",
+      title: "Australian Owned",
       description:
-        "We take pride in our Kiwi-owned heritage. That is why we blend tradition with contemporary design, offering ultimate comfort with our premium Properties in Christchurch.",
+        "We take pride in our Australian-owned heritage. That is why we blend tradition with contemporary design, offering ultimate comfort with our premium Properties in Perth.",
     },
     {
       icon: "/footer/icons2/2.svg",
       title: "Modern Design",
       description:
-        "Our Properties for Sale in Christchurch feature sleek designs, premium amenities, and spacious interiors with trending colours and finishes, all in vibrant, sought-after locations.",
+        "Our Properties for Sale in Perth feature sleek designs, premium amenities, and spacious interiors with trending colours and finishes, all in vibrant, sought-after locations.",
     },
     {
       icon: "/footer/icons2/3.svg",
       title: "Unparalleled Quality",
       description:
-        "The quality of our Christchurch Properties for Sale can be felt in every detail. By sourcing the finest materials for a strong foundation, we provide premium living spaces designed for the life you want.",
+        "The quality of our Perth Properties for Sale can be felt in every detail. By sourcing the finest materials for a strong foundation, we provide premium living spaces designed for the life you want.",
     },
     {
       icon: "/footer/icons2/4.svg",
@@ -101,21 +101,23 @@ const BenefitsNewDevelopments = (
       icon: "/footer/icons2/5.svg",
       title: "Curated Assistance",
       description:
-        "Our streamlined process, keeps you informed and connected at all times, making buying Properties for Sale in Christchurch effortless with our extensive network at your service.",
+        "Our streamlined process, keeps you informed and connected at all times, making buying Properties for Sale in Perth effortless with our extensive network at your service.",
     },
     {
       icon: "/footer/icons2/6.svg",
       title: "Competitive Prices",
       description:
-        "Buy our Properties in Christchurch and enjoy exceptional value. Enhance your lifestyle as we provide competitive prices in prime locations, without compromising on quality.",
+        "Buy our Properties in Perth and enjoy exceptional value. Enhance your lifestyle as we provide competitive prices in prime locations, without compromising on quality.",
     },
   ];
 
-  // Create a map of default icons by title for quick lookup
+  // Create a map of default icons by title for quick lookup (Australian Owned uses same icon as Kiwi Owned)
   const iconMap = new Map<string, string>();
   defaultBenefits.forEach((benefit) => {
     if (benefit.title) {
-      iconMap.set(benefit.title.toLowerCase().trim(), benefit.icon || "inline");
+      const key = benefit.title.toLowerCase().trim();
+      iconMap.set(key, benefit.icon || "inline");
+      if (key === "australian owned") iconMap.set("kiwi owned", benefit.icon || "inline");
     }
   });
 

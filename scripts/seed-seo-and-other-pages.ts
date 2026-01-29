@@ -35,7 +35,7 @@ type Doc = {
 
 async function main() {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
 
   const docs = await client.fetch<Doc[]>(
     `*[_type == "seoAndOtherPages"]{

@@ -72,8 +72,8 @@ async function seedWelcomeSection() {
       smallTitle: "Welcome to PRA Developments",
       heading: "Find a Home that Elevates Your Lifestyle",
       paragraphs: [
-        "At PRA Developments, we're more than just builders—we're dream-makers. As a Property Developer in Christchurch, we turn your vision into reality, crafting homes that are more than just structures—they're the heart of your story. From concept to completion, we create spaces where memories are made and futures take shape.",
-        "With the expertise of our Property Developers Christchurch, you're not just buying a house; you're investing in a lifestyle. Experience the perfect blend of city convenience and natural beauty, local markets, friendly neighbourhoods, and tranquil parks. Choose PRA Developments for a home that promises happiness, stability, endless possibilities, high-quality finishes, and low-maintenance living. Welcome to your dream home!",
+        "At PRA Developments, we're more than just builders—we're dream-makers. As a Property Developer in Perth, we turn your vision into reality, crafting homes that are more than just structures—they're the heart of your story. From concept to completion, we create spaces where memories are made and futures take shape.",
+        "With the expertise of our Property Developers Perth, you're not just buying a house; you're investing in a lifestyle. Experience the perfect blend of city convenience and natural beauty, local markets, friendly neighbourhoods, and tranquil parks. Choose PRA Developments for a home that promises happiness, stability, endless possibilities, high-quality finishes, and low-maintenance living. Welcome to your dream home!",
       ],
       ctaText: "Explore More",
       ctaLink: "/properties",

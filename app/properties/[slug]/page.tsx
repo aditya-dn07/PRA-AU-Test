@@ -43,8 +43,8 @@ export async function generateMetadata({
   const title = seoSettings?.metaTitle || `${propertyTitle} | PRA Developments`;
   const description =
     seoSettings?.metaDescription ||
-    `Explore ${propertyTitle} - Premium property development by PRA Developments in Christchurch.`;
-  const canonical = seoSettings?.canonicalUrl || `${process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz"}/properties/${slug}`;
+    `Explore ${propertyTitle} - Premium property development by PRA Developments in Perth.`;
+  const canonical = seoSettings?.canonicalUrl || `${process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au"}/properties/${slug}`;
   const ogTitle = seoSettings?.ogTitle || title;
   const ogDescription = seoSettings?.ogDescription || description;
   const ogImageUrl = seoSettings?.ogImage
@@ -52,7 +52,7 @@ export async function generateMetadata({
     : property?.image || undefined;
   const ogImageAlt = seoSettings?.ogImageAltText || seoSettings?.ogImage?.alt || propertyTitle || title;
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
 
   return {
     title: title || undefined,

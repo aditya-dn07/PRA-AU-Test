@@ -81,7 +81,7 @@ async function seedAboutPage() {
 
     // === SEO SETTINGS ===
     const aboutDescription =
-      "Learn more about PRA Developments, a family-owned real estate development firm led by Ali and his sons, Paiman and Arman, creating premium homes across New Zealand and Australia.";
+      "Learn more about PRA Developments, a family-owned real estate development firm led by Ali and his sons, Paiman and Arman, creating premium homes across Perth, Australia.";
 
     const seoData = {
       _id: "aboutSEOSettings",
@@ -170,13 +170,13 @@ async function seedAboutPage() {
       paragraphs: [
         {
           _type: "object",
-          text: "PRA Developments is a dynamic, family-owned real estate development firm operating in New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake. We believe in building communities and forging lasting relationships, and our number one focus is our customers.",
+          text: "PRA Developments is a dynamic, family-owned real estate development firm operating in Perth, Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake. We believe in building communities and forging lasting relationships, and our number one focus is our customers.",
         },
       ],
       additionalParagraphs: [
         {
           _type: "object",
-          text: "At PRA Developments, we specialise in developing premium quality homes in sought-after locations. We meticulously select projects that offer the highest standards of living, ensuring that each home we build is a masterpiece of design and functionality. Our commitment to quality means we pay attention to every detail—from the materials we choose to the craftsmanship we employ—and we take pride in shaping landscapes across New Zealand and Australia by delivering quality, integrity, and unparalleled service.",
+          text: "At PRA Developments, we specialise in developing premium quality homes in sought-after locations. We meticulously select projects that offer the highest standards of living, ensuring that each home we build is a masterpiece of design and functionality. Our commitment to quality means we pay attention to every detail—from the materials we choose to the craftsmanship we employ—and we take pride in shaping landscapes across Perth, Australia by delivering quality, integrity, and unparalleled service.",
         },
       ],
       ctaButtonText: "Schedule an Appointment",

@@ -510,7 +510,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                         Get in touch today to explore our premium properties. As
                         leading experts in{" "}
                         <span className="sentient-medium-italic">
-                          Property Development Christchurch
+                          Property Development Perth
                         </span>
                         , we&apos;ll help you find your dream home!
                       </>

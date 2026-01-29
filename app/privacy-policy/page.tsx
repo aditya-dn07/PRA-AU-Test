@@ -107,7 +107,7 @@ export default function PrivacyPolicyPage() {
     {
       heading: "Your Rights",
       content: [
-        "Under the Privacy Act 2020 (New Zealand), you have certain rights regarding your personal information, including:",
+        "Under the Privacy Act 1988 (Australia), you have certain rights regarding your personal information, including:",
       ],
       items: [
         "The right to access your personal information",
@@ -138,9 +138,9 @@ export default function PrivacyPolicyPage() {
       ],
       items: [
         "PRA Developments",
-        "Christchurch, New Zealand",
+        "Perth, Western Australia",
         "Phone: +64 27 269 6357 or +64 27 247 0511",
-        "Email: paiman@pradevelopments.co.nz or arman@pradevelopments.co.nz",
+        "Email: paiman@pradevelopments.com.au or arman@pradevelopments.com.au",
       ],
     },
   ];

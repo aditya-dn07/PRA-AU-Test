@@ -77,7 +77,7 @@ async function seedFeaturedPropertiesSection() {
       smallTitle: "Featured Properties",
       heading: "Step Inside Your Future Home",
       description:
-        "Discover modern luxury on Cashel Street – five beautifully designed units, featuring sleek aesthetics and versatile layouts in Christchurch's vibrant CBD.",
+        "Discover modern luxury on Perth – five beautifully designed units, featuring sleek aesthetics and versatile layouts in Perth's vibrant CBD.",
       heroImage: {
         _type: "image",
         asset: { _type: "reference", _ref: uploadedImages.heroHouse },
@@ -91,7 +91,7 @@ async function seedFeaturedPropertiesSection() {
             asset: { _type: "reference", _ref: uploadedImages.livingroom },
           },
           description:
-            "High End Property Development in Christchurch redefines modern living with elegant townhouses boasting spacious layouts, soaring ceilings, and sun-drenched interiors. Premium finishes, custom shelving, and designer furnishings elevate sophistication, crafting stylish, luxurious homes that feel open, inviting, and effortlessly refined.",
+            "High End Property Development in Perth redefines modern living with elegant townhouses boasting spacious layouts, soaring ceilings, and sun-drenched interiors. Premium finishes, custom shelving, and designer furnishings elevate sophistication, crafting stylish, luxurious homes that feel open, inviting, and effortlessly refined.",
         },
         {
           _type: "object",
@@ -111,7 +111,7 @@ async function seedFeaturedPropertiesSection() {
             asset: { _type: "reference", _ref: uploadedImages.kitchen },
           },
           description:
-            "Experience high-end living with a leading Property Developer in Christchurch. We design residential properties with premium kitchens that perfectly blend modern elegance and everyday practicality—ideal for hosting vibrant gatherings or creating cosy family meals.",
+            "Experience high-end living with a leading Property Developer in Perth. We design residential properties with premium kitchens that perfectly blend modern elegance and everyday practicality—ideal for hosting vibrant gatherings or creating cosy family meals.",
         },
         {
           _type: "object",
@@ -121,7 +121,7 @@ async function seedFeaturedPropertiesSection() {
             asset: { _type: "reference", _ref: uploadedImages.bathroom },
           },
           description:
-            "Indulge in luxury with our meticulously designed bathrooms featuring premium fixtures, elegant finishes, and spa-like amenities. Our Property Developers in Christchurch create serene retreats that combine functionality with sophisticated design, offering the perfect sanctuary for relaxation and rejuvenation.",
+            "Indulge in luxury with our meticulously designed bathrooms featuring premium fixtures, elegant finishes, and spa-like amenities. Our Property Developers in Perth create serene retreats that combine functionality with sophisticated design, offering the perfect sanctuary for relaxation and rejuvenation.",
         },
       ],
     };

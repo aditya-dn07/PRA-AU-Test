@@ -74,7 +74,7 @@ async function seedNeighborhoodSection() {
       _type: "homeNeighborhoodSection",
       title: "Neighbourhood",
       subtitle:
-        "Uncover the Hidden Gems of Our City: Where Every Day Feels Like a New Adventure",
+        "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure",
       neighborhoods: [
         {
           _type: "object",

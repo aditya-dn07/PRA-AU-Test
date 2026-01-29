@@ -143,13 +143,13 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
           </h1>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#ffcb05] mb-6 md:mb-8 urw-bold">
             {neighborhoodSection?.subtitle ||
-              "Uncover the Hidden Gems of Our City: Where Every Day Feels Like a New Adventure"}
+              "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"}
           </h2>
           {neighborhoodSection?.description ? (
             <div>{renderPortableText(neighborhoodSection.description)}</div>
           ) : (
             <p className="text-sm md:text-base text-gray-800 leading-relaxed">
-              Experience the charm of Christchurch with PRA Developments,
+              Experience the charm of Perth with PRA Developments,
               specialists in{" "}
               <span className="font-semibold">
                 High-End Property Development
@@ -157,7 +157,7 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
               . This vibrant city seamlessly blends contemporary architecture
               with lush green spaces, striking a perfect balance between style
               and nature. With diverse neighbourhoods steeped in history and
-              brimming with community spirit, Christchurch offers an inviting
+              brimming with community spirit, Perth offers an inviting
               place to call home.
             </p>
           )}

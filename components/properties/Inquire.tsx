@@ -68,9 +68,9 @@ const Inquire = () => {
       {/* Central Inquire Button */}
       <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
         <a
-          href="mailto:paiman@pradevelopments.co.nz"
+          href="mailto:paiman@pradevelopments.com.au"
           className="bg-white rounded-full p-3 md:p-6 lg:p-8 shadow-lg cursor-pointer hover:bg-gray-100 transition-colors duration-300 inline-block"
-          aria-label="Send email to paiman@pradevelopments.co.nz"
+          aria-label="Send email to paiman@pradevelopments.com.au"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

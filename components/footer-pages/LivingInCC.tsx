@@ -81,14 +81,14 @@ const renderPortableText = (blocks: any[]): React.ReactNode => {
 };
 
 const LivingInCC: React.FC<LivingInCCProps> = ({
-  smallHeading = "LIVING IN CHRISTCHURCH",
+  smallHeading = "LIVING IN PERTH",
   mainHeading = "Discover the Beat of Community Living",
-  bodyText = "Exceptional Christchurch New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.",
+  bodyText = "Exceptional Perth New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.",
   listItems,
   closingText,
   displayType = "image",
   imageSrc,
-  imageAlt = "Christchurch landscape",
+  imageAlt = "Perth landscape",
   mapIframeUrl,
 }) => {
   return (

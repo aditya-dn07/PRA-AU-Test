@@ -101,7 +101,7 @@ export default function CostValueInterest({
                 "/homepage/cost-value-interest.webp"
               : "/homepage/cost-value-interest.webp"
           }
-          alt="Christchurch Cityscape"
+          alt="Perth Cityscape"
           fill
           className="object-cover"
           priority

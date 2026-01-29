@@ -4,27 +4,27 @@ const BenefitsNewDevelopments = () => {
   const benefits = [
     {
       icon: "inline",
-      title: "Kiwi Owned",
+      title: "Australian Owned",
       description:
-        "As a proud home grown business, we seamlessly combine traditional values with modern design, delivering unmatched comfort through our New Developments in Christchurch.",
+        "As a proud home grown business, we seamlessly combine traditional values with modern design, delivering unmatched comfort through our New Developments in Perth.",
     },
     {
       icon: "/footer/icons2/2.svg",
       title: "Modern Design",
       description:
-        "Our Current Christchurch Developments reflect contemporary architecture, featuring the latest amenities and superior interior finishes, with a harmonious mix of comfort, style, and functionality.",
+        "Our Current Perth Developments reflect contemporary architecture, featuring the latest amenities and superior interior finishes, with a harmonious mix of comfort, style, and functionality.",
     },
     {
       icon: "/footer/icons2/3.svg",
       title: "Unparalleled Quality",
       description:
-        "The quality of our Christchurch New Developments for Sale is unmatched. Built with premium materials and stylish interiors, these homes offer durability, low maintenance, and modern living at its finest.",
+        "The quality of our Perth New Developments for Sale is unmatched. Built with premium materials and stylish interiors, these homes offer durability, low maintenance, and modern living at its finest.",
     },
     {
       icon: "/footer/icons2/4.svg",
       title: "Expertise",
       description:
-        "With an extensive background in construction and deep market knowledge, we bring New Developments in Christchurch for you, where each home reflects superior craftsmanship and high standards.",
+        "With an extensive background in construction and deep market knowledge, we bring New Developments in Perth for you, where each home reflects superior craftsmanship and high standards.",
     },
     {
       icon: "/footer/icons2/5.svg",
@@ -36,7 +36,7 @@ const BenefitsNewDevelopments = () => {
       icon: "/footer/icons2/6.svg",
       title: "Competitive Prices",
       description:
-        "Our Christchurch New Developments for Sale, offer competitive pricing in sought-after locations. This guarantees you outstanding value while maintaining high-standards of quality and style.",
+        "Our Perth New Developments for Sale, offer competitive pricing in sought-after locations. This guarantees you outstanding value while maintaining high-standards of quality and style.",
     },
   ];
 

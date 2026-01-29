@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "How We Build | PRA Developments",
-    "Discover our building process and how we create exceptional properties in Christchurch."
+    "Discover our building process and how we create exceptional properties in Perth."
   );
 }
 

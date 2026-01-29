@@ -54,7 +54,7 @@ export default function LegalPage() {
     {
       heading: "Intellectual Property",
       content: [
-        "All content on this website, including but not limited to text, graphics, logos, images, audio clips, digital downloads, and software, is the property of PRA Developments or its content suppliers and is protected by New Zealand and international copyright laws.",
+        "All content on this website, including but not limited to text, graphics, logos, images, audio clips, digital downloads, and software, is the property of PRA Developments or its content suppliers and is protected by Australian and international copyright laws.",
         "You may not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store, or transmit any of the material on our website without prior written consent from PRA Developments.",
       ],
       items: null,
@@ -81,7 +81,7 @@ export default function LegalPage() {
     {
       heading: "Governing Law",
       content: [
-        "These terms and conditions are governed by and construed in accordance with the laws of New Zealand. Any disputes relating to these terms shall be subject to the exclusive jurisdiction of the courts of New Zealand.",
+        "These terms and conditions are governed by and construed in accordance with the laws of Western Australia. Any disputes relating to these terms shall be subject to the exclusive jurisdiction of the courts of Western Australia.",
       ],
       items: null,
     },
@@ -90,9 +90,9 @@ export default function LegalPage() {
       content: ["If you have any questions about these legal terms, please contact us:"],
       items: [
         "PRA Developments",
-        "Christchurch, New Zealand",
+        "Perth, Western Australia",
         "Phone: +64 27 269 6357 or +64 27 247 0511",
-        "Email: paiman@pradevelopments.co.nz or arman@pradevelopments.co.nz",
+        "Email: paiman@pradevelopments.com.au or arman@pradevelopments.com.au",
       ],
     },
   ];

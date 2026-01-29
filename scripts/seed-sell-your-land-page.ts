@@ -87,7 +87,7 @@ async function seedSellYourLandPage() {
 
     // === SEO SETTINGS ===
     const metaDescription =
-      "Sell your land to PRA Developments. We are actively seeking land for sale in New Zealand. Contact us today to discuss opportunities and receive a fair, no-obligation offer.";
+      "Sell your land to PRA Developments. We are actively seeking land for sale in Western Australia. Contact us today to discuss opportunities and receive a fair, no-obligation offer.";
 
     const seoStructuredData = JSON.stringify(
       {
@@ -95,7 +95,7 @@ async function seedSellYourLandPage() {
         "@type": "WebPage",
         name: "Sell Your Land | PRA Developments",
         description: metaDescription,
-        url: "https://pradevelopments.co.nz/sell-your-land",
+        url: "https://pradevelopments.com.au/sell-your-land",
         mainEntity: {
           "@type": "Service",
           name: "Land Purchase Service",
@@ -111,7 +111,7 @@ async function seedSellYourLandPage() {
       _type: "sellYourLandSEOSettings",
       metaTitle: "Sell Your Land | PRA Developments",
       metaDescription,
-      canonicalUrl: "https://pradevelopments.co.nz/sell-your-land",
+      canonicalUrl: "https://pradevelopments.com.au/sell-your-land",
       ogTitle: "Sell Your Land to PRA Developments",
       ogDescription: metaDescription,
       ogImage: {

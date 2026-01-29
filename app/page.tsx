@@ -53,8 +53,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const seoSettings = await getPageSEOSettings("homeSEOSettings");
   return convertSEOSettingsToMetadata(
     seoSettings,
-    "Property Developers in Christchurch | PRA Developments",
-    "Welcome to PRA Developments..., a dynamic, family-owned real estate development firm operating across New Zealand and Australia."
+    "Property Developers in Perth | PRA Developments",
+    "Welcome to PRA Developments – premium property development in Perth, Western Australia."
   );
 }
 

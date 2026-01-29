@@ -81,7 +81,7 @@ async function seedWhyChooseUsSection() {
           _type: "object",
           title: "Local Expertise",
           description:
-            "PRA Development's High End Property Developers in Christchurch ensure your investment flourishes. As leading experts, we navigate the local market, aligning projects with Christchurch's growth potential for a smart, future-proof investment.",
+            "PRA Development's High End Property Developers in Perth ensure your investment flourishes. As leading experts, we navigate the local market, aligning projects with Perth's growth potential for a smart, future-proof investment.",
           icon: {
             _type: "image",
             asset: { _type: "reference", _ref: uploadedIcons.localExpertise },
@@ -91,7 +91,7 @@ async function seedWhyChooseUsSection() {
           _type: "object",
           title: "Premium Finishes",
           description:
-            "As leading Property Developers in Christchurch, we create timeless, high-quality homes that blend exceptional design with enduring craftsmanship, setting the standard for excellence in construction and innovation.",
+            "As leading Property Developers in Perth, we create timeless, high-quality homes that blend exceptional design with enduring craftsmanship, setting the standard for excellence in construction and innovation.",
           icon: {
             _type: "image",
             asset: { _type: "reference", _ref: uploadedIcons.premiumFinishes },
@@ -99,9 +99,9 @@ async function seedWhyChooseUsSection() {
         },
         {
           _type: "object",
-          title: "Kiwi Owned",
+          title: "Australian Owned",
           description:
-            "As specialists in Property Development Christchurch, we create luxurious homes that seamlessly blend Kiwi style with innovation, ensuring each residence is a masterpiece of quality, comfort, and community-inspired design.",
+            "As specialists in Property Development Perth, we create luxurious homes that seamlessly blend West Australian style with innovation, ensuring each residence is a masterpiece of quality, comfort, and community-inspired design.",
           icon: {
             _type: "image",
             asset: { _type: "reference", _ref: uploadedIcons.kiwiOwned },
@@ -111,7 +111,7 @@ async function seedWhyChooseUsSection() {
           _type: "object",
           title: "Customer Centric",
           description:
-            "As a leading name in High-End Property Development in Christchurch, we put you first. With bespoke service and meticulous attention to detail, we bring your vision to life—seamlessly, stylishly, and without stress.",
+            "As a leading name in High-End Property Development in Perth, we put you first. With bespoke service and meticulous attention to detail, we bring your vision to life—seamlessly, stylishly, and without stress.",
           icon: {
             _type: "image",
             asset: { _type: "reference", _ref: uploadedIcons.customerCentric },
@@ -134,7 +134,7 @@ async function seedWhyChooseUsSection() {
           _type: "object",
           title: "Competitive Pricing",
           description:
-            "Our Property Developer in Christchurch team crafts high-quality homes in prime locations at competitive prices, blending affordability with excellence to bring your dream home to life.",
+            "Our Property Developer in Perth team crafts high-quality homes in prime locations at competitive prices, blending affordability with excellence to bring your dream home to life.",
           icon: {
             _type: "image",
             asset: {

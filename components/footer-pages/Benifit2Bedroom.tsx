@@ -4,39 +4,39 @@ const Benefits2Bedroom = () => {
   const benefits = [
     {
       icon: "inline",
-      title: "Kiwi Owned",
+      title: "Australian Owned",
       description:
-        "Situated in Christchurch, our proudly Kiwi-owned business features stunning 2 Bedroom Properties for Sale in Christchurch. Experience local craftsmanship, modern design, and unparalleled service as you find your perfect Christchurch home.",
+        "Situated in Perth, our proudly Australian-owned business features stunning 2 Bedroom Properties for Sale in Perth. Experience local craftsmanship, modern design, and unparalleled service as you find your perfect Perth home.",
     },
     {
       icon: "/footer/icons2/2.svg",
       title: "Modern Design",
       description:
-        "Discover the allure of modern 2-Bedroom Property for Sale in Christchurch, featuring sleek designs, open-plan living spaces, and high-end finishes. Perfect for urban living with convenience and style.",
+        "Discover the allure of modern 2-Bedroom Property for Sale in Perth, featuring sleek designs, open-plan living spaces, and high-end finishes. Perfect for urban living with convenience and style.",
     },
     {
       icon: "/footer/icons2/3.svg",
       title: "Unparalleled Quality",
       description:
-        "Experience unparalleled quality in this stunning 2-Bedroom Houses for Sale in Christchurch. Featuring modern finishes, spacious interiors, and a prime location, it’s the perfect blend of luxury and convenience.",
+        "Experience unparalleled quality in this stunning 2-Bedroom Houses for Sale in Perth. Featuring modern finishes, spacious interiors, and a prime location, it’s the perfect blend of luxury and convenience.",
     },
     {
       icon: "/footer/icons2/4.svg",
       title: "Expertise",
       description:
-        "Our team specialises in offering 2 Bedroom Townhouses for Sale in Christchurch are designed with precision and attention to detail. Each property features modern amenities, spacious layouts, and prime locations, ensuring a comfortable and convenient lifestyle.",
+        "Our team specialises in offering 2 Bedroom Townhouses for Sale in Perth are designed with precision and attention to detail. Each property features modern amenities, spacious layouts, and prime locations, ensuring a comfortable and convenient lifestyle.",
     },
     {
       icon: "/footer/icons2/5.svg",
       title: "Curated Assistance",
       description:
-        "Our expert team provides personalised guidance for finding the perfect 2 Bedroom Properties for Sale in Christchurch, ensuring you discover homes that meet your needs and preferences in this vibrant city.",
+        "Our expert team provides personalised guidance for finding the perfect 2 Bedroom Properties for Sale in Perth, ensuring you discover homes that meet your needs and preferences in this vibrant city.",
     },
     {
       icon: "/footer/icons2/6.svg",
       title: "Competitive Prices",
       description:
-        "Discover exceptional value with our 2 Bedroom Property for Sale in Christchurch, offering remarkable affordability and unparalleled quality. Secure your ideal home today, enjoying both excellent features and great investment potential.",
+        "Discover exceptional value with our 2 Bedroom Property for Sale in Perth, offering remarkable affordability and unparalleled quality. Secure your ideal home today, enjoying both excellent features and great investment potential.",
     },
   ];
 

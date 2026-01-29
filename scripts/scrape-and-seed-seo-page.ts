@@ -1318,7 +1318,7 @@ async function scrapePageContent(url: string): Promise<ScrapedContent> {
       content.contactUsSection = {
         smallHeading: "Contact Us",
         heading: (contactHeading || "Contact us today to schedule a viewing and take the first step towards your dream house.").replace(/%/g, " "),
-        email: contactEmail || "paiman@pradevelopments.co.nz",
+        email: contactEmail || "paiman@pradevelopments.com.au",
         phone: contactPhone || "+64 27 269 6357",
       };
       console.log(`✓ Found contact section`);

@@ -113,7 +113,7 @@ async function seedSEOPages() {
     // eslint-disable-next-line no-console
     console.log("✓ Contact images uploaded successfully\n");
 
-    const baseUrl = "https://pradevelopments.co.nz";
+    const baseUrl = "https://pradevelopments.com.au";
 
     for (const page of seoPagesData.pages) {
       const slug = generateSlug(page.pageSlug);
@@ -123,7 +123,7 @@ async function seedSEOPages() {
       const metaTitle = `${page.banner.heading} | PRA Developments`;
       const metaDescription = page.whyBuy.subHeading
         ? page.whyBuy.subHeading.substring(0, 160)
-        : `${page.banner.heading} - Explore premium properties in Christchurch with PRA Developments.`;
+        : `${page.banner.heading} - Explore premium properties in Perth with PRA Developments.`;
 
       // Create structured data
       const structuredData = JSON.stringify(
@@ -151,7 +151,7 @@ async function seedSEOPages() {
           keywords: [
             page.banner.heading,
             "PRA Developments",
-            "Christchurch",
+            "Perth",
             "Properties",
             "New Build",
           ],
@@ -169,7 +169,7 @@ async function seedSEOPages() {
           mainHeading: page.livingInCC.mainHeading,
           bodyText: page.livingInCC.bodyText,
           imageSrc: page.livingInCC.imageSrc,
-          imageAlt: page.livingInCC.imageAlt || "Christchurch landscape",
+          imageAlt: page.livingInCC.imageAlt || "Perth landscape",
         },
         whyBuySection: {
           heading: page.whyBuy.heading,
@@ -197,7 +197,7 @@ async function seedSEOPages() {
           smallHeading: "Contact Us",
           heading:
             "Contact us today to schedule a viewing and take the first step towards your dream house.",
-          email: "paiman@pradevelopments.co.nz",
+          email: "paiman@pradevelopments.com.au",
           phone: "+64 27 269 6357",
           images: contactImages,
         },

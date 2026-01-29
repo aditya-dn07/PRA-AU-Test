@@ -72,7 +72,7 @@ async function seedLegalPage() {
         "@type": "WebPage",
         name: "Legal | PRA Developments",
         description: metaDescription,
-        url: "https://pradevelopments.co.nz/legal",
+        url: "https://pradevelopments.com.au/legal",
       },
       null,
       2,
@@ -83,7 +83,7 @@ async function seedLegalPage() {
       _type: "legalSEOSettings",
       metaTitle: "Legal | PRA Developments",
       metaDescription,
-      canonicalUrl: "https://pradevelopments.co.nz/legal",
+      canonicalUrl: "https://pradevelopments.com.au/legal",
       ogTitle: "Legal | PRA Developments",
       ogDescription: metaDescription,
       ogImage: imageRef(bannerImageId),
@@ -160,7 +160,7 @@ async function seedLegalPage() {
               children: [
                 {
                   _type: "span",
-                  text: "All content on this website, including but not limited to text, graphics, logos, images, audio clips, digital downloads, and software, is the property of PRA Developments or its content suppliers and is protected by New Zealand and international copyright laws.",
+                  text: "All content on this website, including but not limited to text, graphics, logos, images, audio clips, digital downloads, and software, is the property of PRA Developments or its content suppliers and is protected by Australian and international copyright laws.",
                 },
               ],
             },
@@ -223,7 +223,7 @@ async function seedLegalPage() {
               children: [
                 {
                   _type: "span",
-                  text: "These terms and conditions are governed by and construed in accordance with the laws of New Zealand. Any disputes relating to these terms shall be subject to the exclusive jurisdiction of the courts of New Zealand.",
+                  text: "These terms and conditions are governed by and construed in accordance with the laws of Western Australia. Any disputes relating to these terms shall be subject to the exclusive jurisdiction of the courts of Western Australia.",
                 },
               ],
             },
@@ -246,9 +246,9 @@ async function seedLegalPage() {
           ],
           items: [
             "PRA Developments",
-            "Christchurch, New Zealand",
+            "Perth, Western Australia",
             "Phone: +64 27 269 6357 or +64 27 247 0511",
-            "Email: paiman@pradevelopments.co.nz or arman@pradevelopments.co.nz",
+            "Email: paiman@pradevelopments.com.au or arman@pradevelopments.com.au",
           ],
         },
       ],

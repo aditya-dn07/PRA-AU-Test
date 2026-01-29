@@ -122,9 +122,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings();
 
   // Default values
-  const defaultTitle = "Property Developers in Christchurch | PRA Developments";
+  const defaultTitle = "Property Developers in Perth | PRA Developments";
   const defaultDescription =
-    "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake.";
+    "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating in Perth, Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake.";
 
   const title = siteSettings?.title || defaultTitle;
   const description = siteSettings?.description || defaultDescription;
@@ -176,7 +176,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   // Get base URL for Open Graph
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
 
   // Parse rawHeader HTML to extract meta tags
   const rawHeader =

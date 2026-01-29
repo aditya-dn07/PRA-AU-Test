@@ -78,7 +78,7 @@ export default function AccessibilityPage() {
       ],
       items: [
         "Phone: +64 27 269 6357 or +64 27 247 0511",
-        "Email: paiman@pradevelopments.co.nz or arman@pradevelopments.co.nz",
+        "Email: paiman@pradevelopments.com.au or arman@pradevelopments.com.au",
       ],
     },
     {

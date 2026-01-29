@@ -73,8 +73,8 @@ async function seedContactUsSection() {
         "Contact us today to schedule a viewing and take the first step towards your dream house.",
       contactInfo: {
         phone: "+64 27 269 6357",
-        email: "paiman@pradevelopments.co.nz",
-        address: "Christchurch, New Zealand",
+        email: "paiman@pradevelopments.com.au",
+        address: "Perth, Western Australia",
       },
       images: imageAssetIds.map((id) => ({
         _type: "image",

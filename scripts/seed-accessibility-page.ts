@@ -72,7 +72,7 @@ async function seedAccessibilityPage() {
         "@type": "WebPage",
         name: "Accessibility | PRA Developments",
         description: metaDescription,
-        url: "https://pradevelopments.co.nz/accessibility",
+        url: "https://pradevelopments.com.au/accessibility",
       },
       null,
       2,
@@ -83,7 +83,7 @@ async function seedAccessibilityPage() {
       _type: "accessibilitySEOSettings",
       metaTitle: "Accessibility | PRA Developments",
       metaDescription,
-      canonicalUrl: "https://pradevelopments.co.nz/accessibility",
+      canonicalUrl: "https://pradevelopments.com.au/accessibility",
       ogTitle: "Accessibility | PRA Developments",
       ogDescription: metaDescription,
       ogImage: imageRef(bannerImageId),
@@ -195,7 +195,7 @@ async function seedAccessibilityPage() {
           ],
           items: [
             "Phone: +64 27 269 6357 or +64 27 247 0511",
-            "Email: paiman@pradevelopments.co.nz or arman@pradevelopments.co.nz",
+            "Email: paiman@pradevelopments.com.au or arman@pradevelopments.com.au",
           ],
         },
         {

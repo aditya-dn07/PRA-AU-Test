@@ -270,15 +270,15 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
 
         {/* Large Logo */}
         {largeLogo.enabled && largeLogo.text && (
-          <div className="text-center">
-            <div className="text-8xl md:text-[500px] select-none leading-none">
+          <div className="text-center overflow-hidden">
+            <div className="text-8xl md:text-[500px] select-none leading-none pb-2 md:pb-4">
               {largeLogo.text}
             </div>
           </div>
         )}
 
         {/* Divider Line */}
-        <div className="border-t border-gray-600 mt-0 mb-8"></div>
+        <div className="border-t border-gray-600 mt-4 md:mt-6 mb-8"></div>
 
         {/* Bottom Footer Section */}
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">

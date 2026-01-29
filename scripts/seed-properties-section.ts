@@ -40,7 +40,7 @@ async function seedPropertiesSection() {
       _type: "homePropertiesSection",
       title: "Explore Our Properties",
       subtitle:
-        "Discover a curated selection of contemporary homes designed for comfort, style, and long-term value across Christchurch.",
+        "Discover a curated selection of contemporary homes designed for comfort, style, and long-term value across Perth.",
       showProperties: true,
     };
 

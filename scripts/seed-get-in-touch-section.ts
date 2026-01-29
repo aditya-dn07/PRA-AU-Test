@@ -41,7 +41,7 @@ async function seedGetInTouchSection() {
       smallTitle: "GET IN TOUCH",
       heading: "Start the Conversation\nContact Us for More Information",
       description:
-        "Get in touch today to explore our premium properties. As leading experts in Property Development Christchurch, we'll help you find your dream home!",
+        "Get in touch today to explore our premium properties. As leading experts in Property Development Perth, we'll help you find your dream home!",
       formTitle: "Don't Miss Out on the Perfect Property",
       formFields: {
         showResidenceType: true,

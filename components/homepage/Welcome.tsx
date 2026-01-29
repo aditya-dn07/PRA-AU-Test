@@ -120,7 +120,7 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
                     At PRA Developments, we&apos;re more than just
                     builders—we&apos;re dream-makers. As a{" "}
                     <span className="sentient-medium-italic">
-                      Property Developer in Christchurch
+                      Property Developer in Perth
                     </span>
                     , we turn your vision into reality, crafting homes that are
                     more than just structures—they&apos;re the heart of your
@@ -130,7 +130,7 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
                   <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
                     With the expertise of our{" "}
                     <span className="sentient-medium-italic">
-                      Property Developers Christchurch
+                      Property Developers Perth
                     </span>
                     , you&apos;re not just buying a house; you&apos;re investing
                     in a lifestyle. Experience the perfect blend of city

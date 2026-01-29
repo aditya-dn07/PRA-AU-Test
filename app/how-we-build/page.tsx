@@ -52,7 +52,7 @@ export default function HowWeBuildPage() {
 
   const buildingProcessHeading =
     data?.buildingProcessSection?.heading ||
-    "Our Building Process in Christchurch";
+    "Our Building Process in Perth";
 
   const sanityPhases: HowWeBuildPhase[] =
     data?.phasesSection?.phases?.sort(
@@ -63,12 +63,12 @@ export default function HowWeBuildPage() {
     {
       id: 1,
       title: "Phase 1: Selecting the Finest Land",
-      text: "We begin by picking premium quality land in Christchurch, ensuring that it meets our high standards. The most important thing we look for when purchasing a land is the potential for it to become more valuable over time for the person who will own it in the future. We also ensure that we choose premium locations so that our homes fit perfectly with their surroundings.",
+      text: "We begin by picking premium quality land in Perth, ensuring that it meets our high standards. The most important thing we look for when purchasing a land is the potential for it to become more valuable over time for the person who will own it in the future. We also ensure that we choose premium locations so that our homes fit perfectly with their surroundings.",
     },
     {
       id: 2,
       title: "Phase 2: From Ideas to Blueprints",
-      text: "At this stage our skilled architects bring their visions to life. They create designs that maximise space and complement the land's beauty, taking into account the local environment and regulations in Christchurch to ensure your home is not only stunning but also compliant. This phase ensures we're all set before the construction begins.",
+      text: "At this stage our skilled architects bring their visions to life. They create designs that maximise space and complement the land's beauty, taking into account the local environment and regulations in Perth to ensure your home is not only stunning but also compliant. This phase ensures we're all set before the construction begins.",
     },
     {
       id: 3,
@@ -78,7 +78,7 @@ export default function HowWeBuildPage() {
     {
       id: 4,
       title: "Phase 4: Inspection and Handover to Happy Owner",
-      text: "Before we hand over the keys, we conduct a thorough inspection to ensure everything is perfect. We address any last-minute details and make sure you're satisfied with the result. Once everything is approved, it's time to celebrate as we hand over the keys to your premium-quality home in Christchurch.",
+      text: "Before we hand over the keys, we conduct a thorough inspection to ensure everything is perfect. We address any last-minute details and make sure you're satisfied with the result. Once everything is approved, it's time to celebrate as we hand over the keys to your premium-quality home in Perth.",
     },
     {
       id: 5,

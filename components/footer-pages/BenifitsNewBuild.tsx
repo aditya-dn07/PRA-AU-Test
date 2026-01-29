@@ -4,15 +4,15 @@ const BenefitsNewBuild = () => {
   const benefits = [
     {
       icon: "inline",
-      title: "Kiwi Owned",
+      title: "Australian Owned",
       description:
-        "We take pride in being Kiwi-owned, blending tradition with contemporary design, offering ultimate comfort with our premium New Build Homes for Sale in Christchurch.",
+        "We take pride in being Australian-owned, blending tradition with contemporary design, offering ultimate comfort with our premium New Build Homes for Sale in Perth.",
     },
     {
       icon: "/footer/icons2/2.svg",
       title: "Modern Design",
       description:
-        "Our Christchurch New Build Homes for Sale combine innovative designs with stylish, efficient and low maintenance living spaces, perfect for a contemporary lifestyle.",
+        "Our Perth New Build Homes for Sale combine innovative designs with stylish, efficient and low maintenance living spaces, perfect for a contemporary lifestyle.",
     },
     {
       icon: "/footer/icons2/3.svg",
@@ -24,7 +24,7 @@ const BenefitsNewBuild = () => {
       icon: "/footer/icons2/4.svg",
       title: "Expertise",
       description:
-        "We offer unparalleled expertise in Christchurch New Builds for Sale. Our team brings deep market insight and a proven track record of creating quality homes.",
+        "We offer unparalleled expertise in Perth New Builds for Sale. Our team brings deep market insight and a proven track record of creating quality homes.",
     },
     {
       icon: "/footer/icons2/5.svg",
@@ -36,7 +36,7 @@ const BenefitsNewBuild = () => {
       icon: "/footer/icons2/6.svg",
       title: "Competitive Prices",
       description:
-        "Buy our New Build Homes in Christchurch and enjoy exceptional value. Enhance your lifestyle with competitive prices in prime locations, without compromising on the quality.",
+        "Buy our New Build Homes in Perth and enjoy exceptional value. Enhance your lifestyle with competitive prices in prime locations, without compromising on the quality.",
     },
   ];
 

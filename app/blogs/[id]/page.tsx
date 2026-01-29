@@ -37,7 +37,7 @@ function convertBlogSEOToMetadata(
     ? getSanityImageUrl(seo.ogImage) 
     : blog?.image;
   const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || blog?.title;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
   const blogUrl = canonical || `${baseUrl}/blogs/${blog?.slug}`;
 
   return {

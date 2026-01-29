@@ -4,7 +4,7 @@ import { getAllSEOPageSlugs } from "@/lib/seo-pages";
 import { client } from "@/sanity/lib/client";
 import propertiesData from "@/data/properties.json";
 
-const baseUrl = "https://pradevelopments.co.nz";
+const baseUrl = "https://pradevelopments.com.au";
 
 // Helper function to get all property slugs
 async function getAllPropertySlugs(): Promise<string[]> {

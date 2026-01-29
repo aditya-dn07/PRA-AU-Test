@@ -72,7 +72,7 @@ async function seedPrivacyPolicyPage() {
         "@type": "WebPage",
         name: "Privacy Policy | PRA Developments",
         description: metaDescription,
-        url: "https://pradevelopments.co.nz/privacy-policy",
+        url: "https://pradevelopments.com.au/privacy-policy",
       },
       null,
       2,
@@ -83,7 +83,7 @@ async function seedPrivacyPolicyPage() {
       _type: "privacyPolicySEOSettings",
       metaTitle: "Privacy Policy | PRA Developments",
       metaDescription,
-      canonicalUrl: "https://pradevelopments.co.nz/privacy-policy",
+      canonicalUrl: "https://pradevelopments.com.au/privacy-policy",
       ogTitle: "Privacy Policy | PRA Developments",
       ogDescription: metaDescription,
       ogImage: imageRef(bannerImageId),
@@ -249,7 +249,7 @@ async function seedPrivacyPolicyPage() {
               children: [
                 {
                   _type: "span",
-                  text: "Under the Privacy Act 2020 (New Zealand), you have certain rights regarding your personal information, including:",
+                  text: "Under the Privacy Act 1988 (Australia), you have certain rights regarding your personal information, including:",
                 },
               ],
             },
@@ -311,9 +311,9 @@ async function seedPrivacyPolicyPage() {
           ],
           items: [
             "PRA Developments",
-            "Christchurch, New Zealand",
+            "Perth, Western Australia",
             "Phone: +64 27 269 6357 or +64 27 247 0511",
-            "Email: paiman@pradevelopments.co.nz or arman@pradevelopments.co.nz",
+            "Email: paiman@pradevelopments.com.au or arman@pradevelopments.com.au",
           ],
         },
       ],

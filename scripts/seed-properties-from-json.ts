@@ -298,7 +298,7 @@ async function seedPropertiesFromJson() {
           keywords: [
             property.title,
             "PRA Developments",
-            "Christchurch properties",
+            "Perth properties",
           ],
         };
       }

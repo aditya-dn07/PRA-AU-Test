@@ -320,7 +320,7 @@ export default function ContactUs(
                   !contactUsSection?.contactInfo?.phone && (
                     <>
                       <motion.a
-                        href="mailto:paiman@pradevelopments.co.nz"
+                        href="mailto:paiman@pradevelopments.com.au"
                         className="group flex items-center space-x-4"
                         initial={{ opacity: 0, x: 50 }}
                         animate={
@@ -346,7 +346,7 @@ export default function ContactUs(
                           </svg>
                         </div>
                         <span className="text-white text-lg">
-                          paiman@pradevelopments.co.nz
+                          paiman@pradevelopments.com.au
                         </span>
                       </motion.a>
                       <motion.a

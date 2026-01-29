@@ -72,11 +72,11 @@ async function seedPropertiesPage() {
     });
 
     const baseUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.co.nz";
+      process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
 
     // === SEO SETTINGS ===
     const propertiesDescription =
-      "Explore our premium properties for sale in New Zealand and Australia. Browse available homes, townhouses, and developments from PRA Developments.";
+      "Explore our premium properties for sale in Perth and Western Australia. Browse available homes, townhouses, and developments from PRA Developments.";
 
     const seoData = {
       _id: "propertiesSEOSettings",

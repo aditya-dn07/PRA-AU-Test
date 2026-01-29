@@ -4,39 +4,39 @@ const BenefitsTownhouses = () => {
   const benefits = [
     {
       icon: "inline",
-      title: "Kiwi Owned",
+      title: "Australian Owned",
       description:
-        "We take pride in our Kiwi-owned heritage. That is why we blend tradition with contemporary design, offering ultimate comfort with our premium Townhouses Christchurch.",
+        "We take pride in our Australian-owned heritage. That is why we blend tradition with contemporary design, offering ultimate comfort with our premium Townhouses Perth.",
     },
     {
       icon: "/footer/icons2/2.svg",
       title: "Modern Design",
       description:
-        "Our Stand Alone Townhouse for Sale Christchurch features sleek designs, premium amenities, and spacious interiors with trending colours and finishes, all in vibrant, sought-after locations.",
+        "Our Stand Alone Townhouse for Sale Perth features sleek designs, premium amenities, and spacious interiors with trending colours and finishes, all in vibrant, sought-after locations.",
     },
     {
       icon: "/footer/icons2/3.svg",
       title: "Unparalleled Quality",
       description:
-        "The quality of our New Townhouses for Sale Christchurch can be felt in every detail. By sourcing the finest materials for a strong foundation, we provide premium living spaces designed for the life you want.",
+        "The quality of our New Townhouses for Sale Perth can be felt in every detail. By sourcing the finest materials for a strong foundation, we provide premium living spaces designed for the life you want.",
     },
     {
       icon: "/footer/icons2/4.svg",
       title: "Expertise",
       description:
-        "With years of experience in property development, we specialise in Townhouses in Christchurch, offering expert insight and a proven track record in creating quality, modern homes tailored to your needs.",
+        "With years of experience in property development, we specialise in Townhouses in Perth, offering expert insight and a proven track record in creating quality, modern homes tailored to your needs.",
     },
     {
       icon: "/footer/icons2/5.svg",
       title: "Curated Assistance",
       description:
-        "Your satisfaction is our priority. Which is why we offer personalised support, from consultation to project completion, ensuring your vision becomes a reality when it comes to Townhouses for Sale in Christchurch.",
+        "Your satisfaction is our priority. Which is why we offer personalised support, from consultation to project completion, ensuring your vision becomes a reality when it comes to Townhouses for Sale in Perth.",
     },
     {
       icon: "/footer/icons2/6.svg",
       title: "Competitive Prices",
       description:
-        "Buy our Christchurch Townhouses for Sale and enjoy exceptional value. Enhance your lifestyle as we provide competitive prices in prime locations, without compromising on quality.",
+        "Buy our Perth Townhouses for Sale and enjoy exceptional value. Enhance your lifestyle as we provide competitive prices in prime locations, without compromising on quality.",
     },
   ];
 

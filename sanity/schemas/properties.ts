@@ -167,7 +167,7 @@ export default defineType({
           title: "Banner Heading",
           type: "string",
           description:
-            "The main heading (e.g., 'Properties for Sale in Christchurch')",
+            "The main heading (e.g., 'Properties for Sale in Perth')",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -1193,7 +1193,7 @@ export default defineType({
     },
     {
       name: "livingInCCSection",
-      title: "Living In Christchurch Section",
+      title: "Living In Perth Section",
       type: "object",
       description: "Not used on developer pages (they use FAQ + Final CTA before footer).",
       hidden: ({ document }) => document?.pageVariant === "developer",
@@ -1210,8 +1210,8 @@ export default defineType({
           title: "Small Heading",
           type: "string",
           description:
-            "The small uppercase heading (e.g., 'LIVING IN CHRISTCHURCH')",
-          initialValue: "LIVING IN CHRISTCHURCH",
+            "The small uppercase heading (e.g., 'LIVING IN PERTH')",
+          initialValue: "LIVING IN PERTH",
           hidden: ({ parent }) => parent?.showSection === false,
           validation: (Rule) =>
             Rule.custom((value, context) => {
@@ -1323,7 +1323,7 @@ export default defineType({
           title: "Image Alt Text",
           type: "string",
           description: "Alt text for the image",
-          initialValue: "Christchurch landscape",
+          initialValue: "Perth landscape",
           hidden: ({ parent }) =>
             parent?.showSection === false || parent?.displayType === "map",
         },
@@ -1451,7 +1451,7 @@ export default defineType({
           title: "Heading",
           type: "string",
           description:
-            "The main heading (e.g., 'Why Buy Properties for Sale in Christchurch')",
+            "The main heading (e.g., 'Why Buy Properties for Sale in Perth')",
           hidden: ({ parent }) => parent?.showSection === false,
         },
         {
