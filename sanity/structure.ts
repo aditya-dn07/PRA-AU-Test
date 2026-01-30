@@ -436,6 +436,126 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
+      // Investors Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Investors Page")
+        .child(
+          Sapi.list()
+            .title("Investors Page Sections")
+            .items([
+              // SEO Settings
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsSEOSettings")
+                    .documentId("investorsSEOSettings")
+                ),
+
+              Sapi.divider(),
+
+              // Banner Section
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsBannerSection")
+                    .documentId("investorsBannerSection")
+                ),
+
+              // Hero Section
+              Sapi.listItem()
+                .title("Hero Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsHeroSection")
+                    .documentId("investorsHeroSection")
+                ),
+
+              // Investment Opportunities Section
+              Sapi.listItem()
+                .title("Investment Opportunities Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsOpportunitiesSection")
+                    .documentId("investorsOpportunitiesSection")
+                ),
+
+              // Why Invest Section
+              Sapi.listItem()
+                .title("Why Invest Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsWhyInvestSection")
+                    .documentId("investorsWhyInvestSection")
+                ),
+
+              // How It Works Section
+              Sapi.listItem()
+                .title("How It Works Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsHowItWorksSection")
+                    .documentId("investorsHowItWorksSection")
+                ),
+
+              // Who This Investment Is For Section
+              Sapi.listItem()
+                .title("Who This Investment Is For Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsWhoInvestmentForSection")
+                    .documentId("investorsWhoInvestmentForSection")
+                ),
+
+              // Development Approach Section
+              Sapi.listItem()
+                .title("Development Approach Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsDevelopmentApproachSection")
+                    .documentId("investorsDevelopmentApproachSection")
+                ),
+
+              // Risk Management Section
+              Sapi.listItem()
+                .title("Risk Management & Transparency Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsRiskManagementSection")
+                    .documentId("investorsRiskManagementSection")
+                ),
+
+              // FAQ Section
+              Sapi.listItem()
+                .title("FAQ Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsFAQSection")
+                    .documentId("investorsFAQSection")
+                ),
+
+              // Testimonials Section
+              Sapi.listItem()
+                .title("What Our Partners Say (Testimonials)")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsTestimonialsSection")
+                    .documentId("investorsTestimonialsSection")
+                ),
+
+              // Let's Build Value Together Section
+              Sapi.listItem()
+                .title("Let's Build Value Together Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("investorsBuildValueSection")
+                    .documentId("investorsBuildValueSection")
+                ),
+            ])
+        ),
+
       // How We Build Page → Sections
       Sapi.divider(),
       Sapi.listItem()

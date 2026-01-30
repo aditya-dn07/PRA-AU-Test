@@ -41,6 +41,18 @@ import mediaBannerSection from "./mediaBannerSection";
 import mediaCardsSection from "./mediaCardsSection";
 import workWithUsSEOSettings from "./workWithUsSEOSettings";
 import workWithUsBannerSection from "./workWithUsBannerSection";
+import investorsSEOSettings from "./investorsSEOSettings";
+import investorsBannerSection from "./investorsBannerSection";
+import investorsHeroSection from "./investorsHeroSection";
+import investorsOpportunitiesSection from "./investorsOpportunitiesSection";
+import investorsWhyInvestSection from "./investorsWhyInvestSection";
+import investorsHowItWorksSection from "./investorsHowItWorksSection";
+import investorsWhoInvestmentForSection from "./investorsWhoInvestmentForSection";
+import investorsDevelopmentApproachSection from "./investorsDevelopmentApproachSection";
+import investorsRiskManagementSection from "./investorsRiskManagementSection";
+import investorsFAQSection from "./investorsFAQSection";
+import investorsTestimonialsSection from "./investorsTestimonialsSection";
+import investorsBuildValueSection from "./investorsBuildValueSection";
 import workWithUsWhyWorkWithUsSection from "./workWithUsWhyWorkWithUsSection";
 import workWithUsBecomeContractorSection from "./workWithUsBecomeContractorSection";
 import workWithUsRaisingTheBarSection from "./workWithUsRaisingTheBarSection";
@@ -140,6 +152,18 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   workWithUsWhyWorkWithUsSection,
   workWithUsBecomeContractorSection,
   workWithUsRaisingTheBarSection,
+  investorsSEOSettings,
+  investorsBannerSection,
+  investorsHeroSection,
+  investorsOpportunitiesSection,
+  investorsWhyInvestSection,
+  investorsHowItWorksSection,
+  investorsWhoInvestmentForSection,
+  investorsDevelopmentApproachSection,
+  investorsRiskManagementSection,
+  investorsFAQSection,
+  investorsTestimonialsSection,
+  investorsBuildValueSection,
   howWeBuildSEOSettings,
   howWeBuildBannerSection,
   howWeBuildBuildingProcessSection,
