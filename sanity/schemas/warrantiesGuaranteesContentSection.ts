@@ -1,0 +1,117 @@
+import { defineType } from "sanity";
+
+export default defineType({
+  name: "warrantiesGuaranteesContentSection",
+  title: "Warranties & Guarantees Content Section",
+  type: "document",
+  fields: [
+    {
+      name: "quickAnswerQuestion",
+      title: "Quick Answer – Question",
+      type: "string",
+      description: "e.g. Do new townhouses in Perth come with warranties?",
+    },
+    {
+      name: "quickAnswerAnswer",
+      title: "Quick Answer – Answer",
+      type: "text",
+      description: "Short answer (AI summary / critical info)",
+    },
+    {
+      name: "sections",
+      title: "Content Sections",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            {
+              name: "heading",
+              title: "Section Heading",
+              type: "string",
+            },
+            {
+              name: "content",
+              title: "Content",
+              type: "array",
+              of: [
+                {
+                  type: "block",
+                  styles: [
+                    { title: "Normal", value: "normal" },
+                    { title: "H3", value: "h3" },
+                    { title: "H4", value: "h4" },
+                  ],
+                  lists: [{ title: "Bullet", value: "bullet" }],
+                },
+              ],
+            },
+            {
+              name: "items",
+              title: "List Items",
+              type: "array",
+              of: [{ type: "string" }],
+              description: "Optional bullet list (alternative to rich text)",
+            },
+          ],
+          preview: {
+            select: { title: "heading" },
+            prepare({ title }) {
+              return { title: title || "Untitled Section" };
+            },
+          },
+        },
+      ],
+    },
+    {
+      name: "faqTitle",
+      title: "FAQ Section Title",
+      type: "string",
+      description: "Title for the FAQs section (e.g. FAQs)",
+    },
+    {
+      name: "faqItems",
+      title: "FAQ Items",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "question", title: "Question", type: "string" },
+            { name: "answer", title: "Answer", type: "text" },
+          ],
+          preview: {
+            select: { title: "question" },
+            prepare({ title }) {
+              return { title: title || "FAQ" };
+            },
+          },
+        },
+      ],
+    },
+    {
+      name: "ctaHeading",
+      title: "Final CTA Heading",
+      type: "string",
+    },
+    {
+      name: "ctaText",
+      title: "Final CTA Text",
+      type: "text",
+    },
+    {
+      name: "ctaButtons",
+      title: "Final CTA Buttons",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "label", title: "Label", type: "string" },
+            { name: "url", title: "URL", type: "string" },
+          ],
+        },
+      ],
+    },
+  ],
+});

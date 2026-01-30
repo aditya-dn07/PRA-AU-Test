@@ -841,6 +841,39 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
+      // Warranties & Guarantees Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .title("Warranties & Guarantees Page")
+        .child(
+          Sapi.list()
+            .title("Warranties & Guarantees Page Sections")
+            .items([
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("warrantiesGuaranteesSEOSettings")
+                    .documentId("warrantiesGuaranteesSEOSettings")
+                ),
+              Sapi.divider(),
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("warrantiesGuaranteesBannerSection")
+                    .documentId("warrantiesGuaranteesBannerSection")
+                ),
+              Sapi.listItem()
+                .title("Content Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("warrantiesGuaranteesContentSection")
+                    .documentId("warrantiesGuaranteesContentSection")
+                ),
+            ])
+        ),
+
       // Legal Page → Sections
       Sapi.divider(),
       Sapi.listItem()

@@ -79,6 +79,9 @@ import resourcesContentSection from "./resourcesContentSection";
 import accessibilitySEOSettings from "./accessibilitySEOSettings";
 import accessibilityBannerSection from "./accessibilityBannerSection";
 import accessibilityContentSection from "./accessibilityContentSection";
+import warrantiesGuaranteesSEOSettings from "./warrantiesGuaranteesSEOSettings";
+import warrantiesGuaranteesBannerSection from "./warrantiesGuaranteesBannerSection";
+import warrantiesGuaranteesContentSection from "./warrantiesGuaranteesContentSection";
 import legalSEOSettings from "./legalSEOSettings";
 import legalBannerSection from "./legalBannerSection";
 import legalContentSection from "./legalContentSection";
@@ -187,6 +190,9 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   accessibilitySEOSettings,
   accessibilityBannerSection,
   accessibilityContentSection,
+  warrantiesGuaranteesSEOSettings,
+  warrantiesGuaranteesBannerSection,
+  warrantiesGuaranteesContentSection,
   legalSEOSettings,
   legalBannerSection,
   legalContentSection,

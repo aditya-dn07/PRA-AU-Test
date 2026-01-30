@@ -41,6 +41,7 @@
     "seed:sell-your-land-page": "tsx scripts/seed-sell-your-land-page.ts",
     "seed:resources-page": "tsx scripts/seed-resources-page.ts",
     "seed:accessibility-page": "tsx scripts/seed-accessibility-page.ts",
+    "seed:warranties-guarantees-page": "tsx scripts/seed-warranties-guarantees-page.ts",
     "seed:legal-page": "tsx scripts/seed-legal-page.ts",
     "seed:privacy-policy-page": "tsx scripts/seed-privacy-policy-page.ts",
     "seed:contact-us-page": "tsx scripts/seed-contact-us-page.ts",
