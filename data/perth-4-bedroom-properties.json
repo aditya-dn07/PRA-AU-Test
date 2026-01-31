@@ -1,0 +1,238 @@
+{
+  "slug": "perth-4-bedroom-properties",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "4 Bedroom Properties for Sale in Perth | PRA Developments",
+    "metaDescription": "Spacious 4 bedroom properties designed for families, multigenerational living and long-term lifestyle security across Perth.",
+    "keywords": [
+      "4 bedroom properties Perth",
+      "4 bedroom townhouses Perth",
+      "4 bedroom for sale Perth",
+      "PRA Developments",
+      "4 bedroom houses Perth"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "4 Bedroom Properties",
+    "subheading": "Spacious 4 bedroom properties designed for families, multigenerational living and long-term lifestyle security across Perth.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "4 Bedroom Properties in Perth",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "4 BEDROOM AT A GLANCE",
+    "heading": "Why 4 Bedroom Properties Are Increasing in Demand in Perth",
+    "bodyText": "4 bedroom properties represent the upper end of mainstream residential demand in Perth. They provide generous internal space, flexible layouts and the ability to accommodate changing household needs over time. For many buyers, four bedrooms mark the transition from adequate space to genuine comfort. In the Perth market, 4 bedroom houses are particularly popular with families and owner-occupiers seeking long-term stability. They also attract investors targeting premium tenants and lower vacancy risk. Demand remains strong due to limited supply in well-located suburbs.",
+    "benefits": [
+      "Space for growing or blended families",
+      "Dedicated rooms for home offices or study areas",
+      "Improved privacy between occupants",
+      "Strong appeal to long-term tenants",
+      "Higher resale demand in family-oriented suburbs"
+    ],
+    "closingText": "As a result, 4 bedroom houses in Perth continue to outperform smaller dwellings in owner-occupier markets.",
+    "ctaLabel": "View current availability",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Types of 4 Bedroom Properties Available",
+    "bodyText": "",
+    "items": [
+      {
+        "title": "Detached Family Homes",
+        "description": "Detached houses are the most common format for 4 bedroom properties. These homes typically include multiple living zones, private outdoor areas and double garages. They are well suited to families seeking privacy, outdoor space and long-term security. For buyers researching 4 bedroom houses for sale Perth offers a wide range of new and established homes across suburban growth corridors and established neighbourhoods."
+      },
+      {
+        "title": "Large Townhouses and Dual-Level Homes",
+        "description": "Some developments offer four-bedroom townhouses or dual-level residences. These homes maximise internal space on smaller land parcels while maintaining separate living areas and modern finishes. They appeal to buyers who want four bedrooms with reduced garden maintenance or proximity to transport and amenities."
+      },
+      {
+        "title": "Ownership and Title Structures",
+        "description": "4 bedroom properties may be offered as freehold, survey-strata or strata title. Ownership structure can affect ongoing costs, maintenance obligations and borrowing considerations. Understanding these differences is essential when comparing options."
+      }
+    ],
+    "ctaLabel": "Request pricing and floorplans",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "Benefits of Buying a Completed 4 Bedroom Property",
+    "features": [
+      {
+        "title": "Immediate move-in or rental readiness",
+        "description": "Purchasing a ready-built property removes uncertainty and allows buyers to assess the home in its finished state.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "Ability to inspect workmanship and layout",
+        "description": "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
+      },
+      {
+        "title": "No construction delays or specification changes",
+        "description": "Settlement dates are known in advance so you can plan your move, finance and handover with certainty.",
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
+      },
+      {
+        "title": "Clear understanding of total purchase costs",
+        "description": "For many buyers, this certainty outweighs the perceived savings of off-the-plan options.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "4 Bedroom Properties For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Who 4 Bedroom Properties Are Best Suited For",
+    "bodyText": "The size and layout of four-bedroom homes make them suitable for a wide range of buyer profiles. They are particularly well suited to:",
+    "cards": [
+      {
+        "title": "Families with multiple children",
+        "description": "Space for bedrooms, play areas and family living.",
+        "icon": "default"
+      },
+      {
+        "title": "Multigenerational households",
+        "description": "Room for extended family under one roof.",
+        "icon": "default"
+      },
+      {
+        "title": "Buyers working from home full-time",
+        "description": "Dedicated office or study space without compromise.",
+        "icon": "default"
+      },
+      {
+        "title": "Upsizers moving from smaller properties",
+        "description": "Space to grow without relocating.",
+        "icon": "default"
+      },
+      {
+        "title": "Investors targeting premium rental segments",
+        "description": "This broad appeal supports long-term value and resale performance.",
+        "icon": "default"
+      }
+    ]
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak With Our Property Team",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "A Simple and Structured Buying Process",
+    "steps": [
+      {
+        "title": "Step 1: Needs Assessment",
+        "description": "Discuss household requirements, preferred suburbs and budget range."
+      },
+      {
+        "title": "Step 2: Property Selection",
+        "description": "Review suitable 4 bedroom properties that match your criteria."
+      },
+      {
+        "title": "Step 3: Contract Review",
+        "description": "Confirm inclusions, settlement terms and pricing transparency."
+      },
+      {
+        "title": "Step 4: Settlement and Occupation",
+        "description": "Complete settlement and take possession of the property."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Defines a High-Quality Developer",
+    "bodyText": "The long-term performance of a four-bedroom home depends heavily on development quality. Larger homes amplify the impact of good or poor design decisions.",
+    "cards": [
+      {
+        "title": "Build Quality",
+        "description": "Durable materials, compliant construction and attention to detail support longevity.",
+        "icon": "default"
+      },
+      {
+        "title": "Design Approach",
+        "description": "Thoughtful layouts separate living and sleeping zones while maximising natural light.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Location Strategy",
+        "description": "Homes are positioned in areas with access to schools, transport and essential services.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Insulation, glazing and efficient fixtures reduce ongoing household costs.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "Proven Delivery Record",
+        "description": "A consistent track record builds confidence for buyers and lenders.",
+        "icon": "man-bulb"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Living in Perth in a Four-Bedroom Home",
+    "bodyText": "Perth is well suited to larger homes due to its suburban layout, lifestyle focus and availability of land. Four-bedroom living supports outdoor entertaining, family activities and flexible work arrangements. Pricing and long-term value: 4 bedroom properties command higher purchase prices than smaller homes, but they also deliver stronger lifestyle benefits and resale demand. Pricing is influenced by land size, build quality and location rather than bedroom count alone. For investors, four-bedroom homes often attract longer tenancy periods and reduced turnover. For owner-occupiers, they offer future-proofing as household needs evolve.",
+    "listItems": [
+      "Access to parks, beaches and recreational facilities",
+      "Established school catchments",
+      "Strong road and public transport networks",
+      "Expanding employment centres"
+    ],
+    "closingText": "A four-bedroom home allows residents to enjoy these benefits without compromise. Buyer feedback: Buyers of 4 bedroom properties consistently highlight comfort, flexibility and long-term suitability as key benefits. Many appreciate the ability to adapt rooms for changing needs without relocating. This sustained demand contributes to confidence in the four-bedroom segment across Perth.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Perth lifestyle and four-bedroom living"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "Are 4 bedroom properties a good long-term purchase?",
+        "answer": "Yes. They suit families and high-quality tenants, supporting long-term demand."
+      },
+      {
+        "id": 2,
+        "question": "Do four-bedroom homes attract better resale value?",
+        "answer": "In family-oriented suburbs, they often achieve strong resale performance."
+      },
+      {
+        "id": 3,
+        "question": "Are they suitable for investors?",
+        "answer": "They can be, particularly when targeting families or executive tenants."
+      },
+      {
+        "id": 4,
+        "question": "What additional costs should buyers consider?",
+        "answer": "Ongoing maintenance, council rates and utilities should be factored into budgets."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Explore 4 Bedroom Properties Available Today",
+    "description": "If you are considering 4 bedroom properties in Perth, reviewing current opportunities is the best way to understand pricing, layouts and availability. These homes offer space, flexibility and long-term relevance in a growing market. Enquire to view current listings or request tailored property advice."
+  }
+}

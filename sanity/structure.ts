@@ -973,7 +973,23 @@ export const structure = (Sapi: StructureBuilder) =>
             ])
         ),
 
-      // SEO and Other Pages → For-sale / location pages (townhouses for sale, etc.)
+      // Sales Pages → perth-1-bedroom-properties, perth-2-bedroom-properties, etc.
+      Sapi.listItem()
+        .id("sales-pages")
+        .title("Sales Pages")
+        .schemaType("seoAndOtherPages")
+        .child(
+          Sapi.documentList()
+            .title("Sales Pages")
+            .schemaType("seoAndOtherPages")
+            .filter('_type == "seoAndOtherPages" && pageVariant == "forSale"')
+            .defaultOrdering([{ field: "slug.current", direction: "asc" }])
+            .initialValueTemplates([
+              Sapi.initialValueTemplateItem("seo-sales-page"),
+            ])
+        ),
+
+      // SEO and Other Pages → Other SEO pages (not developer, not for-sale)
       Sapi.listItem()
         .id("seo-and-other-pages")
         .title("SEO and Other Pages")
@@ -983,7 +999,7 @@ export const structure = (Sapi: StructureBuilder) =>
             .title("SEO and Other Pages")
             .schemaType("seoAndOtherPages")
             .filter(
-              '_type == "seoAndOtherPages" && (pageVariant != "developer" || !defined(pageVariant))'
+              '_type == "seoAndOtherPages" && pageVariant != "developer" && pageVariant != "forSale"'
             )
             .defaultOrdering([{ field: "slug.current", direction: "asc" }])
         ),

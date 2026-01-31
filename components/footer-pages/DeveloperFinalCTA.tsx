@@ -33,10 +33,13 @@ export default function DeveloperFinalCTA({
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -100px 0px" });
 
+  const primaryHref = primaryCtaLink ?? defaultPrimaryLink;
+  const secondaryHref = secondaryCtaLink ?? defaultSecondaryLink;
+
   const handlePrimaryClick = (e: React.MouseEvent) => {
-    if (primaryCtaLink.startsWith("#")) {
+    if (primaryHref.startsWith("#")) {
       e.preventDefault();
-      const el = document.getElementById(primaryCtaLink.slice(1));
+      const el = document.getElementById(primaryHref.slice(1));
       el?.scrollIntoView({ behavior: "smooth" });
     }
   };
@@ -78,7 +81,7 @@ export default function DeveloperFinalCTA({
         >
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
             <Link
-              href={primaryCtaLink}
+              href={primaryHref}
               onClick={handlePrimaryClick}
               className="bg-[#ffcb05] text-black px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-[#e6b800] transition-all duration-300 urw-bold text-sm md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 shadow-lg hover:shadow-xl inline-flex"
             >
@@ -89,7 +92,7 @@ export default function DeveloperFinalCTA({
 
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
             <Link
-              href={secondaryCtaLink}
+              href={secondaryHref}
               className="border-2 border-white/90 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300 urw-bold text-sm md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 backdrop-blur-sm bg-white/5 hover:bg-white"
             >
               <span>{secondaryCtaText}</span>

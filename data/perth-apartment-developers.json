@@ -1,0 +1,196 @@
+{
+  "slug": "perth-apartment-developers",
+  "pageVariant": "developer",
+  "seoSettings": {
+    "metaTitle": "Apartment Developers Perth | PRA Developments",
+    "metaDescription": "PRA Developments are trusted apartment developers in Perth. Well-located, high-quality residential projects for long-term value and liveability. Fixed pricing, Australian warranties.",
+    "keywords": [
+      "Apartment developers Perth",
+      "Perth apartment developers",
+      "PRA Developments",
+      "apartment development Perth",
+      "new apartments Perth"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "Apartment Developers Perth",
+    "subheading": "Trusted apartment developers Perth buyers rely on for well-located, high-quality residential projects designed for long-term value and liveability.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "Apartment Developers Perth"
+  },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Perth Apartment Development Explained",
+    "text": "Apartment developers Perth residents and investors choose focus on delivering well-planned residences in locations with sustained demand. Modern apartments provide an efficient housing solution suited to changing lifestyles, urban growth and affordability considerations. Perth apartment developers play a critical role in meeting demand for medium and high-density housing close to employment hubs, transport corridors and lifestyle amenities. Professionally delivered developments combine smart design, construction quality and regulatory compliance to ensure long-term performance for both occupants and owners."
+  },
+  "whyTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "WHY NEW APARTMENTS",
+    "heading": "Why New Apartments Make Sense in the Perth Market",
+    "bodyText": "New apartments align with Perth's evolving residential needs. Population growth, infrastructure investment and urban consolidation continue to support demand for contemporary apartment living.",
+    "benefitsLabel": "Benefits of New Apartments:",
+    "benefits": [
+      "Improved building standards, modern fire safety systems, energy efficiency and acoustic performance",
+      "Reduced maintenance, predictable running costs and access to incentives where applicable",
+      "Lower entry point into well-connected suburbs compared to detached housing for many purchasers"
+    ],
+    "closingText": "Apartment pricing is influenced by location, design quality, build specification and developer experience. Well-executed apartment projects deliver stronger resale confidence and consistent rental demand. Fixed pricing structures, transparent specifications and clearly defined inclusions help buyers assess true value. For investors, depreciation benefits on new apartments further enhance overall returns. Clarity around inclusions is essential—standard inclusions are defined at contract stage and may cover completed kitchens with appliances, bathrooms with contemporary fittings, flooring and internal finishes, climate control and energy-efficient systems, and secure parking and storage where applicable."
+  },
+  "buildingFeaturesSection": {
+    "showSection": true,
+    "sectionTitle": "HOW WE APPROACH APARTMENT DEVELOPMENT IN PERTH",
+    "heading": "PRA operates with a development-first mindset rather than a volume construction approach. Every apartment project is assessed for location suitability, demographic demand and planning viability before proceeding. Design decisions prioritise functionality, internal space efficiency and long-term maintenance considerations.",
+    "features": [
+      {
+        "title": "Strategic site selection based on demand drivers",
+        "description": "Projects are assessed for location suitability and planning viability before proceeding.",
+        "imageFilename": "game-room.jpg"
+      },
+      {
+        "title": "Design-led planning that prioritises liveability",
+        "description": "Design decisions prioritise functionality, internal space efficiency and long-term maintenance.",
+        "imageFilename": "play.jpg"
+      },
+      {
+        "title": "Quality construction standards aligned with compliance",
+        "description": "We work with experienced consultants and builders to meet regulatory standards.",
+        "imageFilename": "sauna.jpg"
+      },
+      {
+        "title": "Controlled project scale to maintain oversight",
+        "description": "This disciplined approach supports consistent delivery outcomes across all developments.",
+        "imageFilename": "game-room.jpg"
+      },
+      {
+        "title": "Clear buyer communication throughout delivery",
+        "description": "These principles define what buyers expect from the best apartment developers Perth has to offer.",
+        "imageFilename": "play.jpg"
+      }
+    ]
+  },
+  "currentTownhouseDevelopmentsSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "Properties Listings",
+    "bodyText": "Explore our current apartment opportunities in Perth."
+  },
+  "boldVisionSection": {
+    "heading": "Quality Apartment Development in Perth",
+    "text": "PRA Developments is one of Perth's trusted apartment developers. We deliver well-designed residential projects in Perth with a focus on build quality, liveability and long-term value for homeowners and investors."
+  },
+  "propertiesSection": {
+    "smallHeading": "Properties",
+    "mainHeading": "Explore Our Apartment Developments"
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak With Our Perth Apartment Team",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "homeownersInvestorsSection": {
+    "showSection": true,
+    "leftHeading": "First-Home Buyers",
+    "leftSubheading": "Apartments for first-time buyers",
+    "leftBody": "Fixed pricing with no hidden costs, so budgeting is clear from day one. Practical, low-maintenance layouts designed for everyday living. Turnkey inclusions meaning you can move in immediately after settlement. Straightforward contracts and a guided buying process. Support from trusted partners for finance and purchasing guidance.",
+    "rightHeading": "Property Investors",
+    "rightSubheading": "Designed for investment performance",
+    "rightBody": "Properties designed around rental demand and tenant appeal. Low-maintenance materials to reduce ongoing ownership costs. Suburb selection based on growth fundamentals, not speculation. Clear yield potential with realistic pricing and inclusions. Guidance on comparing properties and understanding long-term performance."
+  },
+  "offPlanConfidenceSection": {
+    "showSection": true,
+    "smallHeading": "BUYING APARTMENTS OFF THE PLAN WITH CONFIDENCE",
+    "heading": "Off-the-plan apartment purchases require trust in the developer's capability.",
+    "bodyText": "PRA addresses common concerns through fixed specifications, detailed documentation and structured delivery programs. Buyers receive clear information on layouts, finishes and timelines before committing. Progress updates and compliance checks are managed throughout construction, reducing uncertainty and protecting buyer interests until settlement.",
+    "listTitle": "How We Address Buyer Concerns:",
+    "listItems": [
+      "Fixed specifications and detailed documentation",
+      "Clear information on layouts, finishes and timelines",
+      "Progress updates throughout construction",
+      "Compliance checks managed until settlement",
+      "Structured delivery programs"
+    ],
+    "ctaLabel": "INQUIRE NOW",
+    "ctaUrl": "/contact-us",
+    "imageFilename": "house1.webp",
+    "imageAlt": "Apartment development in Perth"
+  },
+  "buyingProcessSection": {
+    "showSection": true,
+    "sectionLabel": "THE APARTMENT BUYING PROCESS EXPLAINED",
+    "heading": "A Clear Path from Enquiry to Handover",
+    "steps": [
+      {
+        "title": "Step 1: Initial Enquiry",
+        "description": "Discuss availability, pricing, and timelines with our team."
+      },
+      {
+        "title": "Step 2: Review and Agreement",
+        "description": "Receive clear documentation outlining inclusions, conditions, and delivery expectations."
+      },
+      {
+        "title": "Step 3: Settlement and Handover",
+        "description": "Your home is delivered as agreed, with final inspections and compliance completed."
+      }
+    ]
+  },
+  "finalCtaSection": {
+    "showSection": true,
+    "heading": "Enquire About Perth Apartment Opportunities",
+    "content": "If you are considering purchasing with experienced apartment developers Perth buyers trust, contact PRA today. Our team will provide clear guidance on current developments and help you move forward with confidence and informed decision-making.",
+    "primaryCtaText": "View Available Homes",
+    "primaryCtaLink": "#properties-section",
+    "secondaryCtaText": "Contact PRA Developments",
+    "secondaryCtaLink": "/contact-us"
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Why Perth is a Great Place for Apartment Living",
+    "bodyText": "Our team provides straightforward advice on current and upcoming apartment projects, pricing structures and suitability. Discussions are focused on alignment with buyer objectives, whether lifestyle-driven or investment-focused.",
+    "displayType": "image",
+    "imageAlt": "Apartment development in Perth"
+  },
+  "whyBuySection": {
+    "showSection": true,
+    "heading": "Why PRA Is Trusted Among Perth Apartment Developers",
+    "subHeading": "Transparency, quality and reliable delivery",
+    "cards": []
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "What do apartment developers in Perth do?",
+        "answer": "Apartment developers manage the planning, design, construction and delivery of residential apartment projects from site acquisition through to completion."
+      },
+      {
+        "id": 2,
+        "question": "Are new apartments a good investment in Perth?",
+        "answer": "New apartments can offer strong rental demand, depreciation benefits and lower maintenance when located in areas with sustained demand drivers."
+      },
+      {
+        "id": 3,
+        "question": "What should buyers look for in apartment developers Perth wide?",
+        "answer": "Key factors include past project delivery, location strategy, build quality, transparency and compliance history."
+      },
+      {
+        "id": 4,
+        "question": "How long does apartment construction take?",
+        "answer": "Timeframes vary by project size and complexity but are typically outlined clearly at contract stage."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Get in Touch",
+    "description": "Our team provides straightforward advice on current and upcoming apartment projects, pricing structures and suitability. Discussions are focused on alignment with buyer objectives, whether lifestyle-driven or investment-focused."
+  }
+}

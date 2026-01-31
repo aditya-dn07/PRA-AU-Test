@@ -219,15 +219,26 @@ export default function SEOSlugPageContent({
       },
     ],
   };
+  const WHY_BUY_FALLBACK_IMAGES = [
+    "/homepage/featuredproperties/livingroom.webp",
+    "/homepage/featuredproperties/bedroom.webp",
+    "/homepage/featuredproperties/kitchen.webp",
+    "/homepage/featuredproperties/bathroom.webp",
+  ];
   const whyBuyReadyMadeSection =
     whyBuyReadyMadeRaw?.heading != null
       ? {
           ...whyBuyReadyMadeRaw,
-          features: whyBuyReadyMadeRaw.features?.map((f) => ({
-            title: f.title || "",
-            description: f.description || "",
-            icon: f.image ? getSanityImageUrl(f.image) : "",
-          })),
+          features: whyBuyReadyMadeRaw.features?.map((f, i) => {
+            const sanityUrl = f.image ? getSanityImageUrl(f.image) : "";
+            const fallback =
+              WHY_BUY_FALLBACK_IMAGES[i % WHY_BUY_FALLBACK_IMAGES.length];
+            return {
+              title: f.title || "",
+              description: f.description || "",
+              icon: sanityUrl || fallback,
+            };
+          }),
         }
       : !isDeveloperPage
         ? defaultWhyBuyReadyMade
@@ -678,17 +689,18 @@ export default function SEOSlugPageContent({
     ? whyBuyCardsRaw
         .filter(
           (card: SEOWhyBuyCard): card is SEOWhyBuyCard =>
+            card != null &&
             card.title !== undefined &&
-            card.description !== undefined &&
-            card.image !== undefined &&
-            card.image.asset !== undefined &&
-            card.imageAlt !== undefined
+            card.description !== undefined
         )
         .map((card: SEOWhyBuyCard) => ({
           title: card.title!,
           description: card.description!,
-          imageSrc: getSanityImageUrl(card.image!),
-          imageAlt: card.imageAlt!,
+          imageSrc:
+            card.image?.asset != null
+              ? getSanityImageUrl(card.image)
+              : "/footer/livingincc/townhouse.webp",
+          imageAlt: card.imageAlt ?? card.title ?? "Card",
         }))
     : undefined;
 

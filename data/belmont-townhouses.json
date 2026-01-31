@@ -1,0 +1,236 @@
+{
+  "slug": "belmont-townhouses",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "Townhouses for Sale Belmont | PRA Developments",
+    "metaDescription": "Discover modern townhouses for sale in Belmont, offering contemporary designs, functional layouts, and excellent investment potential.",
+    "keywords": [
+      "townhouses for sale Belmont",
+      "Belmont townhouses",
+      "Belmont townhouses for sale",
+      "PRA Developments",
+      "Belmont property"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "Townhouses for Sale Belmont",
+    "subheading": "Discover modern townhouses for sale in Belmont, offering contemporary designs, functional layouts, and excellent investment potential. Whether you are buying your first home, upgrading, or seeking a low-maintenance property, Belmont townhouses deliver convenience, quality, and value.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "Townhouses for Sale Belmont",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "KEY BUYER INSIGHTS",
+    "heading": "Why Townhouses Are Increasingly Popular in Belmont",
+    "bodyText": "Belmont townhouses combine modern living with strategic locations. Townhouses in Belmont offer a balance of affordability, convenience, and lifestyle benefits. Contemporary 2–4 bedroom layouts with low-maintenance designs and private outdoor spaces. Close to schools, shopping, and public transport. Ideal for owner-occupiers and investors alike.",
+    "benefits": [
+      "Contemporary 2–4 bedroom layouts",
+      "Low-maintenance designs with private outdoor spaces",
+      "Close to schools, shopping, and public transport",
+      "Ideal for owner-occupiers and investors alike",
+      "Affordable alternative to traditional detached homes",
+      "Strong rental and capital growth potential",
+      "Community-focused developments with modern amenities",
+      "Easy access to Perth CBD and surrounding suburbs"
+    ],
+    "closingText": "Belmont townhouses deliver convenience, quality, and value for buyers at all stages.",
+    "ctaLabel": "View available townhouses",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Types of Townhouses Available",
+    "bodyText": "",
+    "items": [
+      {
+        "title": "Modern Single-Level Townhouses",
+        "description": "Compact layouts with open-plan living, private courtyards, and energy-efficient features, perfect for downsizers or first-home buyers."
+      },
+      {
+        "title": "Double-Storey Townhouses",
+        "description": "Spacious multi-level designs with multiple bedrooms, living areas, and flexible spaces suitable for families or investors seeking higher rental yields."
+      },
+      {
+        "title": "Ownership and Strata Options",
+        "description": "Townhouses may be freehold or strata-titled, each offering different responsibilities and investment implications."
+      }
+    ],
+    "ctaLabel": "Request pricing and floorplans",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "Advantages of Buying a Completed Townhouse",
+    "features": [
+      {
+        "title": "No construction delays",
+        "description": "Buying an established townhouse provides certainty, convenience, and immediate use.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "Instant rental potential for investors",
+        "description": "Settlement dates are known in advance so you can plan your move or rental strategy with certainty.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
+      },
+      {
+        "title": "Access to established neighbourhood amenities",
+        "description": "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes.",
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
+      },
+      {
+        "title": "Reduced risk compared to off-the-plan purchases",
+        "description": "Certainty and immediate use from day one.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "Townhouses For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Who Belmont Townhouses Are Ideal For",
+    "bodyText": "Belmont townhouses appeal to a broad range of purchasers, including:",
+    "cards": [
+      {
+        "title": "First-home buyers seeking modern, affordable housing",
+        "description": "Accessible entry with contemporary design.",
+        "icon": "default"
+      },
+      {
+        "title": "Investors targeting high-demand rental properties",
+        "description": "Strong tenant appeal and reliable returns.",
+        "icon": "default"
+      },
+      {
+        "title": "Families looking for low-maintenance yet spacious homes",
+        "description": "Room for family living without excess upkeep.",
+        "icon": "default"
+      },
+      {
+        "title": "Professionals wanting easy access to transport and amenities",
+        "description": "Well-located for work and lifestyle.",
+        "icon": "default"
+      }
+    ]
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak With Our Belmont Townhouse Specialists",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "Townhouse Buying Process in Belmont",
+    "steps": [
+      {
+        "title": "Step 1: Define Your Requirements",
+        "description": "Choose preferred location, layout, and budget."
+      },
+      {
+        "title": "Step 2: Explore Developments",
+        "description": "Compare designs, features, and investment potential."
+      },
+      {
+        "title": "Step 3: Secure Finance and Contract",
+        "description": "Obtain pre-approval, review contracts, and finalise the purchase."
+      },
+      {
+        "title": "Step 4: Settlement and Handover",
+        "description": "Take possession of your townhouse or prepare it for rental."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Makes Our Belmont Townhouses Stand Out",
+    "bodyText": "Quality Belmont townhouses deliver long-term value through construction standards, design and location.",
+    "cards": [
+      {
+        "title": "Build Quality",
+        "description": "Constructed with premium materials for durability and style.",
+        "icon": "default"
+      },
+      {
+        "title": "Design Approach",
+        "description": "Layouts designed for modern, flexible living.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Location Strategy",
+        "description": "Positioned near schools, shops, parks, and transport links.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Eco-friendly features minimise energy consumption and costs.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "Developer Credibility",
+        "description": "Proven track record with a commitment to quality and timely delivery.",
+        "icon": "man-bulb"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN BELMONT",
+    "mainHeading": "Living in Belmont",
+    "bodyText": "Belmont combines suburban tranquillity with city convenience. Residents enjoy parks, cafes, shopping centres, schools, and quick access to Perth CBD. Belmont townhouses offer competitive pricing with strong capital growth and rental yields. Options cater to a range of budgets, from entry-level to premium townhouse designs.",
+    "listItems": [
+      "Excellent public transport and road links",
+      "Family-friendly neighbourhoods",
+      "Growing infrastructure and amenities",
+      "Strong long-term property value growth"
+    ],
+    "closingText": "Buyers praise Belmont townhouses for quality finishes, thoughtful layouts, and convenient locations. Investors report positive rental returns and long-term growth.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Living in Belmont"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "What townhouse types are available in Belmont?",
+        "answer": "Single-level and double-storey designs with 2–4 bedrooms."
+      },
+      {
+        "id": 2,
+        "question": "Are Belmont townhouses suitable for investors?",
+        "answer": "Yes, they offer strong rental demand and capital growth."
+      },
+      {
+        "id": 3,
+        "question": "Can I buy off-the-plan?",
+        "answer": "Yes, reputable developers provide modern designs and flexible options."
+      },
+      {
+        "id": 4,
+        "question": "What amenities are nearby?",
+        "answer": "Schools, shopping centres, parks, public transport, and leisure facilities."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Explore Townhouses for Sale in Belmont Today",
+    "description": "View current townhouse listings, arrange inspections, or speak to our experts to find your ideal Belmont property. Book a consultation or request market insights."
+  }
+}

@@ -34,6 +34,12 @@ export default defineConfig({
         schemaType: "seoAndOtherPages",
         value: { pageVariant: "developer" },
       },
+      {
+        id: "seo-sales-page",
+        title: "Sales page (e.g. Perth 2 Bedroom Properties)",
+        schemaType: "seoAndOtherPages",
+        value: { pageVariant: "forSale" },
+      },
     ],
   },
 });

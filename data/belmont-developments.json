@@ -1,0 +1,236 @@
+{
+  "slug": "belmont-developments",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "Property Developments Belmont | PRA Developments",
+    "metaDescription": "Explore a diverse range of property developments in Belmont, offering modern designs, strategic locations, and excellent investment potential.",
+    "keywords": [
+      "property developments Belmont",
+      "Belmont developments",
+      "Belmont property developments",
+      "PRA Developments",
+      "Belmont new homes"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "Property Developments Belmont",
+    "subheading": "Explore a diverse range of property developments in Belmont, offering modern designs, strategic locations, and excellent investment potential. Whether you are buying your first home, upgrading, or investing, Belmont provides opportunities to suit various needs and budgets.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "Property Developments Belmont",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "KEY BUYER INSIGHTS",
+    "heading": "Why Property Developments Are Growing in Popularity in Belmont",
+    "bodyText": "Belmont property developments cater to families, investors, and first-home buyers alike. Belmont's growth is driven by its balance of accessibility, amenities, and community appeal. Newly constructed homes and townhouses with modern finishes. Variety of layouts from 1 to 4-bedroom properties. Access to schools, shopping, and public transport. Designed for sustainable, low-maintenance living.",
+    "benefits": [
+      "Newly constructed homes and townhouses with modern finishes",
+      "Variety of layouts from 1 to 4-bedroom properties",
+      "Access to schools, shopping, and public transport",
+      "Designed for sustainable, low-maintenance living",
+      "Close to Perth CBD and major employment hubs",
+      "Rapidly appreciating real estate values",
+      "Family-friendly neighbourhoods with parks and recreation",
+      "Opportunities for both owner-occupiers and investors"
+    ],
+    "closingText": "Belmont provides opportunities to suit various needs and budgets.",
+    "ctaLabel": "View available developments",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Types of Property Developments Available in Belmont",
+    "bodyText": "",
+    "items": [
+      {
+        "title": "Modern Townhouses",
+        "description": "Stylish townhouses with efficient layouts, private outdoor spaces, and low-maintenance designs suitable for families or downsizers."
+      },
+      {
+        "title": "Contemporary Apartments",
+        "description": "Compact apartments designed for convenience, offering modern interiors, security features, and proximity to transport and retail."
+      },
+      {
+        "title": "Ownership and Investment Structures",
+        "description": "Properties in Belmont may be freehold or strata-titled, each with implications for management, fees, and investment returns."
+      }
+    ],
+    "ctaLabel": "Request pricing and floorplans",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "Advantages of Buying a Completed Property",
+    "features": [
+      {
+        "title": "Instant access or rental potential",
+        "description": "Purchasing a finished property provides peace of mind and immediate usability.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "No construction delays or uncertainties",
+        "description": "Settlement dates are known in advance so you can plan your move or investment with certainty.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
+      },
+      {
+        "title": "Established infrastructure and amenities in the area",
+        "description": "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes.",
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
+      },
+      {
+        "title": "Reduced risk compared to off-the-plan purchases",
+        "description": "Certainty and immediate use from day one.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "Property Developments For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Who Belmont Properties Are Ideal For",
+    "bodyText": "Belmont property developments appeal to a broad range of purchasers, including:",
+    "cards": [
+      {
+        "title": "First-home buyers seeking convenient and modern homes",
+        "description": "Accessible entry with contemporary design.",
+        "icon": "default"
+      },
+      {
+        "title": "Investors looking for strong rental demand and growth potential",
+        "description": "Consistent demand and reliable returns.",
+        "icon": "default"
+      },
+      {
+        "title": "Families requiring 2–4 bedroom layouts near schools and amenities",
+        "description": "Room for family living in well-located developments.",
+        "icon": "default"
+      },
+      {
+        "title": "Professionals seeking low-maintenance living near transport links",
+        "description": "Well-located for work and lifestyle.",
+        "icon": "default"
+      }
+    ]
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak With Our Belmont Property Specialists",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "Property Buying Process in Belmont",
+    "steps": [
+      {
+        "title": "Step 1: Define Requirements",
+        "description": "Identify preferred property type, budget, and location."
+      },
+      {
+        "title": "Step 2: Explore Available Developments",
+        "description": "Compare layouts, features, and potential returns."
+      },
+      {
+        "title": "Step 3: Secure Finance and Finalise Contract",
+        "description": "Obtain pre-approval and complete legal checks."
+      },
+      {
+        "title": "Step 4: Settlement and Handover",
+        "description": "Take ownership, move in, or prepare for rental."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Sets Our Belmont Developments Apart",
+    "bodyText": "Quality Belmont property developments deliver long-term value through construction standards, design and location.",
+    "cards": [
+      {
+        "title": "Build Quality",
+        "description": "Constructed with durable materials and superior craftsmanship.",
+        "icon": "default"
+      },
+      {
+        "title": "Design Approach",
+        "description": "Functional layouts tailored to modern lifestyles.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Location Strategy",
+        "description": "Properties situated near schools, shops, and transport.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Sustainable features reduce running costs and environmental impact.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "Developer Credibility",
+        "description": "Experienced developers with a strong track record and commitment to quality.",
+        "icon": "man-bulb"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN BELMONT",
+    "mainHeading": "Living in Belmont",
+    "bodyText": "Belmont combines suburban convenience with vibrant local amenities. Residents enjoy parks, cafes, shopping centres, and easy access to Perth's CBD. Belmont property developments offer competitive pricing and strong long-term value. Options range from entry-level apartments to family-sized townhouses, ensuring investment potential for a variety of buyers.",
+    "listItems": [
+      "Excellent public transport and road access",
+      "Family-friendly community with schools and recreational facilities",
+      "Close proximity to medical services and shopping",
+      "Growing infrastructure and property value appreciation"
+    ],
+    "closingText": "Clients praise Belmont developments for quality finishes, modern layouts, and excellent locations. Investors report strong rental returns and long-term capital growth.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Living in Belmont"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "What types of developments are available in Belmont?",
+        "answer": "Apartments, townhouses, and family homes."
+      },
+      {
+        "id": 2,
+        "question": "Are these properties suitable for investors?",
+        "answer": "Yes, Belmont has strong rental demand and growth potential."
+      },
+      {
+        "id": 3,
+        "question": "Can I buy off-the-plan?",
+        "answer": "Yes, with reputable developers, off-the-plan purchases offer modern designs and flexible options."
+      },
+      {
+        "id": 4,
+        "question": "What amenities are nearby?",
+        "answer": "Schools, shopping centres, public transport, parks, and leisure facilities."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Explore Property Developments in Belmont Today",
+    "description": "View current developments, arrange inspections, or consult with our experts to find the ideal Belmont property. Book a consultation or request market insights."
+  }
+}

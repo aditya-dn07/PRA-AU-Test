@@ -1,0 +1,186 @@
+{
+  "slug": "perth-homes-developers",
+  "pageVariant": "developer",
+  "seoSettings": {
+    "metaTitle": "Perth Home Developers | PRA Developments",
+    "metaDescription": "PRA Developments are trusted home developers in Perth. Quality new homes and residential projects for first home buyers and investors. Fixed pricing, Australian warranties.",
+    "keywords": [
+      "Perth home developers",
+      "home developers Perth",
+      "PRA Developments",
+      "new homes Perth",
+      "Perth residential builders"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "Trusted Home Developers in Perth Delivering Quality, Fixed-Price Homes",
+    "subheading": "PRA Developments is a Perth-based residential builder delivering well-designed homes with transparent pricing, reliable timelines, and quality finishes suited to modern living.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "Home Developers in Perth"
+  },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Home Developers in Perth Explained",
+    "text": "PRA Developments is one of the trusted home developers in Perth, specialising in ready-to-move and off-the-plan homes designed for first home buyers and investors. Our projects focus on practical layouts, controlled pricing, and long-term value, supported by Australian-standard construction and clear documentation."
+  },
+  "whyTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "WHY NEW HOMES",
+    "heading": "Why New Homes Are a Smart Choice in Perth",
+    "bodyText": "Choosing a newly built home in Perth offers clear advantages over older properties. Modern homes are designed to meet current lifestyle expectations, energy standards, and maintenance requirements, making them a practical long-term choice.",
+    "benefitsLabel": "Benefits of New Homes:",
+    "benefits": [
+      "Better insulation, efficient appliances, and contemporary layouts that suit how people live today",
+      "Reduced maintenance costs and fewer immediate repair concerns for buyers",
+      "Strong tenant demand and depreciation benefits for investors"
+    ],
+    "closingText": "As experienced Perth homes developers, we design homes that balance comfort, compliance, and future resale appeal, particularly in growth-focused suburbs."
+  },
+  "buildingFeaturesSection": {
+    "showSection": true,
+    "sectionTitle": "OUR BUILDING PHILOSOPHY",
+    "heading": "Homes Designed for Practical, Everyday Living",
+    "features": [
+      {
+        "title": "Efficient layouts",
+        "description": "Layouts that maximise usable space and support daily routines.",
+        "imageFilename": "game-room.jpg"
+      },
+      {
+        "title": "Durable materials",
+        "description": "Materials selected for longevity and long-term durability.",
+        "imageFilename": "play.jpg"
+      },
+      {
+        "title": "Thoughtful planning",
+        "description": "Planning for light, storage, and privacy. Learn more about our construction standards and process through our dedicated building approach pages.",
+        "imageFilename": "sauna.jpg"
+      }
+    ]
+  },
+  "currentTownhouseDevelopmentsSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "Properties Listings",
+    "bodyText": "Explore our current residential opportunities in Perth."
+  },
+  "boldVisionSection": {
+    "heading": "Quality Home Development in Perth",
+    "text": "PRA Developments is one of Perth's trusted home developers. We deliver well-designed residential projects in Perth with a focus on build quality, liveability and long-term value for homeowners and investors."
+  },
+  "propertiesSection": {
+    "smallHeading": "Properties",
+    "mainHeading": "Explore Our Home Developments"
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak with a Perth Home Development Specialist",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "homeownersInvestorsSection": {
+    "showSection": true,
+    "leftHeading": "First-Home Buyers",
+    "leftSubheading": "Buying pathways for first-time buyers",
+    "leftBody": "Fixed pricing with no hidden costs, so budgeting is clear from day one. Practical, low-maintenance layouts designed for everyday living. Turnkey inclusions meaning you can move in immediately after settlement. Straightforward contracts and a guided buying process. Support from trusted partners for finance and purchasing guidance.",
+    "rightHeading": "Property Investors",
+    "rightSubheading": "Designed for investment performance",
+    "rightBody": "Properties designed around rental demand and tenant appeal. Low-maintenance materials to reduce ongoing ownership costs. Suburb selection based on growth fundamentals, not speculation. Clear yield potential with realistic pricing and inclusions. Guidance on comparing properties and understanding long-term performance."
+  },
+  "offPlanConfidenceSection": {
+    "showSection": true,
+    "smallHeading": "CONFIDENCE WHEN BUYING OFF THE PLAN",
+    "heading": "Reducing Risk Through Documentation and Transparency",
+    "bodyText": "Off-the-plan purchases can raise concerns around delivery, pricing, and outcomes. Our process is designed to reduce uncertainty and provide clarity before contracts are signed. This structured approach allows buyers to proceed with confidence, whether purchasing early or closer to completion.",
+    "listTitle": "How We Address Buyer Concerns:",
+    "listItems": [
+      "Fixed-price contracts",
+      "Defined construction timelines",
+      "Australian-standard warranties",
+      "Proven local delivery history",
+      "Full plans and approvals provided upfront"
+    ],
+    "ctaLabel": "INQUIRE NOW",
+    "ctaUrl": "/contact-us",
+    "imageFilename": "house1.webp",
+    "imageAlt": "Modern home development in Perth"
+  },
+  "buyingProcessSection": {
+    "showSection": true,
+    "sectionLabel": "OUR SIMPLE HOME BUYING PROCESS",
+    "heading": "A Clear Path from Enquiry to Handover",
+    "steps": [
+      {
+        "title": "Step 1: Initial Enquiry",
+        "description": "Discuss availability, pricing, and timelines with our team."
+      },
+      {
+        "title": "Step 2: Review and Agreement",
+        "description": "Receive clear documentation outlining inclusions, conditions, and delivery expectations."
+      },
+      {
+        "title": "Step 3: Settlement and Handover",
+        "description": "Your home is delivered as agreed, with final inspections and compliance completed."
+      }
+    ]
+  },
+  "finalCtaSection": {
+    "showSection": true,
+    "heading": "Looking for Reliable Home Developers in Perth?",
+    "content": "Explore current residential opportunities or speak with our team to understand your options. PRA Developments provides clear guidance, quality homes, and a straightforward buying experience.",
+    "primaryCtaText": "View Available Homes",
+    "primaryCtaLink": "#properties-section",
+    "secondaryCtaText": "Contact PRA Developments",
+    "secondaryCtaLink": "/contact-us"
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Why Perth is a Great Place to Build & Buy",
+    "bodyText": "Perth offers strong demand for quality homes, excellent transport and amenities, and a lifestyle that suits both owner-occupiers and investors. Our home developments are positioned in established suburbs with proven appeal.",
+    "displayType": "image",
+    "imageAlt": "Perth home development"
+  },
+  "whyBuySection": {
+    "showSection": true,
+    "heading": "Why Choose PRA as Your Home Developer",
+    "subHeading": "Experience, quality and transparency",
+    "cards": []
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "Are new homes in Perth a good investment?",
+        "answer": "Yes. New homes in well-located suburbs often attract strong rental demand and lower maintenance costs."
+      },
+      {
+        "id": 2,
+        "question": "Do you offer fixed-price contracts?",
+        "answer": "Yes. Our homes are sold with transparent, fixed pricing."
+      },
+      {
+        "id": 3,
+        "question": "What warranties are included?",
+        "answer": "All homes include Australian-standard building warranties and compliance documentation."
+      },
+      {
+        "id": 4,
+        "question": "Can you assist with finance support?",
+        "answer": "We can connect buyers with independent mortgage brokers if required."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Get in Touch",
+    "description": "Contact our team to discuss availability, pricing, or suitability for your needs. We provide clear information and practical guidance at every stage."
+  }
+}

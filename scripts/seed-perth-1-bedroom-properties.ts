@@ -129,6 +129,25 @@ type SeedData = {
     imageAlt?: string;
     mapIframeUrl?: string;
   };
+  contactUsSection?: {
+    smallHeading?: string;
+    heading?: string;
+    email?: string;
+    phone?: string;
+  };
+  faqSection?: {
+    faqType?: "predefined" | "custom";
+    customTitle?: string;
+    customQuestions?: Array<{
+      id: number;
+      question: string;
+      answer: string;
+    }>;
+  };
+  getInTouchSection?: {
+    heading?: string;
+    description?: string;
+  };
 };
 
 function textToBlocks(text: string) {
@@ -421,6 +440,30 @@ async function seedPerth1BedroomProperties() {
       },
     }),
     ...livingInCCPayload,
+    ...(data.contactUsSection && {
+      contactUsSection: {
+        smallHeading: data.contactUsSection.smallHeading,
+        heading: data.contactUsSection.heading,
+        email: data.contactUsSection.email,
+        phone: data.contactUsSection.phone,
+      },
+    }),
+    ...(data.faqSection && {
+      faqSection: {
+        faqType: data.faqSection.faqType ?? "custom",
+        customTitle: data.faqSection.customTitle,
+        customQuestions: data.faqSection.customQuestions ?? [],
+      },
+    }),
+    ...(data.getInTouchSection && {
+      getInTouchSection: {
+        heading: data.getInTouchSection.heading,
+        description:
+          typeof data.getInTouchSection.description === "string"
+            ? textToBlocks(data.getInTouchSection.description)
+            : data.getInTouchSection.description,
+      },
+    }),
   };
 
   console.log("Upserting document into Sanity...");

@@ -1,0 +1,236 @@
+{
+  "slug": "perth-investment-properties",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "Investment Properties Perth | PRA Developments",
+    "metaDescription": "Discover a range of high-quality investment properties in Perth, designed to deliver strong rental returns and long-term capital growth.",
+    "keywords": [
+      "investment properties Perth",
+      "Perth investment properties",
+      "investment properties for sale Perth",
+      "PRA Developments",
+      "Perth rental properties"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "Investment Properties Perth",
+    "subheading": "Discover a range of high-quality investment properties in Perth, designed to deliver strong rental returns and long-term capital growth. Whether you are a first-time investor or expanding a portfolio, these properties offer strategic locations, modern designs, and excellent market potential.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "Investment Properties Perth",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "KEY BUYER INSIGHTS",
+    "heading": "Why Investment Properties Are Growing in Popularity in Perth",
+    "bodyText": "Investment properties in Perth are structured to meet market demand while providing ease of management. Investors are increasingly drawn to Perth for its affordable entry points, solid rental yields, and lifestyle appeal. Consistent rental demand in central and suburban locations. Modern design and low-maintenance layouts. Competitive entry prices compared with other Australian capital cities. Options for apartments, townhouses, and family homes.",
+    "benefits": [
+      "Consistent rental demand in central and suburban locations",
+      "Modern design and low-maintenance layouts",
+      "Competitive entry prices compared with other Australian capital cities",
+      "Options for apartments, townhouses, and family homes",
+      "Strong demand from renters, particularly young professionals and families",
+      "Diverse property types to suit various investment strategies",
+      "Low vacancy rates in sought-after areas",
+      "Long-term potential for capital growth"
+    ],
+    "closingText": "Perth investment properties offer strategic locations, modern designs, and excellent market potential.",
+    "ctaLabel": "View available properties",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Types of Investment Properties Available in Perth",
+    "bodyText": "",
+    "items": [
+      {
+        "title": "Apartments and Units",
+        "description": "Compact, well-located apartments ideal for single tenants, young couples, or small families seeking convenience and affordability."
+      },
+      {
+        "title": "Townhouses and Multi-Bedroom Homes",
+        "description": "Larger properties with family-friendly layouts, modern kitchens, and outdoor spaces, attracting long-term tenants."
+      },
+      {
+        "title": "Ownership and Investment Structures",
+        "description": "Properties may be freehold or strata-titled, impacting maintenance responsibilities, management fees, and potential returns."
+      }
+    ],
+    "ctaLabel": "Request pricing and floorplans",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "Benefits of Purchasing Ready-Made Investment Properties",
+    "features": [
+      {
+        "title": "Ready for immediate occupation or rental",
+        "description": "Buying a completed property ensures predictable outcomes for investors and reduces construction risks.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "Transparent finishes and layouts",
+        "description": "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
+      },
+      {
+        "title": "Established neighbourhood and amenities",
+        "description": "Access to proven locations with schools, transport and retail.",
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
+      },
+      {
+        "title": "Simplified property management with minimal setup",
+        "description": "Certainty and immediate income from day one.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "Investment Properties For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Who These Investment Properties Are Ideal For",
+    "bodyText": "Perth investment properties appeal to a broad range of investors, including:",
+    "cards": [
+      {
+        "title": "First-time property investors seeking secure entry into the market",
+        "description": "Accessible entry with strong rental potential.",
+        "icon": "default"
+      },
+      {
+        "title": "Portfolio builders looking for high-yield rental properties",
+        "description": "Add Perth to your investment portfolio.",
+        "icon": "default"
+      },
+      {
+        "title": "Downsizers seeking minimal maintenance while generating income",
+        "description": "Low-maintenance properties with reliable returns.",
+        "icon": "default"
+      },
+      {
+        "title": "Professional buyers targeting stable, central, or suburban rentals",
+        "description": "Well-located for tenant demand.",
+        "icon": "default"
+      }
+    ]
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak With Our Investment Property Specialists",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "The Investment Property Buying Process",
+    "steps": [
+      {
+        "title": "Step 1: Define Investment Goals",
+        "description": "Identify target locations, property type, and expected returns."
+      },
+      {
+        "title": "Step 2: Review Suitable Properties",
+        "description": "Evaluate floor plans, inclusions, and market data."
+      },
+      {
+        "title": "Step 3: Secure Finance and Complete Contracts",
+        "description": "Obtain pre-approval and conduct legal and strata reviews if applicable."
+      },
+      {
+        "title": "Step 4: Settlement and Rental Preparation",
+        "description": "Finalise contracts and prepare the property for leasing or occupancy."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Makes Our Investment Properties Stand Out",
+    "bodyText": "Quality Perth investment properties deliver long-term value through construction standards, design and location.",
+    "cards": [
+      {
+        "title": "Build Quality",
+        "description": "High-standard construction with durable materials.",
+        "icon": "default"
+      },
+      {
+        "title": "Design Approach",
+        "description": "Layouts optimised for tenant appeal, functionality, and comfort.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Location Strategy",
+        "description": "Properties positioned in areas with strong rental demand and infrastructure growth.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Modern appliances, insulation, and sustainable features reduce costs for tenants.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "Developer Credibility",
+        "description": "Experienced developers with proven delivery and ongoing support.",
+        "icon": "man-bulb"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Living in Perth",
+    "bodyText": "Perth combines urban convenience with relaxed living. Tenants enjoy beaches, parks, retail and dining options, and access to major employment centres. Property prices vary according to type, location, and size. Perth investment properties offer competitive pricing, strong rental yields, and long-term growth potential, making them ideal for both new and seasoned investors.",
+    "listItems": [
+      "Excellent transport links to the CBD and suburbs",
+      "Vibrant urban and suburban communities",
+      "Access to leisure and recreational facilities",
+      "Potential for future property value appreciation"
+    ],
+    "closingText": "Clients report high rental occupancy, quality finishes, and positive returns. Investors praise the developer's attention to detail, timely delivery, and ongoing support.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Living in Perth"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "What types of investment properties are available in Perth?",
+        "answer": "Apartments, townhouses, and multi-bedroom homes suitable for various investor needs."
+      },
+      {
+        "id": 2,
+        "question": "Are rental yields competitive?",
+        "answer": "Yes. Many Perth properties offer strong yields, especially in well-located areas."
+      },
+      {
+        "id": 3,
+        "question": "Is financing available for first-time investors?",
+        "answer": "Yes. Our specialists can guide buyers through finance options and pre-approval."
+      },
+      {
+        "id": 4,
+        "question": "Are there risks with off-the-plan purchases?",
+        "answer": "While there are inherent risks, choosing reputable developers and completed properties reduces uncertainty."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Explore Investment Properties in Perth Today",
+    "description": "Browse listings, arrange inspections, or consult our experts to identify the ideal property for your investment strategy. Book a consultation or request market insights."
+  }
+}

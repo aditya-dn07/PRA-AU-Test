@@ -673,7 +673,11 @@ export async function getSEOPageBySlug(
   slug: string
 ): Promise<SEOPageData | null> {
   try {
-    const data = await client.fetch<SEOPageData>(SEO_PAGE_QUERY, { slug });
+    const data = await client.fetch<SEOPageData>(
+      SEO_PAGE_QUERY,
+      { slug },
+      { next: { revalidate: 0 } }
+    );
     return data;
   } catch (error) {
     console.error(`Error fetching SEO page with slug ${slug}:`, error);
@@ -684,7 +688,9 @@ export async function getSEOPageBySlug(
 export async function getAllSEOPageSlugs(): Promise<string[]> {
   try {
     const slugs = await client.fetch<string[]>(
-      `*[_type == "seoAndOtherPages" && defined(slug.current)].slug.current`
+      `*[_type == "seoAndOtherPages" && defined(slug.current)].slug.current`,
+      {},
+      { next: { revalidate: 0 } }
     );
     // Filter out any null, undefined, or non-string values
     return (slugs || []).filter(

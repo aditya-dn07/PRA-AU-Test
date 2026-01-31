@@ -1,0 +1,238 @@
+{
+  "slug": "perth-2-bedroom-properties",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "2 Bedroom Properties for Sale in Perth | PRA Developments",
+    "metaDescription": "Flexible, well-designed 2 bedroom properties delivering balanced living, strong buyer appeal and long-term value across Perth.",
+    "keywords": [
+      "2 bedroom properties Perth",
+      "2 bedroom townhouses Perth",
+      "2 bedroom for sale Perth",
+      "PRA Developments",
+      "2 bedroom houses Perth"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "2 Bedroom Properties",
+    "subheading": "Flexible, well-designed 2 bedroom properties delivering balanced living, strong buyer appeal and long-term value across Perth.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "2 Bedroom Properties in Perth",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "2 BEDROOM AT A GLANCE",
+    "heading": "Why 2 Bedroom Properties Are in High Demand Across Perth",
+    "bodyText": "2 bedroom properties offer a versatile housing solution that suits a wide range of buyers. They provide more space than one-bedroom homes while remaining more affordable and manageable than larger dwellings. In Perth, this property type continues to attract consistent interest from owner-occupiers and investors alike. From modern apartments to compact houses, 2 bedroom properties are designed to meet changing lifestyle needs while supporting long-term market demand.",
+    "benefits": [
+      "Space for couples, small families or shared living",
+      "Suitability for home offices or guest accommodation",
+      "Strong rental appeal across multiple tenant profiles",
+      "Lower purchase and upkeep costs than larger homes",
+      "Broad resale market and long-term demand stability"
+    ],
+    "closingText": "As a result, 2 bedroom houses for sale Perth-wide remain highly sought after.",
+    "ctaLabel": "View current opportunities",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Common Types of 2 Bedroom Properties Available",
+    "bodyText": "",
+    "items": [
+      {
+        "title": "2 Bedroom Apartments",
+        "description": "Apartments remain one of the most accessible options within this category. Typically located close to transport, shops and employment hubs, they offer efficient layouts with open-plan living areas and private bedrooms. These properties are popular with professionals, downsizers and investors seeking low-maintenance living in well-connected locations."
+      },
+      {
+        "title": "2 Bedroom Houses and Villas",
+        "description": "2 bedroom houses provide a more traditional living experience, often with separate living zones and private outdoor areas. They are commonly found in small group developments and established suburbs. For buyers searching for 2 bedroom houses for sale Perth offers a range of options balancing privacy, space and affordability."
+      },
+      {
+        "title": "Ownership and Structural Considerations",
+        "description": "2 bedroom properties may be freehold, strata or survey-strata. Each ownership type affects ongoing costs, maintenance responsibilities and future flexibility. Understanding these distinctions is essential when comparing properties and assessing long-term value."
+      }
+    ],
+    "ctaLabel": "Request property details",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "The Benefits of Buying a Completed Property",
+    "features": [
+      {
+        "title": "Immediate occupation or rental income",
+        "description": "Ready-made properties remove uncertainty and allow buyers to make informed decisions based on what they can see and inspect.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "No construction delays or cost variations",
+        "description": "Settlement dates are known in advance so you can plan your move, finance and handover with certainty.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
+      },
+      {
+        "title": "Clear understanding of layout, finishes and inclusions",
+        "description": "The price you agree is the price you pay. No surprises from variations or cost overruns during construction.",
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
+      },
+      {
+        "title": "Reduced risk compared to off-the-plan purchases",
+        "description": "Walk through the actual property before you buy. For many buyers, certainty is a major advantage when entering the market.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "2 Bedroom Properties For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Who Typically Buys 2 Bedroom Properties",
+    "bodyText": "The versatility of 2 bedroom properties makes them suitable for a wide range of buyers. They are commonly chosen by:",
+    "cards": [
+      {
+        "title": "First home buyers seeking additional space",
+        "description": "An accessible step up from one-bedroom living with room to grow.",
+        "icon": "default"
+      },
+      {
+        "title": "Couples planning for future needs",
+        "description": "Flexibility for a home office, nursery or guest room.",
+        "icon": "default"
+      },
+      {
+        "title": "Downsizers wanting comfort without excess upkeep",
+        "description": "Manageable size without compromising on comfort.",
+        "icon": "default"
+      },
+      {
+        "title": "Investors targeting consistent rental demand",
+        "description": "Strong tenant appeal across multiple profiles.",
+        "icon": "default"
+      },
+      {
+        "title": "Buyers requiring flexible living arrangements",
+        "description": "This broad appeal contributes to strong resale performance and rental stability.",
+        "icon": "default"
+      }
+    ]
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Get in Touch With Our Property Team",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "A Clear and Simple Buying Process",
+    "steps": [
+      {
+        "title": "Step 1: Initial Discussion",
+        "description": "Clarify your goals, preferred locations and budget parameters."
+      },
+      {
+        "title": "Step 2: Property Review",
+        "description": "Assess suitable 2 bedroom properties based on availability and suitability."
+      },
+      {
+        "title": "Step 3: Contract and Checks",
+        "description": "Review documentation, inclusions and settlement terms with full clarity."
+      },
+      {
+        "title": "Step 4: Settlement and Access",
+        "description": "Complete settlement and take possession of the property."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Defines a Quality Developer",
+    "bodyText": "Not all properties are built to the same standard. Quality outcomes depend on experience, design discipline and long-term thinking.",
+    "cards": [
+      {
+        "title": "Build Quality",
+        "description": "Durable materials and compliant construction standards protect value over time.",
+        "icon": "default"
+      },
+      {
+        "title": "Design Approach",
+        "description": "Layouts prioritise functionality, natural light and adaptable spaces.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Location Selection",
+        "description": "Developments are positioned in areas with established infrastructure and demand.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Modern fittings and efficient design reduce running costs and environmental impact.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "Proven Credibility",
+        "description": "A consistent delivery record provides confidence to buyers and lenders.",
+        "icon": "man-bulb"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Living in Perth With a Two-Bedroom Home",
+    "bodyText": "Perth continues to attract residents for its lifestyle, affordability and access to amenities. A two-bedroom home aligns well with this lifestyle, offering flexibility without excessive costs. Pricing and long-term value: 2 bedroom properties sit within a balanced price bracket, offering accessibility without sacrificing space. Value is influenced by location, build quality, ownership structure and local demand rather than size alone. Clear pricing and defined inclusions allow buyers to assess affordability accurately. For investors, this property type often delivers reliable yields due to its broad tenant appeal.",
+    "listItems": [
+      "Easy access to beaches, parks and recreational spaces",
+      "Growing café, dining and retail precincts",
+      "Employment hubs across multiple industries",
+      "Well-established transport networks"
+    ],
+    "closingText": "Two-bedroom living allows residents to enjoy these benefits while maintaining manageable living costs. Buyer feedback: Buyers consistently value the balance that 2 bedroom properties provide. Feedback highlights practical layouts, ease of living and strong demand from tenants and future buyers. These outcomes reflect thoughtful design and location choices rather than short-term market trends.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Perth lifestyle and two-bedroom living"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "Are 2 bedroom properties a good investment?",
+        "answer": "Yes. They attract a wide tenant base, supporting consistent rental demand."
+      },
+      {
+        "id": 2,
+        "question": "Do 2 bedroom houses perform better than apartments?",
+        "answer": "Performance depends on location, design and demand rather than property type alone."
+      },
+      {
+        "id": 3,
+        "question": "Are 2 bedroom properties suitable for families?",
+        "answer": "They suit couples and small households, particularly those prioritising location and affordability."
+      },
+      {
+        "id": 4,
+        "question": "What costs should buyers consider?",
+        "answer": "Purchase price, strata fees if applicable, council rates, utilities and maintenance should all be factored in."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Explore 2 Bedroom Properties Available Now",
+    "description": "If you are considering 2 bedroom properties in Perth, exploring current options is the best place to start. Whether buying to live in or invest, this property type offers flexibility, demand and long-term relevance. Enquire to view available properties or request tailored advice from our team."
+  }
+}

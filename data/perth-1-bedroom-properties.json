@@ -3,7 +3,7 @@
   "pageVariant": "forSale",
   "seoSettings": {
     "metaTitle": "1 Bedroom Properties for Sale in Perth | PRA Developments",
-    "metaDescription": "Browse 1 bedroom properties for sale in Perth. PRA Developments offers quality 1-bedroom townhouses and units in Perth and Belmont. View listings and book a visit.",
+    "metaDescription": "Well-designed 1 bedroom properties offering efficient living, strong rental demand and long-term value across Perth's most connected suburbs.",
     "keywords": [
       "1 bedroom properties Perth",
       "1 bedroom townhouses Perth",
@@ -13,192 +13,226 @@
     ]
   },
   "bannerSection": {
-    "title": "Properties for Sale",
-    "heading": "1 Bedroom Properties for Sale in Perth",
-    "subheading": "Discover quality 1-bedroom townhouses and units in Perth and Belmont. Fixed-price, ready-made homes with premium inclusions.",
+    "title": "",
+    "heading": "1 Bedroom Properties",
+    "subheading": "Well-designed 1 bedroom properties offering efficient living, strong rental demand and long-term value across Perth's most connected suburbs.",
     "trustSignals": [
-      "Fixed-Price Contracts",
-      "Australian-Standard Warranties",
-      "Ready-Made & Off-the-Plan"
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
     ],
     "breadcrumbLabel": "1 Bedroom Properties in Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
   "whyTownhousesPopularitySection": {
     "showSection": true,
-    "smallHeading": "WHY TOWNHOUSES",
-    "heading": "Why Townhouses Are Growing in Popularity in Perth",
-    "bodyText": "Demand for Perth townhouses for sale has surged in recent years. Homebuyers are gravitating toward townhouses because they offer:",
+    "smallHeading": "1 BEDROOM AT A GLANCE",
+    "heading": "Why Demand for 1 Bedroom Properties Is Rising in Perth",
+    "bodyText": "1 bedroom properties are compact residential homes designed to deliver comfortable living without unnecessary space or cost. In Perth, this property type has become increasingly popular among buyers seeking affordability, simplicity and strong market demand. These homes are typically low-maintenance, easy to manage and well suited to both owner-occupiers and investors. Demand for 1 bedroom properties Perth-wide is driven by changing household sizes, lifestyle preferences and the growing appeal of inner and middle-ring locations.",
     "benefits": [
-      "Modern, functional layouts without the upkeep of a large block",
-      "Affordable alternatives to standalone homes",
-      "Great appeal for downsizers, young families, and professionals",
-      "Strong rental interest from Perth's growing population",
-      "Convenient locations close to shops, schools, and transport"
+      "Lower purchase prices compared to larger homes",
+      "Reduced ongoing costs and maintenance",
+      "Strong rental demand from singles and couples",
+      "Easier property management for investors",
+      "Access to established suburbs close to employment hubs"
     ],
-    "closingText": "With rising Perth property demand, townhouses have become a smart long-term lifestyle and investment choice.",
-    "ctaLabel": "EXPLORE RESIDENCES",
+    "closingText": "For buyers seeking entry into the market or a streamlined lifestyle, 1 bedroom properties provide a practical and future-focused option.",
+    "ctaLabel": "Explore current availability",
     "ctaUrl": "/properties"
   },
   "typesOfTownhousesSection": {
     "showSection": true,
     "smallHeading": "TYPES",
-    "heading": "Types of Townhouses Available in Perth",
+    "heading": "Types of 1 Bedroom Properties Available",
     "bodyText": "",
-    "imagePath": "homepage/properties/house1.webp",
     "items": [
       {
-        "title": "Off-the-Plan Townhouses",
-        "description": "Benefits, risks, and suitability."
+        "title": "1 Bedroom Apartments",
+        "description": "Apartments are the most common form of 1 bedroom properties in Perth. They are typically located in well-connected areas close to transport, retail and employment centres. Modern layouts prioritise open-plan living, natural light and efficient use of space. Apartments appeal to both renters and owner-occupiers seeking convenience, security and low-maintenance living."
       },
       {
-        "title": "New & Completed Townhouses",
-        "description": "Move-in ready advantages."
+        "title": "1 Bedroom Houses and Villas",
+        "description": "While less common, 1 bedroom houses Perth buyers seek are available in select developments. These homes offer greater privacy, often with ground-level access and small outdoor areas, while maintaining a compact footprint. They are particularly attractive to downsizers and buyers who prefer standalone living without the size or upkeep of a traditional house."
       },
       {
-        "title": "Strata vs Survey-Strata Townhouses",
-        "description": "Ownership structure comparison."
+        "title": "Ownership and Building Structure Options",
+        "description": "1 bedroom properties may be strata-titled, survey-strata or part of small group developments. Each structure offers different cost considerations, responsibilities and levels of control. Understanding these differences is essential when assessing long-term suitability and value."
       }
     ],
-    "ctaLabel": "INQUIRE NOW",
+    "ctaLabel": "Speak with our property team",
     "ctaUrl": "/contact-us"
   },
   "whyBuyReadyMadeSection": {
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
-    "heading": "Why Buy a Ready-Made Townhouse?",
+    "heading": "Advantages of Buying a Completed 1 Bedroom Property",
     "features": [
       {
-        "title": "No construction risk or delays",
-        "description": "Skip the build phase and avoid delays, weather hold-ups and construction risk. Move in when you're ready.",
-        "imagePath": "heiglight_section/game-room.jpg"
+        "title": "No construction or completion delays",
+        "description": "Purchasing a ready-made property removes uncertainty from the buying process. Buyers can inspect the finished home, understand inclusions clearly and move in or lease immediately.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
       },
       {
-        "title": "Clear timelines to settlement",
+        "title": "Immediate rental income for investors",
         "description": "Settlement dates are known in advance so you can plan your move, finance and handover with certainty.",
-        "imagePath": "heiglight_section/play.jpg"
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
       },
       {
-        "title": "Certainty around final price",
+        "title": "Clear understanding of layout and finishes",
         "description": "The price you agree is the price you pay. No surprises from variations or cost overruns during construction.",
-        "imagePath": "heiglight_section/sauna.jpg"
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
       },
       {
-        "title": "Ability to inspect the finished product",
-        "description": "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes.",
-        "imagePath": "homepage/featuredproperties/house1.webp"
+        "title": "Reduced risk compared to off-the-plan purchases",
+        "description": "Walk through the actual property before you buy. See finishes, layout and quality with your own eyes. For many buyers, certainty and speed are decisive factors.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
       }
     ]
   },
   "townhousesForYouSection": {
     "showSection": true,
-    "smallHeading": "TOWNHOUSES FOR YOU",
-    "heading": "Townhouses For You"
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "1 Bedroom Properties For You"
   },
   "townhousesIdealForSection": {
     "showSection": true,
     "smallHeading": "WHO THEY'RE FOR",
-    "mainHeading": "Who Are These Townhouses Ideal For?",
-    "bodyText": "Our Perth townhouses are ideal for:",
+    "mainHeading": "Who 1 Bedroom Properties Are Best Suited For",
+    "bodyText": "1 bedroom properties attract a broad range of buyers due to their flexibility and affordability. They are ideal for:",
     "cards": [
       {
-        "title": "First-home buyers entering the market",
-        "description": "Ideal for first-home buyers looking to enter the Perth market with a quality, low-maintenance home.",
+        "title": "First home buyers entering the Perth market",
+        "description": "An accessible entry point due to lower purchase prices and running costs.",
         "icon": "default"
       },
       {
-        "title": "Investors seeking strong rental appeal",
-        "description": "Strong rental demand and yields make our townhouses an attractive option for investors.",
+        "title": "Single professionals seeking low-maintenance living",
+        "description": "Convenience, security and efficient use of space in well-connected locations.",
         "icon": "default"
       },
       {
-        "title": "Downsizers wanting low-maintenance living",
-        "description": "Downsize without compromising on quality—low maintenance and modern living in one.",
+        "title": "Downsizers looking to simplify without compromise",
+        "description": "Compact living without the size or upkeep of a larger home.",
         "icon": "default"
       },
       {
-        "title": "Professionals wanting proximity to transport and amenities",
-        "description": "Well-located townhouses close to transport, schools, and amenities for busy professionals.",
+        "title": "Investors targeting strong rental demand",
+        "description": "Strong tenant demand from singles and couples supports consistent occupancy.",
+        "icon": "default"
+      },
+      {
+        "title": "Buyers seeking a secondary or city-based residence",
+        "description": "This wide appeal supports both resale demand and rental stability.",
         "icon": "default"
       }
     ]
   },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak With Our Property Specialists",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
   "howWeWorkSection": {
     "showSection": true,
-    "sectionLabel": "HOW WE WORK",
-    "heading": "How We Work",
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "The Buying Process Explained Simply",
     "steps": [
       {
-        "title": "View Available Townhouses",
-        "description": "Explore our current and upcoming townhouses for sale, with clear details on layout, inclusions, pricing, and availability."
+        "title": "Step 1: Initial Consultation",
+        "description": "Discuss your objectives, budget and preferred locations with our team."
       },
       {
-        "title": "Review the Property",
-        "description": "Buyers can review floorplans and inspect completed or near-complete townhouses to understand exactly what is included in the purchase."
+        "title": "Step 2: Property Selection",
+        "description": "Review suitable 1 bedroom properties and confirm availability and pricing."
       },
       {
-        "title": "Secure the Townhouse",
-        "description": "Once selected, a contract for sale is prepared, allowing buyers to proceed with finance and legal review."
+        "title": "Step 3: Contract and Due Diligence",
+        "description": "Receive clear documentation outlining inclusions, ownership structure and settlement terms."
       },
       {
-        "title": "Settlement & Handover",
-        "description": "At settlement, ownership is transferred and the townhouse is ready to move into or rent out."
+        "title": "Step 4: Settlement and Handover",
+        "description": "Complete settlement and take possession, with the property ready for occupation or leasing."
       }
     ]
   },
   "whatMakesPRADifferentSection": {
     "showSection": true,
-    "smallHeading": "BUILDING DREAMS, ONE HOME AT A TIME",
-    "mainHeading": "What Makes PRA Townhouse Developments Different?",
-    "bodyText": "At PRA Developments, we take pride in delivering high-quality, architecturally designed townhouses that enhance neighbourhoods and stand the test of time.",
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Sets Our Developments Apart",
+    "bodyText": "Quality and long-term value guide every decision.",
     "cards": [
       {
         "title": "Build Quality",
-        "description": "Premium materials, strict workmanship standards, and enduring construction.",
-        "icon": "not-equal"
-      },
-      {
-        "title": "Modern Designs",
-        "description": "Open-plan layouts, natural light, premium finishes, and spaces designed for real living.",
-        "icon": "paint-house"
-      },
-      {
-        "title": "Strong Locations Across Perth",
-        "description": "We develop in sought-after, well-connected suburbs with strong lifestyle and growth potential.",
+        "description": "Durable materials and compliant construction standards protect your investment.",
         "icon": "default"
       },
       {
-        "title": "Energy-Efficient Homes",
-        "description": "Our new townhouses for sale in Perth include sustainable features designed to reduce energy use and improve long-term comfort.",
+        "title": "Design Approach",
+        "description": "Layouts prioritise functionality, natural light and efficient use of space.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Location Strategy",
+        "description": "Developments are positioned in suburbs with proven demand and strong connectivity.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Modern fixtures and efficient design reduce ongoing living and running costs.",
         "icon": "bulb-gear"
       },
       {
-        "title": "A Trusted Local Developer",
-        "description": "With years of experience, PRA Developments has built a reputation for transparency, reliability, and exceptional delivery.",
+        "title": "Developer Credibility",
+        "description": "A consistent track record and transparent process provide buyer confidence.",
         "icon": "man-bulb"
-      },
-      {
-        "title": "Competitive Prices",
-        "description": "Buy our Townhouses for Sale in Perth and enjoy exceptional value. Enhance your lifestyle with our great prices in prime locations, without compromising on quality.",
-        "icon": "document-dollor"
       }
     ]
   },
   "livingInCCSection": {
     "showSection": true,
     "smallHeading": "LIVING IN PERTH",
-    "mainHeading": "Coastal Vibes, Community Spirit",
-    "bodyText": "Perth offers a lifestyle unmatched in Australia — beautiful beaches, green parks, modern amenities, and a thriving multicultural community. Our Perth townhouses for sale are located in carefully selected suburbs that offer:",
+    "mainHeading": "Living in Perth With a Compact Home",
+    "bodyText": "Perth offers an enviable lifestyle, combining urban convenience with outdoor living. Compact homes suit buyers who value location and lifestyle over excess space. Pricing and value: 1 bedroom properties offer a lower entry point compared to larger homes, but value extends beyond price alone. Location, design quality, ownership structure and demand all influence long-term performance. Clear inclusions and fixed pricing allow buyers to assess affordability accurately. For investors, these properties often deliver attractive yields due to strong tenant demand and manageable holding costs.",
     "listItems": [
-      "Coastal charm",
-      "Excellent schools",
-      "Transport convenience",
-      "Vibrant shopping and dining",
-      "Strong community spirit"
+      "Access to beaches, parks and open spaces",
+      "A growing inner-city café and dining scene",
+      "Strong employment hubs and transport links",
+      "A relaxed, liveable climate year-round"
     ],
-    "closingText": "It's the perfect balance of urban convenience and relaxed living.",
+    "closingText": "1 bedroom properties allow residents to enjoy these benefits without the burden of larger housing costs. Buyer experiences: Buyers consistently value clarity, build quality and practical design when choosing 1 bedroom properties. Feedback highlights ease of living, strong rental interest and satisfaction with overall value. These outcomes reflect a focus on delivering homes that meet real market needs rather than short-term trends.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
-    "imageAlt": "Perth beach and coastline"
+    "imageAlt": "Perth lifestyle and compact living"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "Are 1 bedroom properties a good investment in Perth?",
+        "answer": "Yes. Strong rental demand from singles and couples supports consistent occupancy."
+      },
+      {
+        "id": 2,
+        "question": "Do 1 bedroom houses exist in Perth?",
+        "answer": "Yes, though they are less common than apartments and typically available in select developments."
+      },
+      {
+        "id": 3,
+        "question": "Are 1 bedroom properties suitable for first home buyers?",
+        "answer": "They are often an accessible entry point due to lower purchase prices and running costs."
+      },
+      {
+        "id": 4,
+        "question": "What ongoing costs should I consider?",
+        "answer": "Costs may include strata fees, council rates, utilities and maintenance, depending on the property type."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Find the Right 1 Bedroom Property for You",
+    "description": "If you are considering 1 bedroom properties in Perth, now is an ideal time to explore available options. Whether you are buying to live in or invest, our team can help you identify a property that aligns with your goals. Enquire today to view current listings or request expert guidance on your next purchase."
   }
 }

@@ -18,6 +18,10 @@ import {
 } from "@/lib/why-choose-us-section";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { unstable_noStore as noStore } from "next/cache";
+
+// Always fetch from Sanity so newly seeded slugs (e.g. belmont-homes-developers) work without rebuild
+export const dynamic = "force-dynamic";
 
 type PageParams = {
   params: Promise<{ slug: string }>;
@@ -37,6 +41,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageParams): Promise<Metadata> {
+  noStore();
   const { slug } = await params;
 
   const pageData = await getSEOPageBySlug(slug);
@@ -52,6 +57,7 @@ export async function generateMetadata({
 }
 
 export default async function SEOSlugPage({ params }: PageParams) {
+  noStore();
   const { slug } = await params;
 
   const pageData = await getSEOPageBySlug(slug);

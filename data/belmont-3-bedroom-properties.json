@@ -1,0 +1,235 @@
+{
+  "slug": "belmont-3-bedroom-properties",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "3 Bedroom Properties for Sale in Belmont | PRA Developments",
+    "metaDescription": "Well-located and thoughtfully designed 3 bedroom properties Belmont buyers are seeking offer the right balance between space, practicality and long-term value.",
+    "keywords": [
+      "3 bedroom properties Belmont",
+      "3 bedroom houses Belmont",
+      "3 bedroom for sale Belmont",
+      "PRA Developments",
+      "3 bedroom houses for sale Belmont"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "3 Bedroom Properties in Belmont",
+    "subheading": "Well-located and thoughtfully designed 3 bedroom properties Belmont buyers are seeking offer the right balance between space, practicality and long-term value. Positioned within easy reach of Perth CBD, transport corridors and daily amenities, these homes appeal to families, professionals and investors alike.",
+    "trustSignals": [
+      "Fixed-price contracts",
+      "Australian building warranties",
+      "Established local delivery record"
+    ],
+    "breadcrumbLabel": "3 Bedroom Properties in Belmont",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "3 BEDROOM AT A GLANCE",
+    "heading": "Why Three-Bedroom Homes Are in Demand Across Perth",
+    "bodyText": "Most 3 bedroom properties Belmont listings feature open-plan living, multiple bathrooms, private outdoor areas and secure parking. Locations are typically close to schools, shopping centres and public transport. Across Perth, three-bedroom homes have become a preferred choice for buyers wanting versatility without the cost of larger houses. Belmont's proximity to employment hubs makes it a consistent performer in this segment.",
+    "benefits": [
+      "Suitable for owner-occupiers and investors",
+      "Strong rental and resale demand",
+      "Practical layouts with defined living zones",
+      "Suitable for families and shared living arrangements",
+      "Increased space for home offices or guests",
+      "Strong appeal for long-term tenants",
+      "Competitive pricing compared with inner suburbs"
+    ],
+    "closingText": "View available properties or request up-to-date listings to compare current options.",
+    "ctaLabel": "View available properties",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Types of 3 Bedroom Properties Available in Belmont",
+    "bodyText": "",
+    "items": [
+      {
+        "title": "Townhouses and Modern Villas",
+        "description": "Many 3 bedroom properties Belmont buyers consider are townhouses or villa-style homes. These offer generous internal layouts, private courtyards and modern finishes, often within small, well-maintained developments."
+      },
+      {
+        "title": "Standalone Houses",
+        "description": "3 bedroom houses for sale Belmont purchasers review often include detached homes on compact blocks. These properties provide greater privacy, outdoor space and flexibility for future improvements."
+      },
+      {
+        "title": "Ownership and Structural Options",
+        "description": "Buyers may encounter strata, survey-strata or green title ownership. Each structure affects maintenance responsibilities, fees and long-term control, making it important to review ownership details carefully."
+      }
+    ],
+    "ctaLabel": "Request pricing and floorplans",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "Benefits of Buying a Completed Home",
+    "features": [
+      {
+        "title": "Immediate occupation or leasing",
+        "description": "Ready-made properties allow buyers to see exactly what they are purchasing and avoid construction uncertainty.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "No exposure to build delays",
+        "description": "Settlement dates are known in advance so you can plan your move, finance and handover with certainty.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
+      },
+      {
+        "title": "Fixed purchase price certainty",
+        "description": "The price you agree is the price you pay. No surprises from variations or cost overruns.",
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
+      },
+      {
+        "title": "Established depreciation benefits for investors",
+        "description": "Ready-made properties provide clarity on depreciation for tax purposes.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "3 Bedroom Properties For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Who Buys 3 Bedroom Properties in Belmont",
+    "bodyText": "Three-bedroom homes in Belmont attract a diverse range of purchasers, including:",
+    "cards": [
+      {
+        "title": "Growing families needing extra space",
+        "description": "Room for children, guests and everyday living.",
+        "icon": "default"
+      },
+      {
+        "title": "Professional couples planning ahead",
+        "description": "Flexibility for home office, nursery or guest room.",
+        "icon": "default"
+      },
+      {
+        "title": "Investors targeting family tenants",
+        "description": "Strong appeal to long-term tenants.",
+        "icon": "default"
+      },
+      {
+        "title": "Buyers upgrading from apartments or units",
+        "description": "This versatility supports strong long-term demand.",
+        "icon": "default"
+      }
+    ]
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Speak With a Belmont Property Specialist",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "How the Buying Process Works",
+    "steps": [
+      {
+        "title": "Step One: Define Your Criteria",
+        "description": "Confirm budget, location preferences and essential features."
+      },
+      {
+        "title": "Step Two: Inspect Suitable Properties",
+        "description": "Compare available 3 bedroom houses for sale Belmont listings and assess value."
+      },
+      {
+        "title": "Step Three: Secure Finance and Review Contracts",
+        "description": "Arrange finance approval and complete legal and strata checks."
+      },
+      {
+        "title": "Step Four: Settlement and Handover",
+        "description": "Finalise settlement and take possession or prepare for tenancy."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Distinguishes High-Quality Developments",
+    "bodyText": "Quality developments in Belmont deliver long-term value through construction standards, design and location.",
+    "cards": [
+      {
+        "title": "Construction Standards",
+        "description": "Quality builds use durable materials and comply with current regulations.",
+        "icon": "default"
+      },
+      {
+        "title": "Thoughtful Design",
+        "description": "Layouts prioritise natural light, storage and separation between living and sleeping areas.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Strategic Locations",
+        "description": "Well-chosen sites improve lifestyle convenience and long-term demand.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Modern insulation, efficient appliances and water-saving fixtures reduce running costs.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "Developer Experience",
+        "description": "Established developers provide greater confidence and consistency for buyers.",
+        "icon": "man-bulb"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN BELMONT",
+    "mainHeading": "Living in Belmont, Perth",
+    "bodyText": "Belmont offers everyday convenience with established retail centres, schools and recreational facilities. Its location provides quick access to Perth CBD, major highways and the airport. Pricing and value: 3 bedroom properties Belmont buyers evaluate typically sit within a strong value band due to location, demand and limited supply. Pricing reflects land size, build quality and proximity to key amenities. Belmont's accessibility supports ongoing demand from both owner-occupiers and tenants.",
+    "listItems": [
+      "Reliable public transport links",
+      "Shopping, dining and services nearby",
+      "Parks and community facilities",
+      "Continued local investment and upgrades"
+    ],
+    "closingText": "Buyers often cite space, location and flexibility as key reasons for choosing 3 bedroom houses in Belmont. Investors also note consistent rental enquiry and stable tenant demand.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Living in Belmont, Perth"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions About 3 Bedroom Properties in Belmont",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "Are three-bedroom homes suitable for families?",
+        "answer": "Yes. They offer the space and flexibility families typically require."
+      },
+      {
+        "id": 2,
+        "question": "Do investors target this property type?",
+        "answer": "Yes. Three-bedroom homes attract longer-term tenants and family renters."
+      },
+      {
+        "id": 3,
+        "question": "What ownership types are common?",
+        "answer": "Strata, survey-strata and green title options are all available."
+      },
+      {
+        "id": 4,
+        "question": "Is Belmont well connected to Perth CBD?",
+        "answer": "Yes. The suburb offers efficient road and public transport access."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Take the Next Step",
+    "description": "Enquire about 3 bedroom properties in Belmont. Explore current listings, arrange inspections or request professional advice tailored to your needs. Request current availability and pricing, book an inspection or speak with a local expert."
+  }
+}
