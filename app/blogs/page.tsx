@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import { getAllBlogs, BLOG_CATEGORY_FILTERS } from "@/lib/blogs";
+import { getAllBlogs, getFeaturedBlogs, BLOG_CATEGORY_FILTERS } from "@/lib/blogs";
 import {
   getBlogsPageData,
   type BlogsBannerSection,
@@ -18,6 +18,10 @@ import {
 } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 
+// Always fetch fresh data so "Feature this blog" and grid stay in sync
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata(): Promise<Metadata> {
   const seoSettings = await getPageSEOSettings("blogsSEOSettings");
   return convertSEOSettingsToMetadata(
@@ -28,11 +32,23 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogsPage() {
-  const [blogCards, pageData, seoSettings] = await Promise.all([
+  const [allBlogs, featuredBlogs, pageData, seoSettings] = await Promise.all([
     getAllBlogs(),
+    getFeaturedBlogs(),
     getBlogsPageData(),
     getPageSEOSettings("blogsSEOSettings"),
   ]);
+
+  const featuredArticles = pageData?.featuredArticlesSection ?? null;
+
+  // Grid shows ALL blogs (no exclusion). Featured block is just a pinned section at the top; same blog can appear in both.
+  const seenSlugs = new Set<string>();
+  const blogCards = allBlogs.filter((b) => {
+    const slug = b.slug ?? "";
+    if (!slug || seenSlugs.has(slug)) return false;
+    seenSlugs.add(slug);
+    return true;
+  });
 
   const banner: BlogsBannerSection | null | undefined = pageData?.bannerSection;
   const breadcrumbLabel = banner?.breadcrumbLabel || "Blogs";
@@ -56,8 +72,6 @@ export default async function BlogsPage() {
         }))
       : BLOG_CATEGORY_FILTERS.map((f) => ({ label: f.label, value: f.value }));
 
-  // Featured / Pinned Articles: from Sanity (Blogs Page → Featured Articles)
-  const featuredArticles = pageData?.featuredArticlesSection ?? null;
   // Internal CTA: from Sanity (Blogs Page → Internal CTA Block)
   const internalCta = pageData?.internalCtaSection ?? null;
   // Sidebar: from Sanity (Blogs Page → Blog Sidebar) — desktop: columns, mobile: inline
@@ -110,6 +124,7 @@ export default async function BlogsPage() {
         <BlogCategoryFiltersAndGrid
           blogs={blogCards}
           filters={categoryFilters}
+          featuredBlogs={featuredBlogs}
           featuredArticles={featuredArticles}
         />
       </section>

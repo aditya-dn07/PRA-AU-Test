@@ -46,6 +46,17 @@ export default defineType({
       description: "Full YouTube embed URL for the CTA button background",
       type: "string",
     },
+    {
+      name: "supportBadges",
+      title: "Support Badges",
+      description:
+        "Badges shown below the hero (e.g. Australian‑Standard Warranty, Transparent Fixed Pricing, Proven Track Record). Leave empty to hide.",
+      type: "array",
+      of: [{ type: "string" }],
+      options: {
+        layout: "tags",
+      },
+    },
   ],
 });
 

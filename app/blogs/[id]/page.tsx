@@ -570,7 +570,22 @@ export default async function BlogPage({
         </section>
       )}
 
-      {/* 9. Conclusion — from Blog Post → Conclusion Section (styled block: light green bg, left green accent) */}
+      {/* Rest of article — from Blog Post Content (remaining headings, paragraphs, images); before Conclusion so conclusion is last */}
+      {rest.length > 0 && (
+        <section
+          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
+          aria-label="Article body"
+        >
+          <div className="max-w-4xl mx-auto">
+            <div className="prose prose-lg max-w-none">
+              {renderContent(rest)}
+            </div>
+            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+          </div>
+        </section>
+      )}
+
+      {/* 9. Conclusion — from Blog Post → Conclusion Section (styled block: light green bg, left green accent); rendered last */}
       {hasConclusion && (
         <section
           className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
@@ -592,20 +607,6 @@ export default async function BlogPage({
               </p>
             </div>
             <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
-          </div>
-        </section>
-      )}
-
-      {/* Rest of article — from Blog Post Content (remaining headings, paragraphs, images) */}
-      {rest.length > 0 && (
-        <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
-          aria-label="Article body"
-        >
-          <div className="max-w-4xl mx-auto">
-            <div className="prose prose-lg max-w-none">
-              {renderContent(rest)}
-            </div>
           </div>
         </section>
       )}

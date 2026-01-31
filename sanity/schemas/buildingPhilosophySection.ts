@@ -37,12 +37,13 @@ export default defineType({
           fields: [
             {
               name: "icon",
-              title: "Icon Image",
+              title: "Feature Image",
               type: "image",
               options: {
                 hotspot: true,
               },
-              description: "Icon image for this feature",
+              description:
+                "Image shown for this feature on the homepage. Leave empty to use the default (living room, bathroom, kitchen).",
             },
             {
               name: "title",

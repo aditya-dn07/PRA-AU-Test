@@ -5,8 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { GoArrowRight } from "react-icons/go";
 import type { BlogSummary } from "@/lib/blogs";
+import type { BlogFeaturedArticleItem, FeaturedArticleDisplay } from "@/lib/blogs-page";
 import BlogsFeaturedArticles from "./BlogsFeaturedArticles";
-import type { BlogFeaturedArticleItem } from "@/lib/blogs-page";
 
 const POSTS_PER_PAGE = 12;
 
@@ -23,6 +23,9 @@ interface FeaturedArticlesData {
 interface BlogCategoryFiltersAndGridProps {
   blogs: BlogSummary[];
   filters: FilterOption[];
+  /** Featured blogs from blog documents (Feature this blog). When set, used for the featured block and excluded from grid. */
+  featuredBlogs?: BlogSummary[] | null;
+  /** Manual featured articles (Blogs Page → Featured Articles). Used only when featuredBlogs is empty. */
   featuredArticles?: FeaturedArticlesData | null;
 }
 
@@ -32,11 +35,39 @@ function getCategoryLabel(categoryValue: string | undefined, filters: FilterOpti
   return found?.label ?? null;
 }
 
+function featuredBlogsToDisplayItems(featuredBlogs: BlogSummary[]): FeaturedArticleDisplay[] {
+  return featuredBlogs.map((b) => ({
+    title: b.title,
+    url: `/blogs/${b.slug ?? ""}`,
+    excerpt: b.excerpt,
+    image: b.image ?? undefined,
+  }));
+}
+
 export default function BlogCategoryFiltersAndGrid({
   blogs,
   filters,
+  featuredBlogs,
   featuredArticles,
 }: BlogCategoryFiltersAndGridProps) {
+  const featuredBlogsList: BlogSummary[] = Array.isArray(featuredBlogs)
+    ? featuredBlogs
+    : [];
+  const hasFeaturedBlogs = featuredBlogsList.length > 0;
+  const featuredItems: FeaturedArticleDisplay[] = hasFeaturedBlogs
+    ? featuredBlogsToDisplayItems(featuredBlogsList)
+    : featuredArticles?.articles?.length
+      ? featuredArticles.articles.map((a) => ({
+          title: a.title,
+          url: a.url,
+          excerpt: a.excerpt,
+          image: a.image,
+        }))
+      : [];
+  const featuredTitle =
+    hasFeaturedBlogs
+      ? "Featured Articles"
+      : featuredArticles?.title ?? "Featured Articles";
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -97,11 +128,11 @@ export default function BlogCategoryFiltersAndGrid({
         </div>
       </div>
 
-      {/* Featured / Pinned Articles (3 large cards) */}
-      {featuredArticles?.articles?.length ? (
+      {/* Featured / Pinned Articles (from "Feature this blog" or manual Featured Articles) */}
+      {featuredItems.length > 0 ? (
         <BlogsFeaturedArticles
-          title={featuredArticles.title ?? "Featured Articles"}
-          articles={featuredArticles.articles}
+          title={featuredTitle}
+          articles={featuredItems}
         />
       ) : null}
 

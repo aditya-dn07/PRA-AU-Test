@@ -56,15 +56,19 @@ async function seedFooterSettings() {
     console.log("Dataset:", dataset || "MISSING");
     console.log("API Token present:", !!apiToken);
 
-    // Create address section (Australia – Perth; no Christchurch or .nz)
+    // Create address section (Perth, Australia – two contacts + social)
     console.log("\n=== Creating Address Section ===");
     const addressSection = {
       heading: "Address",
-      location: "Perth, Western Australia",
+      location: "Perth, Australia",
       contacts: [
         {
           phoneNumber: "+61 424 715 722",
           email: "paiman@pradevelopments.com.au",
+        },
+        {
+          phoneNumber: "+61 412 040 520",
+          email: "zia@pradevelopments.com.au",
         },
       ],
       socialMediaLinks: [
@@ -131,57 +135,21 @@ async function seedFooterSettings() {
         heading: "",
         topMargin: true,
         links: [
-          {
-            label: "Off the Plan",
-            url: "/off-the-plan-properties-in-perth",
-            isExternal: false,
-          },
-          {
-            label: "Townhouses",
-            url: "/townhouses-in-perth",
-            isExternal: false,
-          },
-          {
-            label: "Properties",
-            url: "/properties",
-            isExternal: false,
-          },
-          {
-            label: "New Build Homes",
-            url: "/new-build-homes-in-perth",
-            isExternal: false,
-          },
-          {
-            label: "2-Bedroom Houses",
-            url: "/2-bedroom-houses-in-perth",
-            isExternal: false,
-          },
+          { label: "Townhouses", url: "/townhouses-in-perth", isExternal: false },
+          { label: "Properties", url: "/properties", isExternal: false },
+          { label: "New Build Homes", url: "/new-build-homes-in-perth", isExternal: false },
+          { label: "2-Bedroom Houses in Perth", url: "/2-bedroom-houses-in-perth", isExternal: false },
+          { label: "3 Bedroom Houses in Perth", url: "/3-bedroom-houses-in-perth", isExternal: false },
+          { label: "4-Bedroom Houses in Perth", url: "/4-bedroom-houses-in-perth", isExternal: false },
         ],
       },
       {
         heading: "",
         topMargin: true,
         links: [
-          {
-            label: "Investment Properties",
-            url: "/investment-properties-in-perth",
-            isExternal: false,
-          },
-          {
-            label: "Terraced Houses",
-            url: "#",
-            isExternal: false,
-          },
-          {
-            label: "New Developments",
-            url: "/new-developments-in-perth",
-            isExternal: false,
-          },
-          {
-            label: "Properties In Perth",
-            url: "/properties-in-perth",
-            isExternal: false,
-          },
+          { label: "Investment Properties", url: "/investment-properties-in-perth", isExternal: false },
+          { label: "New Developments", url: "/new-developments-in-perth", isExternal: false },
+          { label: "Properties In Perth", url: "/properties-in-perth", isExternal: false },
         ],
       },
     ];

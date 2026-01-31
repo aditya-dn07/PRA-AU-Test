@@ -70,7 +70,7 @@ async function seedAboutUsSection() {
       title: "About Us",
       subtitle: "People behind the creation",
       description:
-        "At the heart of PRA Developments is Ali and his sons, Paiman and Arman, combining global expertise and a passion for creating exceptional real estate experiences.",
+        "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible.",
       images: imageAssetIds.map((id) => ({
         _type: "image",
         asset: {

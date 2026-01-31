@@ -19,6 +19,8 @@ export default defineType({
       name: "description",
       title: "Description",
       type: "text",
+      description:
+        "Main paragraph shown next to the side image (below Neighborhood on homepage).",
     },
     {
       name: "images",

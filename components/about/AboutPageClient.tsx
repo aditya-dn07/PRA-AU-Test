@@ -167,7 +167,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
 
       {/* Banner Section */}
       <section
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
+        className="relative min-h-[30vh] md:min-h-[50vh] w-full bg-cover bg-center bg-no-repeat py-16 md:py-24"
         style={{
           backgroundImage: `url('${bannerBgUrl}')`,
         }}
@@ -465,3 +465,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
     </>
   );
 }
+
+
+
+

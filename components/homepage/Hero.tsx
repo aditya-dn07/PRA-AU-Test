@@ -656,6 +656,45 @@ export default function Hero({
                   {displayHero.subtitle}
                 </motion.p>
               )}
+
+              {/* Support badges (from Sanity or default) */}
+              {(() => {
+                const supportBadgesList =
+                  Array.isArray(displayHero?.supportBadges) ?
+                    displayHero.supportBadges.filter(Boolean)
+                  : [];
+                const badges =
+                  supportBadgesList.length > 0
+                    ? supportBadgesList
+                    : [
+                        "Australian‑Standard Warranty",
+                        "Transparent Fixed Pricing",
+                        "Proven Track Record",
+                      ];
+                if (badges.length === 0) return null;
+                return (
+                  <motion.ul
+                    className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-4 md:gap-8 text-white/95 text-sm md:text-base"
+                    initial={{ y: 30, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.8,
+                      ease: "easeOut",
+                      delay: 1.1,
+                    }}
+                    aria-label="Support badges"
+                  >
+                    {badges.map((label, index) => (
+                      <li key={index} className="flex items-center gap-2">
+                        <span className="text-emerald-300" aria-hidden>
+                          ✔
+                        </span>
+                        <span>{label}</span>
+                      </li>
+                    ))}
+                  </motion.ul>
+                );
+              })()}
             </motion.div>
           </div>
         </div>

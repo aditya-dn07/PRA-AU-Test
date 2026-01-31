@@ -72,13 +72,13 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
       .catch(console.error);
   }, [initialData]);
 
-  // Default neighborhoods (fallback)
+  // Default neighborhoods (fallback; first matches Elementor mall slide)
   const defaultNeighborhoods = [
     {
       name: "Malls",
       image: "/homepage/neighborhood/1.webp",
       description:
-        "Premier shopping, dining, and entertainment destinations await.",
+        "Exciting shopping, dining, and entertainment options are just around the corner.",
     },
     {
       name: "Restaurants",

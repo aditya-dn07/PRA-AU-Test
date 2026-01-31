@@ -64,12 +64,13 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
       console.log("[FooterContent] Using provided footer data:", initialFooterData);
     }
   }, [initialFooterData]);
-  // Fallback values to maintain UI if data is not available (Australia – no Christchurch / .nz)
+  // Fallback values to maintain UI if data is not available (matches footer design: Address, Quick Links, Property links)
   const addressSection = footerData?.addressSection || {
     heading: "Address",
-    location: "Perth, Western Australia",
+    location: "Perth, Australia",
     contacts: [
       { phoneNumber: "+61 424 715 722", email: "paiman@pradevelopments.com.au" },
+      { phoneNumber: "+61 412 040 520", email: "zia@pradevelopments.com.au" },
     ],
     socialMediaLinks: [
       { platform: "facebook", url: "https://www.facebook.com/pradevelopments?mibextid=9R9pXO" },
@@ -96,11 +97,12 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
       heading: undefined,
       topMargin: true,
       links: [
-        { label: "Off the Plan", url: "/off-the-plan-properties-in-perth" },
         { label: "Townhouses", url: "/townhouses-in-perth" },
         { label: "Properties", url: "/properties" },
         { label: "New Build Homes", url: "/new-build-homes-in-perth" },
-        { label: "2-Bedroom Houses", url: "/2-bedroom-houses-in-perth" },
+        { label: "2-Bedroom Houses in Perth", url: "/2-bedroom-houses-in-perth" },
+        { label: "3 Bedroom Houses in Perth", url: "/3-bedroom-houses-in-perth" },
+        { label: "4-Bedroom Houses in Perth", url: "/4-bedroom-houses-in-perth" },
       ],
     },
     {
@@ -108,7 +110,6 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
       topMargin: true,
       links: [
         { label: "Investment Properties", url: "/investment-properties-in-perth" },
-        { label: "Terraced Houses", url: "#" },
         { label: "New Developments", url: "/new-developments-in-perth" },
         { label: "Properties In Perth", url: "/properties-in-perth" },
       ],

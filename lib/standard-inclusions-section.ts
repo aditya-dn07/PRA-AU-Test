@@ -6,6 +6,7 @@ export interface StandardInclusionsSectionData {
   bullets: string[];
   ctaText: string;
   ctaLink: string;
+  rightSideImages?: string[];
 }
 
 const STANDARD_INCLUSIONS_QUERY = `*[_type == "homeStandardInclusionsSection" && _id == "homeStandardInclusionsSection"][0]{
@@ -13,19 +14,31 @@ const STANDARD_INCLUSIONS_QUERY = `*[_type == "homeStandardInclusionsSection" &&
   heading,
   bullets,
   ctaText,
-  ctaLink
+  ctaLink,
+  rightSideImages[]{
+    asset->{
+      _id,
+      _ref,
+      url
+    }
+  }
 }`;
 
 export async function getStandardInclusionsSection(): Promise<StandardInclusionsSectionData | null> {
   try {
     const data = await client.fetch<any>(STANDARD_INCLUSIONS_QUERY);
     if (!data) return null;
+    const rightSideImages =
+      data.rightSideImages
+        ?.map((item: { asset?: { url?: string } }) => item?.asset?.url)
+        .filter(Boolean) ?? [];
     return {
       sectionLabel: data.sectionLabel ?? "STANDARD INCLUSIONS (VALUE SECTION)",
       heading: data.heading ?? "What's Included in Every Home",
       bullets: Array.isArray(data.bullets) ? data.bullets : [],
       ctaText: data.ctaText ?? "Download Full Inclusions List",
       ctaLink: data.ctaLink ?? "/inclusions-list",
+      rightSideImages,
     };
   } catch (error) {
     console.error("Error fetching standard inclusions section:", error);

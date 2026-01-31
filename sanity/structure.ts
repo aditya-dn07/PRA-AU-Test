@@ -49,6 +49,7 @@ export const structure = (Sapi: StructureBuilder) =>
 
       // Home Page → Sections
       Sapi.listItem()
+        .id("homePage")
         .title("Home Page")
         .child(
           Sapi.list()
@@ -175,6 +176,7 @@ export const structure = (Sapi: StructureBuilder) =>
 
               // Neighborhood Section
               Sapi.listItem()
+                .id("neighborhoodSection")
                 .title("Neighborhood Section")
                 .child(
                   Sapi.document()

@@ -43,6 +43,15 @@ export default defineType({
       description: "e.g. /inclusions-list or full URL to PDF",
       initialValue: "/inclusions-list",
     },
+    {
+      name: "rightSideImages",
+      title: "Right Side Images",
+      type: "array",
+      of: [{ type: "image", options: { hotspot: true } }],
+      description:
+        "Images shown on the right (e.g. kitchen, bathroom, living). Leave empty to use site defaults.",
+      validation: (Rule) => Rule.max(6),
+    },
   ],
   preview: {
     select: { title: "heading" },

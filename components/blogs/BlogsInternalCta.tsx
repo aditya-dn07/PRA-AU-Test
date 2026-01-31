@@ -25,7 +25,7 @@ export default function BlogsInternalCta({ data }: BlogsInternalCtaProps) {
   const secondaryHref = secondaryUrl.startsWith("/") ? secondaryUrl : `/${secondaryUrl}`.replace(/\/+/g, "/");
 
   return (
-    <section className="border-y border-zinc-200 bg-zinc-50 py-12 md:py-16">
+    <section className="mt-12 md:mt-16 border-y border-zinc-200 bg-zinc-50 py-12 md:py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-2xl md:text-3xl font-bold text-zinc-800 urw-bold mb-4 leading-tight">
           {title}

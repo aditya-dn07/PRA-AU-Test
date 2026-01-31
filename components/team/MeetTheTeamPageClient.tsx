@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
-import NewsLetter from "@/components/NewsLetter";
 import Testimonials from "@/components/Testimonials";
 import { TeamPageData } from "@/lib/team-page";
 import Image from "next/image";
@@ -172,7 +171,6 @@ export default function MeetTheTeamPageClient({
       </section>
 
       <Testimonials />
-      <NewsLetter />
     </>
   );
 }

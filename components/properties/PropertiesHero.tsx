@@ -95,7 +95,7 @@ export default function PropertiesHero() {
     : "/properties/banner-bg.jpg";
 
   return (
-    <section className="relative h-[70vh] md:h-[85vh] lg:h-[90vh] w-full bg-cover bg-center bg-no-repeat bg-gray-900 overflow-hidden">
+    <section className="relative h-[70vh] md:h-[85vh] lg:h-[90vh] w-full bg-cover bg-center bg-no-repeat bg-gray-900 overflow-hidden pt-12 md:pt-16 lg:pt-20 pb-12 md:pb-16 lg:pb-20">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-700 hover:scale-100"
@@ -114,7 +114,7 @@ export default function PropertiesHero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex items-center justify-center">
+      <div className="relative z-10 h-full flex items-center justify-center py-16 md:py-24 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <motion.div
             className="flex flex-col items-center justify-center space-y-6 md:space-y-8"

@@ -63,6 +63,14 @@ export default defineType({
       },
     },
     {
+      name: "featured",
+      title: "Feature this blog",
+      type: "boolean",
+      description:
+        "When enabled, this blog appears in the Featured section at the top of the /blogs page (and is not repeated in the main grid below).",
+      initialValue: false,
+    },
+    {
       name: "content",
       title: "Content",
       type: "array",

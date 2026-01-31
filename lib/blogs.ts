@@ -288,11 +288,37 @@ export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
     blogs = allBlogs ?? [];
   }
 
+  // Dedupe by slug so the same blog never appears twice (e.g. duplicate in selectedBlogs)
+  const seenSlugs = new Set<string>();
+  const deduped = blogs.filter((b) => {
+    const slug = b?.slug;
+    if (!slug || seenSlugs.has(slug)) return false;
+    seenSlugs.add(slug);
+    return true;
+  });
+
+  // Home page shows max 3 latest blogs to avoid layout overflow / overlap with FAQ
+  const HOME_LATEST_BLOGS_MAX = 3;
+  const cappedBlogs = deduped.slice(0, HOME_LATEST_BLOGS_MAX);
+
   return {
     title,
     subtitle,
-    blogs,
+    blogs: cappedBlogs,
   };
+}
+
+const FEATURED_BLOGS_QUERY = `*[_type == "blog" && featured == true] | order(publishedAt desc, _createdAt desc)[0...3]{
+  "slug": slug.current,
+  title,
+  excerpt,
+  "image": mainImage.asset->url
+}`;
+
+/** Featured blogs shown at top of /blogs page (max 3). When a blog is featured it is excluded from the main grid to avoid showing it twice. */
+export async function getFeaturedBlogs(): Promise<BlogSummary[]> {
+  const data = await client.fetch<BlogSummary[]>(FEATURED_BLOGS_QUERY);
+  return data ?? [];
 }
 
 

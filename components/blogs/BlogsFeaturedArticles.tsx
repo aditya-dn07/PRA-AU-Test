@@ -2,14 +2,22 @@ import Link from "next/link";
 import Image from "next/image";
 import { GoArrowRight } from "react-icons/go";
 import { getSanityImageUrl } from "@/lib/sanity-image";
-import type { BlogFeaturedArticleItem } from "@/lib/blogs-page";
+import type { FeaturedArticleDisplay } from "@/lib/blogs-page";
 
 interface BlogsFeaturedArticlesProps {
   title: string;
-  articles: BlogFeaturedArticleItem[];
+  articles: FeaturedArticleDisplay[];
 }
 
 const FALLBACK_IMAGE = "/blogs/banner-bg.webp";
+
+function getArticleImageUrl(
+  image: FeaturedArticleDisplay["image"]
+): string {
+  if (!image) return FALLBACK_IMAGE;
+  if (typeof image === "string") return image;
+  return getSanityImageUrl(image) ?? FALLBACK_IMAGE;
+}
 
 export default function BlogsFeaturedArticles({
   title,
@@ -31,10 +39,8 @@ export default function BlogsFeaturedArticles({
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
         {articles.slice(0, 6).map((article, index) => {
-          const href = article.url?.startsWith("/") ? article.url : `/${article.url}`.replace(/\/+/g, "/");
-          const imageUrl = article.image
-            ? getSanityImageUrl(article.image)
-            : FALLBACK_IMAGE;
+          const href = article.url?.startsWith("/") ? article.url : `/${article.url ?? ""}`.replace(/\/+/g, "/");
+          const imageUrl = getArticleImageUrl(article.image);
 
           return (
             <Link

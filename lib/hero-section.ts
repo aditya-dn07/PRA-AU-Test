@@ -14,6 +14,7 @@ export interface HeroSectionData {
   ctaText?: string;
   ctaLink?: string;
   youtubeVideoUrl?: string;
+  supportBadges?: string[];
 }
 
 const HERO_QUERY = `*[_type == "homeHeroSection" && _id == "homeHeroSection"][0]{
@@ -29,7 +30,8 @@ const HERO_QUERY = `*[_type == "homeHeroSection" && _id == "homeHeroSection"][0]
   },
   ctaText,
   ctaLink,
-  youtubeVideoUrl
+  youtubeVideoUrl,
+  supportBadges
 }`;
 
 export async function getHeroSection(): Promise<HeroSectionData | null> {

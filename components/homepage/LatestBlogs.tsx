@@ -67,7 +67,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
   // Show loading state if no blogs are loaded yet
   if (blogCards.length === 0) {
     return (
-      <section className="py-24 px-8 md:px-16 md:h-screen bg-white mb-24 md:mb-32">
+      <section className="py-24 px-8 md:px-16 bg-white mb-24 md:mb-32">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
@@ -83,7 +83,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
   }
 
   return (
-    <section className="py-24 px-8 md:px-16 md:h-screen bg-white mb-24 md:mb-32">
+    <section className="py-24 px-8 md:px-16 bg-white mb-24 md:mb-32">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">

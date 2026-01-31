@@ -32,6 +32,14 @@ export interface BlogFeaturedArticleItem {
   };
 }
 
+/** Display shape for featured block: image can be URL string (from blog) or Sanity image object (manual). */
+export type FeaturedArticleDisplay = {
+  title?: string;
+  url?: string;
+  excerpt?: string;
+  image?: string | { asset?: { _id?: string; _ref?: string; url?: string } };
+};
+
 export interface BlogsFeaturedArticlesSection {
   title?: string;
   articles?: BlogFeaturedArticleItem[];

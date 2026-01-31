@@ -18,6 +18,8 @@ export default defineType({
       name: "articles",
       title: "Articles",
       type: "array",
+      description:
+        "Leave empty to hide the Featured Articles block on the blogs page. Up to 6 articles.",
       of: [
         {
           type: "object",
@@ -57,7 +59,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.max(6).min(1),
+      validation: (Rule) => Rule.max(6).min(0),
     },
   ],
   preview: {

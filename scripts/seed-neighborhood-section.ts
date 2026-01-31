@@ -31,6 +31,18 @@ const client = createClient({
   token: apiToken,
 });
 
+const MALL_IMAGE_URL =
+  "https://pradevelopments.com.au/wp-content/uploads/2024/10/mall.webp";
+
+async function uploadImageFromUrl(imageUrl: string): Promise<string> {
+  const res = await fetch(imageUrl);
+  if (!res.ok) throw new Error(`Failed to fetch ${imageUrl}: ${res.status}`);
+  const buffer = Buffer.from(await res.arrayBuffer());
+  const filename = imageUrl.split("/").pop() || "image.webp";
+  const asset = await client.assets.upload("image", buffer, { filename });
+  return asset._id;
+}
+
 async function uploadImageToSanity(imagePath: string): Promise<string> {
   try {
     const imageBuffer = await readFile(imagePath);
@@ -51,14 +63,17 @@ async function seedNeighborhoodSection() {
 
     const basePath = join(process.cwd(), "public", "homepage", "neighborhood");
 
+    // First image: mall from PRA website (matches Elementor slideshow)
+    console.log("Uploading mall image from URL:", MALL_IMAGE_URL);
+    const mallsAssetId = await uploadImageFromUrl(MALL_IMAGE_URL);
+    console.log(`Uploaded malls image with asset ID: ${mallsAssetId}`);
+
+    // Second and third: local images from public
     const imageFiles = {
-      malls: "1.webp",
       restaurants: "2.webp",
       parks: "3.webp",
     };
-
-    const uploadedImages: Record<string, string> = {};
-
+    const uploadedImages: Record<string, string> = { malls: mallsAssetId };
     for (const [key, file] of Object.entries(imageFiles)) {
       const fullPath = join(basePath, file);
       console.log(`Uploading neighborhood image (${key}): ${fullPath}`);
@@ -84,7 +99,7 @@ async function seedNeighborhoodSection() {
             asset: { _type: "reference", _ref: uploadedImages.malls },
           },
           description:
-            "Premier shopping, dining, and entertainment destinations await.",
+            "Exciting shopping, dining, and entertainment options are just around the corner.",
         },
         {
           _type: "object",

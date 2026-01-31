@@ -5,15 +5,18 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { GoArrowRight } from "react-icons/go";
-import { TbLayout } from "react-icons/tb";
-import { IoDiamondOutline } from "react-icons/io5";
-import { HiLightBulb } from "react-icons/hi";
 import {
   getBuildingPhilosophySection,
   BuildingPhilosophySectionData,
 } from "@/lib/building-philosophy-section";
 
-const DEFAULT_ICONS = [TbLayout, IoDiamondOutline, HiLightBulb] as const;
+/** Default images from public (used when Sanity has no image for the feature). */
+const DEFAULT_IMAGES = [
+  "/homepage/featuredproperties/livingroom.webp", // Modern open‑plan layouts
+  "/homepage/featuredproperties/bathroom.webp", // Premium yet affordable finishes
+  "/homepage/featuredproperties/kitchen.webp", // Smart space utilisation
+] as const;
+
 const DEFAULT_FEATURES = [
   {
     title: "Modern open‑plan layouts",
@@ -103,11 +106,13 @@ export default function OurBuildingPhilosophy({
           {bodyText}
         </motion.p>
 
-        {/* Three columns: icon/image, title, description */}
+        {/* Three columns: image, title, description */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mb-14 md:mb-16">
           {features.map((feature, index) => {
-            const Icon = DEFAULT_ICONS[index];
-            const hasImage = feature.icon && typeof feature.icon === "string";
+            const imageSrc =
+              (feature.icon && typeof feature.icon === "string"
+                ? feature.icon
+                : null) ?? DEFAULT_IMAGES[index];
             return (
               <motion.div
                 key={index}
@@ -121,20 +126,15 @@ export default function OurBuildingPhilosophy({
                 }}
               >
                 <div className="flex justify-center md:justify-start mb-5">
-                  {hasImage ? (
-                    <div className="relative w-14 h-14 rounded-lg overflow-hidden bg-zinc-100">
-                      <Image
-                        src={feature.icon as string}
-                        alt={feature.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-14 h-14 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-700">
-                      <Icon className="w-7 h-7" />
-                    </div>
-                  )}
+                  <div className="relative w-24 h-24 md:w-28 md:h-28 rounded-xl overflow-hidden bg-zinc-100 shadow-sm">
+                    <Image
+                      src={imageSrc}
+                      alt={feature.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 96px, 112px"
+                    />
+                  </div>
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold text-zinc-800 urw-bold mb-3">
                   {feature.title}
