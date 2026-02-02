@@ -190,7 +190,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
   };
 
   return (
-    <section className="py-16 px-4 sm:px-6 md:px-8 bg-gray-100 overflow-x-hidden">
+    <section id="get-in-touch" className="py-16 px-4 sm:px-6 md:px-8 bg-gray-100 overflow-x-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-4 sm:gap-6 lg:gap-8 w-full">
           {/* Left Column - Contact Form */}

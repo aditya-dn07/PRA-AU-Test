@@ -8,6 +8,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
   getPropertiesForSale,
+  getSoldOutProperties,
   HomeProperty,
 } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
@@ -27,13 +28,18 @@ import PropertiesFinalCTA from "@/components/properties/PropertiesFinalCTA";
 
 interface PropertiesPageClientProps {
   bannerSection: PropertiesBannerSection | null;
+  initialSoldOutProperties?: HomeProperty[];
 }
 
 export default function PropertiesPageClient({
   bannerSection,
+  initialSoldOutProperties = [],
 }: PropertiesPageClientProps) {
   const [allProperties, setAllProperties] = useState<HomeProperty[]>([]);
   const [properties, setProperties] = useState<HomeProperty[]>([]);
+  const [soldOutProperties, setSoldOutProperties] = useState<HomeProperty[]>(
+    initialSoldOutProperties
+  );
   const [filters, setFilters] = useState<FilterState>({
     status: null,
     suburb: null,
@@ -43,22 +49,32 @@ export default function PropertiesPageClient({
   });
   const [isMobile, setIsMobile] = useState(false);
   const ref = useRef(null);
+  const portfolioRef = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
+  const isPortfolioInView = useInView(portfolioRef, {
+    once: true,
+    margin: "0px 0px -200px 0px",
+  });
 
-  // Fetch properties from Sanity on mount
+  // Fetch properties from Sanity on mount (sold-out comes from server via initialSoldOutProperties)
   useEffect(() => {
     const fetchProperties = async () => {
       try {
         const forSale = await getPropertiesForSale();
         setAllProperties(forSale);
         setProperties(forSale);
+        // Only fetch sold-out on client if not provided from server
+        if (initialSoldOutProperties.length === 0) {
+          const soldOut = await getSoldOutProperties();
+          setSoldOutProperties(soldOut);
+        }
       } catch (error) {
         console.error("Failed to fetch properties for properties page:", error);
       }
     };
 
     fetchProperties();
-  }, []);
+  }, [initialSoldOutProperties.length]);
 
   // Filter properties based on selected filters
   useEffect(() => {
@@ -292,6 +308,131 @@ export default function PropertiesPageClient({
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section - Sold Out Properties */}
+      <section
+        id="portfolio"
+        ref={portfolioRef}
+        className="relative h-auto bg-zinc-50 py-16 md:py-20 px-8 border-t border-zinc-200"
+      >
+        <div className="max-w-7xl mx-auto">
+          {/* Section Header */}
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-700 urw-bold">
+              Portfolio
+            </h2>
+            <p className="text-lg text-zinc-600 sentient-light mt-2">
+              Previously sold properties by PRA Developments
+            </p>
+          </div>
+
+          {/* Portfolio Grid */}
+          {soldOutProperties.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {soldOutProperties.map((property, index) => {
+                const propertySlug =
+                  property.slug ||
+                  property.title
+                    .toLowerCase()
+                    .replace(/\s+/g, "-")
+                    .replace(/,/g, "");
+                const propertyUrl = `/properties/${propertySlug}`;
+
+                let suburb = "Perth";
+                let displayTitle = property.title;
+                if (property.title.includes("–")) {
+                  const parts = property.title.split("–");
+                  displayTitle = parts[0]?.trim() || property.title;
+                  suburb = parts[1]?.trim() || "Perth";
+                } else if (property.title.includes(" - ")) {
+                  const parts = property.title.split(" - ");
+                  displayTitle = parts[0]?.trim() || property.title;
+                  suburb = parts[1]?.trim() || "Perth";
+                }
+
+                return (
+                  <motion.div
+                    key={property._id}
+                    className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col"
+                    initial={{ opacity: 0, y: 100 }}
+                    animate={
+                      isPortfolioInView
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: 100 }
+                    }
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.1,
+                      ease: "easeOut",
+                    }}
+                  >
+                    <Link href={propertyUrl} className="block flex flex-col flex-grow">
+                      {/* Property Image */}
+                      <div className="relative h-64 md:h-80">
+                        <Image
+                          src={
+                            getSanityImageUrl(property.mainImage) ||
+                            "/homepage/properties/property-placeholder.webp"
+                          }
+                          alt={property.title}
+                          fill
+                          className="object-cover"
+                        />
+                        {/* Sold Out Badge */}
+                        <div className="absolute top-4 left-4 text-white px-3 py-1.5 rounded-full text-xs md:text-sm urw-bold z-10 bg-zinc-600">
+                          Sold Out
+                        </div>
+                      </div>
+
+                      {/* Property Details */}
+                      <div className="p-6 flex flex-col flex-grow">
+                        <h3 className="text-2xl md:text-3xl font-bold text-zinc-700 mb-2 urw-bold">
+                          {displayTitle}
+                        </h3>
+                        <p className="text-base text-zinc-600 mb-4 sentient-light">
+                          {suburb}
+                        </p>
+                        <div className="flex items-center gap-4 mb-4 text-sm text-zinc-700 urw-bold">
+                          <span>
+                            <span className="font-bold">
+                              {property.specs?.beds || "-"}
+                            </span>{" "}
+                            Bed
+                          </span>
+                          <span className="text-zinc-300">|</span>
+                          <span>
+                            <span className="font-bold">
+                              {property.specs?.baths || "-"}
+                            </span>{" "}
+                            Bath
+                          </span>
+                          <span className="text-zinc-300">|</span>
+                          <span>
+                            <span className="font-bold">
+                              {property.specs?.carparks || "-"}
+                            </span>{" "}
+                            Parking
+                          </span>
+                        </div>
+                        <div className="mt-auto pt-4">
+                          <span className="inline-flex items-center gap-2 text-[#ffcb05] font-semibold urw-bold text-sm group-hover:gap-3 transition-all">
+                            View Property
+                            <GoArrowRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-zinc-500 sentient-light text-center py-12">
+              No sold properties to display yet.
+            </p>
+          )}
         </div>
       </section>
 

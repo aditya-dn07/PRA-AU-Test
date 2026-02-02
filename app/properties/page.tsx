@@ -6,6 +6,7 @@ import {
   convertSEOSettingsToMetadata,
 } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
+import { getSoldOutProperties } from "@/lib/properties";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seoSettings = await getPageSEOSettings("propertiesSEOSettings");
@@ -17,9 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PropertiesPage() {
-  const [pageData, seoSettings] = await Promise.all([
+  const [pageData, seoSettings, soldOutProperties] = await Promise.all([
     getPropertiesPageData(),
     getPageSEOSettings("propertiesSEOSettings"),
+    getSoldOutProperties(),
   ]);
 
   const bannerSection = pageData?.bannerSection || null;
@@ -27,7 +29,10 @@ export default async function PropertiesPage() {
   return (
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
-      <PropertiesPageClient bannerSection={bannerSection} />
+      <PropertiesPageClient
+        bannerSection={bannerSection}
+        initialSoldOutProperties={soldOutProperties}
+      />
     </>
   );
 }

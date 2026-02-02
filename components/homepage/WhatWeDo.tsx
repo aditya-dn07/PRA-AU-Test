@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
   getWhatWeDoSection,
   WhatWeDoSectionData,
 } from "@/lib/what-we-do-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+
+const DESCRIPTION_CHAR_LIMIT = 180;
 
 interface WhatWeDoProps {
   initialData?: WhatWeDoSectionData | null;
@@ -16,11 +17,26 @@ interface WhatWeDoProps {
 export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
   const [whatWeDoSection, setWhatWeDoSection] =
     useState<WhatWeDoSectionData | null>(initialData ?? null);
+  const [expandedIndices, setExpandedIndices] = useState<Set<number>>(
+    new Set()
+  );
 
   useEffect(() => {
     if (initialData !== undefined) return;
     getWhatWeDoSection().then(setWhatWeDoSection).catch(console.error);
   }, [initialData]);
+
+  const toggleExpand = (index: number) => {
+    setExpandedIndices((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  };
 
   // Default services data
   const defaultServices = [
@@ -50,24 +66,11 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
   const sectionTitle = whatWeDoSection?.sectionTitle || "What We Do";
   const heading = whatWeDoSection?.heading || "Our property development services";
   const image = whatWeDoSection?.image;
-  
-  // Default internal links
-  const defaultLinks = [
-    {
-      label: "Townhouse Developers Perth",
-      url: "/properties#townhouse-developments",
-    },
-    {
-      label: "Turn Key Homes Perth",
-      url: "/properties#turn-key-homes",
-    },
-    {
-      label: "Investment Property Developers Perth",
-      url: "/properties#investment-properties",
-    },
-  ];
-  
-  const internalLinks = whatWeDoSection?.internalLinks || defaultLinks;
+
+  const scrollToService = (index: number) => {
+    const el = document.getElementById(`what-we-do-service-${index}`);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section className="relative min-h-screen flex flex-col md:flex-row bg-white py-16 overflow-hidden">
@@ -110,33 +113,56 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
 
           {/* Services List */}
           <div className="space-y-8 mb-12">
-            {services.map((service, index) => (
-              <div key={index} className="space-y-3">
-                <h3 className="text-2xl md:text-3xl font-bold text-zinc-800 urw-bold">
-                  {service.title}
-                </h3>
-                <p className="text-lg md:text-[20px] leading-relaxed text-gray-700 sentient-light">
-                  {service.description}
-                </p>
-              </div>
-            ))}
+            {services.map((service, index) => {
+              const desc = service.description || "";
+              const isLong = desc.length > DESCRIPTION_CHAR_LIMIT;
+              const isExpanded = expandedIndices.has(index);
+              const displayText = isLong && !isExpanded
+                ? desc.slice(0, DESCRIPTION_CHAR_LIMIT).trim() + "..."
+                : desc;
+
+              return (
+                <div
+                  key={index}
+                  id={`what-we-do-service-${index}`}
+                  className="space-y-3 scroll-mt-24"
+                >
+                  <h3 className="text-2xl md:text-3xl font-bold text-zinc-800 urw-bold">
+                    {service.title}
+                  </h3>
+                  <p className="text-lg md:text-[20px] leading-relaxed text-gray-700 sentient-light">
+                    {displayText}
+                  </p>
+                  {isLong && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(index)}
+                      className="text-[#ffcb05] hover:text-amber-600 font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-amber-600 transition-colors"
+                    >
+                      {isExpanded ? "Read less" : "Read more"}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
-          {/* Internal Links */}
-          {internalLinks && internalLinks.length > 0 && (
+          {/* Related Services - scroll to content above */}
+          {services.length > 0 && (
             <div className="space-y-4 pt-6 border-t border-gray-200">
               <h4 className="text-sm tracking-[0.1em] uppercase font-medium text-gray-600 urw-bold mb-4">
                 Related Services
               </h4>
               <div className="flex flex-col space-y-3">
-                {internalLinks.map((link, index) => (
-                  <Link
+                {services.map((service, index) => (
+                  <button
                     key={index}
-                    href={link.url}
-                    className="text-gray-700 hover:text-[#ffcb05] transition-colors duration-200 sentient-light text-base md:text-lg underline decoration-gray-300 hover:decoration-[#ffcb05]"
+                    type="button"
+                    onClick={() => scrollToService(index)}
+                    className="text-left text-gray-700 hover:text-[#ffcb05] transition-colors duration-200 sentient-light text-base md:text-lg underline decoration-gray-300 hover:decoration-[#ffcb05]"
                   >
-                    {link.label}
-                  </Link>
+                    {service.title}
+                  </button>
                 ))}
               </div>
             </div>

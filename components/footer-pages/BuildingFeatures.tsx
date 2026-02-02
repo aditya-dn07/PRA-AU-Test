@@ -55,20 +55,20 @@ export default function BuildingFeatures({
         </div>
 
         {/* Features Grid with Vertical Dividers */}
-        <div className="grid grid-cols-1 md:grid-cols-3 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 relative gap-0">
           {features.map((feature, index) => (
             <div
               key={index}
               className={`
-                flex flex-col py-8 md:py-0
-                ${index === 0 ? "md:pr-8 lg:pr-12" : index === 1 ? "md:px-8 lg:px-12" : "md:pl-8 lg:l-12"}
+                flex flex-col py-8 md:py-10
+                md:px-6 lg:px-8
                 ${index !== 0 ? "md:border-l border-zinc-200" : ""}
                 ${index !== features.length - 1 ? "border-b md:border-b-0 border-zinc-100" : ""}
               `}
             >
-              {/* Image - Landscape aspect ratio */}
+              {/* Image - Equal aspect ratio for all */}
               {feature.icon && (
-                <div className="relative w-full aspect-[1.5/1] mb-10 overflow-hidden">
+                <div className="relative w-full aspect-[4/3] min-h-[220px] md:min-h-[260px] mb-8 overflow-hidden rounded-lg">
                   <Image
                     src={feature.icon}
                     alt={feature.title}

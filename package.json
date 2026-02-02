@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed:properties-from-json": "tsx scripts/seed-properties-from-json.ts",
+    "seed:sold-out-5-holmes-hanover": "tsx scripts/seed-sold-out-property-5-holmes-hanover.ts",
+    "seed:sold-out-3-and-7-holmes-hanover": "tsx scripts/seed-sold-out-properties-3-and-7-holmes-hanover.ts",
     "seed:hero": "tsx scripts/seed-hero-section.ts",
     "seed:welcome": "tsx scripts/seed-welcome-section.ts",
     "seed:what-we-do": "tsx scripts/seed-what-we-do-section.ts",

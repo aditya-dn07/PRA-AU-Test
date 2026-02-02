@@ -660,9 +660,9 @@ export default function Hero({
               {/* Support badges (from Sanity or default) */}
               {(() => {
                 const supportBadgesList =
-                  Array.isArray(displayHero?.supportBadges) ?
-                    displayHero.supportBadges.filter(Boolean)
-                  : [];
+                  Array.isArray(displayHero?.supportBadges)
+                    ? displayHero.supportBadges.filter(Boolean)
+                    : [];
                 const badges =
                   supportBadgesList.length > 0
                     ? supportBadgesList
@@ -674,7 +674,7 @@ export default function Hero({
                 if (badges.length === 0) return null;
                 return (
                   <motion.ul
-                    className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-4 md:gap-8 text-white/95 text-sm md:text-base"
+                    className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-3 md:gap-4"
                     initial={{ y: 30, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{
@@ -685,11 +685,16 @@ export default function Hero({
                     aria-label="Support badges"
                   >
                     {badges.map((label, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <span className="text-emerald-300" aria-hidden>
-                          ✔
+                      <li key={index}>
+                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-sm text-white text-sm md:text-base border border-white/25">
+                          <span
+                            className="text-white/90 shrink-0"
+                            aria-hidden
+                          >
+                            ✓
+                          </span>
+                          <span className="font-medium">{label}</span>
                         </span>
-                        <span>{label}</span>
                       </li>
                     ))}
                   </motion.ul>

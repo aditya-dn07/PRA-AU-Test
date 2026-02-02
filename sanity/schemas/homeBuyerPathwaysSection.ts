@@ -9,34 +9,23 @@ export default defineType({
       name: "sectionLabel",
       title: "Section Label",
       type: "string",
-      description: "Small uppercase label above the heading (e.g. First-home buyer and investor pathways)",
-      validation: (Rule) => Rule.required(),
-      initialValue: "First-home buyer and investor pathways",
+      description:
+        "Small uppercase label above the heading (e.g. Buying pathways)",
+      initialValue: "Buying pathways",
     },
     {
       name: "heading",
       title: "Heading",
       type: "string",
       validation: (Rule) => Rule.required(),
-      initialValue: "Choose the path that fits you",
+      initialValue: "Buying Pathways for Different Buyers",
     },
     {
-      name: "governmentSupportHeading",
-      title: "Government Support Block – Heading",
-      type: "string",
-      initialValue: "Government Support for First Home Buyers in Perth",
-    },
-    {
-      name: "governmentSupportIntro",
-      title: "Government Support Block – Intro Text",
-      type: "text",
-      initialValue:
-        "The Western Australian Government offers various incentives to help first-time buyers enter the market:",
-    },
-    {
-      name: "governmentSupportItems",
-      title: "Government Support Items",
+      name: "buyerTypes",
+      title: "Buyer Types",
       type: "array",
+      description: "First-Home Buyers and Property Investors cards",
+      validation: (Rule) => Rule.min(2).max(2),
       of: [
         {
           type: "object",
@@ -46,63 +35,20 @@ export default defineType({
               title: "Title",
               type: "string",
               validation: (Rule) => Rule.required(),
+              description: "e.g. First-Home Buyers or Property Investors",
             },
             {
               name: "points",
               title: "Bullet Points",
               type: "array",
               of: [{ type: "string" }],
+              validation: (Rule) => Rule.required().min(1),
             },
           ],
           preview: {
             select: { title: "title" },
             prepare({ title }) {
-              return { title: title || "Government support item" };
-            },
-          },
-        },
-      ],
-      validation: (Rule) => Rule.max(8),
-    },
-    {
-      name: "tiles",
-      title: "Pathway Tiles",
-      type: "array",
-      description: "Two tiles: First-home buyers and Investors",
-      validation: (Rule) => Rule.min(2).max(2),
-      of: [
-        {
-          type: "object",
-          fields: [
-            {
-              name: "title",
-              title: "Tile Title",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "copy",
-              title: "Copy",
-              type: "text",
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "buttonText",
-              title: "Button Text",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "href",
-              title: "Button Link (URL)",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            },
-          ],
-          preview: {
-            select: { title: "title" },
-            prepare({ title }) {
-              return { title: title || "Tile" };
+              return { title: title || "Buyer type" };
             },
           },
         },
@@ -116,7 +62,7 @@ export default defineType({
     prepare({ title }) {
       return {
         title: title || "Buyer Pathways Section",
-        subtitle: "First-home buyer and investor pathways",
+        subtitle: "First-Home Buyers & Property Investors",
       };
     },
   },

@@ -107,7 +107,7 @@ export default function OurBuildingPhilosophy({
         </motion.p>
 
         {/* Three columns: image, title, description */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mb-14 md:mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-14 lg:gap-16 mb-14 md:mb-16">
           {features.map((feature, index) => {
             const imageSrc =
               (feature.icon && typeof feature.icon === "string"
@@ -125,14 +125,14 @@ export default function OurBuildingPhilosophy({
                   ease: "easeOut",
                 }}
               >
-                <div className="flex justify-center md:justify-start mb-5">
-                  <div className="relative w-24 h-24 md:w-28 md:h-28 rounded-xl overflow-hidden bg-zinc-100 shadow-sm">
+                <div className="flex justify-center md:justify-start mb-6">
+                  <div className="relative w-full max-w-[280px] aspect-square md:max-w-none md:w-full md:aspect-square rounded-2xl overflow-hidden bg-zinc-100 shadow-md ring-1 ring-zinc-200/50">
                     <Image
                       src={imageSrc}
                       alt={feature.title}
                       fill
                       className="object-cover"
-                      sizes="(max-width: 768px) 96px, 112px"
+                      sizes="(max-width: 768px) 280px, (max-width: 1024px) 33vw, 400px"
                     />
                   </div>
                 </div>

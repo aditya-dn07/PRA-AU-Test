@@ -78,18 +78,18 @@ const LandmarkSection = ({
               <div
                 key={index}
                 className={`
-                  flex flex-col justify-between px-8 py-4 min-h-[300px]
+                  flex flex-col gap-3 md:gap-4 px-6 md:px-8 py-5 md:py-6
                   border-l border-zinc-300 first:border-l-zinc-300
                   ${index === 0 ? "lg:border-l" : "border-l"}
                 `}
               >
                 {/* Number */}
-                <span className="text-6xl md:text-7xl font-light text-zinc-400 tracking-tighter">
+                <span className="text-5xl md:text-6xl font-light text-zinc-400 tracking-tighter leading-none">
                   {stat.value}
                 </span>
-                
-                {/* Description - Aligned to bottom */}
-                <p className="text-sm md:text-base text-zinc-500 leading-snug max-w-[140px] mb-4">
+
+                {/* Description - Tight to number */}
+                <p className="text-sm md:text-base text-zinc-500 leading-snug max-w-[160px]">
                   {stat.label}
                 </p>
               </div>

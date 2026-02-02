@@ -26,59 +26,30 @@ async function seedBuyerPathwaysSection() {
   const data = {
     _id: docId,
     _type: "homeBuyerPathwaysSection",
-    sectionLabel: "First-home buyer and investor pathways",
-    heading: "Choose the path that fits you",
-    governmentSupportHeading:
-      "Government Support for First Home Buyers in Perth",
-    governmentSupportIntro:
-      "The Western Australian Government offers various incentives to help first-time buyers enter the market:",
-    governmentSupportItems: [
+    sectionLabel: "Buying pathways",
+    heading: "Buying Pathways for Different Buyers",
+    buyerTypes: [
       {
-        _key: "fhog",
-        title: "First Home Owner Grant (FHOG)",
+        _key: "first-home-buyers",
+        title: "First-Home Buyers",
         points: [
-          "$10,000 grant for new homes up to $750,000",
-          "If you buy North of Perth (e.g. Broome) you can receive a grant of $10,000 for new homes up to $1,000,000",
+          "Fixed pricing with no hidden costs, so budgeting is clear from day one",
+          "Practical, low-maintenance layouts designed for everyday living",
+          "Turnkey inclusions meaning you can move in immediately after settlement",
+          "Straightforward contracts and a guided buying process",
+          "Support from trusted partners for finance and purchasing guidance",
         ],
       },
       {
-        _key: "stamp",
-        title: "Stamp Duty Exemptions",
+        _key: "property-investors",
+        title: "Property Investors",
         points: [
-          "No stamp duty for properties under $500,000",
-          "Discounted stamp duty for homes between $500,000 and $600,000",
+          "Properties designed around rental demand and tenant appeal",
+          "Low-maintenance materials to reduce ongoing ownership costs",
+          "Suburb selection based on growth fundamentals, not speculation",
+          "Clear yield potential with realistic pricing and inclusions",
+          "Guidance on comparing properties and understanding long-term performance",
         ],
-      },
-      {
-        _key: "fhg",
-        title: "First Home Guarantee (FHG)",
-        points: [
-          "Eligible buyers can purchase a home with just 5% deposit, without the need for LMI.",
-        ],
-      },
-      {
-        _key: "keystart",
-        title: "Keystart Home Loans (Exclusive to WA)",
-        points: [
-          "Low-deposit home loans designed to help first home buyers with smaller savings.",
-          "Eligible First Home Buyers need just a 5% deposit",
-        ],
-      },
-    ],
-    tiles: [
-      {
-        _key: "first-home",
-        title: "First-home buyers",
-        copy: "Transparent pricing, practical layouts, move-in ready inclusions, and a clear buying process.",
-        buttonText: "First-home buyer guide",
-        href: "/first-home-buyer-guide",
-      },
-      {
-        _key: "investors",
-        title: "Investors",
-        copy: "Learn what to check before buying, what impacts rental demand, and how to compare suburbs fairly.",
-        buttonText: "Investment guide",
-        href: "/investment-guide",
       },
     ],
   };

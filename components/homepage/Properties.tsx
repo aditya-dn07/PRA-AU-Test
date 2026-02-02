@@ -128,7 +128,7 @@ export default function Properties({
     <section
       id="properties-section"
       ref={ref}
-      className="relative h-auto md:min-h-screen bg-white py-16 px-8"
+      className="relative h-auto md:min-h-screen bg-white py-16 px-8 scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}

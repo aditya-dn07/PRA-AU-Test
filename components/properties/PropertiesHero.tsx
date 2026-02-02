@@ -95,7 +95,7 @@ export default function PropertiesHero() {
     : "/properties/banner-bg.jpg";
 
   return (
-    <section className="relative h-[70vh] md:h-[85vh] lg:h-[90vh] w-full bg-cover bg-center bg-no-repeat bg-gray-900 overflow-hidden pt-12 md:pt-16 lg:pt-20 pb-12 md:pb-16 lg:pb-20">
+    <section className="relative min-h-[70vh] h-[75vh] sm:h-[80vh] md:h-[85vh] lg:h-[90vh] w-full bg-cover bg-center bg-no-repeat bg-gray-900 overflow-hidden pt-16 sm:pt-20 md:pt-24 lg:pt-28 xl:pt-32 pb-16 sm:pb-20 md:pb-24 lg:pb-28 xl:pb-32">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-700 hover:scale-100"
@@ -114,17 +114,17 @@ export default function PropertiesHero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex items-center justify-center py-16 md:py-24 lg:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <div className="relative z-10 h-full flex items-center justify-center py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12 xl:px-16 text-center text-white">
           <motion.div
-            className="flex flex-col items-center justify-center space-y-6 md:space-y-8"
+            className="flex flex-col items-center justify-center space-y-6 sm:space-y-7 md:space-y-8 lg:space-y-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
             {/* H1 Title */}
             <motion.h1
-              className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold leading-[1.1] tracking-tight"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold leading-[1.15] tracking-tight"
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -138,7 +138,7 @@ export default function PropertiesHero() {
 
             {/* Subheading */}
             <motion.p
-              className="text-xl md:text-2xl lg:text-3xl max-w-5xl mx-auto text-white/95 font-light leading-relaxed mt-4 md:mt-6"
+              className="text-lg sm:text-xl md:text-2xl lg:text-3xl max-w-5xl mx-auto text-white/95 font-light leading-relaxed mt-2 sm:mt-4 md:mt-6"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -154,7 +154,7 @@ export default function PropertiesHero() {
             {/* Supporting Line */}
             {heroData?.supportingLine && (
               <motion.div
-                className="flex flex-wrap items-center justify-center gap-3 md:gap-4 text-base md:text-lg lg:text-xl text-white/85 font-light mt-2"
+                className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-5 text-base md:text-lg lg:text-xl text-white/85 font-light mt-4 sm:mt-6"
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{
@@ -181,7 +181,7 @@ export default function PropertiesHero() {
 
             {/* CTA Buttons */}
             <motion.div
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 mt-8 md:mt-12"
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 md:gap-6 mt-8 sm:mt-10 md:mt-12 lg:mt-14"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{

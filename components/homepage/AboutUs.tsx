@@ -31,7 +31,7 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
     : "/homepage/aboutus/side.webp";
 
   return (
-    <section className="relative min-h-screen bg-white py-16 px-8">
+    <section id="about-us" className="relative min-h-screen bg-white py-16 px-8 scroll-mt-24">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] md:gap-16 gap-8 items-start">
           {/* First Column - About Us Title */}
