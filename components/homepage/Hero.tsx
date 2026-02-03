@@ -522,61 +522,53 @@ export default function Hero({
                 delay: 0.5,
               }}
             >
-              {/* Split title intelligently and display with "Standard of" and "Living" */}
+              {/* Title: 3 lines – "A New" / "Standard of" / "Living" (with button beside Living) */}
               {(() => {
-                const title = displayHero?.title || "Perth Property Developers with a Belmont Focus";
-                const titleParts = title.split("\n");
-                
-                // If title has newlines, use them; otherwise split by "with" or "a" for natural breaks
-                let line1 = titleParts[0] || title;
-                let line2 = titleParts[1] || "";
-                
-                // If no newlines, try to split intelligently
-                if (titleParts.length === 1) {
-                  const words = title.split(" ");
-                  // Try to find a good split point (after "with" or before "a")
-                  const withIndex = words.findIndex(w => w.toLowerCase() === "with");
-                  const aIndex = words.findIndex(w => w.toLowerCase() === "a");
-                  
-                  if (withIndex !== -1 && withIndex < words.length - 1) {
-                    // Split after "with"
-                    line1 = words.slice(0, withIndex + 1).join(" ");
-                    line2 = words.slice(withIndex + 1).join(" ") + " Standard of";
-                  } else if (aIndex !== -1 && aIndex > 0) {
-                    // Split before "a"
-                    line1 = words.slice(0, aIndex).join(" ");
-                    line2 = words.slice(aIndex).join(" ") + " Standard of";
-                  } else {
-                    // Default: split roughly in half
-                    const mid = Math.ceil(words.length / 2);
-                    line1 = words.slice(0, mid).join(" ");
-                    line2 = words.slice(mid).join(" ") + " Standard of";
-                  }
-                } else if (titleParts.length === 2) {
+                const title = displayHero?.title || "A New Standard of Living";
+                const titleParts = title.split("\n").map((s) => s.trim()).filter(Boolean);
+
+                let line1: string;
+                let line2: string;
+                let line3: string;
+
+                if (titleParts.length >= 3) {
                   line1 = titleParts[0];
-                  line2 = titleParts[1] + " Standard of";
+                  line2 = titleParts[1];
+                  line3 = titleParts.slice(2).join(" ");
+                } else if (titleParts.length >= 2) {
+                  line1 = titleParts[0];
+                  line2 = titleParts[1];
+                  line3 = "";
                 } else {
-                  line1 = titleParts[0];
-                  line2 = titleParts.slice(1).join(" ") + " Standard of";
+                  const single = titleParts[0] || title;
+                  // "A New Standard of Living" -> "A New" / "Standard of" / "Living"
+                  if (/A New Standard of Living/i.test(single)) {
+                    line1 = "A New";
+                    line2 = "Standard of";
+                    line3 = "Living";
+                  } else {
+                    const words = single.split(" ");
+                    const third = Math.ceil(words.length / 3);
+                    line1 = words.slice(0, third).join(" ");
+                    line2 = words.slice(third, third * 2).join(" ");
+                    line3 = words.slice(third * 2).join(" ");
+                  }
                 }
-                
+
                 return (
                   <>
-                    {/* Title Line 1 */}
-                    <h1 className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold urw-bold w-full text-center mb-0 leading-tight">
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold w-full text-center mb-0 leading-tight">
                       {line1}
                     </h1>
-
-                    {/* Title Line 2: with "Standard of" */}
-                    <h1 className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold urw-bold w-full text-center mb-0 mt-2 md:mt-3 leading-tight">
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold w-full text-center mb-0 mt-2 md:mt-3 leading-tight">
                       {line2}
                     </h1>
-
-                    {/* Title Line 3: "Living" with button inline */}
                     <div className="flex items-center justify-center gap-3 md:gap-5 mt-2 md:mt-3 flex-wrap">
-                      <h1 className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold urw-bold leading-tight">
-                        Living
-                      </h1>
+                      {line3 && (
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold leading-tight">
+                          {line3}
+                        </h1>
+                      )}
                       <button
                   onClick={() => {
                     if (displayHero?.ctaLink) {
