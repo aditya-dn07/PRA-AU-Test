@@ -7,15 +7,17 @@ import {
   convertSEOAndOtherPageToMetadata,
 } from "@/lib/seo-pages";
 import { getCostValueInterestSection } from "@/lib/cost-value-interest-section";
-import {
-  getFeaturedPropertiesSection,
-  type FeaturedPropertiesSectionData,
-} from "@/lib/featured-properties-section";
+import { getStandardInclusionsSection } from "@/lib/standard-inclusions-section";
+import type { StandardInclusionsSectionData } from "@/lib/standard-inclusions-section";
 import { getPropertiesForSale } from "@/lib/properties";
 import {
   getWhyChooseUsSection,
   type WhyChooseUsSectionData,
 } from "@/lib/why-choose-us-section";
+import {
+  getHomeBuyerPathwaysSection,
+  type HomeBuyerPathwaysSectionData,
+} from "@/lib/buyer-pathways-section";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
@@ -83,26 +85,22 @@ export default async function SEOSlugPage({ params }: PageParams) {
       ? await getPropertiesForSale()
       : undefined;
 
-  // Featured Properties for developer pages: use global Sanity doc or Perth dummy when empty.
-  const featuredPropertiesRaw =
+  // Standard Inclusions for developer pages: same as homepage (homeStandardInclusionsSection in Sanity).
+  const standardInclusionsData: StandardInclusionsSectionData | null =
     pageData.pageVariant === "developer"
-      ? await getFeaturedPropertiesSection()
+      ? await getStandardInclusionsSection()
       : null;
-  const featuredPropertiesData: FeaturedPropertiesSectionData | null =
-    featuredPropertiesRaw ??
-    (pageData.pageVariant === "developer"
-      ? {
-          smallTitle: "Featured Properties",
-          heading: "Step Inside Your Future Home",
-          description:
-            "Discover modern townhouse living in Perth – thoughtfully designed units with premium finishes, versatile layouts and strong appeal for owner-occupiers and investors in Belmont and beyond.",
-        }
-      : null);
 
   // Why Choose Us for developer pages: use global Sanity doc (homeWhyChooseUsSection).
   const whyChooseUsData: WhyChooseUsSectionData | null =
     pageData.pageVariant === "developer"
       ? await getWhyChooseUsSection()
+      : null;
+
+  // Buyer Pathways (First-Home Buyers + Property Investors) for developer pages – same as homepage.
+  const buyerPathwaysData: HomeBuyerPathwaysSectionData | null =
+    pageData.pageVariant === "developer"
+      ? await getHomeBuyerPathwaysSection()
       : null;
 
   return (
@@ -116,8 +114,9 @@ export default async function SEOSlugPage({ params }: PageParams) {
         showHomeownersAndInvestorsTable={showHomeownersAndInvestorsTable}
         costValueData={costValueData}
         initialProperties={initialProperties}
-        featuredPropertiesData={featuredPropertiesData}
+        standardInclusionsData={standardInclusionsData}
         whyChooseUsData={whyChooseUsData}
+        buyerPathwaysData={buyerPathwaysData}
       />
     </div>
   );

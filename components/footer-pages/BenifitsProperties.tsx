@@ -121,42 +121,47 @@ const BenefitsNewDevelopments = (
     }
   });
 
+  // Icons from strength-section-icon (used when icon is "default" – avoids generic profile icon)
+  const WHO_FOR_ICONS = [
+    "user",
+    "paint-house",
+    "document-dollor",
+    "magnify-money",
+    "man-bulb",
+    "bulb-gear",
+  ];
+  const customIconsList = [
+    "bulb-gear",
+    "custom-knob",
+    "document-dollor",
+    "download",
+    "magnify-money",
+    "man-bulb",
+    "node-chain",
+    "not-equal",
+    "paint-house",
+    "stopwatch",
+    "user",
+  ];
+
   // If cards are provided from Sanity, map them to use icons based on selection
   const benefits: StrengthsCard[] =
     cards && cards.length > 0
-      ? cards.map((card) => {
+      ? cards.map((card, index) => {
           let iconValue: string;
 
           // If icon is explicitly set and not "default", use it
           if (card.icon && card.icon !== "default") {
-            // List of custom icons from strength-section-icon folder
-            const customIcons = [
-              "bulb-gear",
-              "custom-knob",
-              "document-dollor",
-              "download",
-              "magnify-money",
-              "man-bulb",
-              "node-chain",
-              "not-equal",
-              "paint-house",
-              "stopwatch",
-              "user",
-            ];
-
-            // If it's a custom icon from strength-section-icon folder, construct the path
-            if (customIcons.includes(card.icon)) {
+            if (customIconsList.includes(card.icon)) {
               iconValue = `/strength-section-icon/icons/${card.icon}.svg`;
             } else {
-              // Use the icon value as-is (could be a full path like "/footer/icons2/2.svg")
               iconValue = card.icon;
             }
           } else {
-            // Use default icon lookup based on title
-            iconValue =
-              card.title && iconMap.has(card.title.toLowerCase().trim())
-                ? iconMap.get(card.title.toLowerCase().trim())!
-                : "inline";
+            // Use strength-section icon by index (no generic profile icon)
+            const iconName =
+              WHO_FOR_ICONS[index % WHO_FOR_ICONS.length];
+            iconValue = `/strength-section-icon/icons/${iconName}.svg`;
           }
 
           return {

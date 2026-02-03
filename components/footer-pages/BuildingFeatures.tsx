@@ -11,6 +11,7 @@ interface BuildingFeaturesProps {
   initialData?: {
     sectionTitle?: string;
     heading?: string;
+    subtitle?: string;
     features?: Array<{
       icon?: string;
       title: string;
@@ -26,6 +27,7 @@ export default function BuildingFeatures({
   const heading =
     initialData?.heading ??
     "A thoughtfully designed world of functional spaces and breathtaking details";
+  const subtitle = initialData?.subtitle;
   const features = initialData?.features ?? [];
 
   return (
@@ -46,11 +48,16 @@ export default function BuildingFeatures({
             </div>
           </div>
 
-          {/* Right: Big Heading - Aligned to the right of the screen */}
+          {/* Right: Big Heading + optional Subtitle */}
           <div className="lg:max-w-3xl xl:max-w-4xl">
             <h3 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal text-[#8C766C] leading-[1.1] tracking-tight urw-bold lg:text-left">
               {heading}
             </h3>
+            {subtitle && (
+              <p className="mt-6 text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed lg:text-left">
+                {subtitle}
+              </p>
+            )}
           </div>
         </div>
 

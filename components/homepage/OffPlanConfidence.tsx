@@ -40,13 +40,10 @@ export default function OffPlanConfidence({
   const heading =
     display?.heading ?? fallbackOffPlanConfidenceData.heading;
   const copy = display?.copy ?? fallbackOffPlanConfidenceData.copy;
-  const buttonText =
-    display?.buttonText ?? fallbackOffPlanConfidenceData.buttonText;
-  const buttonLink =
-    display?.buttonLink ?? fallbackOffPlanConfidenceData.buttonLink;
-  const secondaryLinkText =
+  // Single CTA: How we build (secondary link kept as the only button)
+  const ctaText =
     display?.secondaryLinkText ?? fallbackOffPlanConfidenceData.secondaryLinkText;
-  const secondaryLinkUrl =
+  const ctaUrl =
     display?.secondaryLinkUrl ?? fallbackOffPlanConfidenceData.secondaryLinkUrl;
   const imageUrl = display?.image
     ? getSanityImageUrl(display.image)
@@ -94,7 +91,7 @@ export default function OffPlanConfidence({
               {copy}
             </motion.p>
 
-            {/* CTAs */}
+            {/* CTA: How we build */}
             <motion.div
               className="flex flex-col sm:flex-row sm:items-center gap-6"
               initial={{ opacity: 1, y: 20 }}
@@ -102,17 +99,10 @@ export default function OffPlanConfidence({
               transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
             >
               <Link
-                href={buttonLink}
+                href={ctaUrl}
                 className="inline-flex items-center gap-2 text-zinc-800 hover:text-zinc-600 urw-bold text-sm md:text-base tracking-wide uppercase border-b-2 border-zinc-800 hover:border-zinc-600 pb-1 transition-colors group w-fit"
               >
-                <span>{buttonText}</span>
-                <GoArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-              </Link>
-              <Link
-                href={secondaryLinkUrl}
-                className="inline-flex items-center gap-2 text-[#ffcb05] hover:text-[#e6b800] transition-colors urw-bold text-sm md:text-base group w-fit"
-              >
-                <span>{secondaryLinkText}</span>
+                <span>{ctaText}</span>
                 <GoArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
             </motion.div>

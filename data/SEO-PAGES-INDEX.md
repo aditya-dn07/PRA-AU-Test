@@ -43,6 +43,8 @@ Complete list of all development pages and sales pages created for the PRA Devel
 | perth-homes | `/perth-homes` | `pnpm seed:perth-homes` |
 | perth-apartments | `/perth-apartments` | `pnpm seed:perth-apartments` |
 | perth-investment-properties | `/perth-investment-properties` | `pnpm seed:perth-investment-properties` |
+| perth-developments | `/perth-developments` | `pnpm seed:perth-developments` |
+| perth-townhouses | `/perth-townhouses` | `pnpm seed:perth-townhouses` |
 | townhouses-in-perth | `/townhouses-in-perth` | `pnpm seed:townhouses-in-perth` |
 
 ### Belmont – Bedroom Properties
@@ -71,8 +73,8 @@ Complete list of all development pages and sales pages created for the PRA Devel
 | Category | Count |
 |----------|-------|
 | Developer Pages | 10 |
-| Sales Pages | 18 |
-| **Total SEO Pages** | **28** |
+| Sales Pages | 20 |
+| **Total SEO Pages** | **30** |
 
 ---
 
@@ -117,6 +119,8 @@ pnpm seed:perth-3-bedroom-properties
 pnpm seed:perth-4-bedroom-properties
 pnpm seed:perth-homes
 pnpm seed:perth-apartments
+pnpm seed:perth-developments
+pnpm seed:perth-townhouses
 pnpm seed:perth-investment-properties
 pnpm seed:belmont-1-bedroom-properties
 pnpm seed:belmont-2-bedroom-properties

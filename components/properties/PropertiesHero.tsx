@@ -60,7 +60,7 @@ export default function PropertiesHero() {
       return (
         <>
           <span className="block">{title}</span>
-          <span className="block text-[#ffcb05] mt-2">{highlightedText}</span>
+          <span className="block text-[#ffcb05] mt-1">{highlightedText}</span>
         </>
       );
     }
@@ -76,7 +76,7 @@ export default function PropertiesHero() {
     return (
       <>
         {before && <span className="block">{before}</span>}
-        <span className="block text-[#ffcb05] mt-2">
+        <span className="block text-[#ffcb05] mt-1">
           {actualHighlightedText}
           {after && <span className="text-white"> {after}</span>}
         </span>
@@ -84,18 +84,29 @@ export default function PropertiesHero() {
     );
   };
 
-  // Parse supporting line with bullet points
-  const parseSupportingLine = (line: string) => {
-    const items = line.split("•").map((item) => item.trim()).filter(Boolean);
-    return items;
-  };
+  // Badges: from supportingLine (parsed) or homepage-style defaults
+  const defaultBadges = [
+    "Australian‑Standard Warranty",
+    "Transparent Fixed Pricing",
+    "Proven Track Record",
+  ];
+  const badgeLabels =
+    heroData?.supportingLine?.trim()
+      ? heroData.supportingLine
+          .split("•")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : defaultBadges;
 
   const backgroundImageUrl = heroData?.backgroundImage
     ? getSanityImageUrl(heroData.backgroundImage)
     : "/properties/banner-bg.jpg";
 
   return (
-    <section className="relative min-h-[70vh] h-[75vh] sm:h-[80vh] md:h-[85vh] lg:h-[90vh] w-full bg-cover bg-center bg-no-repeat bg-gray-900 overflow-hidden pt-16 sm:pt-20 md:pt-24 lg:pt-28 xl:pt-32 pb-16 sm:pb-20 md:pb-24 lg:pb-28 xl:pb-32">
+    <section
+      className="relative min-h-[50vh] max-h-[85vh] w-full bg-cover bg-center bg-no-repeat bg-gray-900 overflow-hidden pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20"
+      style={{ scrollMarginTop: "5rem" }}
+    >
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-700 hover:scale-100"
@@ -114,17 +125,17 @@ export default function PropertiesHero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex items-center justify-center py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12 xl:px-16 text-center text-white">
+      <div className="relative z-10 min-h-full flex items-center justify-center py-8 sm:py-10 md:py-12">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 md:px-10 text-center text-white">
           <motion.div
-            className="flex flex-col items-center justify-center space-y-6 sm:space-y-7 md:space-y-8 lg:space-y-10"
+            className="flex flex-col items-center justify-center space-y-4 sm:space-y-5 md:space-y-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
             {/* H1 Title */}
             <motion.h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold leading-[1.15] tracking-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold urw-bold leading-[1.2] tracking-tight"
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -138,7 +149,7 @@ export default function PropertiesHero() {
 
             {/* Subheading */}
             <motion.p
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl max-w-5xl mx-auto text-white/95 font-light leading-relaxed mt-2 sm:mt-4 md:mt-6"
+              className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto text-white/95 font-light leading-relaxed"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -151,10 +162,10 @@ export default function PropertiesHero() {
                 "Explore available and upcoming properties by PRA Developments — with a current focus on Belmont and surrounding Perth suburbs."}
             </motion.p>
 
-            {/* Supporting Line */}
-            {heroData?.supportingLine && (
-              <motion.div
-                className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-5 text-base md:text-lg lg:text-xl text-white/85 font-light mt-4 sm:mt-6"
+            {/* Badges – same style as homepage Hero */}
+            {badgeLabels.length > 0 && (
+              <motion.ul
+                className="flex flex-wrap items-center justify-center gap-3 md:gap-4"
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{
@@ -162,26 +173,24 @@ export default function PropertiesHero() {
                   ease: [0.22, 1, 0.36, 1],
                   delay: 0.6,
                 }}
+                aria-label="Support badges"
               >
-                {parseSupportingLine(heroData.supportingLine).map(
-                  (item, index, array) => (
-                    <span key={index} className="flex items-center">
-                      <span className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#ffcb05]"></span>
-                        {item}
+                {badgeLabels.map((label, index) => (
+                  <li key={index}>
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-sm text-white text-sm md:text-base border border-white/25">
+                      <span className="text-white/90 shrink-0" aria-hidden>
+                        ✓
                       </span>
-                      {index < array.length - 1 && (
-                        <span className="text-white/40 mx-3">•</span>
-                      )}
+                      <span className="font-medium">{label}</span>
                     </span>
-                  )
-                )}
-              </motion.div>
+                  </li>
+                ))}
+              </motion.ul>
             )}
 
             {/* CTA Buttons */}
             <motion.div
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 md:gap-6 mt-8 sm:mt-10 md:mt-12 lg:mt-14"
+              className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-8"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -193,14 +202,14 @@ export default function PropertiesHero() {
               {/* Primary CTA */}
               <motion.button
                 onClick={handlePrimaryClick}
-                className="bg-[#ffcb05] text-black px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-[#e6b800] transition-all duration-300 urw-bold text-sm md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 shadow-lg hover:shadow-xl hover:scale-105"
+                className="bg-[#ffcb05] text-black px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-all duration-300 urw-bold text-xs md:text-sm tracking-[0.15em] uppercase group flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-105"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
               >
                 <span>
                   {heroData?.primaryCtaText || "👉 View Available Properties"}
                 </span>
-                <GoArrowRight className="text-xl md:text-2xl group-hover:translate-x-2 transition-transform duration-300" />
+                <GoArrowRight className="text-lg md:text-xl group-hover:translate-x-2 transition-transform duration-300" />
               </motion.button>
 
               {/* Secondary CTA */}
@@ -210,13 +219,13 @@ export default function PropertiesHero() {
               >
                 <Link
                   href={heroData?.secondaryCtaLink || "/contact-us"}
-                  className="border-2 border-white/90 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300 urw-bold text-sm md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 backdrop-blur-sm bg-white/5 hover:bg-white"
+                  className="border-2 border-white/90 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300 urw-bold text-xs md:text-sm tracking-[0.15em] uppercase group flex items-center gap-2 backdrop-blur-sm bg-white/5 hover:bg-white"
                 >
                   <span>
                     {heroData?.secondaryCtaText ||
                       "👉 Contact for Pricing & Availability"}
                   </span>
-                  <GoArrowRight className="text-xl md:text-2xl group-hover:translate-x-2 transition-transform duration-300" />
+                  <GoArrowRight className="text-lg md:text-xl group-hover:translate-x-2 transition-transform duration-300" />
                 </Link>
               </motion.div>
             </motion.div>

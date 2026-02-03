@@ -132,6 +132,7 @@ export interface SEOBuildingFeaturesSection {
   showSection?: boolean;
   sectionTitle?: string;
   heading?: string;
+  subtitle?: string;
   features?: Array<{
     image?: {
       asset?: {
@@ -501,6 +502,7 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     showSection,
     sectionTitle,
     heading,
+    subtitle,
     features[]{
       image{
         asset->{

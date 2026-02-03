@@ -55,7 +55,7 @@ const Banner = ({
               {title}
             </p>
           ) : null}
-          <h1 className="urw-bold text-3xl md:text-5xl lg:text-6xl text-white max-w-5xl leading-tight">
+          <h1 className="urw-bold text-3xl md:text-5xl lg:text-6xl text-white max-w-5xl leading-tight whitespace-pre-line">
             {heading}
           </h1>
           {subheading ? (

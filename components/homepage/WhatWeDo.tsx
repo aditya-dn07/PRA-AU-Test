@@ -67,11 +67,6 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
   const heading = whatWeDoSection?.heading || "Our property development services";
   const image = whatWeDoSection?.image;
 
-  const scrollToService = (index: number) => {
-    const el = document.getElementById(`what-we-do-service-${index}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <section className="relative min-h-screen flex flex-col md:flex-row bg-white py-16 overflow-hidden">
       {/* Left Half - Image */}
@@ -146,27 +141,6 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
               );
             })}
           </div>
-
-          {/* Related Services - scroll to content above */}
-          {services.length > 0 && (
-            <div className="space-y-4 pt-6 border-t border-gray-200">
-              <h4 className="text-sm tracking-[0.1em] uppercase font-medium text-gray-600 urw-bold mb-4">
-                Related Services
-              </h4>
-              <div className="flex flex-col space-y-3">
-                {services.map((service, index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    onClick={() => scrollToService(index)}
-                    className="text-left text-gray-700 hover:text-[#ffcb05] transition-colors duration-200 sentient-light text-base md:text-lg underline decoration-gray-300 hover:decoration-[#ffcb05]"
-                  >
-                    {service.title}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

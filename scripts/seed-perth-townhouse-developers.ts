@@ -139,6 +139,7 @@ type DummyData = {
     showSection?: boolean;
     sectionTitle?: string;
     heading?: string;
+    subtitle?: string;
     features?: Array<{
       title: string;
       description: string;
@@ -346,6 +347,7 @@ async function seedPerthTownhouseDevelopers() {
         sectionTitle:
           data.buildingFeaturesSection.sectionTitle || "BUILDING FEATURES",
         heading: data.buildingFeaturesSection.heading,
+        subtitle: data.buildingFeaturesSection.subtitle,
         features: data.buildingFeaturesSection.features?.map((f, i) => {
           const base: Record<string, unknown> = {
             _type: "object",

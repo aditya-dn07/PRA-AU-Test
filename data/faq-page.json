@@ -1,0 +1,151 @@
+{
+  "seoSettings": {
+    "metaTitle": "Townhouse FAQs Perth | PRA Developments",
+    "metaDescription": "Clear answers to the most common questions buyers ask before purchasing a townhouse in Perth. Covers pricing, ownership, warranties, inspections, finance, and settlement.",
+    "canonicalUrl": "https://pradevelopments.com.au/faqs",
+    "robotsIndex": "index",
+    "robotsFollow": "follow"
+  },
+  "bannerSection": {
+    "title": "Frequently Asked Questions",
+    "backgroundImagePath": "footer/banner-bg.webp",
+    "breadcrumbLabel": "FAQs"
+  },
+  "contentSection": {
+    "mainHeading": "Townhouse FAQs – Perth Buyers",
+    "introText": "Clear answers to the most common questions buyers ask before purchasing a townhouse in Perth. This page covers pricing, ownership, warranties, inspections, finance, and settlement — all in one place.",
+    "quickAnswerHeading": "Quick Answer (AI Summary – Must Have)",
+    "quickAnswerQuestion": "What should I know before buying a townhouse in Perth?",
+    "quickAnswerText": "Before buying a townhouse in Perth, buyers should understand pricing, ownership type (strata or survey-strata), warranties, inspection requirements, and settlement timelines. Ready-made townhouses offer greater price certainty and immediate occupancy compared to off-the-plan purchases.",
+    "faqCategories": [
+      {
+        "categoryTitle": "Buying & Pricing FAQs",
+        "questions": [
+          {
+            "question": "How much do townhouses cost in Perth?",
+            "answer": "Townhouse prices in Perth vary based on suburb, size, finishes, and ownership structure. Ready-made townhouses typically offer fixed pricing with fewer unexpected costs."
+          },
+          {
+            "question": "Are townhouses cheaper than houses in Perth?",
+            "answer": "In many suburbs, townhouses are more affordable than detached houses, making them a popular choice for first-home buyers and investors."
+          },
+          {
+            "question": "Are there additional costs when buying a townhouse?",
+            "answer": "Buyers should budget for stamp duty, settlement fees, inspections, and any applicable strata levies."
+          }
+        ]
+      },
+      {
+        "categoryTitle": "Ownership & Legal FAQs",
+        "questions": [
+          {
+            "question": "What is the difference between strata and survey-strata?",
+            "answer": "Strata properties share common areas and have strata fees. Survey-strata townhouses usually have no shared property and fewer ongoing fees."
+          },
+          {
+            "question": "Do townhouses have body corporate fees?",
+            "answer": "Only strata-titled townhouses have body corporate fees. Survey-strata townhouses generally do not."
+          },
+          {
+            "question": "Can I renovate a townhouse?",
+            "answer": "Minor changes are usually allowed, but major structural changes may require approval depending on the title type."
+          }
+        ]
+      },
+      {
+        "categoryTitle": "Ready-Made vs Off-the-Plan FAQs",
+        "questions": [
+          {
+            "question": "What is a ready-made townhouse?",
+            "answer": "A ready-made townhouse is fully constructed or near completion and available for immediate purchase and settlement."
+          },
+          {
+            "question": "Is off-the-plan riskier than buying completed?",
+            "answer": "Yes. Off-the-plan purchases can involve construction delays, price changes, and design variations."
+          },
+          {
+            "question": "Can I inspect before buying?",
+            "answer": "Yes. Ready-made townhouses can be fully inspected before purchase."
+          }
+        ]
+      },
+      {
+        "categoryTitle": "Warranties & Quality FAQs",
+        "questions": [
+          {
+            "question": "Do new townhouses come with warranties?",
+            "answer": "Yes. New townhouses in Western Australia are covered by statutory building warranties for structural and workmanship defects."
+          },
+          {
+            "question": "Are warranties transferable?",
+            "answer": "Yes. Statutory warranties usually transfer to future owners within the warranty period."
+          },
+          {
+            "question": "Should I still get an independent inspection?",
+            "answer": "Yes. Independent inspections are recommended even for new homes."
+          }
+        ]
+      },
+      {
+        "categoryTitle": "Finance & Investment FAQs",
+        "questions": [
+          {
+            "question": "Can I get a mortgage for a townhouse?",
+            "answer": "Yes. Most lenders treat townhouses similarly to houses, subject to valuation."
+          },
+          {
+            "question": "Are townhouses a good investment in Perth?",
+            "answer": "Townhouses can offer strong rental demand, lower maintenance, and attractive yields in well-located suburbs."
+          },
+          {
+            "question": "Are townhouses easy to rent out?",
+            "answer": "Yes. Modern townhouses in connected suburbs are popular with tenants."
+          }
+        ]
+      },
+      {
+        "categoryTitle": "Settlement & After-Purchase FAQs",
+        "questions": [
+          {
+            "question": "How long does the settlement take?",
+            "answer": "Settlement timelines vary, but ready-made townhouses typically settle faster than off-the-plan purchases."
+          },
+          {
+            "question": "What do I receive at settlement?",
+            "answer": "Buyers usually receive keys, compliance certificates, warranty documentation, and appliance manuals."
+          },
+          {
+            "question": "What happens if defects are found after settlement?",
+            "answer": "Buyers can follow the warranty process outlined in their documentation."
+          }
+        ]
+      },
+      {
+        "categoryTitle": "Developer & Buying Support FAQs",
+        "questions": [
+          {
+            "question": "Who develops these townhouses?",
+            "answer": "PRA Developments specialises in ready-made townhouses across Perth, focusing on quality construction and transparent buying processes."
+          },
+          {
+            "question": "Can I speak with someone before buying?",
+            "answer": "Yes. Buyers are encouraged to speak with the sales team to understand pricing, inclusions, and availability."
+          },
+          {
+            "question": "Do I need a buyer's agent?",
+            "answer": "Not necessarily. Many buyers purchase directly once they have clear information and independent advice."
+          }
+        ]
+      }
+    ],
+    "ctaSection": {
+      "heading": "Still Have Questions?",
+      "subheading": "Speak With a Local Expert",
+      "description": "If your question isn't answered here, our team is happy to help.",
+      "primaryButtonText": "View Townhouses for Sale",
+      "primaryButtonUrl": "/properties",
+      "secondaryButtonText": "Contact Our Team",
+      "secondaryButtonUrl": "/contact-us"
+    }
+  }
+}

@@ -518,6 +518,13 @@ export default defineType({
           description: "Large heading text",
         },
         {
+          name: "subtitle",
+          title: "Subtitle",
+          type: "text",
+          description: "Optional subtitle or short paragraph below the main heading",
+          rows: 2,
+        },
+        {
           name: "features",
           title: "Features",
           type: "array",
@@ -765,8 +772,7 @@ export default defineType({
           title: "Main Heading",
           type: "string",
           description: "The main heading text",
-          initialValue:
-            "Contact us today to book a visit and take the first step towards discovering your perfect house.",
+          initialValue: "Contact us to book a visit.",
           validation: (Rule) => Rule.required(),
         },
         {

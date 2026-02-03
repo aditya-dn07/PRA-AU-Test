@@ -123,12 +123,12 @@ export default function ContactUs(
     }
   };
   return (
-    <section className="relative h-auto bg-zinc-800 pt-4 pb-8 px-8 overflow-hidden">
+    <section className="relative h-auto bg-zinc-800 py-16 md:py-24 px-6 sm:px-8 overflow-hidden">
       <div className="max-w-full">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 lg:items-stretch">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 lg:items-stretch">
           {/* Left Side - 60% */}
-          <div className="lg:w-[60%] flex order-2 lg:order-1">
-            <div className="relative overflow-hidden rounded-lg w-full h-full">
+          <div className="lg:w-[60%] flex order-2 lg:order-1 min-h-[320px] md:min-h-[420px]">
+            <div className="relative overflow-hidden rounded-lg w-full h-full min-h-[320px] md:min-h-[420px]">
               {/* Image Carousel */}
               <div
                 className="flex transition-transform duration-500 ease-in-out h-full"
@@ -244,8 +244,8 @@ export default function ContactUs(
                   "Contact us today to schedule a viewing and take the first step towards your dream house."}
               </motion.h2>
 
-              {/* Contact Details */}
-              <div className="space-y-6 urw-bold">
+              {/* Contact Details - aligned row on larger screens */}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-6 urw-bold">
                 {/* Email */}
                 {(email || contactUsSection?.contactInfo?.email) && (
                   <motion.a

@@ -9,8 +9,8 @@ import CostValueInterest from "@/components/homepage/CostValueInterest";
 import BuildingFeatures from "@/components/footer-pages/BuildingFeatures";
 import Properties from "@/components/homepage/Properties";
 import ContactUs from "@/components/homepage/ContactUs";
-import HomeownersInvestorsSection from "@/components/footer-pages/HomeownersInvestorsSection";
-import FeaturedProperties from "@/components/homepage/FeaturedProperties";
+import BuyerPathways from "@/components/homepage/BuyerPathways";
+import StandardInclusions from "@/components/homepage/StandardInclusions";
 import OffPlanConfidenceSection from "@/components/footer-pages/OffPlanConfidenceSection";
 import HowWeWork from "@/components/homepage/HowWeWork";
 import WhyChooseUs from "@/components/homepage/WhyChooseUs";
@@ -27,11 +27,36 @@ import type {
   SEOWhyBuyCard,
 } from "@/lib/seo-pages";
 import type { CostValueInterestSectionData } from "@/lib/cost-value-interest-section";
-import type { FeaturedPropertiesSectionData } from "@/lib/featured-properties-section";
+import type { StandardInclusionsSectionData } from "@/lib/standard-inclusions-section";
 import type { HomeProperty } from "@/lib/properties";
 import type { WhyChooseUsSectionData } from "@/lib/why-choose-us-section";
+import type { HomeBuyerPathwaysSectionData } from "@/lib/buyer-pathways-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import faqData from "@/data/faq.json";
+
+/** Fallback Building Features subtitles when Sanity has none (e.g. before patch). */
+const BUILDING_FEATURES_SUBTITLE_FALLBACKS: Record<string, string> = {
+  "perth-townhouse-developers":
+    "Changing household needs and growing demand for low-maintenance living have positioned townhouses as a practical alternative to traditional detached homes.",
+  "perth-turnkey-homes-developers":
+    "Every PRA Australia project is guided by a disciplined development philosophy. We focus on quality over volume, selecting sites that support sustainable density and future growth.",
+  "perth-homes-developers":
+    "We believe well-designed homes should support daily routines, future needs, and long-term durability. Our planning process prioritises functionality, comfort, and compliance rather than unnecessary complexity.",
+  "perth-apartment-developers":
+    "PRA operates with a development-first mindset rather than a volume construction approach. Every apartment project is assessed for location suitability, demographic demand and planning viability before proceeding.",
+  "perth-investment-property-developers":
+    "PRA approaches every project as an investment product, not just a construction exercise. Site selection is guided by data-driven analysis, including rental demand, demographic trends and local infrastructure planning.",
+  "belmont-property-developers":
+    "PRA approaches development with a strong emphasis on suitability rather than scale. Each Belmont project is assessed against local planning requirements, neighbourhood character and market demand before proceeding.",
+  "belmont-homes-developers":
+    "PRA applies a considered, location-specific approach to home development. Each project is assessed against Belmont's planning framework, local market demand and long-term suitability before proceeding.",
+  "belmont-townhouse-developers":
+    "PRA applies a structured, location-specific approach to townhouse development. Each project is assessed against Belmont's planning framework, local buyer demand and long-term suitability before proceeding.",
+  "belmont-turnkey-homes-developers":
+    "PRA takes a disciplined approach to turnkey home development, focusing on suitability rather than volume. Each Belmont project is assessed against planning controls, neighbourhood character and market demand before progressing.",
+  "belmont-investment-property-developers":
+    "PRA approaches every project as an investment product, not just a construction exercise. Site selection is guided by data-driven analysis, including rental demand, demographic trends and local infrastructure planning.",
+};
 
 type WhyBuyCard = {
   title: string;
@@ -61,10 +86,12 @@ type Props = {
   costValueData?: CostValueInterestSectionData | null;
   /** Properties for developer pages (Current Townhouse Developments section). */
   initialProperties?: HomeProperty[];
-  /** Featured Properties section data (developer pages). Uses global Sanity or Perth dummy when empty. */
-  featuredPropertiesData?: FeaturedPropertiesSectionData | null;
+  /** Standard Inclusions section data (developer pages). Same as homepage – homeStandardInclusionsSection in Sanity. */
+  standardInclusionsData?: StandardInclusionsSectionData | null;
   /** Why Choose Us section data (developer pages). Uses global homeWhyChooseUsSection. */
   whyChooseUsData?: WhyChooseUsSectionData | null;
+  /** Buyer Pathways section (First-Home Buyers + Property Investors) for developer pages – same as homepage. */
+  buyerPathwaysData?: HomeBuyerPathwaysSectionData | null;
 };
 
 export default function SEOSlugPageContent({
@@ -72,11 +99,18 @@ export default function SEOSlugPageContent({
   showHomeownersAndInvestorsTable = false,
   costValueData = null,
   initialProperties,
-  featuredPropertiesData = null,
+  standardInclusionsData = null,
   whyChooseUsData = null,
+  buyerPathwaysData = null,
 }: Props) {
+  const isDeveloperPage = pageData.pageVariant === "developer";
+  // Standard hero title for all developer/SEO pages (e.g. perth-townhouse-developers)
+  const STANDARD_HERO_HEADING = "A New Standard of\nLiving";
   const bannerTitle = pageData.bannerSection?.title || "";
-  const bannerHeading = pageData.bannerSection?.heading || "";
+  const bannerHeading =
+    isDeveloperPage
+      ? STANDARD_HERO_HEADING
+      : (pageData.bannerSection?.heading || "");
   const bannerSubheading = pageData.bannerSection?.subheading;
   const bannerTrustSignals = pageData.bannerSection?.trustSignals?.filter(
     Boolean
@@ -88,7 +122,6 @@ export default function SEOSlugPageContent({
 
   // Quick Answer: use Sanity data when present; for developer pages show default when missing (e.g. before seed)
   const quickAnswerSectionRaw = pageData.quickAnswerSection;
-  const isDeveloperPage = pageData.pageVariant === "developer";
   const defaultQuickAnswer = {
     showSection: true,
     smallHeading: "QUICK ANSWER",
@@ -268,19 +301,30 @@ export default function SEOSlugPageContent({
         }
       : undefined;
 
-  // Who Are These Townhouses Ideal For? (forSale only) – same layout as strengths, reuse BenefitsProperties
+  // Who Are These Townhouses Ideal For? (forSale only) – same layout as strengths, reuse BenefitsProperties. Always show 6 cards.
+  const WHO_FOR_ICON_NAMES = [
+    "user",
+    "paint-house",
+    "document-dollor",
+    "magnify-money",
+    "man-bulb",
+    "bulb-gear",
+  ];
+  const defaultWhoForCards = [
+    { title: "First-home buyers entering the market", description: "Ideal for first-home buyers looking to enter the Perth market with a quality, low-maintenance home.", icon: "user" },
+    { title: "Investors seeking strong rental appeal", description: "Strong rental demand and yields make our townhouses an attractive option for investors.", icon: "paint-house" },
+    { title: "Downsizers wanting low-maintenance living", description: "Downsize without compromising on quality—low maintenance and modern living in one.", icon: "document-dollor" },
+    { title: "Professionals wanting proximity to transport and amenities", description: "Well-located townhouses close to transport, schools, and amenities for busy professionals.", icon: "magnify-money" },
+    { title: "Growing families needing space and value", description: "Practical layouts and modern finishes suited to family life and long-term value.", icon: "man-bulb" },
+    { title: "Interstate or overseas buyers", description: "Quality property in a growth market with clear process and fixed pricing.", icon: "bulb-gear" },
+  ];
   const townhousesIdealForRaw = pageData.townhousesIdealForSection;
   const defaultTownhousesIdealFor = {
     showSection: true,
     smallHeading: "WHO THEY'RE FOR",
     mainHeading: "Who Are These Townhouses Ideal For?",
     bodyText: "Our Perth townhouses are ideal for:",
-    cards: [
-      { title: "First-home buyers entering the market", description: "Ideal for first-home buyers looking to enter the Perth market with a quality, low-maintenance home.", icon: "default" },
-      { title: "Investors seeking strong rental appeal", description: "Strong rental demand and yields make our townhouses an attractive option for investors.", icon: "default" },
-      { title: "Downsizers wanting low-maintenance living", description: "Downsize without compromising on quality—low maintenance and modern living in one.", icon: "default" },
-      { title: "Professionals wanting proximity to transport and amenities", description: "Well-located townhouses close to transport, schools, and amenities for busy professionals.", icon: "default" },
-    ],
+    cards: defaultWhoForCards,
   };
   const townhousesIdealForSection =
     townhousesIdealForRaw?.mainHeading != null
@@ -288,17 +332,31 @@ export default function SEOSlugPageContent({
       : !isDeveloperPage
         ? defaultTownhousesIdealFor
         : undefined;
-  const townhousesIdealForCards: Array<StrengthsCard> | undefined =
-    townhousesIdealForSection?.cards
-      ?.filter(
-        (c): c is { title: string; description: string; icon?: string } =>
-          !!c.title && !!c.description && c.description.trim().length > 0
-      )
-      .map((c) => ({
-        title: c.title,
-        description: c.description,
-        icon: c.icon ?? "default",
-      }));
+  const rawCards = townhousesIdealForSection?.cards
+    ?.filter(
+      (c): c is { title: string; description: string; icon?: string } =>
+        !!c?.title && !!c?.description && String(c.description).trim().length > 0
+    )
+    .map((c, i) => ({
+      title: c.title,
+      description: c.description,
+      icon: c.icon && c.icon !== "default" ? c.icon : WHO_FOR_ICON_NAMES[i % 6],
+    })) ?? [];
+  // Pad to 6 cards so every for-sale page shows 6; use default content for any missing
+  const townhousesIdealForCards: Array<StrengthsCard> =
+    townhousesIdealForSection == null
+      ? []
+      : Array.from({ length: 6 }, (_, i) => {
+          const src = rawCards[i] ?? defaultWhoForCards[i];
+          return {
+            title: src.title,
+            description: src.description,
+            icon:
+              typeof src.icon === "string" && src.icon !== "default"
+                ? src.icon
+                : WHO_FOR_ICON_NAMES[i],
+          };
+        });
 
   // Building Features: use Sanity when present; for developer pages show default when missing
   const buildingFeaturesRaw = pageData.buildingFeaturesSection;
@@ -328,7 +386,7 @@ export default function SEOSlugPageContent({
       },
     ],
   };
-  const buildingFeaturesSection =
+  const buildingFeaturesSectionRaw =
     buildingFeaturesRaw?.heading != null
       ? {
           ...buildingFeaturesRaw,
@@ -341,6 +399,18 @@ export default function SEOSlugPageContent({
       : isDeveloperPage
         ? defaultBuildingFeatures
         : undefined;
+
+  const slug = pageData.slug?.current;
+  const subtitleFallback =
+    slug && BUILDING_FEATURES_SUBTITLE_FALLBACKS[slug];
+  const rawSubtitle =
+    buildingFeaturesSectionRaw &&
+    "subtitle" in buildingFeaturesSectionRaw &&
+    buildingFeaturesSectionRaw.subtitle;
+  const buildingFeaturesSection =
+    buildingFeaturesSectionRaw && isDeveloperPage && !rawSubtitle && subtitleFallback
+      ? { ...buildingFeaturesSectionRaw, subtitle: subtitleFallback }
+      : buildingFeaturesSectionRaw;
 
   const livingInCCSmallHeading =
     pageData.livingInCCSection?.smallHeading || "LIVING IN PERTH";
@@ -376,12 +446,12 @@ export default function SEOSlugPageContent({
         ? defaultCurrentDev
         : undefined;
 
-  // Contact Us: use Sanity data; for developer pages show default when missing
+  // Contact Us: minimal text for all developer + sales pages (same as homepage style)
   const contactUsRaw = pageData.contactUsSection;
+  const isSalesPage = pageData.pageVariant === "forSale";
   const defaultContactUs = {
     smallHeading: "Contact Us",
-    heading:
-      "Contact us today to book a visit and take the first step towards discovering your perfect house.",
+    heading: "Contact us to book a visit.",
     email: "paiman@pradevelopments.com.au",
     phone: "+61 424 715 722",
   };
@@ -389,14 +459,17 @@ export default function SEOSlugPageContent({
     contactUsRaw?.heading != null || contactUsRaw?.email != null
       ? contactUsRaw
       : defaultContactUs;
-  const contactUsSmallHeading =
-    contactUsResolved?.smallHeading ?? defaultContactUs.smallHeading;
-  const contactUsHeading =
-    contactUsResolved?.heading ?? defaultContactUs.heading;
   const contactUsEmail =
     contactUsResolved?.email ?? defaultContactUs.email;
   const contactUsPhone =
     contactUsResolved?.phone ?? defaultContactUs.phone;
+  const useMinimalContactUs = isDeveloperPage || isSalesPage;
+  const contactUsSmallHeading = useMinimalContactUs
+    ? "Contact Us"
+    : (contactUsResolved?.smallHeading ?? defaultContactUs.smallHeading);
+  const contactUsHeading = useMinimalContactUs
+    ? "Contact us to book a visit."
+    : (contactUsResolved?.heading ?? defaultContactUs.heading);
   const contactUsImagesRaw = pageData.contactUsSection?.images;
   const contactUsImages: Array<ContactUsImage> | undefined = contactUsImagesRaw
     ? contactUsImagesRaw
@@ -409,27 +482,6 @@ export default function SEOSlugPageContent({
           direction: img.direction || "EAST",
         }))
     : undefined;
-
-  // Homeowners & Investors two-tile section (developer pages only)
-  const homeownersInvestorsRaw = pageData.homeownersInvestorsSection;
-  const defaultHomeownersInvestors = {
-    showSection: true,
-    leftHeading: "Townhouses for Homeowners and Investors",
-    leftSubheading: "Suitable for living or investing",
-    leftBody:
-      "Our townhouse developments in Perth are suitable for a range of buyers. Owner-occupiers value the practical layouts, modern finishes and completed presentation. Investors benefit from properties designed for rental demand and low ongoing maintenance.\n\nWe consider location, local demand and long-term usability when planning each development. This helps ensure the townhouses remain attractive to future buyers and tenants alike.",
-    rightHeading: "Why PRA Developments",
-    rightSubheading: "Quality townhouses across Perth",
-    rightBody:
-      "PRA Developments is a Perth-based townhouse developer focused on Belmont and surrounding suburbs. We deliver fixed-price, ready-made homes with premium inclusions and Australian-standard warranties.\n\nOur website showcases current projects, floor plans and pricing. Browse our townhouse developments, book a visit or get in touch to discuss your next home or investment.",
-  };
-  const homeownersInvestorsSection =
-    homeownersInvestorsRaw?.leftHeading != null ||
-    homeownersInvestorsRaw?.leftBody != null
-      ? homeownersInvestorsRaw
-      : isDeveloperPage
-        ? defaultHomeownersInvestors
-        : undefined;
 
   // Off-the-Plan Confidence (developer pages only)
   const offPlanRaw = pageData.offPlanConfidenceSection;
@@ -778,9 +830,9 @@ export default function SEOSlugPageContent({
               "image" in typesOfTownhousesSection &&
               typesOfTownhousesSection.image
                 ? getSanityImageUrl(typesOfTownhousesSection.image)
-                : undefined
+                : "/homepage/properties/house1.webp"
             }
-            imageAlt="Types of townhouses in Perth"
+            imageAlt="Types of properties and homes"
             items={typesOfTownhousesSection.items || []}
             ctaLabel={typesOfTownhousesSection.ctaLabel || "INQUIRE NOW"}
             ctaUrl={typesOfTownhousesSection.ctaUrl || "/contact-us"}
@@ -794,11 +846,13 @@ export default function SEOSlugPageContent({
             initialData={{
               sectionTitle: whyBuyReadyMadeSection.sectionTitle ?? "WHY READY-MADE",
               heading: whyBuyReadyMadeSection.heading ?? "",
-              features: (whyBuyReadyMadeSection.features ?? []).map((f) => ({
-                title: f.title ?? "",
-                description: f.description ?? "",
-                icon: f.icon ?? "",
-              })),
+              features: (whyBuyReadyMadeSection.features ?? [])
+                .slice(0, 3)
+                .map((f) => ({
+                  title: f.title ?? "",
+                  description: f.description ?? "",
+                  icon: f.icon ?? "",
+                })),
             }}
           />
         )}
@@ -915,19 +969,11 @@ export default function SEOSlugPageContent({
           images={contactUsImages}
         />
       )}
-      {pageData.pageVariant === "developer" &&
-        homeownersInvestorsSection?.showSection !== false && (
-          <HomeownersInvestorsSection
-            leftHeading={homeownersInvestorsSection?.leftHeading}
-            leftSubheading={homeownersInvestorsSection?.leftSubheading}
-            leftBody={homeownersInvestorsSection?.leftBody}
-            rightHeading={homeownersInvestorsSection?.rightHeading}
-            rightSubheading={homeownersInvestorsSection?.rightSubheading}
-            rightBody={homeownersInvestorsSection?.rightBody}
-          />
-        )}
       {pageData.pageVariant === "developer" && (
-        <FeaturedProperties initialData={featuredPropertiesData ?? undefined} />
+        <BuyerPathways initialData={buyerPathwaysData ?? undefined} />
+      )}
+      {pageData.pageVariant === "developer" && (
+        <StandardInclusions initialData={standardInclusionsData ?? undefined} />
       )}
       {pageData.pageVariant === "developer" &&
         offPlanConfidenceSection?.showSection !== false && (

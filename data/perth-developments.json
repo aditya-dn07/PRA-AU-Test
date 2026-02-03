@@ -1,0 +1,247 @@
+{
+  "slug": "perth-developments",
+  "pageVariant": "forSale",
+  "seoSettings": {
+    "metaTitle": "Property Developments Perth | PRA Developments",
+    "metaDescription": "Explore modern living with property developments Perth buyers trust for quality, design, and long-term value. Our developments cater to owner-occupiers and investors seeking contemporary homes in desirable locations.",
+    "keywords": [
+      "property developments Perth",
+      "Perth property developments",
+      "new developments Perth",
+      "PRA Developments",
+      "Perth new homes"
+    ]
+  },
+  "bannerSection": {
+    "title": "",
+    "heading": "Innovative Property Developments Across Perth",
+    "subheading": "Explore modern living with property developments Perth buyers trust for quality, design, and long-term value. Our developments cater to owner-occupiers and investors seeking contemporary homes in desirable locations with strong infrastructure and lifestyle access. Each development is carefully planned to balance design, functionality and market demand, ensuring lasting performance across Perth's growth-focused suburbs.",
+    "trustSignals": [
+      "Fixed pricing",
+      "Premium inclusions",
+      "Australian‑standard builds"
+    ],
+    "breadcrumbLabel": "Property Developments Perth",
+    "backgroundImagePath": "properties/banner-bg.jpg"
+  },
+  "whyTownhousesPopularitySection": {
+    "showSection": true,
+    "smallHeading": "WHY DEMAND FOR NEW DEVELOPMENTS",
+    "heading": "Why Demand for New Property Developments Is Rising in Perth",
+    "bodyText": "Buyers increasingly favour new developments for certainty, modern design, and low-maintenance living. Perth's expanding population and urban renewal initiatives have made new builds a preferred choice.",
+    "benefits": [
+      "Move-in ready homes with contemporary features",
+      "Efficient layouts suitable for working from home",
+      "Minimal maintenance and lower running costs",
+      "Access to improved infrastructure and amenities"
+    ],
+    "closingText": "These conditions make Perth developments a practical choice for both living and long-term investment.",
+    "ctaLabel": "View Current Developments",
+    "ctaUrl": "/properties"
+  },
+  "typesOfTownhousesSection": {
+    "showSection": true,
+    "smallHeading": "TYPES",
+    "heading": "Types of Property Developments Available in Perth",
+    "bodyText": "",
+    "items": [
+      {
+        "title": "Townhouses and Multi-Level Homes",
+        "description": "Modern townhouses offer compact, efficient living while maintaining privacy and outdoor spaces. Multi-level designs maximise land use and provide multiple living zones."
+      },
+      {
+        "title": "Apartments and Mixed-Use Developments",
+        "description": "Perth property developments often include apartments with shared amenities, ideal for investors and downsizers. Mixed-use projects integrate retail and leisure facilities for convenience."
+      },
+      {
+        "title": "Ownership and Structure Options",
+        "description": "Properties may be green title, strata, or survey-strata. Each structure affects management responsibilities, maintenance fees, and long-term flexibility, requiring careful consideration."
+      }
+    ],
+    "ctaLabel": "Request property details",
+    "ctaUrl": "/contact-us"
+  },
+  "whyBuyReadyMadeSection": {
+    "showSection": true,
+    "sectionTitle": "WHY READY-MADE",
+    "heading": "Benefits of Purchasing Ready-Made Developments",
+    "features": [
+      {
+        "title": "Certainty, Quality, and Convenience",
+        "description": "Buying a completed property eliminates construction risk, allowing immediate occupation or rental income.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "Immediate move-in or lease opportunities",
+        "description": "Full visibility of finishes and layout. No waiting for construction to complete.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
+      },
+      {
+        "title": "Fixed pricing at settlement",
+        "description": "The price you agree is the price you pay. No surprises from variations or cost overruns.",
+        "imagePath": "homepage/featuredproperties/kitchen.webp"
+      },
+      {
+        "title": "Minimal construction delays",
+        "description": "Settlement dates are known in advance so you can plan your move or investment with certainty.",
+        "imagePath": "homepage/featuredproperties/bathroom.webp"
+      }
+    ]
+  },
+  "townhousesForYouSection": {
+    "showSection": true,
+    "smallHeading": "PROPERTIES FOR YOU",
+    "heading": "Property Developments For You"
+  },
+  "townhousesIdealForSection": {
+    "showSection": true,
+    "smallHeading": "WHO THEY'RE FOR",
+    "mainHeading": "Ideal Buyers for Perth Developments",
+    "bodyText": "Developments appeal to:",
+    "cards": [
+      {
+        "title": "Growing families seeking spacious, modern homes",
+        "description": "Room for family living with contemporary design.",
+        "icon": "default"
+      },
+      {
+        "title": "Professionals needing proximity to work and amenities",
+        "description": "Well-located for work and lifestyle.",
+        "icon": "default"
+      },
+      {
+        "title": "Investors seeking consistent rental demand",
+        "description": "Strong rental demand and reliable returns.",
+        "icon": "default"
+      },
+      {
+        "title": "Downsizers wanting low-maintenance living",
+        "description": "Manageable size without compromise.",
+        "icon": "default"
+      },
+      {
+        "title": "First-home buyers looking for contemporary homes in accessible suburbs",
+        "description": "Modern, low-maintenance living with clear pricing.",
+        "icon": "default"
+      },
+      {
+        "title": "Interstate buyers relocating to Perth for lifestyle or employment opportunities",
+        "description": "Quality developments in growth-oriented suburbs.",
+        "icon": "default"
+      }
+    ]
+  },
+  "contactUsSection": {
+    "smallHeading": "Contact Us",
+    "heading": "Contact Our Perth Property Specialists",
+    "email": "paiman@pradevelopments.com.au",
+    "phone": "+61 424 715 722"
+  },
+  "howWeWorkSection": {
+    "showSection": true,
+    "sectionLabel": "THE BUYING PROCESS",
+    "heading": "Understanding the Buying Process",
+    "steps": [
+      {
+        "title": "Step One: Define Requirements and Budget",
+        "description": "Clarify location, home size, and financing."
+      },
+      {
+        "title": "Step Two: Review Suitable Developments",
+        "description": "Inspect properties and compare designs, finishes, and layouts."
+      },
+      {
+        "title": "Step Three: Secure Finance and Review Contracts",
+        "description": "Confirm pre-approval and assess strata or ownership documents."
+      },
+      {
+        "title": "Step Four: Settlement and Move-In",
+        "description": "Finalise settlement and prepare for occupancy or leasing."
+      }
+    ]
+  },
+  "whatMakesPRADifferentSection": {
+    "showSection": true,
+    "smallHeading": "WHAT SETS US APART",
+    "mainHeading": "What Makes Our Developments Stand Out",
+    "bodyText": "Expert Guidance and Local Insight. Receive tailored advice about property developments Perth currently offers. Experts provide guidance on listings, pricing, ownership structures, and suitability for lifestyle or investment goals.",
+    "cards": [
+      {
+        "title": "Build Quality",
+        "description": "High-standard construction using durable materials.",
+        "icon": "default"
+      },
+      {
+        "title": "Design Approach",
+        "description": "Layouts emphasise natural light, storage, and flexible living zones.",
+        "icon": "paint-house"
+      },
+      {
+        "title": "Location Strategy",
+        "description": "Developments are strategically located near transport, schools, and retail.",
+        "icon": "default"
+      },
+      {
+        "title": "Energy Efficiency",
+        "description": "Modern appliances, insulation, and water-saving features reduce costs.",
+        "icon": "bulb-gear"
+      },
+      {
+        "title": "Developer Credibility",
+        "description": "Proven track record ensures reliable delivery and post-sale support.",
+        "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "Quality finishes and modern construction designed to minimise upkeep and ongoing maintenance.",
+        "icon": "default"
+      }
+    ]
+  },
+  "livingInCCSection": {
+    "showSection": true,
+    "smallHeading": "LIVING IN PERTH",
+    "mainHeading": "Living in Perth",
+    "bodyText": "Perth offers a balanced lifestyle with beaches, parks, shopping, and dining. Residents benefit from reliable transport, strong community infrastructure, and ongoing urban development.",
+    "listItems": [
+      "Access to central business districts and transport hubs",
+      "Established and emerging suburbs",
+      "Leisure, dining, and recreational options",
+      "Growing employment and infrastructure opportunities"
+    ],
+    "closingText": "Clients highlight location, design, and quality as key reasons for choosing Perth property developments. Investors appreciate strong rental demand, while families value space and modern layouts.",
+    "displayType": "image",
+    "imagePath": "homepage/properties/house1.webp",
+    "imageAlt": "Living in Perth"
+  },
+  "faqSection": {
+    "faqType": "custom",
+    "customTitle": "Frequently Asked Questions",
+    "customQuestions": [
+      {
+        "id": 1,
+        "question": "Are new developments suitable for families?",
+        "answer": "Yes, many designs cater to multi-bedroom layouts with living zones and outdoor space."
+      },
+      {
+        "id": 2,
+        "question": "Can investors expect reliable rental income?",
+        "answer": "Yes. New properties attract tenants seeking modern, low-maintenance homes."
+      },
+      {
+        "id": 3,
+        "question": "What ownership types are offered?",
+        "answer": "Developments may be green title, strata, or survey-strata."
+      },
+      {
+        "id": 4,
+        "question": "Is Perth a good location for long-term growth?",
+        "answer": "Yes. Strategic suburbs and infrastructure investment support capital growth."
+      }
+    ]
+  },
+  "getInTouchSection": {
+    "heading": "Explore Perth Property Developments Today",
+    "description": "Secure Your Ideal Home or Investment. Review current listings, arrange inspections, or seek personalised advice to find the right property development for your needs. View Current Developments, Book a Consultation, or Request Pricing Details."
+  }
+}
