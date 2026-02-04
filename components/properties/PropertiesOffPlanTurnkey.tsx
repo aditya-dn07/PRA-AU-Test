@@ -43,9 +43,11 @@ export default function PropertiesOffPlanTurnkey() {
     "Australian‑standard warranties",
     "Transparent communication",
   ];
-  const buyingOffPlanLink = offPlanData?.buyingOffPlanLink || "/buying-off-the-plan";
+  const buyingOffPlanLink =
+    offPlanData?.buyingOffPlanLink || "/buying-off-the-plan-guide";
   const buyingOffPlanText = offPlanData?.buyingOffPlanText || "Buying Off the Plan";
-  const turnkeyHomesLink = offPlanData?.turnkeyHomesLink || "/turnkey-homes";
+  const turnkeyHomesLink =
+    offPlanData?.turnkeyHomesLink || "/perth-turnkey-homes-developers";
   const turnkeyHomesText = offPlanData?.turnkeyHomesText || "Turnkey Homes";
   const offPlanImage = offPlanData?.offPlanImage
     ? getSanityImageUrl(offPlanData.offPlanImage)

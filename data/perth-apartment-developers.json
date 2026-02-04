@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Apartment Developers Perth",
+    "title": "A New Standard of Living",
+    "heading": "Apartment Developers Perth in Australia",
     "subheading": "Trusted apartment developers Perth buyers rely on for well-located, high-quality residential projects designed for long-term value and liveability.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -38,39 +38,48 @@
     "benefits": [
       "Improved building standards, modern fire safety systems, energy efficiency and acoustic performance",
       "Reduced maintenance, predictable running costs and access to incentives where applicable",
-      "Lower entry point into well-connected suburbs compared to detached housing for many purchasers"
+      "Lower entry point into well-connected suburbs compared to detached housing for many purchasers",
+      "Strong rental demand in well-located developments",
+      "Depreciation benefits for investors on new construction",
+      "Contemporary layouts designed for modern lifestyles"
     ],
     "closingText": "Apartment pricing is influenced by location, design quality, build specification and developer experience. Well-executed apartment projects deliver stronger resale confidence and consistent rental demand. Fixed pricing structures, transparent specifications and clearly defined inclusions help buyers assess true value. For investors, depreciation benefits on new apartments further enhance overall returns. Clarity around inclusions is essential—standard inclusions are defined at contract stage and may cover completed kitchens with appliances, bathrooms with contemporary fittings, flooring and internal finishes, climate control and energy-efficient systems, and secure parking and storage where applicable."
   },
   "buildingFeaturesSection": {
     "showSection": true,
     "sectionTitle": "HOW WE APPROACH APARTMENT DEVELOPMENT IN PERTH",
-    "heading": "PRA operates with a development-first mindset rather than a volume construction approach. Every apartment project is assessed for location suitability, demographic demand and planning viability before proceeding. Design decisions prioritise functionality, internal space efficiency and long-term maintenance considerations.",
+    "heading": "How We Approach Apartment Development in Perth",
+    "subtitle": "PRA operates with a development-first mindset rather than a volume construction approach. Every apartment project is assessed for location suitability, demographic demand and planning viability before proceeding.",
     "features": [
       {
-        "title": "Strategic site selection based on demand drivers",
-        "description": "Projects are assessed for location suitability and planning viability before proceeding.",
+        "title": "Strategic Site Selection",
+        "description": "Site selection based on demand drivers and location fundamentals",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Design-led planning that prioritises liveability",
-        "description": "Design decisions prioritise functionality, internal space efficiency and long-term maintenance.",
+        "title": "Design-Led Planning",
+        "description": "Planning that prioritises liveability and functional layouts",
         "imageFilename": "play.jpg"
       },
       {
-        "title": "Quality construction standards aligned with compliance",
-        "description": "We work with experienced consultants and builders to meet regulatory standards.",
+        "title": "Quality Construction",
+        "description": "Construction standards aligned with compliance requirements",
         "imageFilename": "sauna.jpg"
       },
       {
-        "title": "Controlled project scale to maintain oversight",
-        "description": "This disciplined approach supports consistent delivery outcomes across all developments.",
+        "title": "Fixed-Price Delivery",
+        "description": "Clear pricing and defined inclusions for buyer certainty",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Clear buyer communication throughout delivery",
-        "description": "These principles define what buyers expect from the best apartment developers Perth has to offer.",
+        "title": "Efficient Timeframes",
+        "description": "Structured project management for settlement certainty",
         "imageFilename": "play.jpg"
+      },
+      {
+        "title": "End-to-End Oversight",
+        "description": "Full project oversight from planning through to handover",
+        "imageFilename": "sauna.jpg"
       }
     ]
   },

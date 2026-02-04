@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Investment Property Developers Belmont",
+    "title": "A New Standard of Living",
+    "heading": "Investment Property Developers Belmont in Australia",
     "subheading": "Experienced investment property developers Belmont investors trust for carefully planned residential projects that prioritise rental demand, long-term growth and delivery certainty.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -27,13 +27,26 @@
     "text": "Investment property developers Belmont buyers work with focus on creating residential projects designed specifically for investment performance. Unlike general home builders, investment-led developers assess each project through a financial and market lens, considering tenant demand, vacancy risk, operating costs and long-term resale potential.\n\nBelmont investment property developers operate within a suburb that offers strong fundamentals. Proximity to Perth CBD, Perth Airport, major arterial roads and employment precincts makes Belmont attractive to tenants and investors seeking consistent demand and stable returns."
   },
   "whyTownhousesSection": {
-    "heading": "Why New Investment Properties Perform Well in Perth",
-    "bodyText": "Perth continues to present strong opportunities for residential property investment. Population growth, infrastructure spending and limited supply of well-located housing underpin demand across established suburbs such as Belmont.\n\nNew investment properties benefit from modern building standards, energy efficiency and reduced maintenance requirements. For investors, this translates to fewer unexpected expenses in the early years of ownership. New builds also offer depreciation advantages, improving net cashflow and overall investment performance.",
+    "showSection": true,
+    "smallHeading": "WHY INVESTMENT",
+    "heading": "Why New Investment Properties Perform Well in Belmont, Perth",
+    "bodyText": "Belmont continues to present strong fundamentals for residential property investment within the Perth market. Population growth, ongoing infrastructure investment and limited supply of well-located housing support consistent demand from both tenants and buyers in this established inner-ring suburb.",
+    "benefitsLabel": "Key Benefits of New Investment Properties in Belmont",
+    "benefits": [
+      "Strong rental demand in a well-connected location",
+      "Modern building standards and energy-efficient construction",
+      "Reduced maintenance and repair costs in the early ownership period",
+      "Depreciation benefits that can improve cashflow",
+      "Long-term appeal to future buyers and tenants",
+      "Proximity to CBD, airport and employment hubs supporting ongoing demand"
+    ],
     "closingText": "**Clear Inclusions for Accurate Financial Planning**\n\nUnderstanding what is included in an investment property is essential for reliable financial modelling. PRA defines standard inclusions upfront to ensure transparency.\n\nTypical inclusions may include:\n- Completed kitchens and bathrooms\n- Flooring and internal finishes throughout\n- Energy-efficient appliances and fixtures\n- External works such as landscaping and driveways\n- Compliance certification and warranties\n\nThis structure eliminates unexpected costs and allows properties to be leased immediately after settlement."
   },
   "buildingFeaturesSection": {
+    "showSection": true,
+    "sectionTitle": "OUR BUILDING PHILOSOPHY",
     "heading": "Our Investment-Focused Development Philosophy",
-    "description": "PRA approaches every project with an investment-first mindset. Each Belmont development is assessed against rental demand indicators, demographic trends and infrastructure planning before proceeding.\n\nDesigns are selected to maximise tenant appeal and long-term durability rather than short-term aesthetics. Practical layouts, neutral finishes and efficient use of space support consistent leasing outcomes. By controlling project scale and delivery partners, PRA maintains oversight from planning through to completion.",
+    "subtitle": "PRA approaches every project with an investment-first mindset. Each Belmont development is assessed against rental demand indicators, demographic trends and infrastructure planning before proceeding.",
     "features": [
       {
         "title": "Location-Led Selection",
@@ -54,9 +67,12 @@
       {
         "title": "Transparent Pricing",
         "description": "Transparent pricing and documentation for investor confidence"
+      },
+      {
+        "title": "End-to-End Project Oversight",
+        "description": "End-to-end project oversight to ensure consistency and accountability"
       }
-    ],
-    "closingText": "These principles define what investors expect from the best investment property developers Belmont has to offer."
+    ]
   },
   "currentTownhouseDevelopmentsSection": {
     "heading": "Properties For You",
@@ -79,10 +95,21 @@
     "rightBody": "PRA is a Belmont-focused developer delivering fixed-price, investment-ready homes with clear inclusions and Australian-standard warranties. Browse current projects, floor plans and pricing, or get in touch to discuss your next investment."
   },
   "offPlanConfidenceSection": {
-    "heading": "Managing Risk When Buying Off the Plan",
-    "bodyText": "Off-the-plan investment purchases require confidence in the developer's capability and delivery process. PRA reduces common risks through fixed specifications, detailed contracts and structured project management.\n\nInvestors receive comprehensive documentation outlining layouts, inclusions and anticipated completion timelines. Regular progress updates throughout construction support informed decision-making and smoother settlement preparation."
+    "showSection": true,
+    "smallHeading": "BUYING OFF THE PLAN",
+    "heading": "Buying Investment Properties Off the Plan in Belmont With Confidence",
+    "bodyText": "We understand that off-the-plan investment purchases require confidence in the developer's delivery capability and process. That's why our approach focuses on certainty, transparency and disciplined project management.",
+    "listTitle": "How We Reduce Risk",
+    "listItems": [
+      "Fixed specifications and clearly defined inclusions",
+      "Detailed contracts outlining scope, pricing and timelines",
+      "Structured project management and compliance oversight",
+      "Proven delivery experience across Belmont and Perth",
+      "Regular progress updates throughout construction"
+    ]
   },
   "buyingProcessSection": {
+    "showSection": true,
     "sectionLabel": "A Clear Path from Enquiry to Handover",
     "heading": "The Investment Property Buying Process Explained",
     "steps": [
@@ -101,6 +128,7 @@
     ]
   },
   "finalCtaSection": {
+    "showSection": true,
     "heading": "Start Building Your Belmont Investment Portfolio",
     "content": "If you are seeking reliable investment property developers Belmont investors trust for informed, delivery-focused projects, contact PRA today. Our team will help you assess opportunities and move forward with confidence, supported by local insight and a long-term investment perspective."
   },

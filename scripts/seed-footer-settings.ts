@@ -84,10 +84,6 @@ async function seedFooterSettings() {
           platform: "linkedin",
           url: "https://www.linkedin.com/company/pra-developments/",
         },
-        {
-          platform: "youtube",
-          url: "https://www.youtube.com/@PRADevelopments",
-        },
       ],
     };
     console.log(`✓ Address section created with ${addressSection.contacts.length} contacts and ${addressSection.socialMediaLinks.length} social links`);

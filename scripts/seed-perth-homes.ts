@@ -79,6 +79,7 @@ type SeedData = {
     showSection?: boolean;
     sectionTitle?: string;
     heading: string;
+    bodyText?: string;
     features?: Array<{
       title?: string;
       description?: string;
@@ -323,6 +324,7 @@ async function seedPerthHomes() {
       showSection: sec.showSection ?? true,
       sectionTitle: sec.sectionTitle ?? "WHY READY-MADE",
       heading: sec.heading,
+      bodyText: sec.bodyText,
       features,
     };
   }

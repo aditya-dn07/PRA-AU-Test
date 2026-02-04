@@ -51,7 +51,7 @@ const Banner = ({
         {/* Main hero content – centered in upper portion */}
         <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center">
           {title ? (
-            <p className="sentient-light text-lg md:text-xl text-white/90 max-w-2xl mb-4 md:mb-6">
+            <p className="sentient-light text-lg md:text-xl text-white/90 max-w-2xl mb-4 md:mb-6 whitespace-pre-line">
               {title}
             </p>
           ) : null}

@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "4 Bedroom Properties",
+    "title": "A New Standard of Living",
+    "heading": "4 Bedroom Properties in Australia",
     "subheading": "Spacious 4 bedroom properties designed for families, multigenerational living and long-term lifestyle security across Perth.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -66,6 +66,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Benefits of Buying a Completed 4 Bedroom Property",
+    "bodyText": "Ready-made 4 bedroom properties offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a completed 4 bedroom property.",
     "features": [
       {
         "title": "Immediate move-in or rental readiness",
@@ -186,6 +187,11 @@
         "title": "Proven Delivery Record",
         "description": "A consistent track record builds confidence for buyers and lenders.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

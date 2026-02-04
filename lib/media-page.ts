@@ -29,9 +29,24 @@ export interface MediaCardsSection {
   mediaItems?: MediaCardItem[];
 }
 
+export interface MediaFeaturedArticleSection {
+  showSection?: boolean;
+  heading?: string;
+  image?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
+  link?: string;
+  ctaLabel?: string;
+}
+
 export interface MediaPageData {
   bannerSection?: MediaBannerSection;
   cardsSection?: MediaCardsSection;
+  featuredArticleSection?: MediaFeaturedArticleSection;
 }
 
 const MEDIA_PAGE_QUERY = `{
@@ -59,6 +74,19 @@ const MEDIA_PAGE_QUERY = `{
       link,
       description
     }
+  },
+  "featuredArticleSection": *[_type == "mediaFeaturedArticleSection" && _id == "mediaFeaturedArticleSection"][0]{
+    showSection,
+    heading,
+    image{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    link,
+    ctaLabel
   }
 }`;
 

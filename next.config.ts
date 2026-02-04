@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         hostname: "cdn.sanity.io",
         pathname: "/images/**",
       },
+      {
+        protocol: "https",
+        hostname: "pradevelopments.com.au",
+        pathname: "/wp-content/uploads/**",
+      },
     ],
   },
   async redirects() {

@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "2 Bedroom Properties",
+    "title": "A New Standard of Living",
+    "heading": "2 Bedroom Properties in Australia",
     "subheading": "Flexible, well-designed 2 bedroom properties delivering balanced living, strong buyer appeal and long-term value across Perth.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -66,6 +66,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "The Benefits of Buying a Completed Property",
+    "bodyText": "Ready-made 2 bedroom properties offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a completed property.",
     "features": [
       {
         "title": "Immediate occupation or rental income",
@@ -186,6 +187,11 @@
         "title": "Proven Credibility",
         "description": "A consistent delivery record provides confidence to buyers and lenders.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

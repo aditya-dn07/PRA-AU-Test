@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import mediaData from "@/data/media.json";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 interface MediaPageClientProps {
   data: MediaPageData | null;
@@ -20,24 +20,21 @@ export default function MediaPageClient({ data }: MediaPageClientProps) {
   });
 
   const banner = data?.bannerSection;
-  const cards = data?.cardsSection;
+  const featuredArticle = data?.featuredArticleSection;
 
   const bannerBgUrl =
     banner?.backgroundImage?.asset?.url ?? "/media/banner-bg.webp";
   const bannerTitle = banner?.title ?? "Media";
   const breadcrumbLabel = banner?.breadcrumbLabel ?? "Media";
 
-  // Use Sanity media items or fallback to JSON data
-  const mediaItems =
-    cards?.mediaItems && cards.mediaItems.length > 0
-      ? cards.mediaItems.map((item, index) => ({
-          id: index + 1,
-          title: item.title ?? "",
-          image: item.image?.asset?.url ?? "",
-          link: item.link ?? "",
-          description: item.description ?? "",
-        }))
-      : mediaData.mediaItems;
+  const featuredImageUrl = featuredArticle?.image
+    ? getSanityImageUrl(featuredArticle.image)
+    : "/DSC00416.webp";
+  const showFeaturedArticle =
+    featuredArticle &&
+    featuredArticle.showSection !== false &&
+    !!featuredArticle.heading &&
+    !!featuredArticle.link;
 
   return (
     <>
@@ -73,53 +70,43 @@ export default function MediaPageClient({ data }: MediaPageClientProps) {
         </div>
       </section>
 
-      {/* Media Cards Section */}
+      {/* Media Content Section: Featured Article Card only */}
       <section
         ref={cardSectionRef}
         className="py-16 px-4 sm:px-6 lg:px-8 bg-white"
       >
-        <div className="max-w-7xl md:max-w-2xl mx-auto">
-          <div className="grid grid-cols-1 gap-8">
-            {mediaItems.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ y: 50, opacity: 0 }}
-                animate={
-                  cardSectionInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }
-                }
-                transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.2 }}
-                className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
-              >
-                {/* Image Section - 90% */}
-                <div className="relative h-[400px] md:h-[500px] overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          {showFeaturedArticle && (
+            <div className="max-w-2xl mr-auto">
+                <motion.a
+                  href={featuredArticle.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block relative overflow-hidden rounded-2xl aspect-[4/3] min-h-[320px] group"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={
+                    cardSectionInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }
+                  }
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                >
                   <Image
-                    src={item.image}
-                    alt={item.title}
+                    src={featuredImageUrl}
+                    alt={featuredArticle.heading ?? "Featured article"}
                     fill
-                    className="object-contain hover:scale-105 transition-transform duration-300"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
-
-                {/* Button Section - 10% */}
-                <div className="p-6 bg-gray-50 flex justify-center">
-                  {/* <h3 className="text-xl font-bold text-zinc-700 urw-bold mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-zinc-600 mb-4">
-                    {item.description}
-                  </p> */}
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm tracking-wide uppercase"
-                  >
-                    Know More
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                  <div className="absolute inset-0 bg-black/50" />
+                  <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 md:p-10">
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight urw-bold mb-8 max-w-lg">
+                      {featuredArticle.heading}
+                    </h2>
+                    <span className="inline-flex items-center justify-center w-fit bg-white text-zinc-900 px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase urw-bold group-hover:bg-yellow-400 transition-colors">
+                      {featuredArticle.ctaLabel ?? "KNOW MORE"}
+                    </span>
+                  </div>
+                </motion.a>
+            </div>
+          )}
         </div>
       </section>
     </>

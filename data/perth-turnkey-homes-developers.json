@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Turnkey Homes Developers Perth",
+    "title": "A New Standard of Living",
+    "heading": "Turnkey Homes Developers Perth in Australia",
     "subheading": "Complete, move-in-ready homes delivered with certainty, quality and long-term value by experienced turnkey homes developers in Perth.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -31,45 +31,55 @@
   },
   "whyTownhousesSection": {
     "showSection": true,
-    "smallHeading": "WHY NEW HOMES",
-    "heading": "Why Building a New Home in Perth Makes Financial Sense",
-    "bodyText": "Perth remains one of Australia's most attractive markets for new residential construction. Strong population growth, sustained demand for modern housing, and competitive land prices continue to support long-term capital growth.",
-    "benefitsLabel": "Benefits of New Homes:",
+    "smallHeading": "WHY TURNKEY",
+    "heading": "Why New Turnkey Homes Perform Well in Perth",
+    "bodyText": "Perth remains one of Australia's most attractive markets for new residential construction. Strong population growth, sustained demand for modern housing, and competitive land prices continue to support long-term capital growth. Turnkey homes offer complete, move-in-ready solutions with fixed pricing and no hidden costs.",
+    "benefitsLabel": "Benefits of New Turnkey Homes:",
     "benefits": [
+      "Fully completed homes with no additional fit-out or upgrade costs",
       "Modern design standards, improved energy efficiency, and lower maintenance requirements",
-      "Government incentives where applicable, depreciation advantages for investors, and reduced upfront repair costs compared to established housing stock"
+      "Government incentives where applicable, depreciation advantages for investors",
+      "Reduced upfront repair costs compared to established housing stock",
+      "Immediate occupancy or rental readiness for investors and owner-occupiers",
+      "Fixed pricing eliminates variations and unexpected expenses"
     ],
     "closingText": "Turnkey pricing offers transparency and control. Unlike traditional builds, where costs escalate through variations and upgrades, a turnkey package provides a fixed price for the complete home. Site works, council approvals, internal finishes, landscaping, fencing, driveways and floor coverings are included, eliminating unexpected expenses."
   },
   "buildingFeaturesSection": {
     "showSection": true,
-    "sectionTitle": "OUR APPROACH TO TURNKEY HOME DEVELOPMENT",
-    "heading": "As established Perth turnkey homes developers, PRA focuses on delivering homes that meet real market demand rather than generic builds.",
+    "sectionTitle": "HOW WE APPROACH TURNKEY HOME DEVELOPMENT IN PERTH",
+    "heading": "Our Approach to Turnkey Home Development",
+    "subtitle": "As established Perth turnkey homes developers, PRA focuses on delivering homes that meet real market demand rather than generic builds. Each project is guided by location analysis, buyer intent, and practical design outcomes.",
     "features": [
       {
-        "title": "Fixed-price contracts that reduce financial risk",
-        "description": "Each project is guided by location analysis, buyer intent, and practical design outcomes.",
+        "title": "Fixed-Price Delivery",
+        "description": "Fixed-price contracts that reduce financial risk with clearly defined inclusions",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Market-driven designs suited to Perth lifestyles",
-        "description": "Homes are planned to maximise liveability, durability and resale appeal.",
+        "title": "Market-Driven Design",
+        "description": "Designs suited to Perth lifestyles and local buyer demand",
         "imageFilename": "play.jpg"
       },
       {
-        "title": "Efficient construction timelines for faster occupancy",
-        "description": "Construction partners are selected based on proven performance, compliance standards and build consistency.",
+        "title": "Efficient Timeframes",
+        "description": "Construction timelines for faster occupancy and settlement certainty",
         "imageFilename": "sauna.jpg"
       },
       {
-        "title": "Quality materials and compliant workmanship",
-        "description": "Every stage is quality-checked to ensure the finished product aligns with contract specifications.",
+        "title": "Compliance-Led Construction",
+        "description": "Strict adherence to planning and building standards",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Clear communication throughout the build process",
-        "description": "These fundamentals define what buyers expect from the best turnkey homes developers Perth has to offer.",
+        "title": "Clear Communication",
+        "description": "Transparent progress updates from contract to handover",
         "imageFilename": "play.jpg"
+      },
+      {
+        "title": "End-to-End Oversight",
+        "description": "Full project oversight to ensure consistency and accountability",
+        "imageFilename": "sauna.jpg"
       }
     ]
   },

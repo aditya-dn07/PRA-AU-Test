@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "A New Standard of\nLiving",
+    "title": "A New Standard of Living",
+    "heading": "Perth Townhouse Developers in Australia",
     "subheading": "PRA Developments is a Perth‑based townhouse developer delivering thoughtfully designed, fixed‑price townhouses with premium inclusions",
     "trustSignals": [
       "Fixed‑Price Contracts",
@@ -33,36 +33,52 @@
     "showSection": true,
     "smallHeading": "WHY TOWNHOUSES",
     "heading": "Why Townhouses Are a Smart Choice in Perth",
-    "bodyText": "Townhouses offer an ideal balance between affordability, lifestyle and long‑term value — especially in inner and middle‑ring Perth suburbs.",
+    "bodyText": "Townhouses offer an ideal balance between affordability, lifestyle and long‑term value — especially in inner and middle‑ring Perth suburbs. Changing household needs and growing demand for low-maintenance living have positioned townhouses as a practical alternative to traditional detached homes.",
     "benefitsLabel": "Benefits of Perth Townhouses:",
     "benefits": [
       "Lower maintenance than standalone houses",
-      "Strong rental demand",
+      "Strong rental demand in well-connected locations",
       "Efficient land use in growing suburbs",
       "Ideal for first‑home buyers and investors",
-      "Modern designs with premium finishes"
+      "Modern designs with premium finishes",
+      "Contemporary layouts and energy efficiency meeting current standards"
     ],
     "closingText": "As experienced townhouse developers in Perth, we ensure every project is positioned for both liveability and long‑term performance."
   },
   "buildingFeaturesSection": {
     "showSection": true,
-    "sectionTitle": "BUILDING FEATURES",
-    "heading": "A thoughtfully designed world of functional spaces and breathtaking details",
+    "sectionTitle": "OUR APPROACH TO TOWNHOUSE DEVELOPMENT IN PERTH",
+    "heading": "How We Approach Townhouse Development in Perth",
     "subtitle": "Changing household needs and growing demand for low-maintenance living have positioned townhouses as a practical alternative to traditional detached homes.",
     "features": [
       {
-        "title": "World-class Amenities",
-        "description": "With world-class private amenities and services right at your fingertips, and residents-only access to premium facilities.",
+        "title": "Location-Led Development",
+        "description": "Site selection driven by demand, transport access and planning viability",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Luxury Lifestyle",
-        "description": "Experience life in one of the most innovative, well-connected and exciting neighborhoods — designed for those who demand more.",
+        "title": "Designs Aligned with Demand",
+        "description": "Layouts aligned with buyer and tenant expectations for modern living",
         "imageFilename": "play.jpg"
       },
       {
-        "title": "Brilliantly Designed Interiors",
-        "description": "Every detail is thoughtfully considered, featuring high-end finishes and functional spaces that redefine modern luxury living.",
+        "title": "Compliance-Led Construction",
+        "description": "Strict compliance with planning and building standards",
+        "imageFilename": "sauna.jpg"
+      },
+      {
+        "title": "Fixed-Price Delivery",
+        "description": "Clear pricing and defined inclusions for buyer certainty",
+        "imageFilename": "game-room.jpg"
+      },
+      {
+        "title": "Efficient Build Timeframes",
+        "description": "Structured project management for settlement certainty",
+        "imageFilename": "play.jpg"
+      },
+      {
+        "title": "End-to-End Oversight",
+        "description": "Full project oversight from planning through to handover",
         "imageFilename": "sauna.jpg"
       }
     ]

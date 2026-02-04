@@ -54,7 +54,7 @@ async function seedTeamPage() {
     const basePath = join(process.cwd(), "public", "meettheteam");
 
     const imagePaths = {
-      bannerBg: join(basePath, "banner-bg.webp"),
+      bannerBg: join(process.cwd(), "public", "about", "apartment_3-1.webp"),
       ceo: join(basePath, "ceo.webp"),
       cfo: join(basePath, "cfo.webp"),
     };

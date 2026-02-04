@@ -75,6 +75,7 @@ export interface SEOWhyBuyReadyMadeSection {
   showSection?: boolean;
   sectionTitle?: string;
   heading?: string;
+  bodyText?: string;
   features?: Array<{
     image?: {
       asset?: {

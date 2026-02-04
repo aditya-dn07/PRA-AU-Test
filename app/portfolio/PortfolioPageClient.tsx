@@ -64,7 +64,7 @@ export default function PortfolioPageClient({
   const bannerBackground =
     (bannerSection?.backgroundImage &&
       getSanityImageUrl(bannerSection.backgroundImage)) ||
-    "/portfolio/banner-bg.webp";
+    "/portfolio/Exterior_02-B.webp";
 
   return (
     <>

@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Trusted Home Developers in Perth Delivering Quality, Fixed-Price Homes",
+    "title": "A New Standard of Living",
+    "heading": "Perth Homes Developers in Australia",
     "subheading": "PRA Developments is a Perth-based residential builder delivering well-designed homes with transparent pricing, reliable timelines, and quality finishes suited to modern living.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -38,7 +38,10 @@
     "benefits": [
       "Better insulation, efficient appliances, and contemporary layouts that suit how people live today",
       "Reduced maintenance costs and fewer immediate repair concerns for buyers",
-      "Strong tenant demand and depreciation benefits for investors"
+      "Strong tenant demand and depreciation benefits for investors",
+      "Compliance with current building and energy efficiency standards",
+      "Predictable ownership costs and reduced unexpected repairs",
+      "Long-term appeal to future buyers and tenants"
     ],
     "closingText": "As experienced Perth homes developers, we design homes that balance comfort, compliance, and future resale appeal, particularly in growth-focused suburbs."
   },
@@ -46,20 +49,36 @@
     "showSection": true,
     "sectionTitle": "OUR BUILDING PHILOSOPHY",
     "heading": "Homes Designed for Practical, Everyday Living",
+    "subtitle": "We believe well-designed homes should support daily routines, future needs, and long-term durability. Our planning process prioritises functionality, comfort, and compliance rather than unnecessary complexity.",
     "features": [
       {
-        "title": "Efficient layouts",
-        "description": "Layouts that maximise usable space and support daily routines.",
+        "title": "Efficient Layouts",
+        "description": "Layouts that maximise usable space and suit modern lifestyles",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Durable materials",
-        "description": "Materials selected for longevity and long-term durability.",
+        "title": "Durable Materials",
+        "description": "Materials selected for longevity and low maintenance",
         "imageFilename": "play.jpg"
       },
       {
-        "title": "Thoughtful planning",
-        "description": "Planning for light, storage, and privacy. Learn more about our construction standards and process through our dedicated building approach pages.",
+        "title": "Thoughtful Planning",
+        "description": "Consideration for light, storage, and privacy in every design",
+        "imageFilename": "sauna.jpg"
+      },
+      {
+        "title": "Fixed-Price Delivery",
+        "description": "Clear pricing and defined inclusions for buyer certainty",
+        "imageFilename": "game-room.jpg"
+      },
+      {
+        "title": "Compliance-Led Construction",
+        "description": "Strict adherence to Australian building standards",
+        "imageFilename": "play.jpg"
+      },
+      {
+        "title": "End-to-End Oversight",
+        "description": "Full project oversight from planning through to handover",
         "imageFilename": "sauna.jpg"
       }
     ]

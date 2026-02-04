@@ -35,8 +35,8 @@ const LandmarkSection = ({
       ? statsProp
       : benefits.map((label, i) => ({ value: String(i + 1), label }));
   return (
-    <section className="bg-[#F9F7F5] py-20 px-6 lg:px-16 border-b border-zinc-200">
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-[#F9F7F5] py-20 px-6 lg:px-16 border-b border-zinc-200 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto w-full min-w-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
           
           {/* Left Side: Content */}

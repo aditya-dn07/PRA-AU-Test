@@ -65,9 +65,9 @@ export async function getPropertiesOffPlanTurnkeySection(): Promise<PropertiesOf
           "Transparent communication",
         ],
         buyingOffPlanText: "Buying Off the Plan",
-        buyingOffPlanLink: "/buying-off-the-plan",
+        buyingOffPlanLink: "/buying-off-the-plan-guide",
         turnkeyHomesText: "Turnkey Homes",
-        turnkeyHomesLink: "/turnkey-homes",
+        turnkeyHomesLink: "/perth-turnkey-homes-developers",
       };
     }
 
@@ -86,9 +86,9 @@ export async function getPropertiesOffPlanTurnkeySection(): Promise<PropertiesOf
         "Transparent communication",
       ],
       buyingOffPlanText: "Buying Off the Plan",
-      buyingOffPlanLink: "/buying-off-the-plan",
+      buyingOffPlanLink: "/buying-off-the-plan-guide",
       turnkeyHomesText: "Turnkey Homes",
-      turnkeyHomesLink: "/turnkey-homes",
+      turnkeyHomesLink: "/perth-turnkey-homes-developers",
     };
   }
 }

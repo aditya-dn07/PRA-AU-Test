@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Investment Properties Belmont",
+    "title": "A New Standard of Living",
+    "heading": "Investment Properties Belmont in Australia",
     "subheading": "Explore high-potential investment properties in Belmont, offering strong rental returns and long-term capital growth. Whether you are an experienced investor or entering the property market for the first time, Belmont investment properties provide diverse opportunities in a thriving Perth suburb.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -73,6 +73,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Advantages of Purchasing Ready-Made Investment Properties",
+    "bodyText": "Ready-made investment properties in Belmont offer certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, assess rental potential, and proceed with confidence. Here are the key benefits of choosing a completed investment property.",
     "features": [
       {
         "title": "Immediate rental income potential",
@@ -188,6 +189,11 @@
         "title": "Developer Credibility",
         "description": "Reputable developers with a strong record of delivering quality, on-time projects.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

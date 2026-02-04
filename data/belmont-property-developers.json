@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Property Developers Belmont",
+    "title": "A New Standard of Living",
+    "heading": "Property Developers Belmont in Australia",
     "subheading": "Experienced property developers Belmont buyers rely on for well-considered residential projects that deliver long-term value, strong local appeal and reliable outcomes.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -31,46 +31,40 @@
   },
   "whyTownhousesSection": {
     "showSection": true,
-    "smallHeading": "WHY NEW RESIDENTIAL",
-    "heading": "Why New Residential Projects Work Well in Perth",
-    "bodyText": "New residential development continues to perform strongly across Perth, including established inner and middle-ring suburbs such as Belmont. Population growth, infrastructure upgrades and limited infill land support ongoing demand for well-designed new housing.",
-    "benefitsLabel": "Benefits of New Residential Development:",
+    "smallHeading": "WHY BELMONT",
+    "heading": "Why Building a New Home in Belmont",
+    "bodyText": "Belmont continues to present strong fundamentals for new residential development within the Perth market. As an established inner-ring suburb with proximity to Perth CBD, the airport and key transport routes, Belmont attracts owner-occupiers, professionals and investors seeking well-designed new housing with modern standards and long-term value.",
+    "benefitsLabel": "Key Benefits of Building a New Home in Belmont:",
     "benefits": [
-      "New homes offer modern building standards, improved energy efficiency and lower maintenance requirements",
-      "Buyers benefit from predictable ownership costs, contemporary layouts and reduced exposure to immediate capital expenditure",
-      "Strong performance in established suburbs such as Belmont compared to older properties"
+      "Modern building standards, improved energy efficiency and lower maintenance requirements",
+      "Predictable ownership costs with contemporary layouts and reduced exposure to immediate capital expenditure",
+      "Strong connectivity to Perth CBD, airport and employment hubs supporting ongoing demand",
+      "Limited infill land and population growth driving sustained interest in new housing",
+      "Established amenities, schools and transport links within a tightly held suburb",
+      "Long-term performance and resale appeal compared to older housing stock"
     ],
-    "closingText": "In residential development, value extends beyond the purchase price. Long-term performance depends on build quality, design relevance and the desirability of the location. Fixed-price developments provide certainty and protect buyers from cost overruns. Clear specifications and transparent inclusions allow informed comparisons between projects. In Belmont, developments that balance design quality with practical layouts consistently attract stronger resale interest and rental demand. Clear definition of inclusions is essential for buyer confidence. Standard inclusions are outlined prior to contract execution and may cover completed kitchens and bathrooms, flooring and internal finishes throughout, energy-efficient fixtures and appliances, external works such as driveways and landscaping, and compliance certificates and warranties. This transparency eliminates unexpected costs and simplifies ownership from day one."
+    "closingText": "In Belmont, developments that balance design quality with practical layouts consistently attract stronger resale interest and rental demand. Fixed-price developments provide certainty and protect buyers from cost overruns. Clear specifications and transparent inclusions allow informed comparisons between projects. Standard inclusions are outlined prior to contract execution and may cover completed kitchens and bathrooms, flooring and internal finishes throughout, energy-efficient fixtures and appliances, external works such as driveways and landscaping, and compliance certificates and warranties."
   },
   "buildingFeaturesSection": {
     "showSection": true,
-    "sectionTitle": "OUR DEVELOPMENT PHILOSOPHY IN BELMONT",
-    "heading": "PRA approaches development with a strong emphasis on suitability rather than scale. Each Belmont project is assessed against local planning requirements, neighbourhood character and market demand before proceeding. Designs are selected to maximise usability, durability and long-term appeal. By working with experienced consultants and construction partners, PRA ensures compliance, quality control and consistency throughout delivery. This disciplined approach supports outcomes that align with buyer expectations.",
+    "sectionTitle": "OUR BUILDING PHILOSOPHY",
+    "heading": "Our Development Philosophy in Belmont",
+    "subtitle": "PRA approaches development with a strong emphasis on suitability rather than scale. Each Belmont project is assessed against local planning requirements, neighbourhood character and market demand before proceeding.",
     "features": [
       {
         "title": "Location-driven development decisions",
-        "description": "Each project assessed against local planning requirements and neighbourhood character.",
+        "description": "",
         "imageFilename": "game-room.jpg"
       },
       {
         "title": "Designs aligned with local demand",
-        "description": "Designs selected to maximise usability, durability and long-term appeal.",
+        "description": "",
         "imageFilename": "play.jpg"
       },
       {
         "title": "Compliance-led planning and construction",
-        "description": "Working with experienced consultants and construction partners for compliance and quality control.",
+        "description": "",
         "imageFilename": "sauna.jpg"
-      },
-      {
-        "title": "Controlled project scale for quality oversight",
-        "description": "Strong emphasis on suitability rather than scale for consistent delivery.",
-        "imageFilename": "game-room.jpg"
-      },
-      {
-        "title": "Transparent communication with buyers",
-        "description": "These principles reflect what buyers expect from the best property developers Belmont has to offer.",
-        "imageFilename": "play.jpg"
       }
     ]
   },

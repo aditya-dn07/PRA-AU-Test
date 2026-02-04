@@ -75,7 +75,7 @@ export default defineType({
       name: "searchEngineVisibility",
       title: "Search engine visibility",
       description:
-        "This tag is to set Indexing/deindexing the whole website",
+        "This tag is to set Indexing/deindexing the whole website. Site defaults to noindex until 'Index, Follow' is selected.",
       type: "string",
       options: {
         list: [

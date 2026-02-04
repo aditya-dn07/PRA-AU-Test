@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Townhouse Developers Belmont",
+    "title": "A New Standard of Living",
+    "heading": "Townhouse Developers Belmont in Australia",
     "subheading": "Trusted townhouse developers Belmont buyers rely on for well-designed, high-quality residential townhouses that balance modern living, local demand and long-term value.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -45,32 +45,38 @@
   "buildingFeaturesSection": {
     "showSection": true,
     "sectionTitle": "OUR APPROACH TO TOWNHOUSE DEVELOPMENT IN BELMONT",
-    "heading": "PRA applies a structured, location-specific approach to townhouse development. Each project is assessed against Belmont's planning framework, local buyer demand and long-term suitability before proceeding. Designs prioritise liveability, efficient use of space and durability rather than short-lived trends. By working with experienced consultants and builders, PRA maintains strong oversight across planning, construction and delivery stages. This disciplined approach supports consistent outcomes and protects buyer confidence.",
+    "heading": "Our Approach to Townhouse Development in Belmont",
+    "subtitle": "PRA applies a structured, location-specific approach to townhouse development. Each Belmont project is assessed against local planning controls, buyer and tenant demand, and long-term suitability before proceeding.",
     "features": [
       {
-        "title": "Location-led development decisions",
-        "description": "Each project assessed against Belmont's planning framework and local buyer demand.",
+        "title": "Location-Led Development",
+        "description": "Site selection driven by Belmont's planning framework, transport access and market demand",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Designs aligned with buyer and tenant demand",
-        "description": "Designs prioritise liveability, efficient use of space and durability.",
+        "title": "Designs Aligned with Demand",
+        "description": "Layouts and specifications aligned with Belmont buyer and tenant expectations",
         "imageFilename": "play.jpg"
       },
       {
-        "title": "Strict compliance with planning and building standards",
-        "description": "Working with experienced consultants and builders for strong oversight.",
+        "title": "Compliance-Led Construction",
+        "description": "Strict compliance with planning and building standards for long-term value",
         "imageFilename": "sauna.jpg"
       },
       {
-        "title": "Controlled project scale for quality assurance",
-        "description": "Maintains oversight across planning, construction and delivery stages.",
+        "title": "Fixed-Price Delivery",
+        "description": "Clear pricing and defined inclusions to support buyer certainty",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Clear communication throughout the build process",
-        "description": "These principles underpin what buyers expect from the best townhouse developers Belmont has to offer.",
+        "title": "Efficient Build Timeframes",
+        "description": "Structured project management to support settlement certainty",
         "imageFilename": "play.jpg"
+      },
+      {
+        "title": "End-to-End Oversight",
+        "description": "Full project oversight from planning through to handover",
+        "imageFilename": "sauna.jpg"
       }
     ]
   },

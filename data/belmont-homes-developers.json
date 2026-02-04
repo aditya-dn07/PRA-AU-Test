@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Turnkey Homes Developers Belmont",
+    "title": "A New Standard of Living",
+    "heading": "Turnkey Homes Developers Belmont in Australia",
     "subheading": "Experienced turnkey homes developers Belmont buyers trust for fully completed, move-in-ready homes delivered with price certainty, quality finishes and clear timelines.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -27,36 +27,58 @@
     "text": "Turnkey homes developers Belmont residents and investors choose provide a complete housing solution. A turnkey home is delivered fully finished, with all internal and external works completed, allowing buyers to move in or lease immediately at settlement.\n\nBelmont turnkey homes developers manage the entire process, from site acquisition and planning approvals through to construction and final handover. In a tightly held suburb like Belmont, this approach removes complexity while ensuring new homes align with local demand, compliance requirements and long-term liveability."
   },
   "whyTownhousesSection": {
-    "heading": "Why New Homes Continue to Perform Well in Perth",
-    "bodyText": "New homes remain a strong choice across Perth, particularly in established suburbs such as Belmont. Population growth, limited infill land and ongoing infrastructure investment support sustained demand for modern housing close to employment and transport links.\n\nNew builds comply with current building standards, offer improved energy efficiency and reduce maintenance risks. Buyers benefit from contemporary layouts, predictable ownership costs and fewer unexpected repairs compared with older housing stock.",
-    "closingText": "**What Is Included in a Belmont Turnkey Home**\n\nClear inclusions are a defining feature of turnkey homes. PRA outlines all standard inclusions upfront, providing transparency and certainty.\n\nTypical inclusions may cover:\n- Fully completed kitchens with appliances\n- Bathrooms with contemporary fittings\n- Flooring throughout the home\n- Window treatments and internal finishes\n- Driveways, fencing and landscaping\n- Compliance certificates and warranties\n\nThis ensures buyers know exactly what is delivered at handover, with no unexpected costs."
+    "showSection": true,
+    "smallHeading": "WHY NEW HOMES",
+    "heading": "Why New Homes Continue to Perform Well in Belmont",
+    "bodyText": "New homes remain a strong choice across Perth, particularly in established suburbs such as Belmont. Population growth, limited infill land and ongoing infrastructure investment support sustained demand for modern housing close to employment and transport links.",
+    "benefitsLabel": "Key Benefits of New Homes in Belmont:",
+    "benefits": [
+      "Compliance with current building standards and improved energy efficiency",
+      "Reduced maintenance risks and fewer unexpected repairs",
+      "Contemporary layouts and predictable ownership costs",
+      "Strong rental demand in well-connected Belmont",
+      "Immediate occupancy or rental readiness for investors",
+      "Long-term appeal to future buyers and tenants"
+    ],
+    "closingText": "**What Is Included in a Belmont Home**\n\nClear inclusions are a defining feature. PRA outlines all standard inclusions upfront, providing transparency and certainty.\n\nTypical inclusions may cover:\n- Fully completed kitchens with appliances\n- Bathrooms with contemporary fittings\n- Flooring throughout the home\n- Window treatments and internal finishes\n- Driveways, fencing and landscaping\n- Compliance certificates and warranties\n\nThis ensures buyers know exactly what is delivered at handover, with no unexpected costs."
   },
   "buildingFeaturesSection": {
-    "heading": "Our Turnkey Development Approach in Belmont",
-    "description": "PRA takes a disciplined approach to turnkey home development, focusing on suitability rather than volume. Each Belmont project is assessed against planning controls, neighbourhood character and market demand before progressing.\n\nDesigns prioritise practicality, durability and broad appeal. By working with experienced builders and consultants, PRA maintains oversight throughout construction to ensure homes are delivered exactly as specified. This approach reduces risk and provides confidence for buyers seeking certainty.",
+    "showSection": true,
+    "sectionTitle": "OUR DEVELOPMENT PHILOSOPHY IN BELMONT",
+    "heading": "Our Development Philosophy for Homes in Belmont",
+    "subtitle": "PRA applies a considered, location-specific approach to home development. Each project is assessed against Belmont's planning framework, local market demand and long-term suitability before proceeding.",
     "features": [
       {
-        "title": "Fixed-Price Delivery",
-        "description": "Fixed-price delivery with clearly defined inclusions"
+        "title": "Build Quality",
+        "description": "Constructed with durable materials and superior craftsmanship.",
+        "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Local Demand Focus",
-        "description": "Designs aligned with Belmont buyer and tenant demand"
+        "title": "Design Approach",
+        "description": "Functional layouts tailored to modern lifestyles.",
+        "imageFilename": "play.jpg"
       },
       {
-        "title": "Compliance-Led Construction",
-        "description": "Compliance-led planning and construction"
+        "title": "Location Strategy",
+        "description": "Properties situated near schools, shops, and transport.",
+        "imageFilename": "sauna.jpg"
       },
       {
-        "title": "Efficient Timeframes",
-        "description": "Efficient build timeframes to support settlement certainty"
+        "title": "Energy Efficiency",
+        "description": "Sustainable features reduce running costs and environmental impact.",
+        "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Clear Communication",
-        "description": "Clear communication from contract to handover"
+        "title": "Developer Credibility",
+        "description": "Experienced developers with a strong track record and commitment to quality.",
+        "imageFilename": "play.jpg"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "Quality finishes and modern construction that minimise upkeep requirements.",
+        "imageFilename": "sauna.jpg"
       }
-    ],
-    "closingText": "These principles reflect what buyers expect from the best turnkey homes developers Belmont has to offer."
+    ]
   },
   "currentTownhouseDevelopmentsSection": {
     "heading": "Properties For You",

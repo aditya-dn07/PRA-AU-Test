@@ -378,6 +378,15 @@ export const structure = (Sapi: StructureBuilder) =>
                     .schemaType("mediaCardsSection")
                     .documentId("mediaCardsSection")
                 ),
+
+              // Featured Article Section
+              Sapi.listItem()
+                .title("Featured Article Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("mediaFeaturedArticleSection")
+                    .documentId("mediaFeaturedArticleSection")
+                ),
             ])
         ),
 

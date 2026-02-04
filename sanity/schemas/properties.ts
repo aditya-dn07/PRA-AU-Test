@@ -157,17 +157,18 @@ export default defineType({
       fields: [
         {
           name: "title",
-          title: "Banner Title",
+          title: "Banner Subtitle (small text)",
           type: "string",
-          description: "The subtitle text (e.g., 'A New Standard of Living')",
+          description:
+            "Small text above the main heading (e.g., 'A New Standard of Living'). Shown in smaller font.",
           validation: (Rule) => Rule.required(),
         },
         {
           name: "heading",
-          title: "Banner Heading",
+          title: "Banner Heading (H1, large text)",
           type: "string",
           description:
-            "The main heading (e.g., 'Properties for Sale in Perth')",
+            "Main page title in large font (e.g., 'Perth Townhouse Developers', 'Apartment Developers Perth')",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -462,6 +463,13 @@ export default defineType({
           validation: (Rule) => Rule.required(),
         },
         {
+          name: "bodyText",
+          title: "Intro Paragraph",
+          type: "text",
+          description: "Optional paragraph below the heading, before the feature cards",
+          rows: 3,
+        },
+        {
           name: "features",
           title: "Benefits / Features",
           type: "array",
@@ -551,7 +559,7 @@ export default defineType({
               ],
             },
           ],
-          validation: (Rule) => Rule.max(3),
+          validation: (Rule) => Rule.max(6),
         },
       ],
     },

@@ -25,7 +25,7 @@ export default function MeetTheTeamPageClient({
   const executive = data?.executiveTeamSection;
 
   const bannerBgUrl =
-    banner?.backgroundImage?.asset?.url ?? "/meettheteam/banner-bg.webp";
+    banner?.backgroundImage?.asset?.url ?? "/about/apartment_3-1.webp";
 
   const teamMembers =
     executive?.teamMembers && executive.teamMembers.length > 0
@@ -154,12 +154,22 @@ export default function MeetTheTeamPageClient({
                     </p>
                     {member.phone && (
                       <p className="text-base md:text-lg text-zinc-600 text-left urw-bold">
-                        {member.phone}
+                        <a
+                          href={`tel:${member.phone.replace(/\s/g, "")}`}
+                          className="hover:text-zinc-800 hover:underline transition-colors"
+                        >
+                          {member.phone}
+                        </a>
                       </p>
                     )}
                     {member.email && (
                       <p className="text-base md:text-lg text-zinc-600 text-left urw-bold">
-                        {member.email}
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="hover:text-zinc-800 hover:underline transition-colors"
+                        >
+                          {member.email}
+                        </a>
                       </p>
                     )}
                   </div>

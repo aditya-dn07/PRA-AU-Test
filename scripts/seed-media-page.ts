@@ -188,6 +188,40 @@ async function seedMediaPage() {
     // eslint-disable-next-line no-console
     console.log("Media Cards Section upserted successfully!");
 
+    // Seed Featured Article Section
+    const featuredArticleImagePath = join(
+      process.cwd(),
+      "public",
+      "DSC00416.webp"
+    );
+    // eslint-disable-next-line no-console
+    console.log(`Uploading featured article image: ${featuredArticleImagePath}`);
+    const featuredArticleImageAssetId =
+      await uploadImageToSanity(featuredArticleImagePath);
+
+    const featuredArticleData = {
+      _id: "mediaFeaturedArticleSection",
+      _type: "mediaFeaturedArticleSection",
+      showSection: true,
+      heading:
+        "The vision behind PRA: CEO's Multimillion-Dollar Journey",
+      image: {
+        _type: "image",
+        asset: {
+          _type: "reference",
+          _ref: featuredArticleImageAssetId,
+        },
+      },
+      link: "https://www.oneroof.co.nz/news/christchurch-uni-student-23-busy-building-a-multimillion-dollar-property-empire-47303",
+      ctaLabel: "KNOW MORE",
+    };
+
+    // eslint-disable-next-line no-console
+    console.log("Upserting Media Featured Article Section...");
+    await client.createOrReplace(featuredArticleData);
+    // eslint-disable-next-line no-console
+    console.log("Media Featured Article Section upserted successfully!");
+
     // eslint-disable-next-line no-console
     console.log("Media page seeding completed successfully!");
   } catch (error) {

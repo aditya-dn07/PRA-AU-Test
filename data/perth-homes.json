@@ -13,13 +13,13 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Homes for Sale Perth",
-    "subheading": "Find quality homes for sale in Perth built for modern living. Explore well-designed Perth homes in established and growing suburbs. If you are searching for homes for sale in Perth, PRA Developments offers thoughtfully planned residences designed for everyday comfort, long-term value, and practical living.",
+    "title": "A New Standard of Living",
+    "heading": "Find Quality Homes for Sale in Perth Built for Modern Living",
+    "subheading": "Explore quality homes for sale in Perth located in established and high-growth suburbs. PRA Developments delivers well-designed residences built for everyday comfort, low maintenance and long-term value. Our homes suit both owner-occupiers and investors, offering transparent pricing, modern inclusions and construction that meets Australian building standards.",
     "trustSignals": [
-      "Fixed-price contracts",
-      "Australian building warranties",
-      "Established local delivery record"
+      "Fixed pricing contracts",
+      "Premium inclusions",
+      "Australian-standard builds"
     ],
     "breadcrumbLabel": "Homes for Sale Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
@@ -28,13 +28,14 @@
     "showSection": true,
     "smallHeading": "MARKET SNAPSHOT",
     "heading": "Why Demand for Homes in Perth Continues to Rise",
-    "bodyText": "PRA Developments provides a curated selection of Perth homes for sale, including completed and off-the-plan options in well-connected suburbs. Each home is designed with functional layouts, modern finishes, and Australian-standard construction, making them suitable for buyers seeking certainty, quality, and long-term usability. Perth remains one of Australia's most appealing property markets due to a combination of affordability, lifestyle, and economic stability. Buyers are increasingly choosing residential homes that offer modern design and low ongoing maintenance.",
+    "bodyText": "Perth remains one of Australia's most appealing property markets due to a combination of affordability, lifestyle, and economic stability. Buyers are increasingly choosing residential homes that offer modern design and low ongoing maintenance. These conditions make Perth homes a practical choice for both living and long-term investment.",
     "benefits": [
       "Competitive property prices compared to other capital cities",
       "Strong population growth and employment opportunities",
       "Modern housing designed for current lifestyle needs",
       "Reliable rental demand in well-located suburbs",
-      "Lower maintenance compared to older housing stock"
+      "Lower maintenance compared to older housing stock",
+      "Ongoing infrastructure investment supporting long-term growth"
     ],
     "closingText": "View available homes or enquire with our team to receive current listings, pricing, and specifications.",
     "ctaLabel": "View available homes",
@@ -66,6 +67,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Benefits of Purchasing a Ready-Made Home",
+    "bodyText": "Ready-made homes offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a ready-made home.",
     "features": [
       {
         "title": "Clear settlement timelines",
@@ -86,6 +88,16 @@
         "title": "Ability to inspect the final product before purchase",
         "description": "Walk through the actual property before you buy. For many buyers, ready-made homes for sale in Perth provide confidence and convenience.",
         "imagePath": "homepage/featuredproperties/bathroom.webp"
+      },
+      {
+        "title": "Immediate move-in or rental readiness",
+        "description": "Completed homes are ready to occupy or lease from day one, with no waiting for construction to finish.",
+        "imagePath": "homepage/featuredproperties/livingroom.webp"
+      },
+      {
+        "title": "Greater confidence in the final build quality",
+        "description": "You can see exactly what you are buying before you commit, reducing risk and uncertainty.",
+        "imagePath": "homepage/featuredproperties/bedroom.webp"
       }
     ]
   },
@@ -106,6 +118,11 @@
         "icon": "default"
       },
       {
+        "title": "First Home Buyers seeking modern, low-maintenance living",
+        "description": "Clear pricing and straightforward buying process.",
+        "icon": "default"
+      },
+      {
         "title": "Investors looking for stable rental demand",
         "description": "Consistent demand and reliable returns.",
         "icon": "default"
@@ -119,12 +136,17 @@
         "title": "Professionals wanting access to transport and amenities",
         "description": "Well-located for work and lifestyle.",
         "icon": "default"
+      },
+      {
+        "title": "Buyers planning for long-term ownership in growth-oriented suburbs",
+        "description": "Each home is planned with adaptability and long-term use in mind.",
+        "icon": "default"
       }
     ]
   },
   "contactUsSection": {
     "smallHeading": "Contact Us",
-    "heading": "Speak With Our Perth Property Team",
+    "heading": "Speak with Our Perth Property Team",
     "email": "paiman@pradevelopments.com.au",
     "phone": "+61 424 715 722"
   },
@@ -181,6 +203,11 @@
         "title": "Established Delivery Record",
         "description": "Our experience as local developers provides buyers with added confidence and reliability.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

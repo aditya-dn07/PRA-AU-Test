@@ -144,7 +144,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
           {/* Right side - Image or Map */}
           <div className="relative">
             {displayType === "map" && mapIframeUrl ? (
-              <div className="relative w-full h-[300px] md:h-[500px] rounded-lg overflow-hidden shadow-lg">
+              <div className="relative w-full aspect-[4/3] min-h-[280px] md:min-h-[400px] rounded-lg overflow-hidden shadow-lg">
                 <iframe
                   src={extractIframeUrl(mapIframeUrl)}
                   width="100%"
@@ -157,13 +157,14 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
                 />
               </div>
             ) : imageSrc ? (
-              <div className="relative w-full h-[300px] md:h-[500px] rounded-lg overflow-hidden shadow-lg">
+              <div className="relative w-full aspect-[4/3] min-h-[280px] md:min-h-[400px] lg:min-h-[480px] rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src={imageSrc}
                   alt={imageAlt}
                   fill
                   className="object-cover"
                   priority
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
                 />
               </div>
             ) : null}

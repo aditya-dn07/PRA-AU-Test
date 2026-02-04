@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "3 Bedroom Properties in Belmont",
+    "title": "A New Standard of Living",
+    "heading": "3 Bedroom Properties in Belmont in Australia",
     "subheading": "Well-located and thoughtfully designed 3 bedroom properties Belmont buyers are seeking offer the right balance between space, practicality and long-term value. Positioned within easy reach of Perth CBD, transport corridors and daily amenities, these homes appeal to families, professionals and investors alike.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -68,6 +68,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Benefits of Buying a Completed Home",
+    "bodyText": "Ready-made 3 bedroom homes in Belmont offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a completed home.",
     "features": [
       {
         "title": "Immediate occupation or leasing",
@@ -183,6 +184,11 @@
         "title": "Developer Experience",
         "description": "Established developers provide greater confidence and consistency for buyers.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

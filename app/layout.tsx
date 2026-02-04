@@ -197,12 +197,16 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     keywords: keywords.length > 0 ? keywords.join(", ") : undefined,
-    robots: siteSettings?.searchEngineVisibility
-      ? {
-          index: siteSettings.searchEngineVisibility.includes("index"),
-          follow: siteSettings.searchEngineVisibility.includes("follow"),
-        }
-      : undefined,
+    robots: (() => {
+      // Default to noindex until explicitly set to index in Sanity
+      if (!siteSettings?.searchEngineVisibility) {
+        return { index: false, follow: true };
+      }
+      return {
+        index: siteSettings.searchEngineVisibility.includes("index"),
+        follow: siteSettings.searchEngineVisibility.includes("follow"),
+      };
+    })(),
     openGraph: {
       title,
       description,

@@ -69,6 +69,7 @@
     "seed:belmont-homes-developers": "tsx scripts/seed-belmont-homes-developers.ts",
     "seed:belmont-turnkey-homes-developers": "tsx scripts/seed-belmont-turnkey-homes-developers.ts",
     "seed:belmont-investment-property-developers": "tsx scripts/seed-belmont-investment-property-developers.ts",
+    "seed:belmont-apartment-developers": "tsx scripts/seed-belmont-apartment-developers.ts",
     "seed:perth-seo-pages": "tsx scripts/seed-perth-seo-pages.ts",
     "seed:perth-1-bedroom-properties": "tsx scripts/seed-perth-1-bedroom-properties.ts",
     "seed:perth-2-bedroom-properties": "tsx scripts/seed-perth-2-bedroom-properties.ts",

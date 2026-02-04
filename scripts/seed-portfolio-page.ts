@@ -55,7 +55,7 @@ async function seedPortfolioPage() {
 
     // Upload banner image
     const imagePaths = {
-      bannerBg: join(basePath, "banner-bg.webp"),
+      bannerBg: join(basePath, "Exterior_02-B.webp"),
     };
 
     // eslint-disable-next-line no-console

@@ -100,14 +100,10 @@ export async function getSoldOutProperties(): Promise<HomeProperty[]> {
   }
 }
 
-/** All properties for portfolio page: sold-out first, then for-sale. Ensures the portfolio page always shows properties when any exist. */
+/** Portfolio page: sold-out properties only. */
 export async function getPortfolioProperties(): Promise<HomeProperty[]> {
   try {
-    const [soldOut, forSale] = await Promise.all([
-      getSoldOutProperties(),
-      getPropertiesForSale(),
-    ]);
-    return [...soldOut, ...forSale];
+    return await getSoldOutProperties();
   } catch (error) {
     console.error("Error fetching portfolio properties:", error);
     return [];

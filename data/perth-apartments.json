@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Perth Apartments for Sale",
+    "title": "A New Standard of Living",
+    "heading": "Perth Apartments for Sale in Australia",
     "subheading": "Explore a range of contemporary apartments for sale in Perth, designed to suit a variety of lifestyles and budgets. From sleek city-centre studios to spacious multi-bedroom homes, these properties combine functionality, comfort, and prime locations.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -69,6 +69,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Benefits of Buying a Completed Apartment",
+    "bodyText": "Ready-made apartments offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, see the actual finishes and layout, and proceed with confidence. Here are the key benefits of choosing a completed apartment.",
     "features": [
       {
         "title": "Immediate occupancy or rental potential",
@@ -184,6 +185,11 @@
         "title": "Developer Credibility",
         "description": "Experienced developers with proven delivery and ongoing support.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

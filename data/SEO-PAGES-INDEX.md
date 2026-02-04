@@ -20,6 +20,7 @@ Complete list of all development pages and sales pages created for the PRA Devel
 | belmont-homes-developers | `/belmont-homes-developers` | `pnpm seed:belmont-homes-developers` |
 | belmont-turnkey-homes-developers | `/belmont-turnkey-homes-developers` | `pnpm seed:belmont-turnkey-homes-developers` |
 | belmont-investment-property-developers | `/belmont-investment-property-developers` | `pnpm seed:belmont-investment-property-developers` |
+| belmont-apartment-developers | `/belmont-apartment-developers` | `pnpm seed:belmont-apartment-developers` |
 
 **Data files:** `data/perth-*-developers.json`, `data/belmont-*-developers.json`
 
@@ -72,9 +73,9 @@ Complete list of all development pages and sales pages created for the PRA Devel
 
 | Category | Count |
 |----------|-------|
-| Developer Pages | 10 |
+| Developer Pages | 11 |
 | Sales Pages | 20 |
-| **Total SEO Pages** | **30** |
+| **Total SEO Pages** | **31** |
 
 ---
 
@@ -110,6 +111,7 @@ pnpm seed:belmont-townhouse-developers
 pnpm seed:belmont-homes-developers
 pnpm seed:belmont-turnkey-homes-developers
 pnpm seed:belmont-investment-property-developers
+pnpm seed:belmont-apartment-developers
 
 # Sales pages
 pnpm seed:townhouses-in-perth

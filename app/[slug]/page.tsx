@@ -18,6 +18,10 @@ import {
   getHomeBuyerPathwaysSection,
   type HomeBuyerPathwaysSectionData,
 } from "@/lib/buyer-pathways-section";
+import {
+  getTestimonialsSection,
+  type TestimonialsSectionData,
+} from "@/lib/testimonials-section";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
@@ -79,9 +83,11 @@ export default async function SEOSlugPage({ params }: PageParams) {
       ? await getCostValueInterestSection()
       : null;
 
-  // Properties for developer pages: one section "Current Townhouse Developments" with property cards.
+  // Properties: developer pages use for "Current Townhouse Developments"; forSale pages use for "Home for you" (Properties Listing Cards) when propertyRefs is empty.
   const initialProperties =
-    pageData.pageVariant === "developer"
+    pageData.pageVariant === "developer" ||
+    (pageData.pageVariant === "forSale" &&
+      pageData.townhousesForYouSection?.showSection !== false)
       ? await getPropertiesForSale()
       : undefined;
 
@@ -103,6 +109,12 @@ export default async function SEOSlugPage({ params }: PageParams) {
       ? await getHomeBuyerPathwaysSection()
       : null;
 
+  // Testimonials for developer pages – same as homepage (homeTestimonialsSection in Sanity).
+  const testimonialsData: TestimonialsSectionData | null =
+    pageData.pageVariant === "developer"
+      ? await getTestimonialsSection()
+      : null;
+
   return (
     <div>
       <PageStructuredData
@@ -117,6 +129,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
         standardInclusionsData={standardInclusionsData}
         whyChooseUsData={whyChooseUsData}
         buyerPathwaysData={buyerPathwaysData}
+        testimonialsData={testimonialsData}
       />
     </div>
   );

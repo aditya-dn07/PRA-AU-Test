@@ -154,7 +154,7 @@ async function seedTownhousesInPerth() {
     },
     bannerSection: {
       title: "A New Standard of Living",
-      heading: "Townhouses in Perth",
+      heading: "Townhouses in Perth in Australia",
     },
     boldVisionSection: {
       heading: "Quality Townhouse Living in Perth",

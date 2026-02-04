@@ -1,8 +1,22 @@
 import { MetadataRoute } from "next";
+import { getSiteSettings } from "@/lib/site-settings";
 
-const baseUrl = "https://pradevelopments.com.au";
+export const dynamic = "force-dynamic";
 
-export default function robots(): MetadataRoute.Robots {
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const siteSettings = await getSiteSettings();
+  const isIndexable =
+    siteSettings?.searchEngineVisibility?.includes("index") ?? false;
+
+  if (!isIndexable) {
+    return {
+      rules: [{ userAgent: "*", disallow: "/" }],
+    };
+  }
+
   return {
     rules: [
       {

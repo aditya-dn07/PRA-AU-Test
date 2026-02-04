@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "4 Bedroom Properties Belmont",
+    "title": "A New Standard of Living",
+    "heading": "4 Bedroom Properties Belmont in Australia",
     "subheading": "Spacious, practical and well positioned, 4 bedroom properties Belmont buyers are seeking provide the room needed for growing households without sacrificing access to Perth's key employment and lifestyle hubs. These homes combine generous internal layouts with modern design and strong long-term appeal.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -69,6 +69,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Advantages of Purchasing a Completed Home",
+    "bodyText": "Ready-made 4 bedroom homes in Belmont offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a completed home.",
     "features": [
       {
         "title": "Immediate occupation or rental income",
@@ -184,6 +185,11 @@
         "title": "Developer Track Record",
         "description": "Experienced developers provide confidence through consistent delivery and after-sales support.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

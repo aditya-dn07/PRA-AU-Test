@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Investment Properties Perth",
+    "title": "A New Standard of Living",
+    "heading": "Investment Properties Perth in Australia",
     "subheading": "Discover a range of high-quality investment properties in Perth, designed to deliver strong rental returns and long-term capital growth. Whether you are a first-time investor or expanding a portfolio, these properties offer strategic locations, modern designs, and excellent market potential.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -69,6 +69,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Benefits of Purchasing Ready-Made Investment Properties",
+    "bodyText": "Ready-made investment properties offer certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, assess rental potential, and proceed with confidence. Here are the key benefits of choosing a completed investment property.",
     "features": [
       {
         "title": "Ready for immediate occupation or rental",
@@ -184,6 +185,11 @@
         "title": "Developer Credibility",
         "description": "Experienced developers with proven delivery and ongoing support.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

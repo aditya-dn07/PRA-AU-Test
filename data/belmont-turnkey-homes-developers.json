@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Turnkey Homes Developers Belmont",
+    "title": "A New Standard of Living",
+    "heading": "Turnkey Homes Developers Belmont in Australia",
     "subheading": "Experienced turnkey homes developers Belmont buyers trust for fully completed, move-in-ready homes delivered with price certainty, quality finishes and clear timelines.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -27,13 +27,26 @@
     "text": "Turnkey homes developers Belmont residents and investors choose provide a complete housing solution. A turnkey home is delivered fully finished, with all internal and external works completed, allowing buyers to move in or lease immediately at settlement.\n\nBelmont turnkey homes developers manage the entire process, from site acquisition and planning approvals through to construction and final handover. In a tightly held suburb like Belmont, this approach removes complexity while ensuring new homes align with local demand, compliance requirements and long-term liveability."
   },
   "whyTownhousesSection": {
-    "heading": "Why New Homes Continue to Perform Well in Perth",
-    "bodyText": "New homes remain a strong choice across Perth, particularly in established suburbs such as Belmont. Population growth, limited infill land and ongoing infrastructure investment support sustained demand for modern housing close to employment and transport links.\n\nNew builds comply with current building standards, offer improved energy efficiency and reduce maintenance risks. Buyers benefit from contemporary layouts, predictable ownership costs and fewer unexpected repairs compared with older housing stock.",
+    "showSection": true,
+    "smallHeading": "WHY TURNKEY",
+    "heading": "Why New Turnkey Homes Perform Well in Belmont",
+    "bodyText": "New turnkey homes continue to perform strongly across Perth, particularly in established suburbs such as Belmont. Population growth, limited infill land and ongoing infrastructure investment support sustained demand for modern, move-in-ready housing close to employment hubs and transport links.",
+    "benefitsLabel": "Key Benefits of New Turnkey Homes in Belmont",
+    "benefits": [
+      "Fully completed homes with no additional fit-out or upgrade costs",
+      "Compliance with current building and energy efficiency standards",
+      "Lower maintenance risks with brand-new construction",
+      "Contemporary layouts designed for modern lifestyles",
+      "Predictable ownership costs and reduced unexpected repairs",
+      "Immediate occupancy or rental readiness, ideal for investors and owner-occupiers"
+    ],
     "closingText": "**What Is Included in a Belmont Turnkey Home**\n\nClear inclusions are a defining feature of turnkey homes. PRA outlines all standard inclusions upfront, providing transparency and certainty.\n\nTypical inclusions may cover:\n- Fully completed kitchens with appliances\n- Bathrooms with contemporary fittings\n- Flooring throughout the home\n- Window treatments and internal finishes\n- Driveways, fencing and landscaping\n- Compliance certificates and warranties\n\nThis ensures buyers know exactly what is delivered at handover, with no unexpected costs."
   },
   "buildingFeaturesSection": {
+    "showSection": true,
+    "sectionTitle": "OUR BUILDING PHILOSOPHY",
     "heading": "Our Turnkey Development Approach in Belmont",
-    "description": "PRA takes a disciplined approach to turnkey home development, focusing on suitability rather than volume. Each Belmont project is assessed against planning controls, neighbourhood character and market demand before progressing.\n\nDesigns prioritise practicality, durability and broad appeal. By working with experienced builders and consultants, PRA maintains oversight throughout construction to ensure homes are delivered exactly as specified. This approach reduces risk and provides confidence for buyers seeking certainty.",
+    "subtitle": "PRA takes a disciplined approach to turnkey home development, focusing on suitability rather than volume. Each Belmont project is assessed against planning controls, neighbourhood character and market demand before progressing.",
     "features": [
       {
         "title": "Fixed-Price Delivery",
@@ -54,9 +67,12 @@
       {
         "title": "Clear Communication",
         "description": "Clear communication from contract to handover"
+      },
+      {
+        "title": "End-to-End Project Oversight",
+        "description": "End-to-end project oversight to ensure consistency and accountability"
       }
-    ],
-    "closingText": "These principles reflect what buyers expect from the best turnkey homes developers Belmont has to offer."
+    ]
   },
   "currentTownhouseDevelopmentsSection": {
     "heading": "Properties For You",
@@ -92,8 +108,18 @@
     ]
   },
   "offPlanConfidenceSection": {
-    "title": "Buying Off the Plan With Confidence",
-    "content": "Off-the-plan turnkey purchases can raise concerns about delays or specification changes. PRA mitigates these risks through fixed specifications, detailed contracts and structured project management.\n\nBuyers receive comprehensive documentation outlining layouts, inclusions and anticipated completion dates before committing. Regular updates throughout construction help maintain clarity and confidence until settlement."
+    "showSection": true,
+    "smallHeading": "BUYING OFF THE PLAN WITH CONFIDENCE",
+    "heading": "Buying a Turnkey Home Off the Plan in Belmont With Confidence",
+    "bodyText": "We understand that off-the-plan turnkey purchases can raise concerns around delays, quality and specification changes. That's why our process is built around clarity, fixed documentation and structured project management.",
+    "listTitle": "How We Reduce Risk",
+    "listItems": [
+      "Fixed specifications and inclusions agreed upfront",
+      "Detailed contracts outlining scope, pricing and timelines",
+      "Clearly defined construction stages and completion dates",
+      "Australian-standard warranties and full regulatory compliance",
+      "Regular progress updates throughout the build"
+    ]
   },
   "buyingProcessSection": {
     "title": "The Turnkey Buying Process Explained",

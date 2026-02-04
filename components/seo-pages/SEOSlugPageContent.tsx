@@ -21,6 +21,7 @@ import GetInTouch from "@/components/homepage/GetInTouch";
 import LivingInCC from "@/components/footer-pages/LivingInCC";
 import WhyBuy from "@/components/footer-pages/WhyBuy";
 import Testimonials from "@/components/Testimonials";
+import type { TestimonialsSectionData } from "@/lib/testimonials-section";
 import type {
   SEOPageData,
   SEOOffPlanConfidenceSection,
@@ -92,6 +93,8 @@ type Props = {
   whyChooseUsData?: WhyChooseUsSectionData | null;
   /** Buyer Pathways section (First-Home Buyers + Property Investors) for developer pages – same as homepage. */
   buyerPathwaysData?: HomeBuyerPathwaysSectionData | null;
+  /** Testimonials section data (developer pages). Uses homeTestimonialsSection from Sanity. */
+  testimonialsData?: TestimonialsSectionData | null;
 };
 
 export default function SEOSlugPageContent({
@@ -102,15 +105,17 @@ export default function SEOSlugPageContent({
   standardInclusionsData = null,
   whyChooseUsData = null,
   buyerPathwaysData = null,
+  testimonialsData = null,
 }: Props) {
   const isDeveloperPage = pageData.pageVariant === "developer";
-  // Standard hero title for all developer/SEO pages (e.g. perth-townhouse-developers)
-  const STANDARD_HERO_HEADING = "A New Standard of\nLiving";
-  const bannerTitle = pageData.bannerSection?.title || "";
+  // Developer pages: title (small) = "A New Standard of Living", heading (big) = page-specific title
+  const STANDARD_HERO_SUBTITLE = "A New Standard of Living";
+  const bannerTitle =
+    pageData.bannerSection?.title || STANDARD_HERO_SUBTITLE;
   const bannerHeading =
-    isDeveloperPage
-      ? STANDARD_HERO_HEADING
-      : (pageData.bannerSection?.heading || "");
+    pageData.bannerSection?.heading ||
+    pageData.bannerSection?.breadcrumbLabel ||
+    "";
   const bannerSubheading = pageData.bannerSection?.subheading;
   const bannerTrustSignals = pageData.bannerSection?.trustSignals?.filter(
     Boolean
@@ -225,6 +230,7 @@ export default function SEOSlugPageContent({
     showSection: true,
     sectionTitle: "WHY READY-MADE",
     heading: "Why Buy a Ready-Made Townhouse?",
+    bodyText: "",
     features: [
       {
         title: "No construction risk or delays",
@@ -279,25 +285,31 @@ export default function SEOSlugPageContent({
 
   // Townhouses For You (forSale only): curated property cards linking to property pages
   const townhousesForYouRaw = pageData.townhousesForYouSection;
+  const townhousesForYouFromRefs: HomeProperty[] = (
+    townhousesForYouRaw?.propertyRefs ?? []
+  )
+    .filter(
+      (p): p is NonNullable<typeof p> =>
+        p != null && (p._id != null || p.slug != null)
+    )
+    .map((p) => ({
+      _id: p._id ?? "",
+      slug: p.slug ?? "",
+      title: p.title ?? "",
+      status: (p.status ?? "for-sale") as HomeProperty["status"],
+      mainImage: p.mainImage,
+      specs: p.specs,
+    }));
+  // Use propertyRefs when set; otherwise fall back to initialProperties (forSale pages)
   const townhousesForYouProperties: HomeProperty[] =
-    (townhousesForYouRaw?.propertyRefs ?? [])
-      .filter(
-        (p): p is NonNullable<typeof p> =>
-          p != null && (p._id != null || p.slug != null)
-      )
-      .map((p) => ({
-        _id: p._id ?? "",
-        slug: p.slug ?? "",
-        title: p.title ?? "",
-        status: (p.status ?? "for-sale") as HomeProperty["status"],
-        mainImage: p.mainImage,
-        specs: p.specs,
-      }));
+    townhousesForYouFromRefs.length > 0
+      ? townhousesForYouFromRefs
+      : (initialProperties ?? []);
   const townhousesForYouSection =
     townhousesForYouRaw?.heading != null
       ? {
           ...townhousesForYouRaw,
-          propertyRefs: townhousesForYouProperties,
+          propertyRefs: townhousesForYouFromRefs,
         }
       : undefined;
 
@@ -795,7 +807,7 @@ export default function SEOSlugPageContent({
             smallHeading={
               quickAnswerSection.smallHeading || "QUICK ANSWER"
             }
-            heading={quickAnswerSection.heading}
+            heading={(quickAnswerSection.heading || "").replace(/\.+$/, "")}
             text={quickAnswerSection.text || ""}
           />
         )}
@@ -846,6 +858,7 @@ export default function SEOSlugPageContent({
             initialData={{
               sectionTitle: whyBuyReadyMadeSection.sectionTitle ?? "WHY READY-MADE",
               heading: whyBuyReadyMadeSection.heading ?? "",
+              subtitle: whyBuyReadyMadeSection.bodyText ?? "",
               features: (whyBuyReadyMadeSection.features ?? [])
                 .slice(0, 3)
                 .map((f) => ({
@@ -999,9 +1012,10 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "developer" && (
         <WhyChooseUs initialData={whyChooseUsData ?? undefined} />
       )}
-      {/* Developer pages: FAQ + Final CTA then footer (no LivingInCC, Benefits, WhyBuy, GetInTouch) */}
+      {/* Developer pages: Testimonials, FAQ + Final CTA then footer (no LivingInCC, Benefits, WhyBuy, GetInTouch) */}
       {pageData.pageVariant === "developer" && (
         <>
+          <Testimonials initialData={testimonialsData ?? undefined} />
           <FAQ
             page={faqPage}
             customTitle={faqCustomTitle}

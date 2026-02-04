@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "1 Bedroom Properties Belmont",
+    "title": "A New Standard of Living",
+    "heading": "1 Bedroom Properties Belmont in Australia",
     "subheading": "Well-located 1 bedroom properties in Belmont offering affordability, convenience and strong lifestyle appeal close to Perth CBD.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -66,6 +66,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Benefits of Buying a Ready-Made 1 Bedroom Property",
+    "bodyText": "Ready-made 1 bedroom properties in Belmont offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a completed 1 bedroom property.",
     "features": [
       {
         "title": "Immediate occupation or rental income",
@@ -186,6 +187,11 @@
         "title": "Established Track Record",
         "description": "A proven delivery history builds buyer confidence.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },

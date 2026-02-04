@@ -323,6 +323,7 @@ async function seedBelmont2BedroomProperties() {
       showSection: sec.showSection ?? true,
       sectionTitle: sec.sectionTitle ?? "WHY READY-MADE",
       heading: sec.heading,
+      bodyText: sec.bodyText,
       features,
     };
   }

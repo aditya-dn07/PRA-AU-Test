@@ -39,6 +39,7 @@ import teamExecutiveTeamSection from "./teamExecutiveTeamSection";
 import mediaSEOSettings from "./mediaSEOSettings";
 import mediaBannerSection from "./mediaBannerSection";
 import mediaCardsSection from "./mediaCardsSection";
+import mediaFeaturedArticleSection from "./mediaFeaturedArticleSection";
 import workWithUsSEOSettings from "./workWithUsSEOSettings";
 import workWithUsBannerSection from "./workWithUsBannerSection";
 import investorsSEOSettings from "./investorsSEOSettings";
@@ -153,6 +154,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   mediaSEOSettings,
   mediaBannerSection,
   mediaCardsSection,
+  mediaFeaturedArticleSection,
   workWithUsSEOSettings,
   workWithUsBannerSection,
   workWithUsWhyWorkWithUsSection,

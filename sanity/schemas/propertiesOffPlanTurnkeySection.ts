@@ -51,7 +51,7 @@ export default defineType({
       type: "string",
       description: "URL or route for the 'Buying Off the Plan' link",
       validation: (Rule) => Rule.required(),
-      initialValue: "/buying-off-the-plan",
+      initialValue: "/buying-off-the-plan-guide",
     },
     {
       name: "turnkeyHomesText",
@@ -67,7 +67,7 @@ export default defineType({
       type: "string",
       description: "URL or route for the 'Turnkey Homes' link",
       validation: (Rule) => Rule.required(),
-      initialValue: "/turnkey-homes",
+      initialValue: "/perth-turnkey-homes-developers",
     },
     {
       name: "offPlanImage",

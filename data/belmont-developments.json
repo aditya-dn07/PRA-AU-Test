@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Property Developments Belmont",
+    "title": "A New Standard of Living",
+    "heading": "Property Developments Belmont in Australia",
     "subheading": "Explore a diverse range of property developments in Belmont, offering modern designs, strategic locations, and excellent investment potential. Whether you are buying your first home, upgrading, or investing, Belmont provides opportunities to suit various needs and budgets.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -69,6 +69,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Advantages of Buying a Completed Property",
+    "bodyText": "Ready-made developments in Belmont offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect completed homes, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a completed property.",
     "features": [
       {
         "title": "Instant access or rental potential",
@@ -184,6 +185,11 @@
         "title": "Developer Credibility",
         "description": "Experienced developers with a strong track record and commitment to quality.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "Quality finishes and modern construction designed to minimise upkeep and ongoing maintenance.",
+        "icon": "default"
       }
     ]
   },

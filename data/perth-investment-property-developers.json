@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "Investment Property Developers Perth",
+    "title": "A New Standard of Living",
+    "heading": "Investment Property Developers Perth in Australia",
     "subheading": "Experienced investment property developers Perth investors trust for strategically planned residential projects that prioritise yield, growth and long-term performance.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -38,39 +38,48 @@
     "benefits": [
       "New homes and apartments attract tenants seeking low-maintenance living, modern layouts and energy efficiency",
       "New properties reduce early maintenance costs and provide access to depreciation benefits for investors",
-      "Improved net returns during the initial holding period"
+      "Improved net returns during the initial holding period",
+      "Strong rental demand in well-connected locations",
+      "Long-term appeal to future buyers and tenants",
+      "Proximity to CBD, employment hubs and transport supporting ongoing demand"
     ],
     "closingText": "For investment properties, price alone is not the determining factor. Value is measured through rental yield stability, vacancy risk, operating costs and long-term market appeal. Fixed-price developments provide investors with clarity and financial control from the outset. Transparent specifications and defined inclusions allow accurate cashflow modelling and borrowing assessments. High-quality builds in well-chosen locations consistently outperform cheaper stock that lacks demand fundamentals. Clarity around inclusions is essential—standard inclusions are confirmed prior to contract execution and may cover completed kitchens and bathrooms, flooring and internal finishes, energy-efficient fixtures and appliances, external works such as landscaping and driveways, and compliance certification and warranties. This structure eliminates post-handover expenditure and simplifies property management from day one."
   },
   "buildingFeaturesSection": {
     "showSection": true,
     "sectionTitle": "OUR INVESTMENT-LED DEVELOPMENT APPROACH",
-    "heading": "PRA approaches every project as an investment product, not just a construction exercise. Site selection is guided by data-driven analysis, including rental demand, demographic trends and local infrastructure planning. Designs are selected to suit tenant preferences and future resale demand, with emphasis on practical layouts, durability and compliance. By controlling project scale and delivery partners, PRA maintains oversight throughout the development lifecycle.",
+    "heading": "Our Investment-Led Development Approach",
+    "subtitle": "PRA approaches every project as an investment product, not just a construction exercise. Site selection is guided by data-driven analysis, including rental demand, demographic trends and local infrastructure planning.",
     "features": [
       {
-        "title": "Location-first decision making driven by demand indicators",
-        "description": "Site selection guided by rental demand, demographic trends and infrastructure planning.",
+        "title": "Location-Led Selection",
+        "description": "Site selection driven by rental demand indicators and market fundamentals",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Tenant-focused design for consistent leasing outcomes",
-        "description": "Designs selected to suit tenant preferences and future resale demand.",
+        "title": "Tenant-Focused Design",
+        "description": "Design for consistent leasing outcomes and reduced vacancy risk",
         "imageFilename": "play.jpg"
       },
       {
-        "title": "Build quality and compliance to protect long-term value",
-        "description": "Emphasis on practical layouts, durability and regulatory compliance.",
+        "title": "Build Quality and Compliance",
+        "description": "Quality and compliance to protect long-term asset value",
         "imageFilename": "sauna.jpg"
       },
       {
-        "title": "Predictable delivery structures that support settlement planning",
-        "description": "Controlled project scale and delivery partners maintain oversight throughout the lifecycle.",
+        "title": "Predictable Delivery",
+        "description": "Delivery structures for settlement certainty",
         "imageFilename": "game-room.jpg"
       },
       {
-        "title": "Clear financial transparency for investor confidence",
-        "description": "These principles are central to what investors expect from the best investment property developers Perth has to offer.",
+        "title": "Transparent Pricing",
+        "description": "Pricing and documentation for investor confidence",
         "imageFilename": "play.jpg"
+      },
+      {
+        "title": "End-to-End Oversight",
+        "description": "Full project oversight for consistency and accountability",
+        "imageFilename": "sauna.jpg"
       }
     ]
   },

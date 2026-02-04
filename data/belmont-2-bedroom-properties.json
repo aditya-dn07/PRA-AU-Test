@@ -13,8 +13,8 @@
     ]
   },
   "bannerSection": {
-    "title": "",
-    "heading": "2 Bedroom Properties Belmont",
+    "title": "A New Standard of Living",
+    "heading": "2 Bedroom Properties Belmont in Australia",
     "subheading": "Well-designed 2 bedroom properties Belmont buyers are searching for combine space, functionality and location. Positioned close to Perth CBD, transport links and everyday amenities, these homes suit owner-occupiers and investors seeking long-term value in an established suburb.",
     "trustSignals": [
       "Fixed-price contracts",
@@ -68,6 +68,7 @@
     "showSection": true,
     "sectionTitle": "WHY READY-MADE",
     "heading": "Advantages of Purchasing a Completed Property",
+    "bodyText": "Ready-made 2 bedroom properties in Belmont offer buyers certainty, transparency and convenience. Unlike off-the-plan purchases, you can inspect the finished property, understand exactly what is included, and proceed with confidence. Here are the key benefits of choosing a completed property.",
     "features": [
       {
         "title": "No build delays or cost overruns",
@@ -183,6 +184,11 @@
         "title": "Proven Track Records",
         "description": "Developers with established experience provide greater confidence for buyers.",
         "icon": "man-bulb"
+      },
+      {
+        "title": "Low-Maintenance Living",
+        "description": "New-build construction and quality finishes minimise upkeep and unexpected repairs.",
+        "icon": "default"
       }
     ]
   },
