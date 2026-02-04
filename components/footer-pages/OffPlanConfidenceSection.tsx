@@ -15,7 +15,7 @@ interface OffPlanConfidenceSectionProps {
   imageAlt?: string;
 }
 
-const defaultSmallHeading = "OFF‑THE‑PLAN CONFIDENCE (OBJECTION HANDLING)";
+const defaultSmallHeading = "OFF‑THE‑PLAN CONFIDENCE";
 const defaultHeading =
   "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence";
 const defaultBody =

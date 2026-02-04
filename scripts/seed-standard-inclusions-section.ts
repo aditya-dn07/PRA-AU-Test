@@ -26,7 +26,7 @@ async function seedStandardInclusionsSection() {
   const data = {
     _id: docId,
     _type: "homeStandardInclusionsSection",
-    sectionLabel: "STANDARD INCLUSIONS (VALUE SECTION)",
+    sectionLabel: "STANDARD INCLUSIONS",
     heading: "What's Included in Every Home",
     bullets: [
       "Designer kitchen with cooktop, oven & dishwasher",

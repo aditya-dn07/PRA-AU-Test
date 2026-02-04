@@ -88,35 +88,25 @@ async function seedWhatWeDoSection() {
           title: "House developments",
           description:
             "We develop ready-made houses across Perth that are suitable for first-home buyers and investors. These homes are fully planned, built and sold as complete properties.",
+          url: "/perth-homes-developers",
         },
         {
           title: "Townhouse developments",
           description:
             "Our townhouse developments are designed for practical living and long term value. Buyers can purchase completed or near-completion townhouses without managing the build themselves.",
+          url: "/perth-townhouse-developers",
         },
         {
           title: "Turn key properties",
           description:
             "Our turn key properties are sold ready to move into. Landscaping, fixtures and finishes are already completed, so there are no hidden costs after purchase.",
+          url: "/perth-turnkey-homes-developers",
         },
         {
           title: "Investment properties",
           description:
             "We develop investment-ready properties designed for rental demand, low maintenance and long-term performance.",
-        },
-      ],
-      internalLinks: [
-        {
-          label: "Townhouse Developers Perth",
-          url: "/properties#townhouse-developments",
-        },
-        {
-          label: "Turn Key Homes Perth",
-          url: "/properties#turn-key-homes",
-        },
-        {
-          label: "Investment Property Developers Perth",
-          url: "/properties#investment-properties",
+          url: "/perth-investment-property-developers",
         },
       ],
     };

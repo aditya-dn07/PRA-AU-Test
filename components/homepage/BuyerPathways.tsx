@@ -38,7 +38,7 @@ export default function BuyerPathways({ initialData }: BuyerPathwaysProps = {}) 
   return (
     <section
       ref={ref}
-      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white"
+      className="relative pt-8 md:pt-12 pb-16 md:pb-24 px-4 sm:px-6 lg:px-8 bg-white"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section label + line */}

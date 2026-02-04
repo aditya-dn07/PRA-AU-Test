@@ -44,7 +44,7 @@ async function seedOffPlanConfidenceSection() {
   const data = {
     _id: docId,
     _type: "homeOffPlanConfidenceSection",
-    sectionLabel: "Off-the-plan confidence (fear handling)",
+    sectionLabel: "Off-the-plan confidence",
     heading: "Buying off the plan should feel structured, not risky",
     copy: "Some buyers prefer not to purchase off the plan. That is completely understandable. If you are considering off-the-plan opportunities, we keep the process clear with written documentation, realistic timelines, and structured milestones. If you want maximum certainty, we will guide you towards homes that are already built or already under construction.",
     buttonText: "Learn about buying off the plan",

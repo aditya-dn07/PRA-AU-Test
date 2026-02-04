@@ -12,7 +12,7 @@ export default defineType({
       description:
         "Small uppercase label above the heading (e.g. Off-the-plan confidence)",
       validation: (Rule) => Rule.required(),
-      initialValue: "Off-the-plan confidence (fear handling)",
+      initialValue: "Off-the-plan confidence",
     },
     {
       name: "heading",

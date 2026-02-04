@@ -26,7 +26,7 @@ export async function getHomeHowWeWorkSection(): Promise<HomeHowWeWorkSectionDat
     if (!data) return null;
     return {
       sectionLabel:
-        data.sectionLabel ?? "HOW WE WORK (PROCESS SECTION)",
+        data.sectionLabel ?? "HOW WE WORK",
       heading: data.heading ?? "Simple 3‑Step Buying Process",
       steps: Array.isArray(data.steps) ? data.steps : [],
     };
@@ -37,7 +37,7 @@ export async function getHomeHowWeWorkSection(): Promise<HomeHowWeWorkSectionDat
 }
 
 export const fallbackHowWeWorkData: HomeHowWeWorkSectionData = {
-  sectionLabel: "HOW WE WORK (PROCESS SECTION)",
+  sectionLabel: "HOW WE WORK",
   heading: "Simple 3‑Step Buying Process",
   steps: [
     {

@@ -498,7 +498,7 @@ export default function SEOSlugPageContent({
     imageAlt?: string;
   } = {
     showSection: true,
-    smallHeading: "OFF‑THE‑PLAN CONFIDENCE (OBJECTION HANDLING)",
+    smallHeading: "OFF‑THE‑PLAN CONFIDENCE",
     heading:
       "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence",
     bodyText:
@@ -525,7 +525,7 @@ export default function SEOSlugPageContent({
   const buyingProcessRaw = pageData.buyingProcessSection;
   const defaultBuyingProcess = {
     showSection: true,
-    sectionLabel: "PROCESS (CONVERSION SECTION)",
+    sectionLabel: "PROCESS",
     heading: "Our Simple Buying Process",
     steps: [
       {

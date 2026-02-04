@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface Service {
   title: string;
   description: string;
+  url?: string;
 }
 
 export interface InternalLink {
@@ -29,7 +30,8 @@ const WHAT_WE_DO_QUERY = `*[_type == "whatWeDoSection" && _id == "whatWeDoSectio
   heading,
   services[]{
     title,
-    description
+    description,
+    url
   },
   internalLinks[]{
     label,

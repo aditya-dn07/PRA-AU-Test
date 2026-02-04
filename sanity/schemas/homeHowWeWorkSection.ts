@@ -2,7 +2,7 @@ import { defineType } from "sanity";
 
 export default defineType({
   name: "homeHowWeWorkSection",
-  title: "Home How We Work (Process) Section",
+  title: "Home How We Work Section",
   type: "document",
   fields: [
     {
@@ -10,9 +10,9 @@ export default defineType({
       title: "Section Label",
       type: "string",
       description:
-        "Small uppercase label above the heading (e.g. HOW WE WORK (PROCESS SECTION))",
+        "Small uppercase label above the heading (e.g. HOW WE WORK)",
       validation: (Rule) => Rule.required(),
-      initialValue: "HOW WE WORK (PROCESS SECTION)",
+      initialValue: "HOW WE WORK",
     },
     {
       name: "heading",

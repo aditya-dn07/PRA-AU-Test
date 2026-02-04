@@ -70,7 +70,7 @@ export default function OurBuildingPhilosophy({
   return (
     <section
       ref={ref}
-      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white"
+      className="relative pt-16 md:pt-24 pb-8 md:pb-12 px-4 sm:px-6 lg:px-8 bg-white"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section label + line */}
@@ -149,7 +149,7 @@ export default function OurBuildingPhilosophy({
           })}
         </div>
 
-        {/* Internal link */}
+        {/* Internal link - Button */}
         <motion.div
           initial={{ opacity: 1, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
@@ -157,7 +157,7 @@ export default function OurBuildingPhilosophy({
         >
           <Link
             href={linkUrl}
-            className="inline-flex items-center gap-2 text-[#ffcb05] hover:text-[#e6b800] transition-colors urw-bold text-lg group"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ffcb05] hover:bg-amber-500 text-zinc-800 font-medium text-base rounded transition-colors urw-bold group"
           >
             <span>{linkText}</span>
             <GoArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />

@@ -903,7 +903,7 @@ export default defineType({
           name: "smallHeading",
           title: "Small Heading (Label)",
           type: "string",
-          initialValue: "OFF‑THE‑PLAN CONFIDENCE (OBJECTION HANDLING)",
+          initialValue: "OFF‑THE‑PLAN CONFIDENCE",
         },
         {
           name: "heading",
@@ -974,7 +974,7 @@ export default defineType({
           name: "sectionLabel",
           title: "Section Label",
           type: "string",
-          initialValue: "PROCESS (CONVERSION SECTION)",
+          initialValue: "PROCESS",
         },
         {
           name: "heading",

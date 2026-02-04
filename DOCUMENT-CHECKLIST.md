@@ -6,50 +6,101 @@ Mark items as done by changing `[ ]` to `[x]`.
 
 ## Homepage
 
-- [x] Homepage: make the title small
-- [x] Remove the related service links from the home page
-- [x] Home page How We Build section: removal / only one button thing
+- [x] Add internal linking in Our property development services Section
+- [x] Reduce spacing between OUR BUILDING PHILOSOPHY & Buying pathways Section
+- [x] Make How we Build link as a Button
+- [x] Remove bracket content across pages
 
 ---
 
-## Perth Townhouse (SEO / slug pages)
+## Townhouse Developers Perth Page
 
-- [ ] PRA townhouse page title: change to standard PRA AU
-- [x] `/perth-townhouse-dev` – contact us page content update (make it less content)
-- [x] `/perth-townhouse-developers` – building feature: add small para below
-- [x] `/perth-townhouse` (or perth townhouse page) – make it same as homepage
-- [x] Perth townhouse developer page: add the inclusion section similar to the home page
+- [ ] Hero section: content not matched, pointers not added
+- [ ] Hero section sub heading: small font size – "The PRA Standard" – make it across all pages
+- [ ] Hero section H1 heading: large font size – Page Title as per content doc – make it across all pages
+- [ ] Our Building Philosophy Section: content not matching
+- [ ] Add Testimonials section
+- [ ] Off-the-plan Section: remove bracketed content from section name
+- [x] STANDARD INCLUSIONS (VALUE SECTION): remove "value section" from the headline
+- [ ] "Townhouse Developers in Perth..." – remove the dots
+
+---
+
+## Turnkey Page
+
+- [ ] Content is not as per doc
+
+---
+
+## Homes for Sale Perth Page
+
+- [ ] Benefits section: 3 benefits instead of 4 – add 4th benefit
+- [ ] Add "Home for you" (Properties Listing Cards) Section
+- [ ] Add 6th pointer in What Sets PRA Developments Apart Section
+
+---
+
+## Developer Pages (All)
+
+- [ ] Add Testimonials section on all developer pages
+- [ ] Apartment developers Perth page: fix HOW WE APPROACH APARTMENT section
+
+---
+
+## Footer & Global
+
+- [ ] Remove YouTube link from the footer
+- [ ] MARKET SNAPSHOT section: fix the section width
+- [ ] WHY READY-MADE section: add para content
+- [ ] What Sets PRA Developments Apart: add 6th point
+- [ ] LIVING IN PERTH: add better-sized image or add 2 images
+- [ ] Remove ChatGPT across the website
+
+---
+
+## Meet the Team Page
+
+- [ ] Make phone and email clickable
+
+---
+
+## Media Page
+
+- [ ] Fix media page – https://pradevelopments.com.au/media/
+
+---
+
+## Portfolio Page
+
+- [ ] Fix hero section image
+- [ ] Remove extra properties – https://pradevelopments.com.au/portfolio/
+
+---
+
+## Blogs Page
+
+- [ ] Add all blogs from existing website
+- [ ] Fix hero section width
+
+---
+
+## How We Build Page
+
+- [ ] Fix the headline from existing website
+
+---
+
+## Navbar
+
+- [ ] Replace "Call us" with "Contact us"
 
 ---
 
 ## Properties Page
 
-- [x] Properties page hero section: fix it keep getting shorter – more spacing and stuff
-- [x] Properties page: change those points/badges in properties to home screen badges
-- [ ] Properties page: update – 2 of them are not working
+- [ ] Turnkey homes link should go to turnkey home for sale page
 
 ---
 
-## FAQ & Other
-
-- [x] Do the FAQ pages (created /faqs page with Sanity integration)
-
----
-
-## Sales Pages
-
-- [ ] Sales pages: "Why ready made" section – add para content below that too
-- [x] "Who they are for" section for the sales page (icons + 6 cards on all sales pages)
-- [ ] For the above section: add more sections
-- [x] Add `/perth-developments` sales page – Property Developments Perth
-- [x] Add `/perth-townhouses` sales page – Homes for Sale Perth
-
----
-
-## Global / Contact
-
-- [ ] Make the contact us section stable around all the pages
-
----
-
-_Last updated: Feb 3, 2025_
+_Last updated: Feb 4, 2025_
+g

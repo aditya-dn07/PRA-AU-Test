@@ -138,9 +138,9 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("homeBuyerPathwaysSection")
                 ),
 
-              // Standard Inclusions (Value) Section
+              // Standard Inclusions Section
               Sapi.listItem()
-                .title("Standard Inclusions (Value) Section")
+                .title("Standard Inclusions Section")
                 .child(
                   Sapi.document()
                     .schemaType("homeStandardInclusionsSection")
@@ -156,9 +156,9 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("homeOffPlanConfidenceSection")
                 ),
 
-              // How We Work (Process) Section
+              // How We Work Section
               Sapi.listItem()
-                .title("How We Work (Process) Section")
+                .title("How We Work Section")
                 .child(
                   Sapi.document()
                     .schemaType("homeHowWeWorkSection")

@@ -45,6 +45,12 @@ export default defineType({
               type: "text",
               validation: (Rule) => Rule.required(),
             },
+            {
+              name: "url",
+              title: "Read More Link URL",
+              description: "Internal page URL for the 'Read more' button (e.g. /perth-homes-developers)",
+              type: "string",
+            },
           ],
           preview: {
             select: {

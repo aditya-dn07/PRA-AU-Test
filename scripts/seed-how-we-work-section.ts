@@ -26,7 +26,7 @@ async function seedHowWeWorkSection() {
   const data = {
     _id: docId,
     _type: "homeHowWeWorkSection",
-    sectionLabel: "HOW WE WORK (PROCESS SECTION)",
+    sectionLabel: "HOW WE WORK",
     heading: "Simple 3‑Step Buying Process",
     steps: [
       {

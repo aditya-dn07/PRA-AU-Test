@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
   getWhatWeDoSection,
@@ -38,33 +39,48 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
     });
   };
 
-  // Default services data
+  // Default services data (with fallback URLs when Sanity has none)
   const defaultServices = [
     {
       title: "House developments",
       description:
         "We develop ready-made houses across Perth that are suitable for first-home buyers and investors. These homes are fully planned, built and sold as complete properties.",
+      url: "/perth-homes-developers",
     },
     {
       title: "Townhouse developments",
       description:
         "Our townhouse developments are designed for practical living and long term value. Buyers can purchase completed or near-completion townhouses without managing the build themselves.",
+      url: "/perth-townhouse-developers",
     },
     {
       title: "Turn key properties",
       description:
         "Our turn key properties are sold ready to move into. Landscaping, fixtures and finishes are already completed, so there are no hidden costs after purchase.",
+      url: "/perth-turnkey-homes-developers",
     },
     {
       title: "Investment properties",
       description:
         "We develop investment-ready properties designed for rental demand, low maintenance and long-term performance.",
+      url: "/perth-investment-property-developers",
     },
   ];
 
-  const services = whatWeDoSection?.services || defaultServices;
+  const defaultUrls = [
+    "/perth-homes-developers",
+    "/perth-townhouse-developers",
+    "/perth-turnkey-homes-developers",
+    "/perth-investment-property-developers",
+  ];
+  const rawServices = whatWeDoSection?.services || defaultServices;
+  const services = rawServices.map((s, i) => ({
+    ...s,
+    url: s.url || defaultUrls[i],
+  }));
   const sectionTitle = whatWeDoSection?.sectionTitle || "What We Do";
-  const heading = whatWeDoSection?.heading || "Our property development services";
+  const heading =
+    whatWeDoSection?.heading || "Our property development services";
   const image = whatWeDoSection?.image;
 
   return (
@@ -110,9 +126,15 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
           <div className="space-y-8 mb-12">
             {services.map((service, index) => {
               const desc = service.description || "";
+              const hasUrl = !!service.url;
               const isLong = desc.length > DESCRIPTION_CHAR_LIMIT;
               const isExpanded = expandedIndices.has(index);
-              const displayText = isLong && !isExpanded
+              // When service has url: truncate if long, "Read more" links to page
+              // When no url: use expand/collapse for long content
+              const shouldTruncate = hasUrl
+                ? isLong
+                : isLong && !isExpanded;
+              const displayText = shouldTruncate
                 ? desc.slice(0, DESCRIPTION_CHAR_LIMIT).trim() + "..."
                 : desc;
 
@@ -128,7 +150,15 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
                   <p className="text-lg md:text-[20px] leading-relaxed text-gray-700 sentient-light">
                     {displayText}
                   </p>
-                  {isLong && (
+                  {hasUrl && (
+                    <Link
+                      href={service.url!}
+                      className="inline-flex items-center text-[#ffcb05] hover:text-amber-600 font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-amber-600 transition-colors"
+                    >
+                      Read more
+                    </Link>
+                  )}
+                  {!hasUrl && isLong && (
                     <button
                       type="button"
                       onClick={() => toggleExpand(index)}

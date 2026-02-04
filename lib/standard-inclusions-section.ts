@@ -33,7 +33,7 @@ export async function getStandardInclusionsSection(): Promise<StandardInclusions
         ?.map((item: { asset?: { url?: string } }) => item?.asset?.url)
         .filter(Boolean) ?? [];
     return {
-      sectionLabel: data.sectionLabel ?? "STANDARD INCLUSIONS (VALUE SECTION)",
+      sectionLabel: data.sectionLabel ?? "STANDARD INCLUSIONS",
       heading: data.heading ?? "What's Included in Every Home",
       bullets: Array.isArray(data.bullets) ? data.bullets : [],
       ctaText: data.ctaText ?? "Download Full Inclusions List",
@@ -47,7 +47,7 @@ export async function getStandardInclusionsSection(): Promise<StandardInclusions
 }
 
 export const fallbackStandardInclusionsData: StandardInclusionsSectionData = {
-  sectionLabel: "STANDARD INCLUSIONS (VALUE SECTION)",
+  sectionLabel: "STANDARD INCLUSIONS",
   heading: "What's Included in Every Home",
   bullets: [
     "Designer kitchen with cooktop, oven & dishwasher",
