@@ -130,7 +130,7 @@ export default function PropertiesFAQs() {
                           alt="Expand"
                           width={24}
                           height={24}
-                          className="text-gray-800"
+                          className="text-zinc-800"
                         />
                       </div>
                     </div>

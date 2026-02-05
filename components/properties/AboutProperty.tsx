@@ -109,7 +109,7 @@ export default function AboutProperty({ property }: AboutPropertyProps) {
                 {hasMultipleBlocks && (
                   <button
                     onClick={() => setIsExpanded(!isExpanded)}
-                    className="mt-4 text-gray-900 py-2 rounded-lg text-sm urw-bold hover:underline duration-200"
+                    className="mt-4 text-zinc-900 py-2 rounded-lg text-sm urw-bold hover:underline duration-200"
                   >
                     {isExpanded ? "Read Less" : "Read More"}
                   </button>

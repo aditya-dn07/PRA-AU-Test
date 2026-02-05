@@ -153,7 +153,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                     <div>
                       <a
                         href={`tel:${contact.phoneNumber}`}
-                        className="text-xl md:text-2xl font-bold hover:text-yellow-400 transition-colors block leading-tight"
+                        className="text-xl md:text-2xl font-bold hover:text-[#ffcb05] transition-colors block leading-tight"
                       >
                         {contact.phoneNumber}
                       </a>
@@ -163,7 +163,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                     <div>
                       <a
                         href={`mailto:${contact.email}`}
-                        className="text-base md:text-lg underline hover:text-yellow-400 transition-colors block leading-tight"
+                        className="text-base md:text-lg underline hover:text-[#ffcb05] transition-colors block leading-tight"
                       >
                         {contact.email}
                       </a>
@@ -191,7 +191,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-14 h-14 bg-[#303030] border border-white/70 rounded-xl flex items-center justify-center hover:bg-white hover:text-yellow-400 transition-colors"
+                        className="w-14 h-14 bg-[#303030] border border-white/70 rounded-xl flex items-center justify-center hover:bg-white hover:text-[#ffcb05] transition-colors"
                       >
                         {iconUrl ? (
                           <Image
@@ -299,7 +299,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                             href="https://www.digitalneighbour.co.nz/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-bold no-underline hover:text-yellow-400 transition-colors"
+                            className="font-bold no-underline hover:text-[#ffcb05] transition-colors"
                           >
                             Digital Neighbour
                           </a>

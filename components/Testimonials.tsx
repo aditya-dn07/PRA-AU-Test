@@ -207,7 +207,7 @@ export default function Testimonials({
           <div className="space-y-8">
             {/* Heading */}
             <div className="text-center lg:text-left">
-              <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+              <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                 {testimonialsSection?.title ? (
                   <span className="block">{testimonialsSection.title}</span>
                 ) : (

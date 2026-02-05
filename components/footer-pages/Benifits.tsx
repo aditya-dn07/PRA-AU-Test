@@ -65,11 +65,11 @@ const Benefits = () => {
                 </div>
               </div>
               
-              <h3 className="text-xl font-semibold text-gray-800 mb-3 urw-bold">
+              <h3 className="text-xl font-semibold text-zinc-800 mb-3 urw-bold">
                 {benefit.title}
               </h3>
               
-              <p className="text-lg text-gray-700 leading-relaxed sentient-light">
+              <p className="text-lg text-zinc-700 leading-relaxed sentient-light">
                 {benefit.description}
               </p>
             </div>

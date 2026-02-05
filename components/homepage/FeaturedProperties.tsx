@@ -110,10 +110,10 @@ export default function FeaturedProperties({
                 
                 {/* Text - 40% on desktop, full width on mobile */}
                 <div className="w-full md:w-[40%] flex flex-col justify-center order-1 md:order-2">
-                  <h3 className="text-3xl md:text-4xl font-bold text-[#ffcb05] mb-4 urw-bold">
+                  <h3 className="text-3xl md:text-4xl font-bold text-black mb-4 urw-bold">
                     {section.title}
                   </h3>
-                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-lg">
+                  <p className="text-zinc-700 leading-relaxed sentient-light text-base md:text-lg">
                     {section.description}
                   </p>
                 </div>
@@ -134,7 +134,7 @@ export default function FeaturedProperties({
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0 }}
               >
-                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                   {resolvedSection?.smallTitle || "Featured Properties"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
                 </h3>
@@ -152,7 +152,7 @@ export default function FeaturedProperties({
 
               {/* Descriptive Text */}
               <motion.p 
-                className="text-lg text-gray-700 mb-8 leading-relaxed sentient-light"
+                className="text-lg text-zinc-700 mb-8 leading-relaxed sentient-light"
                 initial={{ opacity: 0, y: 50 }}
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.4 }}

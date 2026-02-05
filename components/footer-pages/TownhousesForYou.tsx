@@ -33,7 +33,7 @@ export default function TownhousesForYou({
         {/* Header - same style as Properties section */}
         <div className="mb-16">
           <div className="mb-6 flex flex-col items-center">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold text-center">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
               {smallHeading}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto" />
             </h3>

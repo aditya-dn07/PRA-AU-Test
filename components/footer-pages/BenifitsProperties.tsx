@@ -181,7 +181,7 @@ const BenefitsNewDevelopments = (
         <h2 className="text-sm text-center uppercase tracking-[0.2em] urw-bold">
           {sanitizedSmallHeading || "Our Strengths & Commitments"}
         </h2>
-        <div className="w-16 mx-auto h-1 bg-yellow-400 mt-2"></div>
+        <div className="w-16 mx-auto h-1 bg-[#ffcb05] mt-2"></div>
         <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-6 urw-bold mt-12">
           {sanitizedMainHeading || "What Sets Us Apart"}
         </h2>
@@ -210,7 +210,7 @@ const BenefitsNewDevelopments = (
                       viewBox="0 0 24 24"
                       strokeWidth="1.5"
                       stroke="currentColor"
-                      className="w-12 h-12 text-gray-700"
+                      className="w-12 h-12 text-zinc-700"
                     >
                       <path
                         strokeLinecap="round"
@@ -230,11 +230,11 @@ const BenefitsNewDevelopments = (
                 </div>
               </div>
 
-              <h3 className="text-xl font-semibold text-gray-800 mb-3 urw-bold">
+              <h3 className="text-xl font-semibold text-zinc-800 mb-3 urw-bold">
                 {sanitizeText(benefit.title)}
               </h3>
 
-              <p className="text-lg text-gray-700 leading-relaxed sentient-light">
+              <p className="text-lg text-zinc-700 leading-relaxed sentient-light">
                 {sanitizeText(benefit.description)}
               </p>
             </div>
@@ -245,7 +245,7 @@ const BenefitsNewDevelopments = (
         <div className="flex justify-center mt-12">
           <Link
             href="/contact-us"
-            className="bg-yellow-400 text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
+            className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
           >
             Contact Us
             <GoArrowRight className="text-2xl mb-0.5" />

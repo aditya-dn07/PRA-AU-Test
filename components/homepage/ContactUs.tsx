@@ -156,7 +156,7 @@ export default function ContactUs(
                 <div className="pointer-events-auto">
                   <button
                     onClick={prevSlide}
-                    className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-gray-50 transition-colors"
+                    className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-zinc-50 transition-colors"
                   >
                     <svg
                       className="w-6 h-6 text-black"
@@ -176,7 +176,7 @@ export default function ContactUs(
                 <div className="pointer-events-auto">
                   <button
                     onClick={nextSlide}
-                    className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-gray-50 transition-colors"
+                    className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-zinc-50 transition-colors"
                   >
                     <svg
                       className="w-6 h-6 text-black"

@@ -185,7 +185,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
               className={`px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-base md:text-lg transition-all duration-300 urw-bold ${
                 activeCategory === category
                   ? "bg-[#ffcb05] text-black shadow-lg"
-                  : "bg-gray-100 text-zinc-700 hover:bg-gray-200"
+                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
               }`}
             >
               {category}
@@ -236,7 +236,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
-            <p className="text-gray-500 text-lg sentient-light">
+            <p className="text-zinc-500 text-lg sentient-light">
               No images available for this category.
             </p>
           </motion.div>

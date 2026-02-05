@@ -31,17 +31,17 @@ export default function BuildingFeatures({
   const features = initialData?.features ?? [];
 
   return (
-    <section className="bg-white pt-10 pb-20 md:pb-32">
+    <section className="bg-white pt-8 pb-12 md:pb-20">
       {/* Top Border Line */}
-      <div className="w-full h-px bg-zinc-200 mb-10" />
+      <div className="w-full h-px bg-zinc-200 mb-8" />
 
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
         {/* Header Section: Label (Left) + Big Title (Right) */}
-        <div className="flex flex-col lg:flex-row justify-between items-start gap-8 mb-20 md:mb-32">
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-6 mb-12 md:mb-16">
           {/* Left: Label Block */}
           <div className="pt-2">
             <div className="inline-block">
-              <h2 className="text-[11px] uppercase tracking-[0.25em] text-zinc-900 font-bold mb-2">
+              <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold mb-2">
                 {sectionTitle}
               </h2>
               <div className="h-[2px] bg-[#B4C3C7] w-full" />
@@ -50,7 +50,7 @@ export default function BuildingFeatures({
 
           {/* Right: Big Heading + optional Subtitle */}
           <div className="lg:max-w-3xl xl:max-w-4xl">
-            <h3 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal text-[#8C766C] leading-[1.1] tracking-tight urw-bold lg:text-left">
+            <h3 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal text-black leading-[1.1] tracking-tight urw-bold lg:text-left">
               {heading}
             </h3>
             {subtitle && (
@@ -87,7 +87,7 @@ export default function BuildingFeatures({
               )}
 
               {/* Title */}
-              <h4 className="text-2xl md:text-3xl lg:text-4xl font-normal text-[#8C766C] mb-6 urw-bold">
+              <h4 className="text-2xl md:text-3xl lg:text-4xl font-normal text-black mb-6 urw-bold">
                 {feature.title}
               </h4>
 

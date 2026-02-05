@@ -22,7 +22,7 @@ const renderPortableText = (blocks: any[]): React.ReactNode => {
     return (
       <p
         key={blockIndex}
-        className="text-sm md:text-base text-gray-800 leading-relaxed text-center"
+        className="text-sm md:text-base text-zinc-800 leading-relaxed text-center"
       >
         {block.children.map((child: any, childIndex: number) => {
           if (child._type !== "span" || !child.text) {
@@ -148,7 +148,7 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
           {neighborhoodSection?.description ? (
             <div>{renderPortableText(neighborhoodSection.description)}</div>
           ) : (
-            <p className="text-sm md:text-base text-gray-800 leading-relaxed">
+            <p className="text-sm md:text-base text-zinc-800 leading-relaxed">
               Experience the charm of Perth with PRA Developments,
               specialists in{" "}
               <span className="font-semibold">

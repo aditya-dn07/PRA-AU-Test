@@ -75,7 +75,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
             </h2>
           </div>
           <div className="flex justify-center items-center h-64">
-            <div className="text-gray-500">Loading blogs...</div>
+            <div className="text-zinc-500">Loading blogs...</div>
           </div>
         </div>
       </section>
@@ -91,7 +91,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
             {latestBlogsSection?.title || "Our Latest Blogs"}
           </h2>
           {latestBlogsSection?.subtitle && (
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
               {latestBlogsSection.subtitle}
             </p>
           )}

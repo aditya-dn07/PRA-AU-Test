@@ -108,9 +108,9 @@ const renderContent = (content: BlogContentBlock[]) => {
       switch (item.type) {
         case "heading":
           const headingClasses = {
-            1: "text-4xl md:text-5xl font-bold text-zinc-700 mb-8 mt-12 urw-bold",
-            2: "text-3xl md:text-4xl font-bold text-zinc-700 mb-6 mt-10 urw-bold",
-            3: "text-2xl md:text-3xl font-bold text-zinc-700 mb-4 mt-8 urw-bold"
+            1: "text-4xl md:text-5xl font-bold text-black mb-6 mt-8 urw-bold",
+            2: "text-3xl md:text-4xl font-bold text-black mb-5 mt-6 urw-bold",
+            3: "text-2xl md:text-3xl font-bold text-black mb-4 mt-6 urw-bold"
           };
           const level = item.level ?? 2;
           const HeadingComponent = level === 1 ? "h2" : level === 2 ? "h2" : "h3";
@@ -223,17 +223,6 @@ export default async function BlogPage({
   const bodyContent =
     blog.content && blog.content.length > 0 ? blog.content : DEFAULT_CONTENT;
 
-  // Section 4: "What is [Topic]?" — first heading + following blocks until next heading
-  const splitFirstSection = (blocks: BlogContentBlock[]) => {
-    if (blocks.length === 0) return { firstSection: [], rest: [] };
-    const first = blocks[0];
-    if (first.type !== "heading") return { firstSection: [], rest: blocks };
-    let i = 1;
-    while (i < blocks.length && blocks[i].type !== "heading") i++;
-    return { firstSection: blocks.slice(0, i), rest: blocks.slice(i) };
-  };
-  const { firstSection, rest } = splitFirstSection(bodyContent);
-
   const keyBenefits = blog.keyBenefitsSection;
   const hasKeyBenefits =
     keyBenefits?.items && keyBenefits.items.length > 0;
@@ -284,17 +273,17 @@ export default async function BlogPage({
 
   /*
    * Blog internal page sections (edit in Sanity):
-   * 1. Hero      → Blogs Page → Blog Posts → [this post] → Title, Main Image
+   * 1. Hero      → Blog Post → Title, Main Image
    * 2. Intro    → same post → Excerpt
-   * 3. Section 4 + rest → same post → Content (add blocks: Heading, Paragraph, Image)
-   * 4. Section 5 → same post → Why It Matters / Key Benefits (title + items with image left, text right)
-   * 5. Section 6 → same post → Key Features / Checklist (H3 subsections, bullet points, alternating image/text)
-   * 6. Section 7 → same post → Limitations / Considerations (H2, intro, accordion blocks)
-   * 7. Section 8 → same post → How to Get the Most Value / Tips (card grid: icon, title, description)
-   * 8. Section 9 → same post → Conclusion (styled block: heading + body)
-   * 9. Section 10 → same post → Author / Business Info (company name, address, email, phone, services link)
-   * 10. Section 11 → same post → Related Blog Links (vertical list of links to other posts)
-   * 11. Internal CTA / Footer CTA → Blogs Page → Internal CTA Block, Blog Footer CTA
+   * 3. Content  → same post → Content (all blocks in order: Heading, Paragraph, Image — order matches Sanity list)
+   * 4. Key Benefits → same post → Why It Matters (title + items)
+   * 5. Key Features → same post → Key Features / Checklist
+   * 6. Limitations → same post → Limitations / Considerations
+   * 7. Tips     → same post → How to Get the Most Value / Tips
+   * 8. Conclusion → same post → Conclusion (styled block)
+   * 9. Author   → same post → Author / Business Info
+   * 10. Related Links → same post → Related Blog Links
+   * 11. Internal CTA / Footer CTA → Blogs Page settings
    */
 
   return (
@@ -343,11 +332,11 @@ export default async function BlogPage({
       {/* 3. Intro / Hook — from Blog Post: Excerpt */}
       {introParagraphs.length > 0 ? (
         <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
+          className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
           aria-label="Intro"
         >
           <div className="max-w-4xl mx-auto">
-            <div className="space-y-6">
+            <div className="space-y-4">
               {introParagraphs.map((paragraph, i) => (
                 <p
                   key={i}
@@ -357,7 +346,7 @@ export default async function BlogPage({
                 </p>
               ))}
             </div>
-            <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-6 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       ) : (
@@ -366,17 +355,17 @@ export default async function BlogPage({
         </div>
       )}
 
-      {/* 4. What is [Topic]? — from Blog Post Content (first heading + following blocks) */}
-      {firstSection.length > 0 && (
+      {/* 4. Article Content — from Blog Post Content (all blocks in order as added in Sanity) */}
+      {bodyContent.length > 0 && (
         <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
-          aria-label="What is this topic"
+          className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
+          aria-label="Article content"
         >
           <div className="max-w-4xl mx-auto">
             <div className="prose prose-lg max-w-none">
-              {renderContent(firstSection)}
+              {renderContent(bodyContent)}
             </div>
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-6 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       )}
@@ -384,21 +373,21 @@ export default async function BlogPage({
       {/* 5. Why It Matters / Key Benefits — from Blog Post → Key Benefits Section (image left, text right) */}
       {hasKeyBenefits && (
         <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
+          className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
           aria-label="Why it matters"
         >
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 mb-10 urw-bold">
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-8 urw-bold">
               {keyBenefitsTitle}
             </h2>
-            <div className="space-y-12 md:space-y-16">
+            <div className="space-y-8 md:space-y-12">
               {keyBenefits!.items!.map((item: BlogKeyBenefitItem, idx: number) => {
                 const imgSrc =
                   item.image || KEY_BENEFIT_IMAGE_FALLBACK;
                 return (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center"
+                    className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center"
                   >
                     <div className="relative aspect-[4/3] md:aspect-[3/2] overflow-hidden rounded-lg">
                       <Image
@@ -411,10 +400,7 @@ export default async function BlogPage({
                     </div>
                     <div className="space-y-4">
                       {item.heading && (
-                        <h3
-                          className="text-2xl md:text-3xl font-bold urw-bold"
-                          style={{ color: "#ffcb05" }}
-                        >
+                        <h3 className="text-2xl md:text-3xl font-bold text-black urw-bold">
                           {item.heading}
                         </h3>
                       )}
@@ -426,7 +412,7 @@ export default async function BlogPage({
                 );
               })}
             </div>
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       )}
@@ -434,14 +420,14 @@ export default async function BlogPage({
       {/* 6. Key Features / Checklist / Examples — from Blog Post → Key Features Section (H3 + points, alternating layout) */}
       {hasKeyFeatures && (
         <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
+          className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
           aria-label="Key features"
         >
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 mb-10 urw-bold">
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-8 urw-bold">
               {keyFeaturesTitle}
             </h2>
-            <div className="space-y-12 md:space-y-16">
+            <div className="space-y-8 md:space-y-12">
               {keyFeatures!.items!.map((item: BlogKeyFeatureItem, idx: number) => {
                 const imgSrc = item.image || KEY_BENEFIT_IMAGE_FALLBACK;
                 const imageLeft = idx % 2 === 0;
@@ -461,7 +447,7 @@ export default async function BlogPage({
                 );
                 const textBlock = (
                   <div key={`${idx}-text`} className="space-y-4">
-                    <h3 className="text-xl md:text-2xl font-bold text-zinc-700 urw-bold uppercase tracking-wide">
+                    <h3 className="text-xl md:text-2xl font-bold text-black urw-bold uppercase tracking-wide">
                       {item.heading}
                     </h3>
                     {item.description && (
@@ -481,7 +467,7 @@ export default async function BlogPage({
                 return (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center"
+                    className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center"
                   >
                     {imageLeft ? (
                       <>
@@ -498,7 +484,7 @@ export default async function BlogPage({
                 );
               })}
             </div>
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       )}
@@ -506,11 +492,11 @@ export default async function BlogPage({
       {/* 7. Limitations / Considerations — from Blog Post → Limitations Section (accordion blocks) */}
       {hasLimitations && (
         <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
+          className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
           aria-label="Limitations and considerations"
         >
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 mb-4 urw-bold">
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-4 urw-bold">
               {limitationsTitle}
             </h2>
             {limitations?.intro && limitations.intro.trim() && (
@@ -522,7 +508,7 @@ export default async function BlogPage({
               </p>
             )}
             <BlogLimitationsAccordion items={limitations!.items!} />
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       )}
@@ -530,14 +516,14 @@ export default async function BlogPage({
       {/* 8. How to Get the Most Value / Tips — from Blog Post → Tips Section (card grid, same style as Why Choose Us) */}
       {hasTips && (
         <section
-          className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-gray-100"
+          className="py-8 md:py-12 px-4 sm:px-6 lg:px-8 bg-gray-100"
           aria-label="Tips to get the most value"
         >
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-700 mb-10 urw-bold text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-8 urw-bold text-center">
               {tipsTitle}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {tips!.items!.map((item: BlogTipItem, idx: number) => {
                 const iconSrc =
                   item.icon || TIPS_ICON_FALLBACKS[idx % TIPS_ICON_FALLBACKS.length];
@@ -555,7 +541,7 @@ export default async function BlogPage({
                         className="w-16 h-16 object-contain"
                       />
                     </div>
-                    <h3 className="text-xl md:text-2xl font-bold text-zinc-700 mb-3 urw-bold">
+                    <h3 className="text-xl md:text-2xl font-bold text-black mb-3 urw-bold">
                       {item.title}
                     </h3>
                     <p className="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light">
@@ -565,22 +551,7 @@ export default async function BlogPage({
                 );
               })}
             </div>
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
-          </div>
-        </section>
-      )}
-
-      {/* Rest of article — from Blog Post Content (remaining headings, paragraphs, images); before Conclusion so conclusion is last */}
-      {rest.length > 0 && (
-        <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
-          aria-label="Article body"
-        >
-          <div className="max-w-4xl mx-auto">
-            <div className="prose prose-lg max-w-none">
-              {renderContent(rest)}
-            </div>
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       )}
@@ -588,7 +559,7 @@ export default async function BlogPage({
       {/* 9. Conclusion — from Blog Post → Conclusion Section (styled block: light green bg, left green accent); rendered last */}
       {hasConclusion && (
         <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white"
+          className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
           aria-label="Conclusion"
         >
           <div className="max-w-4xl mx-auto">
@@ -606,7 +577,7 @@ export default async function BlogPage({
                 {conclusionBody}
               </p>
             </div>
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       )}
@@ -614,7 +585,7 @@ export default async function BlogPage({
       {/* 10. Author / Business Info Block — from Blog Post → Author Business Block */}
       {hasAuthorBusiness && (
         <section
-          className="py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-gray-50"
+          className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-gray-50"
           aria-label="Author or business info"
         >
           <div className="max-w-4xl mx-auto">
@@ -658,7 +629,7 @@ export default async function BlogPage({
                 </div>
               )}
             </div>
-            <div className="mt-10 h-px bg-zinc-200" aria-hidden="true" />
+            <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
       )}
@@ -671,7 +642,7 @@ export default async function BlogPage({
 
       {/* Previous/Next Navigation */}
       <section
-        className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50"
+        className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 bg-gray-50"
         aria-label="More blogs"
       >
         <div className="max-w-4xl mx-auto">
@@ -692,7 +663,7 @@ export default async function BlogPage({
                     <div className="text-sm text-gray-500 mb-2 urw-bold uppercase tracking-wide">
                       Previous Blog
                     </div>
-                    <h3 className="text-xl font-bold text-zinc-700 mb-2 urw-bold group-hover:text-yellow-600 transition-colors">
+                    <h3 className="text-xl font-bold text-black mb-2 urw-bold group-hover:text-yellow-600 transition-colors">
                       {prevBlog.title}
                     </h3>
                     <p className="text-gray-600 text-sm line-clamp-2">
@@ -721,7 +692,7 @@ export default async function BlogPage({
                     <div className="text-sm text-gray-500 mb-2 urw-bold uppercase tracking-wide">
                       Next Blog
                     </div>
-                    <h3 className="text-xl font-bold text-zinc-700 mb-2 urw-bold group-hover:text-yellow-600 transition-colors">
+                    <h3 className="text-xl font-bold text-black mb-2 urw-bold group-hover:text-yellow-600 transition-colors">
                       {nextBlog.title}
                     </h3>
                     <p className="text-gray-600 text-sm line-clamp-2">
@@ -736,10 +707,10 @@ export default async function BlogPage({
           </div>
 
           {/* Back to Blogs */}
-          <div className="text-center mt-12">
+          <div className="text-center mt-8">
             <Link
               href="/blogs"
-              className="inline-block bg-yellow-400 text-black px-8 py-3 rounded-full font-semibold hover:bg-yellow-500 transition-colors urw-bold text-sm tracking-wide uppercase"
+              className="inline-block bg-[#ffcb05] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm tracking-wide uppercase"
             >
               Back to All Blogs
             </Link>
@@ -747,8 +718,8 @@ export default async function BlogPage({
 
           {/* 11. Related Blog Links — from Blog Post → Related Blog Links (vertical list) */}
           {hasRelatedLinks && (
-            <div className="mt-16">
-              <h2 className="text-xl md:text-2xl font-bold text-zinc-700 mb-6 urw-bold">
+            <div className="mt-10">
+              <h2 className="text-xl md:text-2xl font-bold text-black mb-6 urw-bold">
                 Related Blog Links
               </h2>
               <div className="bg-white rounded-lg border border-zinc-200 overflow-hidden shadow-sm">

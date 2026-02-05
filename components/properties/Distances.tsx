@@ -89,10 +89,10 @@ export default function Distances({ property }: DistancesProps) {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-4">
             Nearby Destinations
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-zinc-600 max-w-2xl mx-auto">
             Discover what&apos;s within easy reach of your new home
           </p>
         </motion.div> */}

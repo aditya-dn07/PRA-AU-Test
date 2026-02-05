@@ -202,7 +202,7 @@ export default function LegalPage() {
                                     <a
                                       key={partIndex}
                                       href={`tel:${part.replace(/\s/g, "")}`}
-                                      className="underline hover:text-yellow-400"
+                                      className="underline hover:text-[#ffcb05]"
                                     >
                                       {part}
                                     </a>
@@ -213,7 +213,7 @@ export default function LegalPage() {
                                     <a
                                       key={partIndex}
                                       href={`mailto:${part}`}
-                                      className="underline hover:text-yellow-400"
+                                      className="underline hover:text-[#ffcb05]"
                                     >
                                       {part}
                                     </a>

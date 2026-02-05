@@ -44,7 +44,7 @@ export default function Highlights() {
             transition={{ duration: 0.6 }}
             className="mb-4"
           >
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
               Highlights
               <span className="block h-1 w-20 bg-gray-300 mt-2 mx-auto"></span>
             </h3>
@@ -86,12 +86,12 @@ export default function Highlights() {
               {/* Content */}
               <div className="space-y-3">
                 {/* Title */}
-                <h3 className="text-xl font-bold text-gray-900 urw-bold">
+                <h3 className="text-xl font-bold text-zinc-900 urw-bold">
                   {highlight.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-600 leading-relaxed text-sm md:text-base">
+                <p className="text-zinc-600 leading-relaxed text-sm md:text-base">
                   {highlight.description}
                 </p>
               </div>

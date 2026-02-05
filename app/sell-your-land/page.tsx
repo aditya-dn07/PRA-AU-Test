@@ -203,7 +203,7 @@ export default function SellYourLandPage() {
               <div className="space-y-4">
                 {/* Email */}
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-[#ffcb05] rounded-full flex items-center justify-center flex-shrink-0">
                     <svg
                       className="w-6 h-6 text-black"
                       fill="none"
@@ -228,7 +228,7 @@ export default function SellYourLandPage() {
 
                 {/* Phone */}
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-[#ffcb05] rounded-full flex items-center justify-center flex-shrink-0">
                     <svg
                       className="w-6 h-6 text-black"
                       fill="none"
@@ -331,7 +331,7 @@ export default function SellYourLandPage() {
                   className="text-center"
                 >
                   <div className="relative mb-6">
-                    <div className="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-24 h-24 bg-[#ffcb05] rounded-full flex items-center justify-center mx-auto mb-4">
                       <Image
                         src={step.icon}
                         alt={step.title}
@@ -527,7 +527,7 @@ export default function SellYourLandPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-yellow-400 text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                   >
                     {isSubmitting ? "SENDING..." : "SUBMIT"}
                     {!isSubmitting && (

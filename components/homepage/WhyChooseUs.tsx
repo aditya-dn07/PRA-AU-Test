@@ -132,7 +132,7 @@ export default function WhyChooseUs({ initialData }: WhyChooseUsProps = {}) {
         >
           {/* Small Title */}
           <div className="mb-6">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-700 urw-bold">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-700 urw-bold">
               {whyChooseUsSection?.title || "WHY CHOOSE US"}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
             </h3>
@@ -166,7 +166,7 @@ export default function WhyChooseUs({ initialData }: WhyChooseUsProps = {}) {
               <h3 className="text-3xl font-bold text-zinc-700 mb-4 urw-bold">
                 {feature.title}
               </h3>
-              <p className="text-base md:text-lg text-gray-700 leading-relaxed sentient-light">
+              <p className="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light">
                 {feature.description}
               </p>
             </motion.div>
@@ -204,7 +204,7 @@ export default function WhyChooseUs({ initialData }: WhyChooseUsProps = {}) {
                 <h3 className="text-3xl font-bold text-zinc-700 mb-4 urw-bold">
                   {feature.title}
                 </h3>
-                <p className="text-base md:text-lg text-gray-700 leading-relaxed sentient-light">
+                <p className="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light">
                   {feature.description}
                 </p>
               </motion.div>

@@ -78,7 +78,7 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
           <div className="max-w-xl">
             {/* Small Title */}
             <div className="mb-6">
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                 {display?.smallTitle || "Welcome to PRA Developments"}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
               </h3>
@@ -91,7 +91,7 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
             </h2>
 
             {/* Paragraphs */}
-            <div className="space-y-6 text-gray-700">
+            <div className="space-y-6 text-zinc-700">
               {display?.paragraphs &&
               display.paragraphs.length > 0 ? (
                 // Check if paragraphs are block content (new format) or strings (old format)

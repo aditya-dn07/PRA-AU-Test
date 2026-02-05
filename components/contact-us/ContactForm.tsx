@@ -171,7 +171,7 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="bg-yellow-400 text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
           >
             {isSubmitting ? "SENDING..." : "SUBMIT"}
             {!isSubmitting && (

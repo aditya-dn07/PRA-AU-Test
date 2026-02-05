@@ -53,7 +53,7 @@ const renderPortableText = (blocks: any[]): React.ReactNode => {
     return (
       <p
         key={block._key || blockIndex}
-        className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light"
+        className="text-lg md:text-[22px] text-zinc-600 leading-relaxed sentient-light"
       >
         {block.children.map((child: any, childIndex: number) => {
           if (child._type !== "span" || !child.text) {
@@ -102,10 +102,10 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
           <div className="space-y-6">
             {/* Small heading with yellow underline */}
             <div className="space-y-2">
-              <h3 className="text-sm font-medium text-gray-600 uppercase tracking-[0.2em] urw-bold">
+              <h3 className="text-sm font-medium text-zinc-600 uppercase tracking-[0.2em] urw-bold">
                 {smallHeading}
               </h3>
-              <div className="w-16 h-1 bg-yellow-400"></div>
+              <div className="w-16 h-1 bg-[#ffcb05]"></div>
             </div>
 
             {/* Main heading */}
@@ -119,7 +119,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
                 renderPortableText(bodyText as any[])
               ) : (
                 bodyText && (
-                  <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light">
+                  <p className="text-lg md:text-[22px] text-zinc-600 leading-relaxed sentient-light">
                     {bodyText}
                   </p>
                 )
@@ -127,7 +127,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
             </div>
             {/* Optional bullet list */}
             {listItems && listItems.length > 0 && (
-              <ul className="list-none space-y-2 text-lg md:text-[22px] text-gray-600 sentient-light">
+              <ul className="list-none space-y-2 text-lg md:text-[22px] text-zinc-600 sentient-light">
                 {listItems.map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="text-yellow-500 mt-1.5 shrink-0">•</span>
@@ -138,7 +138,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
             )}
             {/* Optional closing paragraph */}
             {closingText && (
-              <p className="text-lg md:text-[22px] text-gray-600 leading-relaxed sentient-light pt-2">
+              <p className="text-lg md:text-[22px] text-zinc-600 leading-relaxed sentient-light pt-2">
                 {closingText}
               </p>
             )}

@@ -30,9 +30,9 @@ export default function TypesOfTownhousesSection({
   ctaUrl = "/contact-us",
 }: TypesOfTownhousesSectionProps) {
   return (
-    <section className="bg-white py-16 md:py-20 px-6 lg:px-16 border-b border-zinc-200">
+    <section className="bg-white py-12 md:py-16 px-6 lg:px-16 border-b border-zinc-200">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
           {/* Left: Image */}
           <div className="relative order-2 lg:order-1 min-h-[280px] lg:min-h-[420px]">
             {imageSrc ? (
@@ -58,7 +58,7 @@ export default function TypesOfTownhousesSection({
               <div className="h-[2px] bg-[#B4C3C7] mt-1 w-full" />
             </div>
 
-            <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#8C766C] leading-[1.1] mb-6 tracking-tight urw-bold">
+            <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium text-black leading-[1.1] mb-6 tracking-tight urw-bold">
               {heading}
             </h3>
 
@@ -72,7 +72,7 @@ export default function TypesOfTownhousesSection({
               {items.map((item, index) => (
                 <div key={index}>
                   {item.title ? (
-                    <h4 className="text-xl md:text-2xl font-medium text-[#8C766C] mb-2 urw-bold">
+                    <h4 className="text-xl md:text-2xl font-medium text-black mb-2 urw-bold">
                       {item.title}
                     </h4>
                   ) : null}

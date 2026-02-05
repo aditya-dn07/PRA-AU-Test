@@ -80,7 +80,7 @@ export default function Townhouse() {
                   </h3>
                   
                   {/* Description */}
-                  <p className="text-gray-600 text-lg leading-relaxed sentient-light">
+                  <p className="text-zinc-600 text-lg leading-relaxed sentient-light">
                     {feature.description}
                   </p>
                 </div>

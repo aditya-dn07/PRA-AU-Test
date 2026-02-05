@@ -96,7 +96,7 @@ async function seedFromBlueprintToRealityBlog() {
       300
     );
 
-  // Content: first block = heading so firstSection = first heading + blocks until next; rest = remainder (conclusion last on page)
+  // Content: all blocks rendered in order. Page order: Intro → Content → Key Benefits → Key Features → Limitations → Tips → Conclusion → Author
   const contentBlocks: Record<string, unknown>[] = [
     {
       _type: "contentBlock",

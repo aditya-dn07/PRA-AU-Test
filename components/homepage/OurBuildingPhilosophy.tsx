@@ -80,7 +80,7 @@ export default function OurBuildingPhilosophy({
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h3 className="text-sm tracking-[0.2em] uppercase text-gray-600 urw-bold whitespace-nowrap">
+          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap">
             {sectionTitle}
           </h3>
           <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
@@ -98,7 +98,7 @@ export default function OurBuildingPhilosophy({
 
         {/* Body text */}
         <motion.p
-          className="text-lg text-gray-600 leading-relaxed sentient-light max-w-3xl mb-12 md:mb-16"
+          className="text-lg text-zinc-600 leading-relaxed sentient-light max-w-3xl mb-12 md:mb-16"
           initial={{ opacity: 1, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
@@ -140,7 +140,7 @@ export default function OurBuildingPhilosophy({
                   {feature.title}
                 </h3>
                 {feature.description && (
-                  <p className="text-gray-600 sentient-light leading-relaxed">
+                  <p className="text-zinc-600 sentient-light leading-relaxed">
                     {feature.description}
                   </p>
                 )}
@@ -157,7 +157,7 @@ export default function OurBuildingPhilosophy({
         >
           <Link
             href={linkUrl}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ffcb05] hover:bg-amber-500 text-zinc-800 font-medium text-base rounded transition-colors urw-bold group"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ffcb05] hover:bg-[#e6b800] text-zinc-800 font-medium text-base rounded transition-colors urw-bold group"
           >
             <span>{linkText}</span>
             <GoArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />

@@ -205,7 +205,7 @@ export default function ResourcesPage() {
                           href={link.url || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors urw-bold text-sm tracking-wide uppercase"
+                  className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-[#ffcb05] transition-colors urw-bold text-sm tracking-wide uppercase"
                 >
                           {link.linkText}
                 </Link>
@@ -230,7 +230,7 @@ export default function ResourcesPage() {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors urw-bold text-sm tracking-wide uppercase relative z-10"
+                className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-[#ffcb05] transition-colors urw-bold text-sm tracking-wide uppercase relative z-10"
               >
                       {card.singleLink?.linkText ||
                         fallbackCards[index]?.singleLink?.linkText ||

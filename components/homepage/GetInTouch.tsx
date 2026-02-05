@@ -269,7 +269,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
               {/* Residence Type Radio Buttons */}
               {getInTouchSection?.formFields?.showResidenceType !== false && (
                 <div>
-                  <label className="block text-md font-medium text-gray-700 mb-3">
+                  <label className="block text-md font-medium text-zinc-700 mb-3">
                     Type of residence you are interested in
                   </label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -284,7 +284,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                           className="mr-2 text-yellow-500 focus:ring-yellow-500"
                           style={{ accentColor: "black" }}
                         />
-                        <span className="text-md text-gray-700">{type}</span>
+                        <span className="text-md text-zinc-700">{type}</span>
                       </label>
                     ))}
                   </div>
@@ -294,7 +294,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
               {/* Buyer Type Radio Buttons */}
               {getInTouchSection?.formFields?.showBuyerType !== false && (
                 <div>
-                  <label className="block text-md font-medium text-gray-700 mb-3">
+                  <label className="block text-md font-medium text-zinc-700 mb-3">
                     Are you a?
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -309,7 +309,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                           className="mr-2 text-yellow-500 focus:ring-yellow-500"
                           style={{ accentColor: "black" }}
                         />
-                        <span className="text-md text-gray-700">{type}</span>
+                        <span className="text-md text-zinc-700">{type}</span>
                       </label>
                     ))}
                   </div>
@@ -334,7 +334,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-yellow-400 text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase group disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase group disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                 >
                   <span>{isSubmitting ? "SENDING..." : "SUBMIT"}</span>
                   {!isSubmitting && (
@@ -413,7 +413,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                 }
                 transition={{ duration: 0.6, delay: 0 }}
               >
-                <h3 className="text-[10px] sm:text-[11px] md:text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold w-full max-w-full break-words">
+                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold w-full max-w-full break-words">
                   {getInTouchSection?.smallTitle || "GET IN TOUCH"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
                 </h3>

@@ -35,32 +35,32 @@ const LandmarkSection = ({
       ? statsProp
       : benefits.map((label, i) => ({ value: String(i + 1), label }));
   return (
-    <section className="bg-[#F9F7F5] py-20 px-6 lg:px-16 border-b border-zinc-200 overflow-x-hidden">
+    <section className="bg-[#F9F7F5] py-12 md:py-16 px-6 lg:px-16 border-b border-zinc-200 overflow-x-hidden">
       <div className="max-w-7xl mx-auto w-full min-w-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
           
           {/* Left Side: Content */}
-          <div className="lg:col-span-5 flex flex-col pr-12 pb-12 lg:pb-0">
-            <div className="inline-block w-fit mb-6">
+          <div className="lg:col-span-5 flex flex-col pr-12 pb-8 lg:pb-0">
+            <div className="inline-block w-fit mb-4">
               <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
                 {smallHeading}
               </h2>
               <div className="h-[2px] bg-[#B4C3C7] mt-1 w-full" />
             </div>
             
-            <h3 className="text-5xl md:text-6xl font-medium text-[#8C766C] leading-[1.1] mb-8 tracking-tight">
+            <h3 className="text-4xl md:text-5xl font-medium text-black leading-[1.1] mb-6 tracking-tight urw-bold">
               {heading}
             </h3>
             
-            <p className="text-lg text-zinc-500 leading-relaxed mb-4 max-w-sm">
+            <p className="text-lg text-zinc-600 leading-relaxed mb-4 max-w-sm sentient-light">
               {bodyText}
             </p>
             {closingText ? (
-              <p className="text-lg text-zinc-500 leading-relaxed mb-10 max-w-sm">
+              <p className="text-lg text-zinc-600 leading-relaxed mb-6 max-w-sm sentient-light">
                 {closingText}
               </p>
             ) : (
-              <div className="mb-10" />
+              <div className="mb-6" />
             )}
 
             <Link

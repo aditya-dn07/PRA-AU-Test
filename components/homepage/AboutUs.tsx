@@ -37,7 +37,7 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
           {/* First Column - About Us Title */}
           <div className="flex items-center justify-start lg:justify-center">
             <div>
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold text-center lg:text-left">
+              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center lg:text-left">
                 {aboutUsSection?.title || "About Us"}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto lg:mx-0"></span>
               </h3>
@@ -78,7 +78,7 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
 
             {/* Descriptive Text */}
             <div>
-              <p className="text-lg md:text-[22px] leading-relaxed text-gray-700 sentient-light">
+              <p className="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light">
                 {aboutUsSection?.description ||
                   "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible."}
               </p>

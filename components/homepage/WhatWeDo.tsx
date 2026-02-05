@@ -111,7 +111,7 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
         <div className="max-w-xl">
           {/* Section Title */}
           <div className="mb-6">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
               {sectionTitle}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
             </h3>
@@ -147,13 +147,13 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
                   <h3 className="text-2xl md:text-3xl font-bold text-zinc-800 urw-bold">
                     {service.title}
                   </h3>
-                  <p className="text-lg md:text-[20px] leading-relaxed text-gray-700 sentient-light">
+                  <p className="text-lg md:text-[20px] leading-relaxed text-zinc-700 sentient-light">
                     {displayText}
                   </p>
                   {hasUrl && (
                     <Link
                       href={service.url!}
-                      className="inline-flex items-center text-[#ffcb05] hover:text-amber-600 font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-amber-600 transition-colors"
+                      className="inline-flex items-center text-[#ffcb05] hover:text-[#e6b800] font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-[#e6b800] transition-colors"
                     >
                       Read more
                     </Link>
@@ -162,7 +162,7 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
                     <button
                       type="button"
                       onClick={() => toggleExpand(index)}
-                      className="text-[#ffcb05] hover:text-amber-600 font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-amber-600 transition-colors"
+                      className="text-[#ffcb05] hover:text-[#e6b800] font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-[#e6b800] transition-colors"
                     >
                       {isExpanded ? "Read less" : "Read more"}
                     </button>

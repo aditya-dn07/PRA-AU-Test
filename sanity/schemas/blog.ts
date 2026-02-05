@@ -4,6 +4,8 @@ export default defineType({
   name: "blog",
   title: "Blog Post",
   type: "document",
+  description:
+    "Blog posts appear on the website in this exact order: 1) Hero (title + image), 2) Intro (excerpt), 3) Content (all blocks below, in list order), 4) Key Benefits, 5) Key Features, 6) Limitations, 7) Tips, 8) Conclusion, 9) Author. Content blocks appear exactly as you order them — drag to reorder.",
   fields: [
     {
       name: "title",
@@ -40,7 +42,7 @@ export default defineType({
       title: "Excerpt",
       type: "text",
       description:
-        "Short summary of the blog post. This is shown in listings and previews.",
+        "Intro text shown right after the hero. Also used in listings and previews. Max 300 chars.",
       validation: (Rule) => Rule.max(300),
     },
     {
@@ -74,11 +76,14 @@ export default defineType({
       name: "content",
       title: "Content",
       type: "array",
+      description:
+        "Main article body. Add headings, paragraphs, and images. Order matters — blocks appear on the website in the exact order shown here. Drag to reorder. This section appears after the intro and before Key Benefits, Key Features, etc.",
       of: [
         {
           name: "contentBlock",
           title: "Content Block",
           type: "object",
+          description: "Each block appears on the page in list order. Drag to reorder.",
           fields: [
             {
               name: "type",
@@ -144,10 +149,10 @@ export default defineType({
     },
     {
       name: "keyBenefitsSection",
-      title: "Why It Matters / Key Benefits (Section 5)",
+      title: "Why It Matters / Key Benefits",
       type: "object",
       description:
-        "Optional section below the first content block. H2 heading plus rows: image left, text right (optional subheading in yellow + paragraph).",
+        "Optional. Appears AFTER all Content blocks above. H2 heading + rows with image left, text right. Use for benefits or 'Why it matters'.",
       fields: [
         {
           name: "title",
@@ -200,10 +205,10 @@ export default defineType({
     },
     {
       name: "keyFeaturesSection",
-      title: "Key Features / Checklist / Examples (Section 6)",
+      title: "Key Features / Checklist",
       type: "object",
       description:
-        "Optional section with H3 subsections and bullet points. Layout alternates: image left / text right, then text left / image right.",
+        "Optional. Appears AFTER Key Benefits. H3 subsections with bullet points. Alternating image/text layout.",
       fields: [
         {
           name: "title",
@@ -262,10 +267,10 @@ export default defineType({
     },
     {
       name: "limitationsSection",
-      title: "Limitations / Considerations (Section 7)",
+      title: "Limitations / Considerations",
       type: "object",
       description:
-        "Optional section for pros-and-cons: H2, intro sentence, then accordion-style consideration blocks (title + body + optional icon).",
+        "Optional. Appears AFTER Key Features. Accordion-style blocks for pros/cons or things to consider.",
       fields: [
         {
           name: "title",
@@ -332,10 +337,10 @@ export default defineType({
     },
     {
       name: "tipsSection",
-      title: "How to Get the Most Value / Tips (Section 8)",
+      title: "How to Get the Most Value / Tips",
       type: "object",
       description:
-        "Optional section with actionable tips in a card grid: H2 heading, then cards with icon, title, and description (same style as Why Choose Us).",
+        "Optional. Appears AFTER Limitations. Card grid with icon, title, description. Use for actionable tips.",
       fields: [
         {
           name: "title",
@@ -388,10 +393,10 @@ export default defineType({
     },
     {
       name: "conclusionSection",
-      title: "Conclusion (Section 9)",
+      title: "Conclusion",
       type: "object",
       description:
-        "Optional wrap-up block: heading and summarizing paragraph in a distinct green-accent box.",
+        "Optional. Appears AFTER Tips (always last before Author). Styled green box with heading + summary. Use to wrap up the article.",
       fields: [
         {
           name: "title",
@@ -413,10 +418,10 @@ export default defineType({
     },
     {
       name: "authorBusinessBlock",
-      title: "Author / Business Info Block (Section 10)",
+      title: "Author / Business Info",
       type: "object",
       description:
-        "Optional block at the bottom: company name, address, email, phone, and quick link to services.",
+        "Optional. Appears AFTER Conclusion. Company name, address, email, phone, services link.",
       fields: [
         {
           name: "companyName",
@@ -456,10 +461,10 @@ export default defineType({
     },
     {
       name: "relatedBlogLinks",
-      title: "Related Blog Links (Section 11)",
+      title: "Related Blog Links",
       type: "array",
       description:
-        "Optional list of links to other relevant posts. Shown as a vertical list below Previous/Next.",
+        "Optional. Links to other posts. Shown below Previous/Next navigation.",
       of: [{ type: "reference", to: [{ type: "blog" }] }],
     },
     {

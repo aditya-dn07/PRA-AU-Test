@@ -69,7 +69,7 @@ export default function BuildingPhilosophy() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <h3 className="text-sm tracking-[0.2em] uppercase text-gray-600 urw-bold">
+            <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold">
               {sectionTitle}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
             </h3>
@@ -87,7 +87,7 @@ export default function BuildingPhilosophy() {
 
           {/* Body Text */}
           <motion.p
-            className="text-lg md:text-xl text-gray-700 leading-relaxed sentient-light max-w-4xl"
+            className="text-lg md:text-xl text-zinc-700 leading-relaxed sentient-light max-w-4xl"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}

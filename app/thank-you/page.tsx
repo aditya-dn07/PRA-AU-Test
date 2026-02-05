@@ -9,7 +9,7 @@ export default function ThankYouPage() {
 
       <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4 py-8">
         {/* Yellow Circle with Icon */}
-        <div className="w-24 h-24 md:w-28 md:h-28 bg-yellow-400 rounded-full flex items-center justify-center mb-6">
+        <div className="w-24 h-24 md:w-28 md:h-28 bg-[#ffcb05] rounded-full flex items-center justify-center mb-6">
           <MdMarkEmailRead className="w-12 h-12 md:w-14 md:h-14 text-white" />
         </div>
 
@@ -26,7 +26,7 @@ export default function ThankYouPage() {
         {/* Back to Home Button */}
         <Link
           href="/"
-          className="px-8 py-4 md:py-5 rounded-full bg-yellow-400 text-black urw-bold uppercase tracking-wide hover:bg-[#e6b800] transition-colors"
+          className="px-8 py-4 md:py-5 rounded-full bg-[#ffcb05] text-black urw-bold uppercase tracking-wide hover:bg-[#e6b800] transition-colors"
         >
           BACK TO HOME
         </Link>

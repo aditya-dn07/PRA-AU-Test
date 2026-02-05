@@ -107,7 +107,7 @@ export default function PropertyFilters({
                     handleFilterChange(filterKey, null);
                     setIsOpen(false);
                   }}
-                  className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 ${
+                  className={`w-full text-left px-4 py-2 text-sm hover:bg-zinc-50 ${
                     !value ? "bg-gray-50 font-bold" : ""
                   }`}
                 >
@@ -120,7 +120,7 @@ export default function PropertyFilters({
                       handleFilterChange(filterKey, option);
                       setIsOpen(false);
                     }}
-                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 ${
+                    className={`w-full text-left px-4 py-2 text-sm hover:bg-zinc-50 ${
                       value === option ? "bg-[#ffcb05]/20 font-bold" : ""
                     }`}
                   >
@@ -357,7 +357,7 @@ export default function PropertyFilters({
               {activeFiltersCount > 0 && (
                 <button
                   onClick={clearAllFilters}
-                  className="w-full mt-4 px-4 py-2 bg-gray-200 text-zinc-700 rounded-lg hover:bg-gray-300 transition-colors urw-bold text-sm"
+                  className="w-full mt-4 px-4 py-2 bg-zinc-200 text-zinc-700 rounded-lg hover:bg-zinc-300 transition-colors urw-bold text-sm"
                 >
                   Clear All Filters
                 </button>

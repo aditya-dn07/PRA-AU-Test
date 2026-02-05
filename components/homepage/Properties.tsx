@@ -135,7 +135,7 @@ export default function Properties({
         <div className="mb-16">
           {/* Small Title - Centered */}
           <div className="mb-6 flex flex-col items-center">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold text-center">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
               {smallHeading || propertiesSection?.subtitle || "Properties"}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
             </h3>
@@ -302,7 +302,7 @@ export default function Properties({
                 disabled={currentSlide === 0}
               >
                 <svg
-                  className="w-6 h-6 text-gray-700"
+                  className="w-6 h-6 text-zinc-700"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -336,7 +336,7 @@ export default function Properties({
                 disabled={currentSlide === totalSlides - 1}
               >
                 <svg
-                  className="w-6 h-6 text-gray-700"
+                  className="w-6 h-6 text-zinc-700"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"

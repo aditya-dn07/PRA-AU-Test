@@ -46,7 +46,7 @@ const BenefitsTownhouses = () => {
       <h2 className="text-sm text-center uppercase tracking-[0.2em] urw-bold">
         Our Strengths & Commitments
       </h2>
-      <div className="w-16 mx-auto h-1 bg-yellow-400 mt-2"></div>
+      <div className="w-16 mx-auto h-1 bg-[#ffcb05] mt-2"></div>
         <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-12 urw-bold mt-12">
           What Sets Us Apart
         </h2>
@@ -66,7 +66,7 @@ const BenefitsTownhouses = () => {
                       viewBox="0 0 24 24"
                       strokeWidth="1.5"
                       stroke="currentColor"
-                      className="w-12 h-12 text-gray-700"
+                      className="w-12 h-12 text-zinc-700"
                     >
                       <path
                         strokeLinecap="round"
@@ -86,11 +86,11 @@ const BenefitsTownhouses = () => {
                 </div>
               </div>
               
-              <h3 className="text-xl font-semibold text-gray-800 mb-3 urw-bold">
+              <h3 className="text-xl font-semibold text-zinc-800 mb-3 urw-bold">
                 {benefit.title}
               </h3>
               
-              <p className="text-lg text-gray-700 leading-relaxed sentient-light">
+              <p className="text-lg text-zinc-700 leading-relaxed sentient-light">
                 {benefit.description}
               </p>
             </div>

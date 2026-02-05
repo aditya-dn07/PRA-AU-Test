@@ -69,7 +69,7 @@ export default function StandardInclusions({
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <h3 className="text-sm tracking-[0.2em] uppercase text-gray-600 urw-bold whitespace-nowrap">
+              <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap">
                 {sectionLabel}
               </h3>
               <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
@@ -100,7 +100,7 @@ export default function StandardInclusions({
                   >
                     ✔
                   </span>
-                  <span className="text-gray-700 sentient-light leading-relaxed">
+                  <span className="text-zinc-700 sentient-light leading-relaxed">
                     {item}
                   </span>
                 </li>

@@ -271,7 +271,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
                   <div className="h-[4px] w-full bg-[#ffcb05] mt-1" />
                 </div>
 
-                <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#333333] tracking-tight leading-tight">
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black tracking-tight leading-tight urw-bold">
                   {content?.heading ?? "Who we are"}
                 </h2>
               </div>
@@ -356,7 +356,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
           >
             <Link
               href={content?.ctaButtonLink ?? cta?.buttonLink ?? "/contact-us"}
-              className="bg-yellow-400 text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
+              className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
             >
               {content?.ctaButtonText ?? cta?.buttonText ?? "Schedule an Appointment"}
               <GoArrowRight className="text-2xl mb-0.5" />

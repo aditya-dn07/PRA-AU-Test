@@ -48,7 +48,7 @@ export default function BuyerPathways({ initialData }: BuyerPathwaysProps = {}) 
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h3 className="text-sm tracking-[0.2em] uppercase text-gray-600 urw-bold whitespace-nowrap">
+          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap">
             {sectionLabel}
           </h3>
           <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
@@ -90,7 +90,7 @@ export default function BuyerPathways({ initialData }: BuyerPathwaysProps = {}) 
                       {buyerType.title}
                     </h3>
                   </div>
-                  <ul className="space-y-3 text-gray-600 sentient-light leading-relaxed">
+                  <ul className="space-y-3 text-zinc-600 sentient-light leading-relaxed">
                     {points.map((point, i) => (
                       <li key={i} className="flex gap-3">
                         <span className="text-[#ffcb05] shrink-0 mt-1">•</span>

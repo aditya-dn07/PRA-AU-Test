@@ -12,7 +12,7 @@ const BackToTopButton: React.FC<BackToTopButtonProps> = ({ label = "BACK TO TOP"
       <span className="text-sm text-white">{label}</span>
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-yellow-400 text-black hover:text-white transition-colors"
+        className="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-[#ffcb05] text-black hover:text-white transition-colors"
       >
         <svg
           className="w-4 h-4"

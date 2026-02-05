@@ -316,7 +316,7 @@ export default function Navbar() {
                             handleSubDropdownMouseLeave(index, itemIndex)
                           }
                         >
-                          <div className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200 cursor-pointer">
+                          <div className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200 cursor-pointer">
                             {item.label}
                             <svg
                               className="inline-block ml-2 w-4 h-4"
@@ -362,7 +362,7 @@ export default function Navbar() {
                                           ? "noopener noreferrer"
                                           : undefined
                                       }
-                                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                                      className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200"
                                     >
                                       {subItem.label}
                                     </Link>
@@ -383,7 +383,7 @@ export default function Navbar() {
                         rel={
                           item.isExternal ? "noopener noreferrer" : undefined
                         }
-                        className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors duration-200"
+                        className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200"
                       >
                         {item.label}
                       </Link>
@@ -517,7 +517,7 @@ export default function Navbar() {
                   onClick={() =>
                     window.open(`tel:${callUsButton.phoneNumber}`, "_self")
                   }
-                  className="hidden bg-yellow-400 text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em]"
+                  className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
                 >
                   <span>{callUsButton.label || "CALL US"}</span>
                   <svg

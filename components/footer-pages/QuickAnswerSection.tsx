@@ -19,7 +19,7 @@ const QuickAnswerSection = ({
               <h2 className="text-sm uppercase tracking-[0.2em] urw-bold">
                 {smallHeading}
               </h2>
-              <div className="w-16 h-1 bg-yellow-400 mt-4"></div>
+              <div className="w-16 h-1 bg-[#ffcb05] mt-4"></div>
             </div>
           </div>
 

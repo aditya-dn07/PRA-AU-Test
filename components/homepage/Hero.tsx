@@ -468,7 +468,7 @@ export default function Hero({
                       onClick={() =>
                         window.open(`tel:${callUsButton.phoneNumber}`, "_self")
                       }
-                      className="bg-white text-black px-6 py-4 uppercase rounded-full font-semibold text-xs hover:bg-yellow-400 transition-colors urw-bold tracking-[0.2em] group flex items-center gap-2"
+                      className="bg-white text-black px-6 py-4 uppercase rounded-full font-semibold text-xs hover:bg-[#ffcb05] transition-colors urw-bold tracking-[0.2em] group flex items-center gap-2"
                     >
                       <span>{callUsButton.label || "Call Us"}</span>
                       <div className="relative overflow-hidden">
@@ -740,7 +740,7 @@ export default function Hero({
                           )
                         }
                       >
-                        <div className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold cursor-pointer">
+                        <div className="block px-4 py-3 text-sm text-zinc-800 hover:bg-zinc-50 hover:text-black transition-colors duration-200 urw-bold cursor-pointer">
                           {item.label}
                         </div>
                         {isSubDropdownOpen && (
@@ -776,7 +776,7 @@ export default function Hero({
                                         ? "noopener noreferrer"
                                         : undefined
                                     }
-                                    className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
+                                    className="block px-4 py-3 text-sm text-zinc-800 hover:bg-zinc-50 hover:text-black transition-colors duration-200 urw-bold"
                                     onClick={() => {
                                       setOpenDropdownIndex(null);
                                       setOpenSubDropdownKey(null);
@@ -799,7 +799,7 @@ export default function Hero({
                       href={item.url}
                       target={item.isExternal ? "_blank" : undefined}
                       rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className="block px-4 py-3 text-sm text-zinc-800 hover:bg-gray-50 hover:text-black transition-colors duration-200 urw-bold"
+                      className="block px-4 py-3 text-sm text-zinc-800 hover:bg-zinc-50 hover:text-black transition-colors duration-200 urw-bold"
                       onClick={() => {
                         setOpenDropdownIndex(null);
                         setOpenSubDropdownKey(null);

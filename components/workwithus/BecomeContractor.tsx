@@ -310,7 +310,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-yellow-400 text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                 >
                   {isSubmitting ? "SUBMITTING..." : "SUBMIT"}
                   {!isSubmitting && (
@@ -365,7 +365,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0 }}
               >
-                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold">
+                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                   BECOME A CONTRACTOR
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
                 </h3>

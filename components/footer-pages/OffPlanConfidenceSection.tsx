@@ -61,13 +61,13 @@ export default function OffPlanConfidenceSection({
         <div className="flex flex-col justify-center px-6 lg:px-12 xl:px-16 py-12 lg:py-16 order-1 lg:order-2">
           <div className="max-w-xl">
             <div className="inline-block mb-4">
-              <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-700 font-bold">
+              <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
                 {smallHeading}
               </h2>
-              <div className="h-[2px] bg-zinc-300 mt-1.5 w-full" />
+              <div className="h-[2px] bg-[#B4C3C7] mt-1.5 w-full" />
             </div>
 
-            <h3 className="text-3xl md:text-4xl font-normal text-[#8C766C] leading-tight tracking-tight mb-6">
+            <h3 className="text-3xl md:text-4xl font-normal text-black leading-tight tracking-tight mb-6 urw-bold">
               {heading}
             </h3>
 
@@ -86,7 +86,7 @@ export default function OffPlanConfidenceSection({
                       key={i}
                       className="text-zinc-600 text-base leading-relaxed flex items-start gap-2"
                     >
-                      <span className="text-[#8C766C] mt-1.5 shrink-0">•</span>
+                      <span className="text-zinc-500 mt-1.5 shrink-0">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -97,7 +97,7 @@ export default function OffPlanConfidenceSection({
             {ctaLabel && (
               <Link
                 href={ctaUrl}
-                className="inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wider text-zinc-900 hover:text-[#8C766C] underline underline-offset-4 transition-colors"
+                className="inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wider text-zinc-900 hover:text-zinc-600 underline underline-offset-4 transition-colors"
               >
                 {ctaLabel}
                 <span aria-hidden>→</span>

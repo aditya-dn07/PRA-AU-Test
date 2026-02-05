@@ -100,7 +100,7 @@ export default function MediaPageClient({ data }: MediaPageClientProps) {
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight urw-bold mb-8 max-w-lg">
                       {featuredArticle.heading}
                     </h2>
-                    <span className="inline-flex items-center justify-center w-fit bg-white text-zinc-900 px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase urw-bold group-hover:bg-yellow-400 transition-colors">
+                    <span className="inline-flex items-center justify-center w-fit bg-white text-zinc-900 px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase urw-bold group-hover:bg-[#ffcb05] transition-colors">
                       {featuredArticle.ctaLabel ?? "KNOW MORE"}
                     </span>
                   </div>

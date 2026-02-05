@@ -164,7 +164,7 @@ export default async function ContactUsPage() {
                 <div className="space-y-2">
                   {hours.map((hour, index) => (
                     <div key={index} className="flex items-center space-x-2">
-                      <div className="w-4 h-4 text-yellow-400">
+                      <div className="w-4 h-4 text-[#ffcb05]">
                         <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="w-full h-full fill-current" viewBox="0 0 512 512">
                           <path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8Zm92.49 313-20 25a16 16 0 0 1-22.49 2.5l-67-49.72a40 40 0 0 1-15-31.23V112a16 16 0 0 1 16-16h32a16 16 0 0 1 16 16v144l58 42.5a16 16 0 0 1 2.49 22.5Z"/>
                         </svg>

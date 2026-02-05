@@ -65,7 +65,7 @@ export default function OffPlanConfidence({
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <h3 className="text-sm tracking-[0.2em] uppercase text-gray-500 urw-bold whitespace-nowrap">
+              <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-500 urw-bold whitespace-nowrap">
                 {sectionLabel}
               </h3>
               <span className="h-px flex-1 max-w-[120px] bg-gray-300" />
@@ -83,7 +83,7 @@ export default function OffPlanConfidence({
 
             {/* Body copy */}
             <motion.p
-              className="text-gray-600 sentient-light leading-relaxed mb-8 max-w-xl"
+              className="text-zinc-600 sentient-light leading-relaxed mb-8 max-w-xl"
               initial={{ opacity: 1, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
               transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
