@@ -9,14 +9,12 @@ export default defineType({
       name: "metaTitle",
       title: "Meta Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "metaDescription",
       title: "Meta Description",
       type: "text",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "canonicalUrl",
       title: "Canonical URL",

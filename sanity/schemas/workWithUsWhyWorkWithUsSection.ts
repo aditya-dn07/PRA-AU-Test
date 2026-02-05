@@ -11,22 +11,19 @@ export default defineType({
       type: "string",
       description: "The small uppercase title (e.g., 'Why Work With Us')",
       initialValue: "Why Work With Us",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "mainHeading",
       title: "Main Heading",
       type: "string",
       description: "The main heading text",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "description",
       title: "Description",
       type: "text",
       description: "The description paragraph",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "benefits",
       title: "Benefits",
@@ -42,14 +39,12 @@ export default defineType({
               options: {
                 hotspot: true,
               },
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "title",
               title: "Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
           ],
           preview: {
             select: {
@@ -59,7 +54,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(1),
+      validation: (Rule) => Rule.min(1),
     },
     {
       name: "image",
@@ -68,8 +63,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
   ],
 });
 

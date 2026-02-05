@@ -37,14 +37,12 @@ export default defineType({
               name: "title",
               title: "Service Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "description",
               title: "Service Description",
               type: "text",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "url",
               title: "Read More Link URL",
@@ -82,14 +80,12 @@ export default defineType({
               name: "label",
               title: "Link Label",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "url",
               title: "Link URL",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
           ],
           preview: {
             select: {

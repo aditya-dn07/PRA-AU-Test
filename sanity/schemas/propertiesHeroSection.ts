@@ -10,8 +10,7 @@ export default defineType({
       title: "Title",
       description: "The main hero title (e.g., 'Properties for Sale in Perth')",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "highlightedText",
       title: "Highlighted Text",
@@ -25,23 +24,20 @@ export default defineType({
       title: "Subheading",
       description: "Large text displayed below the main title",
       type: "text",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "supportingLine",
       title: "Supporting Line",
       description:
         "Short supporting text with bullet points (e.g., 'Fixed pricing • Premium inclusions • Australian‑standard builds')",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "primaryCtaText",
       title: "Primary CTA Button Text",
       description: "Text for the primary call-to-action button",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "primaryCtaLink",
       title: "Primary CTA Button Link",
@@ -55,8 +51,7 @@ export default defineType({
       title: "Secondary CTA Button Text",
       description: "Text for the secondary call-to-action button",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "secondaryCtaLink",
       title: "Secondary CTA Button Link",
@@ -72,7 +67,6 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
   ],
 });

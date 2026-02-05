@@ -10,8 +10,7 @@ export default defineType({
       title: "Google Maps Embed URL",
       type: "url",
       description: "The full Google Maps embed URL (iframe src)",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "mapTitle",
       title: "Map Title",
@@ -25,7 +24,7 @@ export default defineType({
       type: "number",
       description: "Height of the map in pixels",
       initialValue: 650,
-      validation: (Rule) => Rule.required().min(300).max(1000),
+      validation: (Rule) => Rule.min(300).max(1000),
     },
   ],
 });

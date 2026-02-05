@@ -11,38 +11,33 @@ export default defineType({
       type: "string",
       description:
         "Small uppercase label above the heading (e.g. Off-the-plan confidence)",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Off-the-plan confidence",
+            initialValue: "Off-the-plan confidence",
     },
     {
       name: "heading",
       title: "Heading",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue:
+            initialValue:
         "Buying off the plan should feel structured, not risky",
     },
     {
       name: "copy",
       title: "Body Copy",
       type: "text",
-      validation: (Rule) => Rule.required(),
-      initialValue:
+            initialValue:
         "Some buyers prefer not to purchase off the plan. That is completely understandable. If you are considering off-the-plan opportunities, we keep the process clear with written documentation, realistic timelines, and structured milestones. If you want maximum certainty, we will guide you towards homes that are already built or already under construction.",
     },
     {
       name: "buttonText",
       title: "Primary Button Text",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Learn about buying off the plan",
+            initialValue: "Learn about buying off the plan",
     },
     {
       name: "buttonLink",
       title: "Primary Button Link (URL)",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "/how-we-build#off-the-plan",
+            initialValue: "/how-we-build#off-the-plan",
     },
     {
       name: "secondaryLinkText",

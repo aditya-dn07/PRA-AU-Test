@@ -20,8 +20,7 @@ export default defineType({
               title: "Label",
               type: "string",
               description: "Text shown in the filter bar (e.g. All Articles, Townhouses)",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "value",
               title: "Value",
@@ -38,8 +37,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) =>
-        Rule.required().min(1).error("Add at least one filter (e.g. All Articles)."),
+      validation: (Rule) => Rule.min(1).error("Add at least one filter (e.g. All Articles)."),
     },
   ],
   preview: {

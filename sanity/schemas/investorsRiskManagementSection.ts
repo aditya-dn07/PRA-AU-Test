@@ -10,8 +10,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "e.g. Risk Management & Transparency",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Risk Management & Transparency",
+            initialValue: "Risk Management & Transparency",
     },
     {
       name: "introParagraph",
@@ -20,8 +19,7 @@ export default defineType({
       rows: 2,
       description:
         "e.g. Managing risk is a critical part of successful property development.",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "focusLabel",
       title: "Focus Label",

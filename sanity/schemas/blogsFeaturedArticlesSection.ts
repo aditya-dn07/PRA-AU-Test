@@ -12,8 +12,7 @@ export default defineType({
       title: "Section Title",
       type: "string",
       initialValue: "Featured Articles",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "articles",
       title: "Articles",
@@ -29,15 +28,13 @@ export default defineType({
               title: "Title",
               type: "string",
               description: "Card title (e.g. Is Belmont a Good Suburb to Buy in Perth?)",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "url",
               title: "Link (internal path)",
               type: "string",
               description: "Internal path e.g. /locations/belmont/ or /buying-off-the-plan/",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "excerpt",
               title: "Excerpt",

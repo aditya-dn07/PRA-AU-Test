@@ -10,16 +10,14 @@ export default defineType({
       title: "Heading",
       description: "The main heading (e.g., 'Find the Right Property for Your Needs')",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "content",
       title: "Content",
       description: "The intro content paragraphs",
       type: "array",
       of: [{ type: "block" }],
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "image",
       title: "Image",
@@ -28,8 +26,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "imageAlt",
       title: "Image Alt Text",

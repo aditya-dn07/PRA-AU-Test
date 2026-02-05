@@ -11,8 +11,7 @@ export default defineType({
       type: "string",
       description: "Main heading displayed below the banner",
       initialValue: "Townhouse FAQs – Perth Buyers",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "introText",
       title: "Introduction Text",
@@ -54,8 +53,7 @@ export default defineType({
               name: "categoryTitle",
               title: "Category Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "questions",
               title: "Questions",
@@ -68,15 +66,13 @@ export default defineType({
                       name: "question",
                       title: "Question",
                       type: "string",
-                      validation: (Rule) => Rule.required(),
-                    },
+                                          },
                     {
                       name: "answer",
                       title: "Answer",
                       type: "text",
                       rows: 3,
-                      validation: (Rule) => Rule.required(),
-                    },
+                                          },
                   ],
                   preview: {
                     select: {

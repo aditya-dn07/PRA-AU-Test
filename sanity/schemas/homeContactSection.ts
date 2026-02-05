@@ -9,30 +9,27 @@ export default defineType({
       name: "heading",
       title: "Heading",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "CONTACT US",
+            initialValue: "CONTACT US",
     },
     {
       name: "content",
       title: "Content Text",
       type: "text",
-      validation: (Rule) => Rule.required(),
-      initialValue:
+            initialValue:
         "Contact us today to book a visit and take the first step towards discovering your perfect house.",
     },
     {
       name: "email",
       title: "Email",
       type: "string",
-      validation: (Rule) => Rule.required().email(),
+      validation: (Rule) => Rule.email(),
       initialValue: "paiman@pradevelopments.com.au",
     },
     {
       name: "phone",
       title: "Phone",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "+61 424 715 722",
+            initialValue: "+61 424 715 722",
     },
     {
       name: "image",

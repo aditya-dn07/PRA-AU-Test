@@ -17,8 +17,7 @@ export default defineType({
               name: "title",
               title: "Card Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "backgroundImage",
               title: "Background Image",
@@ -26,8 +25,7 @@ export default defineType({
               options: {
                 hotspot: true,
               },
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "linkType",
               title: "Link Type",
@@ -40,8 +38,7 @@ export default defineType({
                 layout: "radio",
               },
               initialValue: "single",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "singleLink",
               title: "Single Link",
@@ -82,15 +79,14 @@ export default defineType({
                       title: "URL",
                       type: "string",
                       description: "External URL",
-                      validation: (Rule) => Rule.required().uri({ scheme: ["http", "https"] }),
+                      validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }),
                     },
                     {
                       name: "linkText",
                       title: "Link Text",
                       type: "string",
                       description: "Text for the button (e.g., '2 Bed Unit')",
-                      validation: (Rule) => Rule.required(),
-                    },
+                                          },
                   ],
                   preview: {
                     select: {
@@ -127,7 +123,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(1),
+      validation: (Rule) => Rule.min(1),
     },
   ],
 });

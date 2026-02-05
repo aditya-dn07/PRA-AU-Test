@@ -10,8 +10,7 @@ export default defineType({
       title: "Form Title",
       type: "string",
       description: "The title displayed above the contact form (e.g., 'We Love to Hear from You')",
-      validation: (Rule) => Rule.required(),
-    },
+          },
   ],
 });
 

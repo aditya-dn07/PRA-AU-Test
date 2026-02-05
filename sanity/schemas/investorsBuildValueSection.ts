@@ -10,8 +10,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "e.g. Let's Build Value Together",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Let's Build Value Together",
+            initialValue: "Let's Build Value Together",
     },
     {
       name: "introParagraph",
@@ -20,8 +19,7 @@ export default defineType({
       rows: 3,
       description:
         "e.g. If you're looking to invest with a development partner who prioritises transparency, quality, and long-term performance...",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "cta1Text",
       title: "First CTA Text",

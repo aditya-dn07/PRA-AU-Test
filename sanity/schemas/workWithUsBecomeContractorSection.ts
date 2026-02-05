@@ -10,15 +10,13 @@ export default defineType({
       title: "Title",
       type: "string",
       description: "The main heading (e.g., 'Become a Contractor')",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "description",
       title: "Description",
       type: "text",
       description: "The description paragraph",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "callToActionButtonText",
       title: "Call to Action Button Text",

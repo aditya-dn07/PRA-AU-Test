@@ -12,8 +12,7 @@ export default defineType({
       title: "Title",
       type: "string",
       initialValue: "Looking for Homes in Belmont or Perth?",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "text",
       title: "Text",

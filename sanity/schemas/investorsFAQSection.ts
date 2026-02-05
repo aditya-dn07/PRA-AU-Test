@@ -25,15 +25,13 @@ export default defineType({
               name: "question",
               title: "Question",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "answer",
               title: "Answer",
               type: "text",
               rows: 3,
-              validation: (Rule) => Rule.required(),
-            },
+                          },
           ],
           preview: {
             select: { question: "question" },
@@ -43,7 +41,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(1),
+      validation: (Rule) => Rule.min(1),
     },
   ],
 });

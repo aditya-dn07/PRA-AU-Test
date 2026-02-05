@@ -26,8 +26,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "breadcrumbLabel",
       title: "Breadcrumb Label",

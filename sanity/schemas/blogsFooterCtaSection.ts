@@ -11,8 +11,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       initialValue: "Ready to Buy or Invest in Perth?",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "text",
       title: "Text",

@@ -17,8 +17,7 @@ export default defineType({
       name: "heading",
       title: "Heading",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Buying Pathways for Different Buyers",
+            initialValue: "Buying Pathways for Different Buyers",
     },
     {
       name: "buyerTypes",
@@ -34,15 +33,14 @@ export default defineType({
               name: "title",
               title: "Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-              description: "e.g. First-Home Buyers or Property Investors",
+                            description: "e.g. First-Home Buyers or Property Investors",
             },
             {
               name: "points",
               title: "Bullet Points",
               type: "array",
               of: [{ type: "string" }],
-              validation: (Rule) => Rule.required().min(1),
+              validation: (Rule) => Rule.min(1),
             },
           ],
           preview: {

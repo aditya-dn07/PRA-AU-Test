@@ -11,8 +11,7 @@ export default defineType({
       type: "string",
       description: "The main title for the section (e.g., 'How It Works')",
       initialValue: "How It Works",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "steps",
       title: "Steps",
@@ -29,21 +28,18 @@ export default defineType({
                 hotspot: true,
               },
               description: "SVG icon for this step",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "title",
               title: "Step Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "description",
               title: "Description",
               type: "text",
               description: "Description text for this step",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
           ],
           preview: {
             select: {
@@ -54,7 +50,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(1).max(10),
+      validation: (Rule) => Rule.min(1).max(10),
     },
   ],
 });

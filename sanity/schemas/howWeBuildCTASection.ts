@@ -10,8 +10,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "Main heading (e.g. 'Ready to make the shift?')",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Ready to make the shift?",
+            initialValue: "Ready to make the shift?",
     },
     {
       name: "subtitle",
@@ -27,16 +26,14 @@ export default defineType({
       title: "Email Address",
       type: "string",
       description: "Contact email displayed in the section",
-      validation: (Rule) => Rule.required(),
-      initialValue: "paiman@pradevelopments.com.au",
+            initialValue: "paiman@pradevelopments.com.au",
     },
     {
       name: "phone",
       title: "Phone Number",
       type: "string",
       description: "Contact phone number displayed in the section",
-      validation: (Rule) => Rule.required(),
-      initialValue: "+61 424 715 722",
+            initialValue: "+61 424 715 722",
     },
   ],
 });

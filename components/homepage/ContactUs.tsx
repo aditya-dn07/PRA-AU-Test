@@ -138,8 +138,8 @@ export default function ContactUs(
                 onTouchEnd={onTouchEnd}
               >
                 {images.map((image, index) => (
-                  <div key={index} className="w-full flex-shrink-0">
-                    <div className="relative h-full">
+                  <div key={index} className="w-full flex-shrink-0 h-full min-h-[320px] md:min-h-[420px]">
+                    <div className="relative h-full min-h-[320px] md:min-h-[420px]">
                       <Image
                         src={image.src}
                         alt={`Contact Us Image ${index + 1}`}

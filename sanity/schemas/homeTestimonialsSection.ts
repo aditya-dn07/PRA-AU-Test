@@ -9,8 +9,7 @@ export default defineType({
       name: "title",
       title: "Section Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "testimonials",
       title: "Testimonials",

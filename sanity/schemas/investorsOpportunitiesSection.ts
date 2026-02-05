@@ -10,8 +10,7 @@ export default defineType({
       title: "Section Heading",
       type: "string",
       description: "e.g. Investment Opportunities & Property Search",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "sectionDescription",
       title: "Section Description",

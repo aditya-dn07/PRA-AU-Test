@@ -16,8 +16,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "e.g. Why Invest in New Developments?",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "introParagraph",
       title: "Intro Paragraph",

@@ -9,14 +9,12 @@ export default defineType({
       name: "title",
       title: "Site Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
+          }),
     defineField({
       name: "description",
       title: "Site Description",
       type: "text",
-      validation: (Rule) => Rule.required(),
-    }),
+          }),
     defineField({
       name: "keywords",
       title: "Keywords",

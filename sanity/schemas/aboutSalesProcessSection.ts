@@ -24,14 +24,12 @@ export default defineType({
               name: "title",
               title: "Step Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "description",
               title: "Description",
               type: "text",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "icon",
               title: "Icon Name",

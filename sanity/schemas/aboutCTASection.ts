@@ -10,8 +10,7 @@ export default defineType({
       title: "Button Text",
       type: "string",
       description: "Text displayed on the CTA button",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "buttonLink",
       title: "Button Link",

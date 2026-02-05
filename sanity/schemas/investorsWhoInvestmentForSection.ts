@@ -31,8 +31,7 @@ export default defineType({
       title: "Section Heading",
       type: "string",
       description: "e.g. Who This Investment Is For",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Who This Investment Is For",
+            initialValue: "Who This Investment Is For",
     },
     {
       name: "sectionIntro",
@@ -67,7 +66,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(1).max(8),
+      validation: (Rule) => Rule.min(1).max(8),
     },
     {
       name: "closingText",

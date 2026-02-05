@@ -16,8 +16,7 @@ export default defineType({
       title: "Introduction Text",
       type: "text",
       description: "The introductory paragraph that appears after 'Last Updated'",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "sections",
       title: "Content Sections",

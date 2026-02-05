@@ -92,7 +92,7 @@ export default function BlogCategoryFiltersAndGrid({
     <>
       {/* Sticky Filter Bar — filters only, not separate indexable pages. Edit in Sanity: Blogs Page → Category Filters */}
       <div className="sticky top-0 z-20 bg-zinc-50 border-b border-zinc-200">
-        <div className="max-w-7xl mx-auto py-6 px-0">
+        <div className="max-w-7xl mx-auto py-6 px-6 md:px-8">
           <div className="mb-4">
             <span className="text-xs tracking-[0.2em] uppercase text-zinc-500 urw-bold">
               Filter
@@ -100,8 +100,12 @@ export default function BlogCategoryFiltersAndGrid({
             <span className="block h-1 w-16 bg-[#ffcb05] mt-1.5" />
           </div>
           <nav
-            className="flex flex-wrap gap-3"
+            className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide md:flex-wrap"
             aria-label="Filter blogs by category"
+            style={{
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+            }}
           >
             {filters.map(({ label, value }) => {
               const isActive = selectedCategory === value;

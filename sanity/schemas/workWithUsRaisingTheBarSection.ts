@@ -10,15 +10,13 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "The main heading text",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "description",
       title: "Description",
       type: "text",
       description: "The description paragraph",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "email",
       title: "Email Address",

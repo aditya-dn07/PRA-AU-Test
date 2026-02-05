@@ -8,6 +8,18 @@ import {
 } from "@/lib/neighborhood-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mq.matches);
+    const handler = () => setIsMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+  return isMobile;
+}
+
 // Helper function to render portable text with bold support
 const renderPortableText = (blocks: any[]): React.ReactNode => {
   if (!blocks || !Array.isArray(blocks)) {
@@ -58,6 +70,7 @@ interface NeighborhoodProps {
 
 export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -71,6 +84,11 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
       .then(setNeighborhoodSection)
       .catch(console.error);
   }, [initialData]);
+
+  // On mobile: very tight scroll ranges so all 3 cards finish by ~55%, minimizing gap before About Us
+  const c1 = isMobile ? [0.05, 0.18] : [0.1, 0.3];
+  const c2 = isMobile ? [0.22, 0.38] : [0.35, 0.55];
+  const c3 = isMobile ? [0.42, 0.55] : [0.55, 0.75];
 
   // Default neighborhoods (fallback; first matches Elementor mall slide)
   const defaultNeighborhoods = [
@@ -109,20 +127,20 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
         }))
       : defaultNeighborhoods;
 
-  // Card 1 (10% → 30%)
-  const card1Y = useTransform(scrollYProgress, [0.1, 0.3], ["150%", "-130%"]);
-  const card1Opacity = useTransform(scrollYProgress, [0.1, 0.3], [0, 1]);
+  // Card 1
+  const card1Y = useTransform(scrollYProgress, c1, ["150%", "-130%"]);
+  const card1Opacity = useTransform(scrollYProgress, c1, [0, 1]);
 
-  // Card 2 (35% → 55%)
-  const card2Y = useTransform(scrollYProgress, [0.35, 0.55], ["150%", "-130%"]);
-  const card2Opacity = useTransform(scrollYProgress, [0.35, 0.55], [0, 1]);
+  // Card 2
+  const card2Y = useTransform(scrollYProgress, c2, ["150%", "-130%"]);
+  const card2Opacity = useTransform(scrollYProgress, c2, [0, 1]);
 
-  // Card 3 (55% → 75%) - finishes well before section un-sticks
-  const card3Y = useTransform(scrollYProgress, [0.55, 0.75], ["150%", "-130%"]);
-  const card3Opacity = useTransform(scrollYProgress, [0.55, 0.75], [0, 1]);
+  // Card 3
+  const card3Y = useTransform(scrollYProgress, c3, ["150%", "-130%"]);
+  const card3Opacity = useTransform(scrollYProgress, c3, [0, 1]);
 
   return (
-    <section ref={ref} className="relative h-[300vh] md:h-[450vh] bg-white">
+    <section ref={ref} className="relative h-[140vh] md:h-[450vh] bg-white">
       {/* Pinned Section */}
       <div className="sticky top-0 h-screen flex flex-col items-center justify-start pt-16 md:pt-24 px-6 md:px-8">
         <div className="max-w-5xl text-center">

@@ -11,15 +11,13 @@ export default defineType({
       type: "string",
       description:
         "Small uppercase label above the heading (e.g. HOW WE WORK)",
-      validation: (Rule) => Rule.required(),
-      initialValue: "HOW WE WORK",
+            initialValue: "HOW WE WORK",
     },
     {
       name: "heading",
       title: "Heading",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Simple 3‑Step Buying Process",
+            initialValue: "Simple 3‑Step Buying Process",
     },
     {
       name: "steps",
@@ -33,14 +31,12 @@ export default defineType({
               name: "title",
               title: "Step Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "description",
               title: "Description",
               type: "text",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
           ],
           preview: {
             select: { title: "title" },
@@ -50,7 +46,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(3).max(6),
+      validation: (Rule) => Rule.min(3).max(6),
     },
   ],
   preview: {

@@ -10,8 +10,7 @@ export default defineType({
       title: "Form Title",
       type: "string",
       description: "The title for the contact form (e.g., 'Why Wait? Contact Us Today!')",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "image",
       title: "Left Side Image",
@@ -19,8 +18,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
   ],
 });
 

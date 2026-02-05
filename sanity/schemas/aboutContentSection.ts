@@ -15,8 +15,7 @@ export default defineType({
       name: "heading",
       title: "Main Heading",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "mainImage",
       title: "Main Image",
@@ -24,8 +23,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "mainImageAlt",
       title: "Main Image Alt Text",
@@ -36,7 +34,7 @@ export default defineType({
       title: "Experience Number",
       type: "number",
       description: "The number shown in the experience badge (e.g., 4)",
-      validation: (Rule) => Rule.required().min(0),
+      validation: (Rule) => Rule.min(0),
     },
     {
       name: "experienceLabel",
@@ -57,8 +55,7 @@ export default defineType({
               name: "text",
               title: "Paragraph Text",
               type: "text",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
           ],
         },
       ],
@@ -77,8 +74,7 @@ export default defineType({
               name: "text",
               title: "Paragraph Text",
               type: "text",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
           ],
         },
       ],

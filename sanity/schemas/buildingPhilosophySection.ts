@@ -9,22 +9,19 @@ export default defineType({
       name: "sectionTitle",
       title: "Section Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "OUR BUILDING PHILOSOPHY",
+            initialValue: "OUR BUILDING PHILOSOPHY",
     },
     {
       name: "heading",
       title: "Heading",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Designed for Real Living",
+            initialValue: "Designed for Real Living",
     },
     {
       name: "bodyText",
       title: "Body Text",
       type: "text",
-      validation: (Rule) => Rule.required(),
-      initialValue:
+            initialValue:
         "We don't just build houses — we design homes that fit everyday life. Every layout, fixture and detail is thoughtfully planned for comfort, durability and practicality.",
     },
     {
@@ -49,8 +46,7 @@ export default defineType({
               name: "title",
               title: "Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "description",
               title: "Description",
@@ -83,15 +79,13 @@ export default defineType({
       name: "linkText",
       title: "Link Text",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "How we build",
+            initialValue: "How we build",
     },
     {
       name: "linkUrl",
       title: "Link URL",
       type: "string",
-      validation: (Rule) => Rule.required(),
-      initialValue: "/how-we-build",
+            initialValue: "/how-we-build",
     },
   ],
   preview: {

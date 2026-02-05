@@ -9,8 +9,7 @@ export default defineType({
       name: "title",
       title: "Banner Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "backgroundImage",
       title: "Background Image",
@@ -18,8 +17,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "breadcrumbLabel",
       title: "Breadcrumb Label",

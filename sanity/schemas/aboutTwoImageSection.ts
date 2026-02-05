@@ -12,8 +12,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "leftImageAlt",
       title: "Left Image Alt Text",
@@ -26,8 +25,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "rightImageAlt",
       title: "Right Image Alt Text",

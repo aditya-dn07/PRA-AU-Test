@@ -18,8 +18,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "Main heading displayed on the card",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "image",
       title: "Background Image",
@@ -27,14 +26,13 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "link",
       title: "Link URL",
       type: "url",
       description: "External URL when the card is clicked",
-      validation: (Rule) => Rule.required().uri({ scheme: ["http", "https"] }),
+      validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }),
     },
     {
       name: "ctaLabel",

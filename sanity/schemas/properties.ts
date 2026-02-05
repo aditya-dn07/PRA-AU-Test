@@ -15,8 +15,7 @@ export default defineType({
         source: "bannerSection.heading",
         maxLength: 96,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "pageVariant",
       title: "Page Structure",
@@ -37,8 +36,7 @@ export default defineType({
         layout: "radio",
       },
       initialValue: "forSale",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "seoSettings",
       title: "SEO Settings",
@@ -48,14 +46,12 @@ export default defineType({
           name: "metaTitle",
           title: "Meta Title",
           type: "string",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "metaDescription",
           title: "Meta Description",
           type: "text",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "canonicalUrl",
           title: "Canonical URL",
@@ -161,16 +157,14 @@ export default defineType({
           type: "string",
           description:
             "Small text above the main heading (e.g., 'The PRA Standard'). Shown in smaller font.",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "heading",
           title: "Banner Heading (H1, large text)",
           type: "string",
           description:
             "Main page title in large font (e.g., 'Perth Townhouse Developers', 'Apartment Developers Perth')",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "backgroundImage",
           title: "Background Image",
@@ -320,8 +314,7 @@ export default defineType({
           title: "Heading",
           type: "string",
           description: "Main section heading (e.g. Why Townhouses Are Growing in Popularity in Perth)",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "bodyText",
           title: "Intro Paragraph",
@@ -382,8 +375,7 @@ export default defineType({
           title: "Main Heading",
           type: "string",
           description: "Section title (e.g. Types of Townhouses Available in Perth)",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "bodyText",
           title: "Intro Paragraph",
@@ -462,8 +454,7 @@ export default defineType({
           title: "Main Heading",
           type: "string",
           description: "e.g. Why Buy a Ready-Made Townhouse?",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "bodyText",
           title: "Intro Paragraph",
@@ -633,8 +624,7 @@ export default defineType({
           title: "Main Heading",
           type: "string",
           description: "e.g. Who Are These Townhouses Ideal For?",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "bodyText",
           title: "Intro Text",
@@ -655,8 +645,7 @@ export default defineType({
                   name: "title",
                   title: "Card Title",
                   type: "string",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "description",
                   title: "Description",
@@ -736,14 +725,12 @@ export default defineType({
           name: "heading",
           title: "Heading",
           type: "string",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "text",
           title: "Text",
           type: "text",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
       ],
     },
     {
@@ -785,8 +772,7 @@ export default defineType({
           type: "string",
           description: "The main heading text",
           initialValue: "Contact us to book a visit.",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "email",
           title: "Email Address",
@@ -817,8 +803,7 @@ export default defineType({
                   options: {
                     hotspot: true,
                   },
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "direction",
                   title: "Direction Label",
@@ -833,8 +818,7 @@ export default defineType({
                       { title: "South", value: "SOUTH" },
                     ],
                   },
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
               ],
               preview: {
                 select: {
@@ -844,7 +828,7 @@ export default defineType({
               },
             },
           ],
-          validation: (Rule) => Rule.required().min(1),
+          validation: (Rule) => Rule.min(1),
         },
       ],
     },
@@ -1099,8 +1083,7 @@ export default defineType({
           title: "Main Heading",
           type: "string",
           description: "e.g. What Makes PRA Townhouse Developments Different?",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "bodyText",
           title: "Intro Text",
@@ -1119,8 +1102,7 @@ export default defineType({
                   name: "title",
                   title: "Card Title",
                   type: "string",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "description",
                   title: "Description",
@@ -1420,14 +1402,12 @@ export default defineType({
                   name: "title",
                   title: "Card Title",
                   type: "string",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "description",
                   title: "Description",
                   type: "text",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "icon",
                   title: "Icon",
@@ -1607,8 +1587,7 @@ export default defineType({
             layout: "radio",
           },
           initialValue: "predefined",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "pageIdentifier",
           title: "FAQ Page Identifier",
@@ -1655,20 +1634,17 @@ export default defineType({
                   title: "ID",
                   type: "number",
                   description: "Unique identifier for the question",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "question",
                   title: "Question",
                   type: "string",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "answer",
                   title: "Answer",
                   type: "text",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
               ],
               preview: {
                 select: {

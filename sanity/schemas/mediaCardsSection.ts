@@ -17,8 +17,7 @@ export default defineType({
               name: "title",
               title: "Title",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "image",
               title: "Image",
@@ -26,14 +25,13 @@ export default defineType({
               options: {
                 hotspot: true,
               },
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "link",
               title: "Link",
               type: "url",
               description: "External link to the media item",
-              validation: (Rule) => Rule.required().uri({ scheme: ["http", "https"] }),
+              validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }),
             },
             {
               name: "description",
@@ -51,7 +49,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(1),
+      validation: (Rule) => Rule.min(1),
     },
   ],
 });

@@ -10,8 +10,7 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "e.g. Our Development Approach",
-      validation: (Rule) => Rule.required(),
-      initialValue: "Our Development Approach",
+            initialValue: "Our Development Approach",
     },
     {
       name: "introParagraph",
@@ -20,8 +19,7 @@ export default defineType({
       rows: 3,
       description:
         "e.g. We believe successful property investment is built on strong fundamentals—not speculation.",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "approachIncludesLabel",
       title: "Approach Includes Label",

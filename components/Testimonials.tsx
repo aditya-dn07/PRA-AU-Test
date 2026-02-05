@@ -26,7 +26,7 @@ function QuoteIcon() {
     return <div className="w-16 h-16" />; // Placeholder while loading
   }
 
-  return <Icon className="relative w-16 h-16 text-black" />;
+  return <Icon className="w-16 h-16 text-black" />;
 }
 
 interface Testimonial {
@@ -220,12 +220,19 @@ export default function Testimonials({
             </div>
 
             {/* Quote Icon */}
-            <div className="flex justify-center lg:justify-start">
-              <div className="relative">
-                {/* Dark grey circular background */}
-                <div className="absolute w-14 h-14 rounded-full bg-[#606060] -top-1.5 -left-1.5"></div>
-                {/* Quote icon overlapping the circle */}
-                <QuoteIcon />
+            <div className="flex justify-center lg:justify-start mb-8 lg:mb-0">
+              <div className="relative w-16 h-16 flex items-center justify-center">
+                {/* Just the quote icon, no overlapping circle on mobile */}
+                <div className="block lg:hidden">
+                  <QuoteIcon />
+                </div>
+                {/* Desktop: icon with circle background */}
+                <div className="hidden lg:block relative">
+                  <div className="absolute w-14 h-14 rounded-full bg-[#606060] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                  <div className="relative z-10">
+                    <QuoteIcon />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

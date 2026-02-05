@@ -10,15 +10,13 @@ export default defineType({
       title: "Heading",
       type: "string",
       description: "The main heading (e.g., 'Sell Your Land to Us')",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "description",
       title: "Description",
       type: "text",
       description: "The description paragraph",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "email",
       title: "Email Address",
@@ -41,8 +39,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
   ],
 });
 

@@ -9,7 +9,6 @@ import {
 } from "@/lib/blogs-page";
 import BlogCategoryFiltersAndGrid from "@/components/blogs/BlogCategoryFiltersAndGrid";
 import BlogsInternalCta from "@/components/blogs/BlogsInternalCta";
-import BlogsSidebar from "@/components/blogs/BlogsSidebar";
 import BlogsFooterCta from "@/components/blogs/BlogsFooterCta";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import {
@@ -74,8 +73,6 @@ export default async function BlogsPage() {
 
   // Internal CTA: from Sanity (Blogs Page → Internal CTA Block)
   const internalCta = pageData?.internalCtaSection ?? null;
-  // Sidebar: from Sanity (Blogs Page → Blog Sidebar) — desktop: columns, mobile: inline
-  const sidebar = pageData?.sidebarSection ?? null;
   // Footer CTA: from Sanity (Blogs Page → Blog Footer CTA)
   const footerCta = pageData?.footerCtaSection ?? null;
 
@@ -131,9 +128,6 @@ export default async function BlogsPage() {
 
       {/* Section 5: Internal CTA Block (mid-page — converts blog traffic into leads) */}
       <BlogsInternalCta data={internalCta} />
-
-      {/* Section 6: Blog Sidebar (desktop) / Inline (mobile) — Popular Articles, Quick Links, Lead Magnet */}
-      <BlogsSidebar data={sidebar} />
 
       {/* Section 8: Blog Footer CTA (strong) — Ready to Buy or Invest, Request Pricing & Availability */}
       <BlogsFooterCta data={footerCta} />

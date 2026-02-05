@@ -10,8 +10,7 @@ export default defineType({
       title: "Section Title",
       type: "string",
       description: "e.g. What Our Partners Say",
-      validation: (Rule) => Rule.required(),
-      initialValue: "What Our Partners Say",
+            initialValue: "What Our Partners Say",
     },
     {
       name: "subtitle",

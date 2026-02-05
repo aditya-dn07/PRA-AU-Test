@@ -27,8 +27,7 @@ export default defineType({
               title: "Label",
               type: "string",
               description: "Text label displayed below the icon (e.g., 'Live', 'Work', 'Play')",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "iconType",
               title: "Icon Type",
@@ -80,8 +79,7 @@ export default defineType({
       title: "Marquee Text",
       type: "string",
       description: "Text to display in the scrolling marquee strips (e.g., 'PRA DEVELOPMENTS')",
-      validation: (Rule) => Rule.required(),
-    },
+          },
   ],
 });
 

@@ -9,14 +9,12 @@ export default defineType({
       name: "title",
       title: "Section Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "content",
       title: "Content",
       type: "text",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "image",
       title: "Image",
@@ -24,8 +22,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "imageAlt",
       title: "Image Alt Text",

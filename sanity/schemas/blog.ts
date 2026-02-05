@@ -11,8 +11,7 @@ export default defineType({
       name: "title",
       title: "Title",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "slug",
       title: "Slug",
@@ -21,8 +20,7 @@ export default defineType({
         source: "title",
         maxLength: 96,
       },
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "publishedAt",
       title: "Published At",
@@ -97,8 +95,7 @@ export default defineType({
                 ],
                 layout: "radio",
               },
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "level",
               title: "Heading Level",
@@ -145,7 +142,7 @@ export default defineType({
           ],
         },
       ],
-      validation: (Rule) => Rule.required().min(1),
+      validation: (Rule) => Rule.min(1),
     },
     {
       name: "keyBenefitsSection",
@@ -180,8 +177,7 @@ export default defineType({
                   title: "Paragraph",
                   type: "text",
                   rows: 4,
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "image",
                   title: "Image (optional)",
@@ -230,8 +226,7 @@ export default defineType({
                   title: "Subheading (H3)",
                   type: "string",
                   description: "e.g. 'Rooftop Pool Club', 'Fitness Center', 'Bedroom Design'",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "points",
                   title: "Bullet Points / Checklist",
@@ -299,15 +294,13 @@ export default defineType({
                   title: "Block Title (H3)",
                   type: "string",
                   description: "e.g. 'Inspections Are Not Foolproof', 'Who might not need it'",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "body",
                   title: "Body Text",
                   type: "text",
                   rows: 4,
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "icon",
                   title: "Icon",
@@ -362,15 +355,13 @@ export default defineType({
                   title: "Tip Title",
                   type: "string",
                   description: "e.g. 'Tip 1', 'Local Expertise', 'Premium Finishes'",
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "description",
                   title: "Description",
                   type: "text",
                   rows: 4,
-                  validation: (Rule) => Rule.required(),
-                },
+                                  },
                 {
                   name: "icon",
                   title: "Icon (optional)",
@@ -412,8 +403,7 @@ export default defineType({
           rows: 4,
           description:
             "Wrap up the topic and confirm your key message (e.g. Yes — a well-planned layout is worth the investment.).",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
       ],
     },
     {
@@ -476,13 +466,12 @@ export default defineType({
           name: "metaTitle",
           title: "Meta Title",
           type: "string",
-          validation: (Rule) => Rule.required(),
-        },
+                  },
         {
           name: "metaDescription",
           title: "Meta Description",
           type: "text",
-          validation: (Rule) => Rule.required().max(160),
+          validation: (Rule) => Rule.max(160),
         },
         {
           name: "canonicalUrl",

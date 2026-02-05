@@ -14,8 +14,7 @@ export default defineType({
       name: "heading",
       title: "Main Heading",
       type: "string",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "paragraphs",
       title: "Paragraphs",

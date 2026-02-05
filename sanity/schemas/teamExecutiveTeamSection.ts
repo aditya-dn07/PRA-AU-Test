@@ -11,8 +11,7 @@ export default defineType({
       type: "string",
       description: "The main title for the executive team section",
       initialValue: "Meet Our Executive Team",
-      validation: (Rule) => Rule.required(),
-    },
+          },
     {
       name: "teamMembers",
       title: "Team Members",
@@ -25,15 +24,13 @@ export default defineType({
               name: "name",
               title: "Name",
               type: "string",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "role",
               title: "Role/Title",
               type: "string",
               description: "e.g., CEO, CFO, etc.",
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "image",
               title: "Image",
@@ -41,8 +38,7 @@ export default defineType({
               options: {
                 hotspot: true,
               },
-              validation: (Rule) => Rule.required(),
-            },
+                          },
             {
               name: "phone",
               title: "Phone Number",
@@ -66,7 +62,7 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required().min(1),
+      validation: (Rule) => Rule.min(1),
     },
   ],
 });
