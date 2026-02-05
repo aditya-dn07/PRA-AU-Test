@@ -1,6 +1,6 @@
 /**
  * Patch the hero section for the Perth Townhouse Developers page in Sanity.
- * Sets bannerSection.title (small) = "A New Standard of Living"
+ * Sets bannerSection.title (small) = "The PRA Standard"
  * Sets bannerSection.heading (big) = "Perth Townhouse Developers"
  *
  * Run: pnpm run patch:seo-hero-perth-townhouse-developers
@@ -30,7 +30,7 @@ const client = createClient({
 });
 
 const DOC_ID = "seoPage-perth-townhouse-developers";
-const HERO_SUBTITLE = "A New Standard of Living";
+const HERO_SUBTITLE = "The PRA Standard";
 const HERO_HEADING = "Perth Townhouse Developers in Australia";
 
 async function patchHeroTitle() {

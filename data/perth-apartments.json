@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Perth Apartments for Sale in Australia",
     "subheading": "Explore a range of contemporary apartments for sale in Perth, designed to suit a variety of lifestyles and budgets. From sleek city-centre studios to spacious multi-bedroom homes, these properties combine functionality, comfort, and prime locations.",
     "trustSignals": [
@@ -207,6 +207,7 @@
     "closingText": "Clients commend the quality, design, and convenience of Perth apartments. Investors value rental potential, while owner-occupiers appreciate low-maintenance living and prime locations.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Perth"
   },
   "faqSection": {

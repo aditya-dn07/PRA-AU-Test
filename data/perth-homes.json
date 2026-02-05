@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Find Quality Homes for Sale in Perth Built for Modern Living",
     "subheading": "Explore quality homes for sale in Perth located in established and high-growth suburbs. PRA Developments delivers well-designed residences built for everyday comfort, low maintenance and long-term value. Our homes suit both owner-occupiers and investors, offering transparent pricing, modern inclusions and construction that meets Australian building standards.",
     "trustSignals": [
@@ -226,6 +226,7 @@
     "closingText": "Clients consistently highlight the clarity of information, realistic timelines, and overall build quality of PRA Developments homes. Feedback reflects confidence in both the purchasing process and the finished product.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Perth"
   },
   "faqSection": {

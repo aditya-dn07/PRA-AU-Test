@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "3 Bedroom Properties in Australia",
     "subheading": "Well-designed 3 bedroom properties offering space, flexibility and long-term value for buyers across Perth.",
     "trustSignals": [
@@ -209,6 +209,7 @@
     "closingText": "Three-bedroom living allows residents to enjoy these advantages while maintaining comfortable household budgets. Buyer experiences: Buyer feedback consistently highlights the practicality and flexibility of 3 bedroom properties. Many value the ability to adapt rooms as needs change, supporting long-term occupancy or rental success. This sustained appeal contributes to strong confidence in the 3 bedroom segment of the Perth market.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Perth lifestyle and three-bedroom living"
   },
   "faqSection": {

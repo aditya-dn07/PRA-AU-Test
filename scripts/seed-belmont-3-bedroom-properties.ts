@@ -71,6 +71,7 @@ type SeedData = {
     heading: string;
     bodyText?: string;
     imagePath?: string;
+    image2Path?: string;
     items?: Array<{ title?: string; description?: string }>;
     ctaLabel?: string;
     ctaUrl?: string;
@@ -83,6 +84,7 @@ type SeedData = {
       title?: string;
       description?: string;
       imagePath?: string;
+    image2Path?: string;
     }>;
   };
   townhousesForYouSection?: {
@@ -127,6 +129,7 @@ type SeedData = {
     closingText?: string;
     displayType?: "image" | "map";
     imagePath?: string;
+    image2Path?: string;
     imageAlt?: string;
     mapIframeUrl?: string;
   };
@@ -361,6 +364,9 @@ async function seedBelmont3BedroomProperties() {
           asset: { _type: "reference"; _ref: string };
         }
       | undefined;
+    let livingInCCImage2Ref:
+      | { _type: "image"; asset: { _type: "reference"; _ref: string } }
+      | undefined;
     if (sec.displayType !== "map" && sec.imagePath) {
       const fullPath = join(process.cwd(), "public", sec.imagePath);
       try {
@@ -377,6 +383,22 @@ async function seedBelmont3BedroomProperties() {
         console.warn("Could not upload Living in Belmont image:", err);
       }
     }
+    if (sec.displayType !== "map" && sec.image2Path) {
+      const fullPath2 = join(process.cwd(), "public", sec.image2Path);
+      try {
+        console.log(
+          "Uploading Living in Belmont image 2 from public/",
+          sec.image2Path
+        );
+        const assetId2 = await uploadImageToSanity(fullPath2);
+        livingInCCImage2Ref = {
+          _type: "image",
+          asset: { _type: "reference", _ref: assetId2 },
+        };
+      } catch (err) {
+        console.warn("Could not upload Living in Belmont image 2:", err);
+      }
+    }
     livingInCCPayload = {
       livingInCCSection: {
         showSection: sec.showSection ?? true,
@@ -387,6 +409,7 @@ async function seedBelmont3BedroomProperties() {
         closingText: sec.closingText ?? "",
         displayType: sec.displayType ?? "image",
         ...(livingInCCImageRef && { image: livingInCCImageRef }),
+        ...(livingInCCImage2Ref && { image2: livingInCCImage2Ref }),
         imageAlt: sec.imageAlt ?? "Location image",
         ...(sec.displayType === "map" &&
           sec.mapIframeUrl && { mapIframeUrl: sec.mapIframeUrl }),

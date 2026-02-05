@@ -11,6 +11,8 @@ interface LivingInCCProps {
   closingText?: string;
   displayType?: "image" | "map";
   imageSrc?: string;
+  /** Second image, stacked below the first. When not provided, imageSrc is used for both. */
+  imageSrc2?: string;
   imageAlt?: string;
   mapIframeUrl?: string;
 }
@@ -88,6 +90,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
   closingText,
   displayType = "image",
   imageSrc,
+  imageSrc2,
   imageAlt = "Perth landscape",
   mapIframeUrl,
 }) => {
@@ -141,7 +144,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
             )}
           </div>
 
-          {/* Right side - Image or Map */}
+          {/* Right side - 2 images stacked, or Map */}
           <div className="relative">
             {displayType === "map" && mapIframeUrl ? (
               <div className="relative w-full aspect-[4/3] min-h-[280px] md:min-h-[400px] rounded-lg overflow-hidden shadow-lg">
@@ -157,15 +160,29 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
                 />
               </div>
             ) : imageSrc ? (
-              <div className="relative w-full aspect-[4/3] min-h-[280px] md:min-h-[400px] lg:min-h-[480px] rounded-lg overflow-hidden shadow-lg">
-                <Image
-                  src={imageSrc}
-                  alt={imageAlt}
-                  fill
-                  className="object-cover"
-                  priority
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
-                />
+              <div className="flex flex-col gap-4">
+                <div className="relative w-full aspect-[4/3] min-h-[200px] md:min-h-[280px] rounded-lg overflow-hidden shadow-lg">
+                  <Image
+                    src={imageSrc}
+                    alt={imageAlt}
+                    fill
+                    className="object-cover"
+                    priority
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
+                  />
+                </div>
+                {imageSrc2 && (
+                  <div className="relative w-full aspect-[4/3] min-h-[200px] md:min-h-[280px] rounded-lg overflow-hidden shadow-lg">
+                    <Image
+                      src={imageSrc2}
+                      alt={imageAlt}
+                      fill
+                      className="object-cover"
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
+                    />
+                  </div>
+                )}
               </div>
             ) : null}
           </div>

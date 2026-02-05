@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Investment Properties Belmont in Australia",
     "subheading": "Explore high-potential investment properties in Belmont, offering strong rental returns and long-term capital growth. Whether you are an experienced investor or entering the property market for the first time, Belmont investment properties provide diverse opportunities in a thriving Perth suburb.",
     "trustSignals": [
@@ -211,6 +211,7 @@
     "closingText": "Investors highlight strong rental returns, modern designs, and high tenant demand in Belmont properties. Many have seen steady capital growth while maintaining low maintenance costs.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont"
   },
   "faqSection": {

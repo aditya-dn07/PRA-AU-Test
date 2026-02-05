@@ -16,7 +16,7 @@ Mark items as done by changing `[ ]` to `[x]`.
 ## Townhouse Developers Perth Page
 
 - [x] Hero section: content not matched, pointers not added
-- [x] Hero section sub heading: small font size – "A New Standard of Living" – make it across all pages
+- [x] Hero section sub heading: small font size – "The PRA Standard" – make it across all pages
 - [x] Hero section H1 heading: large font size – Page Title (e.g. Perth Townhouse Developers) – make it across all pages
 - [x] Our Building Philosophy Section: content not matching
 - [x] Add Testimonials section
@@ -104,7 +104,7 @@ Mark items as done by changing `[ ]` to `[x]`.
 - [x] MARKET SNAPSHOT section: fix the section width
 - [x] WHY READY-MADE section: add para content
 - [x] What Sets PRA Developments Apart: add 6th point
-- [x] LIVING IN PERTH: add better-sized image or add 2 images
+- [x] LIVING IN PERTH: 2 images stacked (content left, images right)
 - [x] Remove ChatGPT across the website
 
 ---

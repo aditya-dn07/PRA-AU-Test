@@ -153,7 +153,7 @@ async function seedTownhousesInPerth() {
       ],
     },
     bannerSection: {
-      title: "A New Standard of Living",
+      title: "The PRA Standard",
       heading: "Townhouses in Perth in Australia",
     },
     boldVisionSection: {

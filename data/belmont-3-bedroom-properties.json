@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "3 Bedroom Properties in Belmont in Australia",
     "subheading": "Well-located and thoughtfully designed 3 bedroom properties Belmont buyers are seeking offer the right balance between space, practicality and long-term value. Positioned within easy reach of Perth CBD, transport corridors and daily amenities, these homes appeal to families, professionals and investors alike.",
     "trustSignals": [
@@ -206,6 +206,7 @@
     "closingText": "Buyers often cite space, location and flexibility as key reasons for choosing 3 bedroom houses in Belmont. Investors also note consistent rental enquiry and stable tenant demand.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont, Perth"
   },
   "faqSection": {

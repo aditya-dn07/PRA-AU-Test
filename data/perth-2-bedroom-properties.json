@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "2 Bedroom Properties in Australia",
     "subheading": "Flexible, well-designed 2 bedroom properties delivering balanced living, strong buyer appeal and long-term value across Perth.",
     "trustSignals": [
@@ -209,6 +209,7 @@
     "closingText": "Two-bedroom living allows residents to enjoy these benefits while maintaining manageable living costs. Buyer feedback: Buyers consistently value the balance that 2 bedroom properties provide. Feedback highlights practical layouts, ease of living and strong demand from tenants and future buyers. These outcomes reflect thoughtful design and location choices rather than short-term market trends.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Perth lifestyle and two-bedroom living"
   },
   "faqSection": {

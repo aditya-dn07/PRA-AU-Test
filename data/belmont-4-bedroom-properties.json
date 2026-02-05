@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "4 Bedroom Properties Belmont in Australia",
     "subheading": "Spacious, practical and well positioned, 4 bedroom properties Belmont buyers are seeking provide the room needed for growing households without sacrificing access to Perth's key employment and lifestyle hubs. These homes combine generous internal layouts with modern design and strong long-term appeal.",
     "trustSignals": [
@@ -207,6 +207,7 @@
     "closingText": "Buyers consistently highlight space, location and functionality as reasons for choosing 4 bedroom houses in Belmont. Investors also note strong tenant demand and longer lease periods for family-sized homes.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont, Perth"
   },
   "faqSection": {

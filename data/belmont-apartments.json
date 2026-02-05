@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Belmont Apartments in Australia",
     "subheading": "Discover contemporary Belmont apartments designed for convenience, comfort, and investment potential. Whether you are seeking a modern city-edge lifestyle, a secure rental property, or a low-maintenance home, Belmont apartments provide versatile options for all buyers.",
     "trustSignals": [
@@ -207,6 +207,7 @@
     "closingText": "Buyers highlight modern layouts, convenient locations, and strong investment potential. Investors report high demand and consistent rental returns.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont"
   },
   "faqSection": {

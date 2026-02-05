@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "1 Bedroom Properties in Australia",
     "subheading": "Well-designed 1 bedroom properties offering efficient living, strong rental demand and long-term value across Perth's most connected suburbs.",
     "trustSignals": [
@@ -34,7 +34,8 @@
       "Reduced ongoing costs and maintenance",
       "Strong rental demand from singles and couples",
       "Easier property management for investors",
-      "Access to established suburbs close to employment hubs"
+      "Access to established suburbs close to employment hubs",
+      "Growing appeal for downsizers and lifestyle buyers"
     ],
     "closingText": "For buyers seeking entry into the market or a streamlined lifestyle, 1 bedroom properties provide a practical and future-focused option.",
     "ctaLabel": "Explore current availability",
@@ -125,6 +126,11 @@
         "title": "Buyers seeking a secondary or city-based residence",
         "description": "This wide appeal supports both resale demand and rental stability.",
         "icon": "default"
+      },
+      {
+        "title": "Lifestyle buyers prioritising convenience",
+        "description": "Well-located properties close to amenities and transport.",
+        "icon": "default"
       }
     ]
   },
@@ -209,6 +215,7 @@
     "closingText": "1 bedroom properties allow residents to enjoy these benefits without the burden of larger housing costs. Buyer experiences: Buyers consistently value clarity, build quality and practical design when choosing 1 bedroom properties. Feedback highlights ease of living, strong rental interest and satisfaction with overall value. These outcomes reflect a focus on delivering homes that meet real market needs rather than short-term trends.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Perth lifestyle and compact living"
   },
   "faqSection": {

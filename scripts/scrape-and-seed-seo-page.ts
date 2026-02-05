@@ -128,7 +128,7 @@ async function scrapePageContent(url: string): Promise<ScrapedContent> {
     
     if (bannerHeading || bannerTitle) {
       content.bannerSection = {
-        title: "A New Standard of Living", // Always use this title
+        title: "The PRA Standard", // Always use this title
         heading: (bannerHeading || bannerTitle || "Townhouses for Sale in Christchurch").replace(/%/g, " "),
       };
       console.log(`✓ Found banner: ${content.bannerSection.heading}`);

@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Innovative Property Developments Across Perth in Australia",
     "subheading": "Explore modern living with property developments Perth buyers trust for quality, design, and long-term value. Our developments cater to owner-occupiers and investors seeking contemporary homes in desirable locations with strong infrastructure and lifestyle access. Each development is carefully planned to balance design, functionality and market demand, ensuring lasting performance across Perth's growth-focused suburbs.",
     "trustSignals": [
@@ -213,6 +213,7 @@
     "closingText": "Clients highlight location, design, and quality as key reasons for choosing Perth property developments. Investors appreciate strong rental demand, while families value space and modern layouts.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Perth"
   },
   "faqSection": {

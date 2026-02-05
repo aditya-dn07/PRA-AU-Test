@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Townhouses for Sale Belmont in Australia",
     "subheading": "Discover modern townhouses for sale in Belmont, offering contemporary designs, functional layouts, and excellent investment potential. Whether you are buying your first home, upgrading, or seeking a low-maintenance property, Belmont townhouses deliver convenience, quality, and value.",
     "trustSignals": [
@@ -202,6 +202,7 @@
     "closingText": "Buyers praise Belmont townhouses for quality finishes, thoughtful layouts, and convenient locations. Investors report positive rental returns and long-term growth.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont"
   },
   "faqSection": {

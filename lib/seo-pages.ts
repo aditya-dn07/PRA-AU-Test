@@ -162,6 +162,13 @@ export interface SEOLivingInCCSection {
       url?: string;
     };
   };
+  image2?: {
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  };
   imageAlt?: string;
   mapIframeUrl?: string;
 }
@@ -457,6 +464,7 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     showSection,
     sectionTitle,
     heading,
+    bodyText,
     features[]{
       image{
         asset->{
@@ -535,6 +543,13 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     closingText,
     displayType,
     image{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    image2{
       asset->{
         _id,
         _ref,

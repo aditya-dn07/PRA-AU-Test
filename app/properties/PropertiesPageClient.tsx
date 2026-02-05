@@ -331,7 +331,7 @@ export default function PropertiesPageClient({
           {/* Portfolio Grid */}
           {soldOutProperties.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {soldOutProperties.map((property, index) => {
+              {soldOutProperties.slice(0, 3).map((property, index) => {
                 const propertySlug =
                   property.slug ||
                   property.title

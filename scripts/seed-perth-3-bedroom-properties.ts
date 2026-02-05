@@ -361,6 +361,9 @@ async function seedPerth3BedroomProperties() {
           asset: { _type: "reference"; _ref: string };
         }
       | undefined;
+    let livingInCCImage2Ref:
+      | { _type: "image"; asset: { _type: "reference"; _ref: string } }
+      | undefined;
     if (sec.displayType !== "map" && sec.imagePath) {
       const fullPath = join(process.cwd(), "public", sec.imagePath);
       try {
@@ -377,6 +380,22 @@ async function seedPerth3BedroomProperties() {
         console.warn("Could not upload Living in Perth image:", err);
       }
     }
+    if (sec.displayType !== "map" && sec.image2Path) {
+      const fullPath2 = join(process.cwd(), "public", sec.image2Path);
+      try {
+        console.log(
+          "Uploading Living in Perth image 2 from public/",
+          sec.image2Path
+        );
+        const assetId2 = await uploadImageToSanity(fullPath2);
+        livingInCCImage2Ref = {
+          _type: "image",
+          asset: { _type: "reference", _ref: assetId2 },
+        };
+      } catch (err) {
+        console.warn("Could not upload Living in Perth image 2:", err);
+      }
+    }
     livingInCCPayload = {
       livingInCCSection: {
         showSection: sec.showSection ?? true,
@@ -387,6 +406,7 @@ async function seedPerth3BedroomProperties() {
         closingText: sec.closingText ?? "",
         displayType: sec.displayType ?? "image",
         ...(livingInCCImageRef && { image: livingInCCImageRef }),
+        ...(livingInCCImage2Ref && { image2: livingInCCImage2Ref }),
         imageAlt: sec.imageAlt ?? "Location image",
         ...(sec.displayType === "map" &&
           sec.mapIframeUrl && { mapIframeUrl: sec.mapIframeUrl }),

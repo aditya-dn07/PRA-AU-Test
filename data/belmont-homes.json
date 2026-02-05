@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Homes for Sale Belmont in Australia",
     "subheading": "Discover a wide range of homes for sale in Belmont, designed to suit modern lifestyles and investment goals. From contemporary family residences to low-maintenance properties, Belmont offers versatile housing options for buyers seeking convenience, comfort, and long-term value.",
     "trustSignals": [
@@ -202,6 +202,7 @@
     "closingText": "Buyers highlight the quality finishes, practical layouts, and convenient locations of Belmont homes. Investors report strong rental demand and positive long-term growth.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont"
   },
   "faqSection": {

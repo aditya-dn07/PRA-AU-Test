@@ -108,8 +108,13 @@ export default function SEOSlugPageContent({
   testimonialsData = null,
 }: Props) {
   const isDeveloperPage = pageData.pageVariant === "developer";
-  // Developer pages: title (small) = "A New Standard of Living", heading (big) = page-specific title
-  const STANDARD_HERO_SUBTITLE = "A New Standard of Living";
+  // Developer/sales pages: title (small) = "The PRA Standard", heading (big) = page-specific title
+  const STANDARD_HERO_SUBTITLE = "The PRA Standard";
+  const DEFAULT_DEVELOPER_TRUST_SIGNALS = [
+    "Fixed‑Price Contracts",
+    "Australian‑Standard Warranties",
+    "Proven Track Record",
+  ];
   const bannerTitle =
     pageData.bannerSection?.title || STANDARD_HERO_SUBTITLE;
   const bannerHeading =
@@ -117,9 +122,15 @@ export default function SEOSlugPageContent({
     pageData.bannerSection?.breadcrumbLabel ||
     "";
   const bannerSubheading = pageData.bannerSection?.subheading;
-  const bannerTrustSignals = pageData.bannerSection?.trustSignals?.filter(
+  const rawTrustSignals = pageData.bannerSection?.trustSignals?.filter(
     Boolean
   );
+  const bannerTrustSignals =
+    rawTrustSignals && rawTrustSignals.length > 0
+      ? rawTrustSignals
+      : isDeveloperPage
+        ? DEFAULT_DEVELOPER_TRUST_SIGNALS
+        : undefined;
   const bannerBreadcrumbLabel = pageData.bannerSection?.breadcrumbLabel;
   const bannerBackground = pageData.bannerSection?.backgroundImage
     ? getSanityImageUrl(pageData.bannerSection.backgroundImage)
@@ -166,6 +177,21 @@ export default function SEOSlugPageContent({
       : !isDeveloperPage
         ? defaultWhyTownhousesPopularity
         : undefined;
+  const MARKET_SNAPSHOT_DEFAULT_BENEFITS = [
+    "Competitive property prices compared to other capital cities",
+    "Strong population growth and employment opportunities",
+    "Modern housing designed for current lifestyle needs",
+    "Reliable rental demand in well-located suburbs",
+    "Lower maintenance compared to older housing stock",
+    "Ongoing infrastructure investment supporting long-term growth",
+  ];
+  const whyTownhousesPopularityBenefitsPadded =
+    whyTownhousesPopularitySection?.benefits?.length
+      ? Array.from({ length: 6 }, (_, i) =>
+          whyTownhousesPopularitySection!.benefits![i] ??
+          MARKET_SNAPSHOT_DEFAULT_BENEFITS[i]
+        )
+      : [];
 
   // Types of Townhouses (forSale only): image left, content right with H3 subsections
   const typesOfTownhousesRaw = pageData.typesOfTownhousesSection;
@@ -435,6 +461,9 @@ export default function SEOSlugPageContent({
   const livingInCCImageSrc = pageData.livingInCCSection?.image
     ? getSanityImageUrl(pageData.livingInCCSection.image)
     : "";
+  const livingInCCImageSrc2 = pageData.livingInCCSection?.image2
+    ? getSanityImageUrl(pageData.livingInCCSection.image2)
+    : undefined;
   const livingInCCImageAlt =
     pageData.livingInCCSection?.imageAlt || "Location image";
   const livingInCCMapIframeUrl = pageData.livingInCCSection?.mapIframeUrl;
@@ -729,7 +758,15 @@ export default function SEOSlugPageContent({
   const strengthsSmallHeading = pageData.strengthsSection?.smallHeading;
   const strengthsMainHeading = pageData.strengthsSection?.mainHeading;
   const strengthsCardsRaw = pageData.strengthsSection?.cards;
-  const strengthsCards: Array<StrengthsCard> | undefined = strengthsCardsRaw
+  const DEFAULT_STRENGTHS_CARDS: Array<StrengthsCard> = [
+    { title: "Proven Experience", description: "Track record of delivering quality projects across Perth.", icon: "default" },
+    { title: "Quality Build", description: "Premium materials and craftsmanship in every project.", icon: "paint-house" },
+    { title: "Transparent Process", description: "Clear communication from concept to handover.", icon: "document-dollor" },
+    { title: "Strong Locations", description: "Developments in well-connected suburbs with growth potential.", icon: "magnify-money" },
+    { title: "Fixed-Price Certainty", description: "Clear pricing and defined inclusions for buyer confidence.", icon: "man-bulb" },
+    { title: "Australian Standards", description: "Construction that meets Australian building standards and warranties.", icon: "bulb-gear" },
+  ];
+  const rawStrengthsCards = strengthsCardsRaw
     ? strengthsCardsRaw
         .filter(
           (card): card is StrengthsCard =>
@@ -742,7 +779,18 @@ export default function SEOSlugPageContent({
           description: card.description!,
           icon: card.icon || "default",
         }))
-    : undefined;
+    : [];
+  const strengthsCards: Array<StrengthsCard> =
+    rawStrengthsCards.length > 0
+      ? Array.from({ length: 6 }, (_, i) => {
+          const src = rawStrengthsCards[i] ?? DEFAULT_STRENGTHS_CARDS[i];
+          return {
+            title: src.title,
+            description: src.description,
+            icon: src.icon ?? "default",
+          };
+        })
+      : [];
 
   const whyBuyHeading =
     pageData.whyBuySection?.heading || `Why Buy ${bannerHeading}`;
@@ -793,11 +841,7 @@ export default function SEOSlugPageContent({
         heading={bannerHeading}
         backgroundImage={bannerBackground}
         subheading={bannerSubheading}
-        trustSignals={
-          bannerTrustSignals && bannerTrustSignals.length > 0
-            ? bannerTrustSignals
-            : undefined
-        }
+        trustSignals={bannerTrustSignals}
         breadcrumbLabel={bannerBreadcrumbLabel}
       />
       {pageData.pageVariant !== "forSale" &&
@@ -814,15 +858,15 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "forSale" &&
         whyTownhousesPopularitySection?.showSection !== false &&
         whyTownhousesPopularitySection?.heading &&
-        (whyTownhousesPopularitySection.benefits?.length ?? 0) > 0 && (
+        whyTownhousesPopularityBenefitsPadded.length > 0 && (
           <WhyTownhousesSection
             smallHeading={
-              whyTownhousesPopularitySection.smallHeading || "WHY TOWNHOUSES"
+              whyTownhousesPopularitySection.smallHeading || "MARKET SNAPSHOT"
             }
             heading={whyTownhousesPopularitySection.heading}
             bodyText={whyTownhousesPopularitySection.bodyText || ""}
             closingText={whyTownhousesPopularitySection.closingText}
-            benefits={whyTownhousesPopularitySection.benefits || []}
+            benefits={whyTownhousesPopularityBenefitsPadded}
             ctaLabel={whyTownhousesPopularitySection.ctaLabel || "EXPLORE RESIDENCES"}
             ctaUrl={whyTownhousesPopularitySection.ctaUrl || "/properties"}
           />
@@ -930,6 +974,7 @@ export default function SEOSlugPageContent({
             closingText={livingInCCClosingText}
             displayType={livingInCCDisplayType}
             imageSrc={livingInCCImageSrc}
+            imageSrc2={livingInCCImageSrc2}
             imageAlt={livingInCCImageAlt}
             mapIframeUrl={livingInCCMapIframeUrl}
           />
@@ -940,11 +985,23 @@ export default function SEOSlugPageContent({
         (whyTownhousesSection.benefits?.length ?? 0) > 0 && (
           <WhyTownhousesSection
             smallHeading={
-              whyTownhousesSection.smallHeading || "WHY TOWNHOUSES"
+              whyTownhousesSection.smallHeading || "MARKET SNAPSHOT"
             }
             heading={whyTownhousesSection.heading}
             bodyText={whyTownhousesSection.bodyText || ""}
-            benefits={whyTownhousesSection.benefits || []}
+            benefits={Array.from(
+              { length: 6 },
+              (_, i) =>
+                whyTownhousesSection!.benefits![i] ??
+                [
+                  "Lower maintenance than standalone houses",
+                  "Strong rental demand in well-connected locations",
+                  "Efficient land use in growing suburbs",
+                  "Ideal for first-home buyers and investors",
+                  "Modern designs with premium finishes",
+                  "Contemporary layouts meeting current standards",
+                ][i]
+            )}
           />
         )}
       {pageData.pageVariant === "developer" && (
@@ -1012,6 +1069,18 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "developer" && (
         <WhyChooseUs initialData={whyChooseUsData ?? undefined} />
       )}
+      {pageData.pageVariant === "developer" &&
+        strengthsMainHeading &&
+        strengthsCards.length > 0 && (
+          <BenefitsProperties
+            smallHeading={
+              strengthsSmallHeading || "WHAT SETS US APART"
+            }
+            mainHeading={strengthsMainHeading}
+            bodyText=""
+            cards={strengthsCards}
+          />
+        )}
       {/* Developer pages: Testimonials, FAQ + Final CTA then footer (no LivingInCC, Benefits, WhyBuy, GetInTouch) */}
       {pageData.pageVariant === "developer" && (
         <>

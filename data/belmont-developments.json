@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "Property Developments Belmont in Australia",
     "subheading": "Explore a diverse range of property developments in Belmont, offering modern designs, strategic locations, and excellent investment potential. Whether you are buying your first home, upgrading, or investing, Belmont provides opportunities to suit various needs and budgets.",
     "trustSignals": [
@@ -207,6 +207,7 @@
     "closingText": "Clients praise Belmont developments for quality finishes, modern layouts, and excellent locations. Investors report strong rental returns and long-term capital growth.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont"
   },
   "faqSection": {

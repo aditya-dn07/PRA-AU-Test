@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "1 Bedroom Properties Belmont in Australia",
     "subheading": "Well-located 1 bedroom properties in Belmont offering affordability, convenience and strong lifestyle appeal close to Perth CBD.",
     "trustSignals": [
@@ -209,6 +209,7 @@
     "closingText": "Living in a 1 bedroom property in Belmont allows residents to enjoy these benefits with minimal upkeep. Buyer feedback: Buyers consistently highlight location and convenience as key advantages of 1 bedroom houses in Belmont. Many appreciate the balance between affordability and accessibility. This ongoing demand contributes to confidence in the long-term performance of this property type.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont"
   },
   "faqSection": {

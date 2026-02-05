@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "4 Bedroom Properties in Australia",
     "subheading": "Spacious 4 bedroom properties designed for families, multigenerational living and long-term lifestyle security across Perth.",
     "trustSignals": [
@@ -209,6 +209,7 @@
     "closingText": "A four-bedroom home allows residents to enjoy these benefits without compromise. Buyer feedback: Buyers of 4 bedroom properties consistently highlight comfort, flexibility and long-term suitability as key benefits. Many appreciate the ability to adapt rooms for changing needs without relocating. This sustained demand contributes to confidence in the four-bedroom segment across Perth.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Perth lifestyle and four-bedroom living"
   },
   "faqSection": {

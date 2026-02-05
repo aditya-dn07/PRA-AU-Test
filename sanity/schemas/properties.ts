@@ -160,7 +160,7 @@ export default defineType({
           title: "Banner Subtitle (small text)",
           type: "string",
           description:
-            "Small text above the main heading (e.g., 'A New Standard of Living'). Shown in smaller font.",
+            "Small text above the main heading (e.g., 'The PRA Standard'). Shown in smaller font.",
           validation: (Rule) => Rule.required(),
         },
         {
@@ -283,7 +283,8 @@ export default defineType({
           title: "Benefits",
           type: "array",
           of: [{ type: "string" }],
-          description: "List of benefit items",
+          description: "List of benefit items. Use exactly 6 items.",
+          validation: (Rule) => Rule.min(6).max(6),
         },
         {
           name: "closingText",
@@ -332,7 +333,8 @@ export default defineType({
           title: "Benefits / Bullet Points",
           type: "array",
           of: [{ type: "string" }],
-          description: "List of reasons (shown in right column)",
+          description: "List of reasons (shown in right column). Use exactly 6 items.",
+          validation: (Rule) => Rule.min(6).max(6),
         },
         {
           name: "closingText",
@@ -643,6 +645,8 @@ export default defineType({
           name: "cards",
           title: "Cards",
           type: "array",
+          description: "Use exactly 6 cards.",
+          validation: (Rule) => Rule.min(6).max(6),
           of: [
             {
               type: "object",
@@ -1064,7 +1068,8 @@ export default defineType({
               },
             },
           ],
-          validation: (Rule) => Rule.max(6),
+          validation: (Rule) =>
+            Rule.min(6).max(6),
         },
       ],
     },
@@ -1146,7 +1151,8 @@ export default defineType({
               ],
             },
           ],
-          validation: (Rule) => Rule.max(6),
+          validation: (Rule) =>
+            Rule.min(6).max(6),
         },
       ],
     },
@@ -1308,12 +1314,12 @@ export default defineType({
         },
         {
           name: "image",
-          title: "Image",
+          title: "Image (top)",
           type: "image",
           options: {
             hotspot: true,
           },
-          description: "Upload an image for this section",
+          description: "First image (top) - shown stacked above image 2",
           hidden: ({ parent }) =>
             parent?.showSection === false || parent?.displayType === "map",
           validation: (Rule) =>
@@ -1331,6 +1337,18 @@ export default defineType({
               }
               return true;
             }),
+        },
+        {
+          name: "image2",
+          title: "Image 2 (bottom)",
+          type: "image",
+          options: {
+            hotspot: true,
+          },
+          description:
+            "Second image (bottom). When empty, the top image is repeated.",
+          hidden: ({ parent }) =>
+            parent?.showSection === false || parent?.displayType === "map",
         },
         {
           name: "imageAlt",
@@ -1369,10 +1387,11 @@ export default defineType({
     },
     {
       name: "strengthsSection",
-      title: "Our Strengths & Commitments Section",
+      title: "What Sets Us Apart (Developer pages only)",
       type: "object",
-      description: "Not used on developer pages.",
-      hidden: ({ document }) => document?.pageVariant === "developer",
+      description:
+        "Same layout as What Sets Us Apart: 6 cards in 2x3 grid. Shown on developer pages.",
+      hidden: ({ document }) => document?.pageVariant === "forSale",
       fields: [
         {
           name: "smallHeading",
@@ -1442,7 +1461,8 @@ export default defineType({
               },
             },
           ],
-          description: "Array of strength/commitment cards to display",
+          description: "Use exactly 6 cards.",
+          validation: (Rule) => Rule.min(6).max(6),
         },
       ],
     },

@@ -13,7 +13,7 @@
     ]
   },
   "bannerSection": {
-    "title": "A New Standard of Living",
+    "title": "The PRA Standard",
     "heading": "2 Bedroom Properties Belmont in Australia",
     "subheading": "Well-designed 2 bedroom properties Belmont buyers are searching for combine space, functionality and location. Positioned close to Perth CBD, transport links and everyday amenities, these homes suit owner-occupiers and investors seeking long-term value in an established suburb.",
     "trustSignals": [
@@ -206,6 +206,7 @@
     "closingText": "Buyers frequently highlight location convenience, manageable property sizes and long-term demand as key reasons for choosing 2 bedroom houses in Belmont. Investors also note consistent rental enquiry and tenant stability.",
     "displayType": "image",
     "imagePath": "homepage/properties/house1.webp",
+    "image2Path": "homepage/properties/house2.webp",
     "imageAlt": "Living in Belmont, Perth"
   },
   "faqSection": {
