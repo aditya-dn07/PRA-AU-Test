@@ -121,7 +121,6 @@ export default function SEOSlugPageContent({
     pageData.bannerSection?.heading ||
     pageData.bannerSection?.breadcrumbLabel ||
     "";
-  const bannerSubheading = pageData.bannerSection?.subheading;
   const rawTrustSignals = pageData.bannerSection?.trustSignals?.filter(
     Boolean
   );
@@ -136,20 +135,26 @@ export default function SEOSlugPageContent({
     ? getSanityImageUrl(pageData.bannerSection.backgroundImage)
     : "/footer/banner-bg.webp";
 
-  // Quick Answer: use Sanity data when present; for developer pages show default when missing (e.g. before seed)
+  // Quick Answer: use Sanity data when present; show default when missing for both developer and sales pages
   const quickAnswerSectionRaw = pageData.quickAnswerSection;
-  const defaultQuickAnswer = {
+  const defaultQuickAnswerDeveloper = {
     showSection: true,
     smallHeading: "QUICK ANSWER",
     heading: "Townhouse Developers in Perth",
     text: "PRA Developments is a trusted townhouse developer in Perth, delivering high-quality, ready-made homes in well-connected suburbs. Our developments are designed for owner-occupiers and investors seeking modern layouts, fixed pricing, and long-term value backed by Australian building standards.",
   };
+  const defaultQuickAnswerForSale = {
+    showSection: true,
+    smallHeading: "QUICK ANSWER",
+    heading: bannerHeading || "Properties for Sale in Perth",
+    text: "PRA Developments offers quality properties for sale in Perth, delivering well-designed homes in well-connected suburbs. Our properties are designed for owner-occupiers and investors seeking modern layouts, fixed pricing, and long-term value backed by Australian building standards.",
+  };
   const quickAnswerSection =
     quickAnswerSectionRaw?.heading != null
       ? quickAnswerSectionRaw
       : isDeveloperPage
-        ? defaultQuickAnswer
-        : undefined;
+        ? defaultQuickAnswerDeveloper
+        : defaultQuickAnswerForSale;
 
   // Why Townhouses Popularity (forSale only): two-column section like WHY TOWNHOUSES
   const whyTownhousesPopularityRaw = pageData.whyTownhousesPopularitySection;
@@ -840,12 +845,10 @@ export default function SEOSlugPageContent({
         title={bannerTitle}
         heading={bannerHeading}
         backgroundImage={bannerBackground}
-        subheading={bannerSubheading}
         trustSignals={bannerTrustSignals}
         breadcrumbLabel={bannerBreadcrumbLabel}
       />
-      {pageData.pageVariant !== "forSale" &&
-        quickAnswerSection?.showSection !== false &&
+      {quickAnswerSection?.showSection !== false &&
         quickAnswerSection?.heading && (
           <QuickAnswerSection
             smallHeading={
@@ -936,6 +939,8 @@ export default function SEOSlugPageContent({
             mainHeading={townhousesIdealForSection.mainHeading}
             bodyText={townhousesIdealForSection.bodyText}
             cards={townhousesIdealForCards}
+            ctaLabel={townhousesIdealForSection.ctaLabel}
+            ctaUrl={townhousesIdealForSection.ctaUrl ?? "/contact-us"}
           />
         )}
       {pageData.pageVariant === "forSale" && (
@@ -962,6 +967,8 @@ export default function SEOSlugPageContent({
             mainHeading={whatMakesPRADifferentSection.mainHeading}
             bodyText={whatMakesPRADifferentSection.bodyText}
             cards={whatMakesPRADifferentCards}
+            ctaLabel={whatMakesPRADifferentSection.ctaLabel}
+            ctaUrl={whatMakesPRADifferentSection.ctaUrl ?? "/contact-us"}
           />
         )}
       {pageData.pageVariant === "forSale" &&
@@ -1079,6 +1086,8 @@ export default function SEOSlugPageContent({
             mainHeading={strengthsMainHeading}
             bodyText=""
             cards={strengthsCards}
+            ctaLabel={pageData.strengthsSection?.ctaLabel}
+            ctaUrl={pageData.strengthsSection?.ctaUrl ?? "/contact-us"}
           />
         )}
       {/* Developer pages: Testimonials, FAQ + Final CTA then footer (no LivingInCC, Benefits, WhyBuy, GetInTouch) */}

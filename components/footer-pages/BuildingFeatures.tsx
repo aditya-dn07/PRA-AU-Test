@@ -41,7 +41,7 @@ export default function BuildingFeatures({
           {/* Left: Label Block */}
           <div className="pt-2">
             <div className="inline-block">
-              <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold mb-2">
+              <h2 className="text-xs md:text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold mb-2">
                 {sectionTitle}
               </h2>
               <div className="h-[2px] bg-[#B4C3C7] w-full" />
@@ -67,7 +67,7 @@ export default function BuildingFeatures({
             <div
               key={index}
               className={`
-                flex flex-col py-8 md:py-10
+                flex flex-col items-center text-center md:items-start md:text-left py-8 md:py-10
                 md:px-6 lg:px-8
                 ${index !== 0 ? "md:border-l border-zinc-200" : ""}
                 ${index !== features.length - 1 ? "border-b md:border-b-0 border-zinc-100" : ""}

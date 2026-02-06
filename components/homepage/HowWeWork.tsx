@@ -40,20 +40,20 @@ export default function HowWeWork({ initialData }: HowWeWorkProps = {}) {
       <div className="max-w-7xl mx-auto">
         {/* Section label + line */}
         <motion.div
-          className="flex items-center gap-4 mb-6"
+          className="flex flex-col md:flex-row items-center md:items-center gap-4 mb-6"
           initial={{ opacity: 1, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-500 urw-bold whitespace-nowrap">
+          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-500 urw-bold whitespace-nowrap text-center md:text-left">
             {sectionLabel}
           </h3>
-          <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
+          <span className="h-px w-full md:flex-1 md:max-w-[200px] bg-gray-300 hidden md:block" />
         </motion.div>
 
         {/* Main heading */}
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 urw-bold leading-tight mb-12 md:mb-16 max-w-4xl"
+          className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 urw-bold leading-tight mb-12 md:mb-16 max-w-4xl text-center md:text-left"
           initial={{ opacity: 1, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}

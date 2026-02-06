@@ -55,6 +55,12 @@ type SeedData = {
     breadcrumbLabel?: string;
     backgroundImagePath?: string;
   };
+  quickAnswerSection?: {
+    showSection?: boolean;
+    smallHeading?: string;
+    heading: string;
+    text?: string;
+  };
   whyTownhousesPopularitySection?: {
     showSection?: boolean;
     smallHeading?: string;
@@ -437,6 +443,14 @@ async function seedPerth3BedroomProperties() {
       breadcrumbLabel: data.bannerSection.breadcrumbLabel,
       ...(bannerImageRef && { backgroundImage: bannerImageRef }),
     },
+    ...(data.quickAnswerSection?.heading && {
+      quickAnswerSection: {
+        showSection: data.quickAnswerSection.showSection ?? true,
+        smallHeading: data.quickAnswerSection.smallHeading ?? "QUICK ANSWER",
+        heading: data.quickAnswerSection.heading,
+        text: data.quickAnswerSection.text ?? "",
+      },
+    }),
     ...(data.whyTownhousesPopularitySection && {
       whyTownhousesPopularitySection: {
         showSection:

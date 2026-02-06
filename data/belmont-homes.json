@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Homes for Sale Belmont",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Homes for Sale in Belmont",
+    "text": "Discover a wide range of homes for sale in Belmont, designed to suit modern lifestyles and investment goals. PRA Developments offers contemporary family residences and low-maintenance properties with convenience, comfort and long-term value. We deliver transparent pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "KEY BUYER INSIGHTS",

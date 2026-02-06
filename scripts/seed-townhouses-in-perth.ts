@@ -156,6 +156,12 @@ async function seedTownhousesInPerth() {
       title: "The PRA Standard",
       heading: "Townhouses in Perth in Australia",
     },
+    quickAnswerSection: {
+      showSection: true,
+      smallHeading: "QUICK ANSWER",
+      heading: "Townhouses in Perth",
+      text: "Explore quality townhouse developments in Perth with PRA Developments. Modern designs, prime locations, and lasting value for buyers and investors. Our townhouses combine low-maintenance living with practical layouts in well-connected suburbs.",
+    },
     boldVisionSection: {
       heading: "Quality Townhouse Living in Perth",
       text: "PRA Developments delivers thoughtfully designed townhouses in Perth, combining modern living with practical layouts and long-term value. Whether you're a first-home buyer or investor, our townhouse developments offer low-maintenance living in prime locations across Perth.",

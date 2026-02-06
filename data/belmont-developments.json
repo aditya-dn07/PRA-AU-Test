@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Property Developments Belmont",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Property Developments in Belmont",
+    "text": "Explore a diverse range of property developments in Belmont, offering modern designs, strategic locations, and excellent investment potential. PRA Developments caters to first-home buyers, upgraders and investors with opportunities to suit various needs and budgets."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "KEY BUYER INSIGHTS",

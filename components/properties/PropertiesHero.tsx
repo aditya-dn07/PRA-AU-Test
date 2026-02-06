@@ -156,21 +156,6 @@ export default function PropertiesHero() {
               {renderTitle()}
             </motion.h1>
 
-            {/* Subheading */}
-            <motion.p
-              className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto text-white/95 font-light leading-relaxed"
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-                delay: 0.4,
-              }}
-            >
-              {heroData?.subheading ||
-                "Explore available and upcoming properties by PRA Developments — with a current focus on Belmont and surrounding Perth suburbs."}
-            </motion.p>
-
             {/* Badges – same style as homepage Hero */}
             {badgeLabels.length > 0 && (
               <motion.ul

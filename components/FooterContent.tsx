@@ -245,7 +245,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                   return (
                     <Link
                       key={linkIndex}
-                      href={link.url}
+                      href={link.url ?? "#"}
                       className="text-lg md:text-xl block relative group cursor-pointer"
                     >
                       <span className="relative inline-block">{link.label}</span>
@@ -325,7 +325,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
               {bottomSection.legalLinks.map((link, index) => (
                 <Link
                   key={index}
-                  href={link.url}
+                  href={link.url ?? "#"}
                   className="text-white hover:text-gray-300 transition-colors"
                 >
                   {link.label}

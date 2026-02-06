@@ -52,13 +52,13 @@ export default function TypesOfTownhousesSection({
           {/* Right: Content */}
           <div className="order-1 lg:order-2 flex flex-col justify-center">
             <div className="inline-block w-fit mb-6">
-              <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
+              <h2 className="text-xs md:text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
                 {smallHeading}
               </h2>
               <div className="h-[2px] bg-[#B4C3C7] mt-1 w-full" />
             </div>
 
-            <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium text-black leading-[1.1] mb-6 tracking-tight urw-bold">
+            <h3 className="text-5xl md:text-5xl lg:text-6xl font-medium text-black leading-[1.1] mb-6 tracking-tight urw-bold">
               {heading}
             </h3>
 
@@ -86,8 +86,8 @@ export default function TypesOfTownhousesSection({
             </div>
 
             <Link
-              href={ctaUrl}
-              className="text-[11px] uppercase tracking-[0.2em] text-zinc-900 font-bold underline underline-offset-[6px] hover:text-zinc-600 transition-colors inline-flex items-center gap-3 w-fit"
+              href={ctaUrl ?? "/contact-us"}
+              className="text-xs md:text-[11px] uppercase tracking-[0.2em] text-zinc-900 font-bold underline underline-offset-[6px] hover:text-zinc-600 transition-colors inline-flex items-center gap-3 w-fit"
             >
               {ctaLabel}
               <span className="text-lg" aria-hidden>

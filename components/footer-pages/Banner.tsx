@@ -5,8 +5,6 @@ export interface BannerProps {
   title?: string;
   heading: string;
   backgroundImage?: string;
-  /** Optional subheading below the main heading (developer hero). */
-  subheading?: string;
   /** Optional trust signals shown with checkmarks. */
   trustSignals?: string[];
   /** Shown as "Home • {breadcrumbLabel}" at bottom. If empty, breadcrumb is hidden. */
@@ -17,7 +15,6 @@ const Banner = ({
   title,
   heading,
   backgroundImage,
-  subheading,
   trustSignals,
   breadcrumbLabel,
 }: BannerProps) => {
@@ -58,28 +55,26 @@ const Banner = ({
           <h1 className="urw-bold text-3xl md:text-5xl lg:text-6xl text-white max-w-5xl leading-tight whitespace-pre-line">
             {heading}
           </h1>
-          {subheading ? (
-            <p className="sentient-light text-base md:text-lg text-white/95 max-w-2xl mt-6 md:mt-8">
-              {subheading}
-            </p>
-          ) : null}
           {trustSignals && trustSignals.length > 0 ? (
             <ul
-              className="mt-8 md:mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 list-none"
+              className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-3 md:gap-4 list-none"
               role="list"
+              aria-label="Support badges"
             >
               {trustSignals.map((label, i) => (
-                <li
-                  key={i}
-                  className="flex items-center gap-2 text-white text-sm md:text-base sentient-regular"
-                >
+                <li key={i}>
                   <span
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/20 text-white"
-                    aria-hidden
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-sm md:text-base border border-white/25 bg-black/40"
+                    style={{
+                      WebkitBackdropFilter: "blur(4px)",
+                      backdropFilter: "blur(4px)",
+                    }}
                   >
-                    ✓
+                    <span className="text-white/90 shrink-0" aria-hidden>
+                      ✓
+                    </span>
+                    <span className="font-medium">{label}</span>
                   </span>
-                  <span>{label}</span>
                 </li>
               ))}
             </ul>

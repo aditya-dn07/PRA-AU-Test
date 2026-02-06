@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Homes for Sale Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Townhouses for Sale in Perth",
+    "text": "Find quality townhouses for sale in Perth built for modern living. PRA Developments delivers well-designed residences in established and high-growth suburbs, suited to owner-occupiers and investors. We offer transparent pricing, premium inclusions and Australian-standard builds."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "WHY DEMAND FOR HOMES",

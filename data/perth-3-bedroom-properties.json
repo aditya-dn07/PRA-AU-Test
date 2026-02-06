@@ -24,6 +24,12 @@
     "breadcrumbLabel": "3 Bedroom Properties in Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "3 Bedroom Properties for Sale in Perth",
+    "text": "Well-designed 3 bedroom properties offering space, flexibility and long-term value for buyers across Perth. PRA Developments delivers homes suited to families and investors, with modern layouts, fixed pricing and construction that meets Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "3 BEDROOM AT A GLANCE",

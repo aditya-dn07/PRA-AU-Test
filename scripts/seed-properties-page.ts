@@ -99,6 +99,18 @@ async function seedPropertiesPage() {
       title: "Properties",
       backgroundImage: imageRef(bannerBgId),
       breadcrumbLabel: "Properties",
+      viewPropertyButtonText: "View Property",
+    };
+
+    // === INQUIRE SECTION (property detail pages) ===
+    const inquireData = {
+      _id: "propertiesInquireSection",
+      _type: "propertiesInquireSection",
+      propertiesLabel: "Properties",
+      propertiesLink: "/properties",
+      portfolioLabel: "Portfolio",
+      portfolioLink: "/portfolio",
+      inquireEmail: "paiman@pradevelopments.com.au",
     };
 
     // Upsert all documents
@@ -108,6 +120,7 @@ async function seedPropertiesPage() {
     await Promise.all([
       client.createOrReplace(seoData),
       client.createOrReplace(bannerData),
+      client.createOrReplace(inquireData),
     ]);
 
     // eslint-disable-next-line no-console

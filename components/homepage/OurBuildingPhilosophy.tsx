@@ -75,20 +75,20 @@ export default function OurBuildingPhilosophy({
       <div className="max-w-7xl mx-auto">
         {/* Section label + line */}
         <motion.div
-          className="flex items-center gap-4 mb-6"
+          className="flex flex-col md:flex-row items-center md:items-center gap-4 mb-6"
           initial={{ opacity: 1, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap">
+          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap text-center md:text-left">
             {sectionTitle}
           </h3>
-          <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
+          <span className="h-px w-full md:flex-1 md:max-w-[200px] bg-gray-300 hidden md:block" />
         </motion.div>
 
         {/* Main section title */}
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 urw-bold leading-tight mb-6 max-w-4xl"
+          className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 urw-bold leading-tight mb-6 max-w-4xl text-center md:text-left"
           initial={{ opacity: 1, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
@@ -98,7 +98,7 @@ export default function OurBuildingPhilosophy({
 
         {/* Body text */}
         <motion.p
-          className="text-lg text-zinc-600 leading-relaxed sentient-light max-w-3xl mb-12 md:mb-16"
+          className="text-lg text-zinc-600 leading-relaxed sentient-light max-w-3xl mb-12 md:mb-16 text-center md:text-left"
           initial={{ opacity: 1, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
@@ -136,11 +136,11 @@ export default function OurBuildingPhilosophy({
                     />
                   </div>
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold text-zinc-800 urw-bold mb-3">
+                <h3 className="text-xl md:text-2xl font-bold text-zinc-800 urw-bold mb-3 text-center md:text-left">
                   {feature.title}
                 </h3>
                 {feature.description && (
-                  <p className="text-zinc-600 sentient-light leading-relaxed">
+                  <p className="text-zinc-600 sentient-light leading-relaxed text-center md:text-left">
                     {feature.description}
                   </p>
                 )}
@@ -151,6 +151,7 @@ export default function OurBuildingPhilosophy({
 
         {/* Internal link - Button */}
         <motion.div
+          className="flex justify-center md:justify-start"
           initial={{ opacity: 1, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, delay: 0.7, ease: "easeOut" }}

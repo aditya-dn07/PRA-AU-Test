@@ -351,7 +351,7 @@ export default function Navbar() {
                                   ) => (
                                     <Link
                                       key={subIndex}
-                                      href={subItem.url}
+                                      href={subItem.url ?? "#"}
                                       target={
                                         subItem.isExternal
                                           ? "_blank"
@@ -378,7 +378,7 @@ export default function Navbar() {
                     return (
                       <Link
                         key={itemIndex}
-                        href={item.url}
+                        href={item.url ?? "#"}
                         target={item.isExternal ? "_blank" : undefined}
                         rel={
                           item.isExternal ? "noopener noreferrer" : undefined
@@ -400,7 +400,7 @@ export default function Navbar() {
     return (
       <Link
         key={index}
-        href={link.url}
+        href={link.url ?? "#"}
         className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase"
       >
         <span className="block transition-transform duration-300 group-hover:-translate-y-full">

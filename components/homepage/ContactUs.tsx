@@ -39,8 +39,6 @@ export default function ContactUs(
   }: ContactUsProps = {} as ContactUsProps
 ) {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [contactUsSection, setContactUsSection] =
     useState<ContactUsSectionData | null>(null);
 
@@ -96,124 +94,19 @@ export default function ContactUs(
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
 
-  // Swipe detection functions
-  const minSwipeDistance = 50;
-
-  const onTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe && currentSlide < totalSlides - 1) {
-      nextSlide();
-    }
-    if (isRightSwipe && currentSlide > 0) {
-      prevSlide();
-    }
-  };
   return (
-    <section className="relative h-auto bg-zinc-800 py-16 md:py-24 px-6 sm:px-8 overflow-hidden">
+    <section className="relative h-auto bg-zinc-800 py-12 md:py-24 px-6 sm:px-8 overflow-hidden">
       <div className="max-w-full">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 lg:items-stretch">
-          {/* Left Side - 60% */}
-          <div className="lg:w-[60%] flex order-2 lg:order-1 min-h-[320px] md:min-h-[420px]">
-            <div className="relative overflow-hidden rounded-lg w-full h-full min-h-[320px] md:min-h-[420px]">
-              {/* Image Carousel */}
-              <div
-                className="flex transition-transform duration-500 ease-in-out h-full"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-                onTouchStart={onTouchStart}
-                onTouchMove={onTouchMove}
-                onTouchEnd={onTouchEnd}
-              >
-                {images.map((image, index) => (
-                  <div key={index} className="w-full flex-shrink-0 h-full min-h-[320px] md:min-h-[420px]">
-                    <div className="relative h-full min-h-[320px] md:min-h-[420px]">
-                      <Image
-                        src={image.src}
-                        alt={`Contact Us Image ${index + 1}`}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Large Circular Navigation Buttons */}
-              <div className="absolute inset-0 flex items-center justify-between px-8 pointer-events-none">
-                <div className="pointer-events-auto">
-                  <button
-                    onClick={prevSlide}
-                    className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-zinc-50 transition-colors"
-                  >
-                    <svg
-                      className="w-6 h-6 text-black"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M15 19l-7-7 7-7"
-                      />
-                    </svg>
-                  </button>
-                </div>
-                <div className="pointer-events-auto">
-                  <button
-                    onClick={nextSlide}
-                    className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-zinc-50 transition-colors"
-                  >
-                    <svg
-                      className="w-6 h-6 text-black"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              {/* Direction Label */}
-              <div className="absolute bottom-4 left-4">
-                <span className="text-white text-sm font-medium">
-                  {images[currentSlide].direction}
-                  <span className="block h-0.5 w-8 bg-[#ffcb05] mt-1"></span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side - 40% */}
-          <div className="lg:w-[40%] order-1 lg:order-2 flex">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 lg:items-stretch">
+          {/* Contact block - first on mobile, right on desktop */}
+          <div className="lg:w-[40%] order-first lg:order-2 flex">
             <div
               ref={rightSectionRef}
-              className="max-w-xl w-full flex flex-col justify-center"
+              className="max-w-xl w-full flex flex-col justify-center text-center lg:text-left items-center lg:items-start"
             >
               {/* Small Title */}
               <motion.div
-                className="mb-6"
+                className="mb-6 flex flex-col items-center lg:items-start"
                 initial={{ opacity: 0, y: 50 }}
                 animate={
                   isRightSectionInView
@@ -222,9 +115,9 @@ export default function ContactUs(
                 }
                 transition={{ duration: 0.6, delay: 0 }}
               >
-                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-white urw-bold">
+                <h3 className="text-sm md:text-[12px] tracking-[0.2em] uppercase font-medium text-white urw-bold">
                   {smallHeading || contactUsSection?.title || "Contact Us"}
-                  <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
+                  <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto lg:mx-0"></span>
                 </h3>
               </motion.div>
 
@@ -244,8 +137,8 @@ export default function ContactUs(
                   "Contact us today to schedule a viewing and take the first step towards your dream house."}
               </motion.h2>
 
-              {/* Contact Details - aligned row on larger screens */}
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-6 urw-bold">
+              {/* Contact Details - aligned row */}
+              <div className="flex flex-row flex-wrap justify-center lg:justify-start gap-6 lg:gap-8 urw-bold items-center">
                 {/* Email */}
                 {(email || contactUsSection?.contactInfo?.email) && (
                   <motion.a
@@ -259,7 +152,7 @@ export default function ContactUs(
                     }
                     transition={{ duration: 0.6, delay: 0.4 }}
                   >
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
+                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05] flex-shrink-0">
                       <svg
                         className="w-6 h-6 text-black transition-colors group-hover:text-white"
                         fill="none"
@@ -293,7 +186,7 @@ export default function ContactUs(
                     }
                     transition={{ duration: 0.6, delay: 0.6 }}
                   >
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
+                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05] flex-shrink-0">
                       <svg
                         className="w-6 h-6 text-black transition-colors group-hover:text-white"
                         fill="none"
@@ -330,7 +223,7 @@ export default function ContactUs(
                         }
                         transition={{ duration: 0.6, delay: 0.4 }}
                       >
-                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
+                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05] flex-shrink-0">
                           <svg
                             className="w-6 h-6 text-black transition-colors group-hover:text-white"
                             fill="none"
@@ -360,7 +253,7 @@ export default function ContactUs(
                         }
                         transition={{ duration: 0.6, delay: 0.6 }}
                       >
-                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05]">
+                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center transition-colors group-hover:bg-[#ffcb05] flex-shrink-0">
                           <svg
                             className="w-6 h-6 text-black transition-colors group-hover:text-white"
                             fill="none"
@@ -384,11 +277,121 @@ export default function ContactUs(
               </div>
             </div>
           </div>
+
+          {/* Image block - second on mobile, left on desktop */}
+          <div className="lg:w-[60%] order-last lg:order-1 flex min-h-[280px] md:min-h-[420px]">
+            <div className="relative rounded-lg w-full h-full min-h-[280px] md:min-h-[420px]">
+              {/* Mobile: Full-width single image or native scroll */}
+              <div
+                className="lg:hidden flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory min-h-[280px] -mx-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] touch-pan-x"
+                style={{ WebkitOverflowScrolling: "touch" }}
+              >
+                {images.map((image, index) => (
+                  <div
+                    key={index}
+                    className="flex-shrink-0 snap-start w-full min-w-full"
+                  >
+                    <div className="relative w-full aspect-[4/3] min-h-[280px]">
+                      <Image
+                        src={image.src}
+                        alt={`Contact Us Image ${index + 1}`}
+                        fill
+                        className="object-cover"
+                        sizes="100vw"
+                      />
+                      <div className="absolute bottom-4 left-4">
+                        <span className="text-white text-sm font-semibold drop-shadow-md">
+                          {image.direction}
+                          <span className="block h-0.5 w-8 bg-[#ffcb05] mt-1.5"></span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop: Carousel with buttons */}
+              <div className="hidden lg:block relative overflow-hidden h-full min-h-[420px]">
+                <div
+                  className="flex transition-transform duration-500 ease-in-out h-full"
+                  style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                >
+                  {images.map((image, index) => (
+                    <div
+                      key={index}
+                      className="w-full flex-shrink-0 h-full min-h-[420px]"
+                    >
+                      <div className="relative h-full min-h-[420px]">
+                        <Image
+                          src={image.src}
+                          alt={`Contact Us Image ${index + 1}`}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Navigation Buttons - Desktop only */}
+                <div className="absolute inset-0 flex items-center justify-between px-8 pointer-events-none">
+                  <div className="pointer-events-auto">
+                    <button
+                      onClick={prevSlide}
+                      className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-zinc-50 transition-colors"
+                    >
+                      <svg
+                        className="w-6 h-6 text-black"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 19l-7-7 7-7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="pointer-events-auto">
+                    <button
+                      onClick={nextSlide}
+                      className="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-zinc-50 transition-colors"
+                    >
+                      <svg
+                        className="w-6 h-6 text-black"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Direction Label - Desktop */}
+                <div className="absolute bottom-4 left-4">
+                  <span className="text-white text-sm font-medium">
+                    {images[currentSlide].direction}
+                    <span className="block h-0.5 w-8 bg-[#ffcb05] mt-1"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <style>{`
         .contact-us-heading {
-          font-size: clamp(1.625rem, 3.75vw, 3.25rem);
+          font-size: clamp(2rem, 4vw, 3.25rem);
         }
       `}</style>
     </section>

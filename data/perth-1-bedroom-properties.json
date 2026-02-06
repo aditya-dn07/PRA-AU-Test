@@ -24,6 +24,12 @@
     "breadcrumbLabel": "1 Bedroom Properties in Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "1 Bedroom Properties for Sale in Perth",
+    "text": "Well-designed 1 bedroom properties offering efficient living, strong rental demand and long-term value across Perth's most connected suburbs. PRA Developments delivers compact homes suited to singles, couples and investors seeking affordability, low maintenance and modern layouts backed by Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "1 BEDROOM AT A GLANCE",

@@ -18,6 +18,10 @@ interface BenefitsPropertiesProps {
     description?: string;
     icon?: string;
   }>;
+  /** CTA button text (editable from Sanity) */
+  ctaLabel?: string;
+  /** CTA button URL (editable from Sanity) */
+  ctaUrl?: string;
 }
 
 // Function to sanitize text and remove any JavaScript code
@@ -70,6 +74,8 @@ const BenefitsNewDevelopments = (
     mainHeading,
     bodyText,
     cards,
+    ctaLabel = "Contact Us",
+    ctaUrl = "/contact-us",
   }: BenefitsPropertiesProps = {} as BenefitsPropertiesProps
 ) => {
   const defaultBenefits: StrengthsCard[] = [
@@ -178,11 +184,11 @@ const BenefitsNewDevelopments = (
   return (
     <section className="py-16 px-4 bg-[#f6f1ea]">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-sm text-center uppercase tracking-[0.2em] urw-bold">
+        <h2 className="text-base md:text-sm text-center uppercase tracking-[0.2em] urw-bold">
           {sanitizedSmallHeading || "Our Strengths & Commitments"}
         </h2>
         <div className="w-16 mx-auto h-1 bg-[#ffcb05] mt-2"></div>
-        <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-6 urw-bold mt-12">
+        <h2 className="text-5xl md:text-6xl text-zinc-700 text-center mb-6 urw-bold mt-12">
           {sanitizedMainHeading || "What Sets Us Apart"}
         </h2>
         {bodyText ? (
@@ -244,10 +250,10 @@ const BenefitsNewDevelopments = (
         {/* CTA Button */}
         <div className="flex justify-center mt-12">
           <Link
-            href="/contact-us"
-            className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
+            href={ctaUrl ?? "/contact-us"}
+            className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm md:text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
           >
-            Contact Us
+            {ctaLabel}
             <GoArrowRight className="text-2xl mb-0.5" />
           </Link>
         </div>

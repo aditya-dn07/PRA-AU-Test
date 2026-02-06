@@ -25,6 +25,13 @@ export default defineType({
       description: "The label shown in the breadcrumb (e.g., 'Properties')",
       initialValue: "Properties",
     },
+    {
+      name: "viewPropertyButtonText",
+      title: "View Property Button Text",
+      type: "string",
+      description: "Text for the View Property button on property cards",
+      initialValue: "View Property",
+    },
   ],
 });
 

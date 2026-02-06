@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Investment Properties Belmont",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Investment Properties in Belmont",
+    "text": "Explore high-potential investment properties in Belmont, offering strong rental returns and long-term capital growth. PRA Developments provides diverse opportunities for experienced investors and first-time buyers in a thriving Perth suburb. We deliver transparent pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "KEY BUYER INSIGHTS",

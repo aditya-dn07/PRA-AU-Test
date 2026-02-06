@@ -16,7 +16,7 @@ const QuickAnswerSection = ({
           {/* Left Side - Small label (e.g. QUICK ANSWER) */}
           <div className="lg:col-span-3">
             <div className="text-white">
-              <h2 className="text-sm uppercase tracking-[0.2em] urw-bold">
+              <h2 className="text-base md:text-sm uppercase tracking-[0.2em] urw-bold">
                 {smallHeading}
               </h2>
               <div className="w-16 h-1 bg-[#ffcb05] mt-4"></div>
@@ -27,7 +27,7 @@ const QuickAnswerSection = ({
           <div className="lg:col-span-9">
             <div className="text-white">
               {/* Main Heading */}
-              <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold leading-tight mb-8 urw-bold">
+              <h2 className="text-4xl md:text-4xl lg:text-6xl font-bold leading-tight mb-8 urw-bold">
                 {heading}
               </h2>
 

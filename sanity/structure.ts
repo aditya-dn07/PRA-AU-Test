@@ -1104,6 +1104,15 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("propertiesFinalCTASection")
                 ),
 
+              // Inquire Section (property detail pages)
+              Sapi.listItem()
+                .title("Inquire Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("propertiesInquireSection")
+                    .documentId("propertiesInquireSection")
+                ),
+
               // Banner Section
               Sapi.listItem()
                 .title("Banner Section")

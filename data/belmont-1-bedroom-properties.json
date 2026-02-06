@@ -24,6 +24,12 @@
     "breadcrumbLabel": "1 Bedroom Properties in Belmont",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "1 Bedroom Properties for Sale in Belmont",
+    "text": "Well-located 1 bedroom properties in Belmont offering affordability, convenience and strong lifestyle appeal close to Perth CBD. PRA Developments delivers compact homes suited to singles, couples and investors, with transparent pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "1 BEDROOM AT A GLANCE",

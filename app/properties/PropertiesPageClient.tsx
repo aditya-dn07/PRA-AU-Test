@@ -299,7 +299,9 @@ export default function PropertiesPageClient({
                     {/* View Property CTA */}
                     <Link href={propertyUrl} className="block mt-auto">
                       <button className="w-full bg-[#ffcb05] text-black px-6 py-3 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm md:text-base flex items-center justify-center gap-2 group">
-                        <span>View Property</span>
+                        <span>
+                          {bannerSection?.viewPropertyButtonText ?? "View Property"}
+                        </span>
                         <GoArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </button>
                     </Link>
@@ -418,7 +420,7 @@ export default function PropertiesPageClient({
                         </div>
                         <div className="mt-auto pt-4">
                           <span className="inline-flex items-center gap-2 text-[#ffcb05] font-semibold urw-bold text-sm group-hover:gap-3 transition-all">
-                            View Property
+                            {bannerSection?.viewPropertyButtonText ?? "View Property"}
                             <GoArrowRight className="w-4 h-4" />
                           </span>
                         </div>

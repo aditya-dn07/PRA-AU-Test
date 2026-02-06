@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Property Developments Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Property Developments in Perth",
+    "text": "Explore modern living with property developments Perth buyers trust for quality, design, and long-term value. PRA Developments caters to owner-occupiers and investors seeking contemporary homes in desirable locations with strong infrastructure and lifestyle access."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "WHY DEMAND FOR NEW DEVELOPMENTS",

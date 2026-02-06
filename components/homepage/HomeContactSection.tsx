@@ -44,47 +44,36 @@ export default function HomeContactSection({
       className="relative py-0 border-y-4 border-[#ffcb05] overflow-hidden"
     >
       <div className="flex flex-col md:flex-row h-auto md:min-h-[600px] lg:min-h-[700px]">
-        {/* Left Column - Image (50% width) */}
-        <div className="relative w-full md:w-1/2 h-64 md:h-full min-h-[400px] md:min-h-[600px] lg:min-h-[700px]">
-          <Image
-            src={contactImage}
-            alt="Contact Us"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-
-        {/* Right Column - Contact Info (50% width) */}
-        <div className="w-full md:w-1/2 bg-zinc-800 flex items-end justify-end p-8 md:p-12 lg:p-16">
+        {/* Contact Info - FIRST on mobile, right column on desktop */}
+        <div className="order-1 md:order-2 w-full md:w-1/2 bg-zinc-800 flex items-center justify-center md:items-end md:justify-end p-8 md:p-12 lg:p-16">
           <motion.div
-            className="w-full max-w-2xl text-right"
+            className="w-full max-w-2xl text-center md:text-right"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            {/* Heading - Right Aligned */}
-            <div className="mb-8 md:mb-12 flex flex-col items-end">
+            {/* Heading */}
+            <div className="mb-8 md:mb-12 flex flex-col items-center md:items-end">
               <h2 className="text-sm tracking-[0.2em] uppercase text-white urw-bold mb-2">
                 {heading}
               </h2>
               <div className="h-1 w-20 bg-[#ffcb05]"></div>
             </div>
 
-            {/* Main Call-to-Action Text - Right Aligned */}
-            <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white urw-bold mb-12 md:mb-16 leading-tight text-right">
+            {/* Main Call-to-Action Text */}
+            <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white urw-bold mb-12 md:mb-16 leading-tight text-center md:text-right">
               {content}
             </p>
 
-            {/* Contact Information - Right Aligned */}
-            <div className="space-y-6 flex flex-col">
+            {/* Contact Information - left-aligned on mobile, right on desktop */}
+            <div className="space-y-6 flex flex-col items-start md:items-end">
               {/* Email */}
               <a
                 href={`mailto:${email}`}
-                className="flex items-center gap-4 group justify-end"
+                className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
-                  <HiMail className="w-6 h-6 text-white group-hover:text-black transition-colors" />
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
+                  <HiMail className="w-6 h-6 text-black group-hover:text-black transition-colors" />
                 </div>
                 <span className="text-white text-lg md:text-xl sentient-light">
                   {email}
@@ -94,10 +83,10 @@ export default function HomeContactSection({
               {/* Phone */}
               <a
                 href={`tel:${phone.replace(/\s/g, "")}`}
-                className="flex items-center gap-4 group justify-end"
+                className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
-                  <HiPhone className="w-6 h-6 text-white group-hover:text-black transition-colors" />
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
+                  <HiPhone className="w-6 h-6 text-black group-hover:text-black transition-colors" />
                 </div>
                 <span className="text-white text-lg md:text-xl sentient-light">
                   {phone}
@@ -105,6 +94,17 @@ export default function HomeContactSection({
               </a>
             </div>
           </motion.div>
+        </div>
+
+        {/* Image - SECOND on mobile, left column on desktop */}
+        <div className="order-2 md:order-1 relative w-full md:w-1/2 h-64 md:h-full min-h-[320px] md:min-h-[600px] lg:min-h-[700px]">
+          <Image
+            src={contactImage}
+            alt="Contact Us"
+            fill
+            className="object-cover"
+            priority
+          />
         </div>
       </div>
     </section>

@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Homes for Sale Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Homes for Sale in Perth",
+    "text": "PRA Developments offers quality homes for sale in Perth built for modern living. Our well-designed residences are located in established and high-growth suburbs, suited to both owner-occupiers and investors. We deliver transparent pricing, premium inclusions and construction that meets Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "MARKET SNAPSHOT",

@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Investment Properties Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Investment Properties in Perth",
+    "text": "Discover a range of high-quality investment properties in Perth, designed to deliver strong rental returns and long-term capital growth. PRA Developments offers strategic locations, modern designs and excellent market potential for first-time investors and portfolio builders."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "KEY BUYER INSIGHTS",

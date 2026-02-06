@@ -102,6 +102,7 @@ import propertiesOffPlanTurnkeySection from "./propertiesOffPlanTurnkeySection";
 import propertiesBuyerPathwaysSection from "./propertiesBuyerPathwaysSection";
 import propertiesFAQsSection from "./propertiesFAQsSection";
 import propertiesFinalCTASection from "./propertiesFinalCTASection";
+import propertiesInquireSection from "./propertiesInquireSection";
 import portfolioSEOSettings from "./portfolioSEOSettings";
 import portfolioBannerSection from "./portfolioBannerSection";
 import contactUsSEOSettings from "./contactUsSEOSettings";
@@ -217,6 +218,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   propertiesBuyerPathwaysSection,
   propertiesFAQsSection,
   propertiesFinalCTASection,
+  propertiesInquireSection,
   portfolioSEOSettings,
   portfolioBannerSection,
   contactUsSEOSettings,

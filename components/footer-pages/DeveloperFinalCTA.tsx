@@ -56,7 +56,7 @@ export default function DeveloperFinalCTA({
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         <motion.h2
-          className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 md:mb-8 urw-bold leading-tight"
+          className="text-5xl md:text-5xl lg:text-6xl font-bold text-white mb-6 md:mb-8 urw-bold leading-tight"
           initial={{ y: 50, opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -83,7 +83,7 @@ export default function DeveloperFinalCTA({
             <Link
               href={primaryHref}
               onClick={handlePrimaryClick}
-              className="bg-[#ffcb05] text-black px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-[#e6b800] transition-all duration-300 urw-bold text-sm md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 shadow-lg hover:shadow-xl inline-flex"
+              className="bg-[#ffcb05] text-black px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-[#e6b800] transition-all duration-300 urw-bold text-base md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 shadow-lg hover:shadow-xl inline-flex"
             >
               <span>{primaryCtaText}</span>
               <GoArrowRight className="text-xl md:text-2xl group-hover:translate-x-2 transition-transform duration-300" />
@@ -93,7 +93,7 @@ export default function DeveloperFinalCTA({
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
             <Link
               href={secondaryHref}
-              className="border-2 border-white/90 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300 urw-bold text-sm md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 backdrop-blur-sm bg-white/5 hover:bg-white"
+              className="border-2 border-white/90 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300 urw-bold text-base md:text-base tracking-[0.2em] uppercase group flex items-center gap-3 backdrop-blur-sm bg-white/5 hover:bg-white"
             >
               <span>{secondaryCtaText}</span>
               <GoArrowRight className="text-xl md:text-2xl group-hover:translate-x-2 transition-transform duration-300" />

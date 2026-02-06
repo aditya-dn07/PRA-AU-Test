@@ -204,7 +204,7 @@ export default defineType({
       title: "Quick Answer / AI Summary Section",
       type: "object",
       description:
-        "Optional section below the hero (e.g. for developer pages). Styled like Bold Vision.",
+        "Optional section below the hero for both developer and sales pages. Styled like Bold Vision.",
       fields: [
         {
           name: "showSection",
@@ -678,6 +678,20 @@ export default defineType({
             },
           ],
         },
+        {
+          name: "ctaLabel",
+          title: "CTA Button Text",
+          type: "string",
+          description: "Text for the CTA button (e.g. Contact Us)",
+          initialValue: "Contact Us",
+        },
+        {
+          name: "ctaUrl",
+          title: "CTA Button Link",
+          type: "string",
+          description: "URL for the CTA button (e.g. /contact-us)",
+          initialValue: "/contact-us",
+        },
       ],
     },
     {
@@ -1136,6 +1150,20 @@ export default defineType({
           validation: (Rule) =>
             Rule.min(6).max(6),
         },
+        {
+          name: "ctaLabel",
+          title: "CTA Button Text",
+          type: "string",
+          description: "Text for the CTA button (e.g. Contact Us)",
+          initialValue: "Contact Us",
+        },
+        {
+          name: "ctaUrl",
+          title: "CTA Button Link",
+          type: "string",
+          description: "URL for the CTA button (e.g. /contact-us)",
+          initialValue: "/contact-us",
+        },
       ],
     },
     {
@@ -1443,6 +1471,20 @@ export default defineType({
           ],
           description: "Use exactly 6 cards.",
           validation: (Rule) => Rule.min(6).max(6),
+        },
+        {
+          name: "ctaLabel",
+          title: "CTA Button Text",
+          type: "string",
+          description: "Text for the CTA button (e.g. Contact Us)",
+          initialValue: "Contact Us",
+        },
+        {
+          name: "ctaUrl",
+          title: "CTA Button Link",
+          type: "string",
+          description: "URL for the CTA button (e.g. /contact-us)",
+          initialValue: "/contact-us",
         },
       ],
     },

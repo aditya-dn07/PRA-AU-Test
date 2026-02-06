@@ -24,6 +24,12 @@
     "breadcrumbLabel": "4 Bedroom Properties in Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "4 Bedroom Properties for Sale in Perth",
+    "text": "Spacious 4 bedroom properties designed for families, multigenerational living and long-term lifestyle security across Perth. PRA Developments offers quality homes with transparent pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "4 BEDROOM AT A GLANCE",

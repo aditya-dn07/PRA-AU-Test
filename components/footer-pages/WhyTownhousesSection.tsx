@@ -42,13 +42,13 @@ const LandmarkSection = ({
           {/* Left Side: Content */}
           <div className="lg:col-span-5 flex flex-col lg:pr-12 pb-0 lg:pb-0">
             <div className="inline-block w-fit mb-4">
-              <h2 className="text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
+              <h2 className="text-xs md:text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
                 {smallHeading}
               </h2>
               <div className="h-[2px] bg-[#B4C3C7] mt-1 w-full" />
             </div>
             
-            <h3 className="text-4xl md:text-5xl font-medium text-black leading-[1.1] mb-6 tracking-tight urw-bold">
+            <h3 className="text-5xl md:text-5xl font-medium text-black leading-[1.1] mb-6 tracking-tight urw-bold">
               {heading}
             </h3>
             
@@ -64,8 +64,8 @@ const LandmarkSection = ({
             )}
 
             <Link
-              href={ctaUrl}
-              className="text-[11px] uppercase tracking-[0.2em] text-zinc-900 font-bold underline underline-offset-[6px] hover:text-zinc-600 transition-colors inline-flex items-center gap-3 mb-8 md:mb-0"
+              href={ctaUrl ?? "#"}
+              className="text-xs md:text-[11px] uppercase tracking-[0.2em] text-zinc-900 font-bold underline underline-offset-[6px] hover:text-zinc-600 transition-colors inline-flex items-center gap-3 mb-8 md:mb-0"
             >
               {ctaLabel}
               <span className="text-lg" aria-hidden>→</span>

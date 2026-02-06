@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Perth Apartments for Sale",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Perth Apartments for Sale",
+    "text": "Explore a range of contemporary apartments for sale in Perth, designed to suit a variety of lifestyles and budgets. PRA Developments delivers modern apartments with functionality, comfort and prime locations, backed by fixed pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "KEY BUYER INSIGHTS",

@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Belmont Apartments",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Belmont Apartments for Sale",
+    "text": "Discover contemporary Belmont apartments designed for convenience, comfort, and investment potential. PRA Developments offers modern city-edge lifestyle, secure rental properties and low-maintenance homes. We deliver transparent pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "KEY BUYER INSIGHTS",

@@ -102,14 +102,14 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
           <div className="space-y-6">
             {/* Small heading with yellow underline */}
             <div className="space-y-2">
-              <h3 className="text-sm font-medium text-zinc-600 uppercase tracking-[0.2em] urw-bold">
+              <h3 className="text-base md:text-sm font-medium text-zinc-600 uppercase tracking-[0.2em] urw-bold">
                 {smallHeading}
               </h3>
               <div className="w-16 h-1 bg-[#ffcb05]"></div>
             </div>
 
             {/* Main heading */}
-            <h1 className="text-4xl lg:text-6xl text-zinc-700 leading-tight urw-bold">
+            <h1 className="text-5xl lg:text-6xl text-zinc-700 leading-tight urw-bold">
               {mainHeading}
             </h1>
 

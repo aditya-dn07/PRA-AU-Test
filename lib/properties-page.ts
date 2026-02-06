@@ -10,6 +10,7 @@ export interface PropertiesBannerSection {
     };
   };
   breadcrumbLabel?: string;
+  viewPropertyButtonText?: string;
 }
 
 export interface PropertiesPageData {
@@ -26,7 +27,8 @@ const PROPERTIES_PAGE_QUERY = `{
         url
       }
     },
-    breadcrumbLabel
+    breadcrumbLabel,
+    viewPropertyButtonText
   }
 }`;
 

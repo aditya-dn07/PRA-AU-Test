@@ -24,6 +24,12 @@
     "breadcrumbLabel": "Townhouses for Sale Belmont",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "Townhouses for Sale in Belmont",
+    "text": "Discover modern townhouses for sale in Belmont, offering contemporary designs, functional layouts, and excellent investment potential. PRA Developments delivers convenience, quality and value for first-home buyers, upgraders and investors. We offer transparent pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "KEY BUYER INSIGHTS",

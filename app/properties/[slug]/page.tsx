@@ -17,6 +17,7 @@ import {
   getPropertySEOSettings,
   Property,
 } from "@/lib/properties";
+import { getPropertiesInquireSection } from "@/lib/properties-inquire-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 
@@ -141,7 +142,10 @@ export default async function PropertyPage({
   const bannerBackground =
     property.bannerBackground || "/properties/banner-bg.jpg";
 
-  const seoSettings = await getPropertySEOSettings(slug);
+  const [seoSettings, inquireSection] = await Promise.all([
+    getPropertySEOSettings(slug),
+    getPropertiesInquireSection(),
+  ]);
 
   return (
     <>
@@ -206,7 +210,13 @@ export default async function PropertyPage({
 
       <GetInTouch />
 
-      <Inquire />
+      <Inquire
+        propertiesLabel={inquireSection.propertiesLabel}
+        propertiesLink={inquireSection.propertiesLink}
+        portfolioLabel={inquireSection.portfolioLabel}
+        portfolioLink={inquireSection.portfolioLink}
+        inquireEmail={inquireSection.inquireEmail}
+      />
 
     </>
   );

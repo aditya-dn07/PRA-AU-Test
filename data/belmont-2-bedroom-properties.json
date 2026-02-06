@@ -24,6 +24,12 @@
     "breadcrumbLabel": "2 Bedroom Properties in Belmont",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "2 Bedroom Properties for Sale in Belmont",
+    "text": "Well-designed 2 bedroom properties Belmont buyers are searching for combine space, functionality and location close to Perth CBD. PRA Developments offers homes suited to owner-occupiers and investors seeking long-term value in an established suburb."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "2 BEDROOM AT A GLANCE",

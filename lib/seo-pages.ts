@@ -100,6 +100,8 @@ export interface SEOTownhousesIdealForSection {
     description?: string;
     icon?: string;
   }>;
+  ctaLabel?: string;
+  ctaUrl?: string;
 }
 
 export interface SEOTownhousesForYouSection {
@@ -287,6 +289,8 @@ export interface SEOWhatMakesPRADifferentSection {
     description?: string;
     icon?: string;
   }>;
+  ctaLabel?: string;
+  ctaUrl?: string;
 }
 
 export interface SEOFinalCtaSection {
@@ -314,6 +318,8 @@ export interface SEOStrengthsSection {
   smallHeading?: string;
   mainHeading?: string;
   cards?: SEOStrengthsCard[];
+  ctaLabel?: string;
+  ctaUrl?: string;
 }
 
 export type SEOPageVariant = "developer" | "forSale";
@@ -505,7 +511,9 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
       title,
       description,
       icon
-    }
+    },
+    ctaLabel,
+    ctaUrl
   },
   buildingFeaturesSection{
     showSection,
@@ -661,7 +669,9 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
       title,
       description,
       icon
-    }
+    },
+    ctaLabel,
+    ctaUrl
   },
   finalCtaSection{
     showSection,
@@ -683,7 +693,9 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
       title,
       description,
       icon
-    }
+    },
+    ctaLabel,
+    ctaUrl
   }
 }`;
 

@@ -24,6 +24,12 @@
     "breadcrumbLabel": "2 Bedroom Properties in Perth",
     "backgroundImagePath": "properties/banner-bg.jpg"
   },
+  "quickAnswerSection": {
+    "showSection": true,
+    "smallHeading": "QUICK ANSWER",
+    "heading": "2 Bedroom Properties for Sale in Perth",
+    "text": "Flexible, well-designed 2 bedroom properties delivering balanced living, strong buyer appeal and long-term value across Perth. PRA Developments offers modern 2 bedroom homes suited to couples, small families and investors, with transparent pricing and Australian building standards."
+  },
   "whyTownhousesPopularitySection": {
     "showSection": true,
     "smallHeading": "2 BEDROOM AT A GLANCE",

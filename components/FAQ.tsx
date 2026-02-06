@@ -87,7 +87,7 @@ const FAQ: React.FC<FAQProps> = ({
   };
 
   return (
-    <section className="py-16 px-4 bg-white">
+    <section className="pt-8 pb-16 md:py-16 px-4 bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
           {/* Left Column - Vertical Heading */}

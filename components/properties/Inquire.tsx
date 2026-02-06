@@ -4,13 +4,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-const Inquire = () => {
+interface InquireProps {
+  propertiesLabel?: string;
+  propertiesLink?: string;
+  portfolioLabel?: string;
+  portfolioLink?: string;
+  inquireEmail?: string;
+}
+
+const Inquire = ({
+  propertiesLabel = "Properties",
+  propertiesLink = "/properties",
+  portfolioLabel = "Portfolio",
+  portfolioLink = "/portfolio",
+  inquireEmail = "paiman@pradevelopments.com.au",
+}: InquireProps) => {
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
 
   return (
     <div className="relative w-full h-64 md:h-40 lg:h-64 overflow-hidden">
       {/* Properties Section */}
-      <Link href="/properties">
+      <Link href={propertiesLink}>
         <div
           className="absolute left-0 top-0 w-full md:w-1/2 h-1/2 md:h-full flex items-center justify-center cursor-pointer transition-all duration-300"
           style={{
@@ -32,13 +46,13 @@ const Inquire = () => {
             </div>
           )}
           <h2 className="text-white text-4xl font-bold z-10 relative urw-bold">
-            Properties
+            {propertiesLabel}
           </h2>
         </div>
       </Link>
 
       {/* Portfolio Section */}
-      <Link href="/portfolio">
+      <Link href={portfolioLink}>
         <div
           className="absolute left-0 bottom-0 md:left-auto md:right-0 md:top-0 md:bottom-auto w-full md:w-1/2 h-1/2 md:h-full flex items-center justify-center cursor-pointer transition-all duration-300"
           style={{
@@ -60,7 +74,7 @@ const Inquire = () => {
             </div>
           )}
           <h2 className="text-white text-4xl font-bold z-10 relative urw-bold">
-            Portfolio
+            {portfolioLabel}
           </h2>
         </div>
       </Link>
@@ -68,9 +82,9 @@ const Inquire = () => {
       {/* Central Inquire Button */}
       <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
         <a
-          href="mailto:paiman@pradevelopments.com.au"
+          href={`mailto:${inquireEmail}`}
           className="bg-white rounded-full p-3 md:p-6 lg:p-8 shadow-lg cursor-pointer hover:bg-zinc-100 transition-colors duration-300 inline-block"
-          aria-label="Send email to paiman@pradevelopments.com.au"
+          aria-label={`Send email to ${inquireEmail}`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
