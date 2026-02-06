@@ -264,6 +264,8 @@ export async function getBlogBySlug(slug: string): Promise<Blog | null> {
   return data ?? null;
 }
 
+const LATEST_BLOGS_IMAGE_FALLBACK = "/blogs/banner-bg.webp";
+
 export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
   const { section, allBlogs } = await client.fetch<{
     section: {
@@ -287,6 +289,15 @@ export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
   } else {
     blogs = allBlogs ?? [];
   }
+
+  // Ensure each blog has a valid image (use main image from Sanity, fallback if missing)
+  blogs = blogs
+    .filter((b) => b?.slug)
+    .map((b) => ({
+      ...b,
+      title: b.title ?? "Blog",
+      image: b.image || LATEST_BLOGS_IMAGE_FALLBACK,
+    }));
 
   // Dedupe by slug so the same blog never appears twice (e.g. duplicate in selectedBlogs)
   const seenSlugs = new Set<string>();

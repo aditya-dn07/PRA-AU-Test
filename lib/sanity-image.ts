@@ -23,7 +23,10 @@ export function getSanityImageUrl(source: any): string {
   }
   
   // Extract image ID from reference (format: image-{hash}-{width}x{height}-{format})
-  const imageId = ref.replace(/^image-/, "");
-  
+  // CDN expects {hash}-{width}x{height}.{format} (dot before format, not hyphen)
+  const imageId = ref
+    .replace(/^image-/, "")
+    .replace(/-([a-z0-9]+)$/i, ".$1");
+
   return `https://cdn.sanity.io/images/${projectId}/${dataset}/${imageId}`;
 }

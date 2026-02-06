@@ -368,6 +368,8 @@ export default function SEOSlugPageContent({
     mainHeading: "Who Are These Townhouses Ideal For?",
     bodyText: "Our Perth townhouses are ideal for:",
     cards: defaultWhoForCards,
+    ctaLabel: "Contact Us",
+    ctaUrl: "/contact-us",
   };
   const townhousesIdealForSection =
     townhousesIdealForRaw?.mainHeading != null
@@ -719,6 +721,8 @@ export default function SEOSlugPageContent({
         icon: "document-dollor",
       },
     ],
+    ctaLabel: "Contact Us",
+    ctaUrl: "/contact-us",
   };
   const whatMakesPRADifferentSection =
     whatMakesPRADifferentRaw?.mainHeading != null
