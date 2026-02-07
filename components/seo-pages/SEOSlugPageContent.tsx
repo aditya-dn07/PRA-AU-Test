@@ -66,13 +66,6 @@ type WhyBuyCard = {
   imageAlt: string;
 };
 
-type ContactUsImage = {
-  image?: {
-    asset?: { _id?: string; _ref?: string; url?: string };
-  };
-  direction?: string;
-};
-
 type StrengthsCard = {
   title?: string;
   description?: string;
@@ -95,6 +88,10 @@ type Props = {
   buyerPathwaysData?: HomeBuyerPathwaysSectionData | null;
   /** Testimonials section data (developer pages). Uses homeTestimonialsSection from Sanity. */
   testimonialsData?: TestimonialsSectionData | null;
+  /** Global image fallback for Off-the-Plan Confidence (developer pages). Edit in Home Page → Off-the-Plan Confidence Section. */
+  offPlanConfidenceImageFallback?: {
+    asset?: { _id?: string; _ref?: string; url?: string };
+  } | null;
 };
 
 export default function SEOSlugPageContent({
@@ -106,6 +103,7 @@ export default function SEOSlugPageContent({
   whyChooseUsData = null,
   buyerPathwaysData = null,
   testimonialsData = null,
+  offPlanConfidenceImageFallback = null,
 }: Props) {
   const isDeveloperPage = pageData.pageVariant === "developer";
   // Developer/sales pages: title (small) = "The PRA Standard", heading (big) = page-specific title
@@ -518,18 +516,8 @@ export default function SEOSlugPageContent({
   const contactUsHeading = useMinimalContactUs
     ? "Contact us to book a visit."
     : (contactUsResolved?.heading ?? defaultContactUs.heading);
-  const contactUsImagesRaw = pageData.contactUsSection?.images;
-  const contactUsImages: Array<ContactUsImage> | undefined = contactUsImagesRaw
-    ? contactUsImagesRaw
-        .filter(
-          (img): img is ContactUsImage =>
-            img.image !== undefined && img.image.asset !== undefined
-        )
-        .map((img) => ({
-          image: img.image,
-          direction: img.direction || "EAST",
-        }))
-    : undefined;
+  // Sales & developer pages: always use global homeContactUsSection images (one place to edit)
+  const contactUsImages = undefined;
 
   // Off-the-Plan Confidence (developer pages only)
   const offPlanRaw = pageData.offPlanConfidenceSection;
@@ -1069,9 +1057,14 @@ export default function SEOSlugPageContent({
             imageSrc={
               offPlanConfidenceSection?.image
                 ? getSanityImageUrl(offPlanConfidenceSection.image)
-                : undefined
+                : offPlanConfidenceImageFallback
+                  ? getSanityImageUrl(offPlanConfidenceImageFallback)
+                  : undefined
             }
-            imageAlt={offPlanConfidenceSection?.imageAlt}
+            imageAlt={
+              offPlanConfidenceSection?.imageAlt ||
+              "Modern townhouse development"
+            }
           />
         )}
       {pageData.pageVariant === "developer" && howWeWorkInitialData && (

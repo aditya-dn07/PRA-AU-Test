@@ -277,8 +277,8 @@ export default defineType({
           title: "Benefits",
           type: "array",
           of: [{ type: "string" }],
-          description: "List of benefit items. Use exactly 6 items.",
-          validation: (Rule) => Rule.min(6).max(6),
+          description: "List of benefit items. Use up to 6 items.",
+          validation: (Rule) => Rule.max(6),
         },
         {
           name: "closingText",
@@ -326,8 +326,8 @@ export default defineType({
           title: "Benefits / Bullet Points",
           type: "array",
           of: [{ type: "string" }],
-          description: "List of reasons (shown in right column). Use exactly 6 items.",
-          validation: (Rule) => Rule.min(6).max(6),
+          description: "List of reasons (shown in right column). Use up to 6 items.",
+          validation: (Rule) => Rule.max(6),
         },
         {
           name: "closingText",
@@ -635,8 +635,8 @@ export default defineType({
           name: "cards",
           title: "Cards",
           type: "array",
-          description: "Use exactly 6 cards.",
-          validation: (Rule) => Rule.min(6).max(6),
+          description: "Use up to 6 cards. Add 6 for best layout.",
+          validation: (Rule) => Rule.max(6),
           of: [
             {
               type: "object",
@@ -806,6 +806,8 @@ export default defineType({
           name: "images",
           title: "Contact Images",
           type: "array",
+          description:
+            "Optional. Leave empty to use global images from Contact Us Carousel (Sales & Developer Pages).",
           of: [
             {
               type: "object",
@@ -817,7 +819,7 @@ export default defineType({
                   options: {
                     hotspot: true,
                   },
-                                  },
+                },
                 {
                   name: "direction",
                   title: "Direction Label",
@@ -832,7 +834,7 @@ export default defineType({
                       { title: "South", value: "SOUTH" },
                     ],
                   },
-                                  },
+                },
               ],
               preview: {
                 select: {
@@ -842,7 +844,6 @@ export default defineType({
               },
             },
           ],
-          validation: (Rule) => Rule.min(1),
         },
       ],
     },
@@ -1066,8 +1067,7 @@ export default defineType({
               },
             },
           ],
-          validation: (Rule) =>
-            Rule.min(6).max(6),
+          validation: (Rule) => Rule.max(6),
         },
       ],
     },
@@ -1147,8 +1147,7 @@ export default defineType({
               ],
             },
           ],
-          validation: (Rule) =>
-            Rule.min(6).max(6),
+          validation: (Rule) => Rule.max(6),
         },
         {
           name: "ctaLabel",
@@ -1469,8 +1468,8 @@ export default defineType({
               },
             },
           ],
-          description: "Use exactly 6 cards.",
-          validation: (Rule) => Rule.min(6).max(6),
+          description: "Use up to 6 cards. Add 6 for best layout.",
+          validation: (Rule) => Rule.max(6),
         },
         {
           name: "ctaLabel",

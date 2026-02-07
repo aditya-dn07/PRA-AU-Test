@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export interface StandardInclusionsSectionData {
   sectionLabel: string;
@@ -30,7 +31,9 @@ export async function getStandardInclusionsSection(): Promise<StandardInclusions
     if (!data) return null;
     const rightSideImages =
       data.rightSideImages
-        ?.map((item: { asset?: { url?: string } }) => item?.asset?.url)
+        ?.map((item: { asset?: { _id?: string; _ref?: string; url?: string } }) =>
+          getSanityImageUrl(item?.asset)
+        )
         .filter(Boolean) ?? [];
     return {
       sectionLabel: data.sectionLabel ?? "STANDARD INCLUSIONS",

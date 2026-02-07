@@ -245,6 +245,11 @@ const LATEST_BLOGS_SECTION_WITH_BLOGS_QUERY = `{
     "slug": slug.current,
     title,
     "image": mainImage.asset->url
+  },
+  "featuredBlogs": *[_type == "blog" && featured == true] | order(publishedAt desc, _createdAt desc)[0...3]{
+    "slug": slug.current,
+    title,
+    "image": mainImage.asset->url
   }
 }`;
 
@@ -267,7 +272,7 @@ export async function getBlogBySlug(slug: string): Promise<Blog | null> {
 const LATEST_BLOGS_IMAGE_FALLBACK = "/blogs/banner-bg.webp";
 
 export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
-  const { section, allBlogs } = await client.fetch<{
+  const { section, allBlogs, featuredBlogs } = await client.fetch<{
     section: {
       title?: string;
       subtitle?: string;
@@ -275,6 +280,7 @@ export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
       selectedBlogs?: BlogSummary[];
     } | null;
     allBlogs: BlogSummary[];
+    featuredBlogs: BlogSummary[];
   }>(LATEST_BLOGS_SECTION_WITH_BLOGS_QUERY);
 
   const title = section?.title ?? "Our Latest Blogs";
@@ -282,7 +288,10 @@ export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
 
   let blogs: BlogSummary[] = [];
 
-  if (section?.showAllBlogs) {
+  // Prioritise featured blogs for homepage Latest Blogs section
+  if (featuredBlogs && featuredBlogs.length > 0) {
+    blogs = featuredBlogs;
+  } else if (section?.showAllBlogs) {
     blogs = allBlogs ?? [];
   } else if (section?.selectedBlogs && section.selectedBlogs.length > 0) {
     blogs = section.selectedBlogs;

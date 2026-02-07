@@ -2,8 +2,10 @@ import { defineType } from "sanity";
 
 export default defineType({
   name: "homeContactUsSection",
-  title: "Home Contact Us Section",
+  title: "Contact Us Carousel (Sales & Developer Pages)",
   type: "document",
+  description:
+    "Carousel images used in the Contact Us section on all sales and developer SEO pages (e.g. perth-townhouse-developers, belmont-homes). Edit images here to change them across all pages.",
   fields: [
     {
       name: "title",

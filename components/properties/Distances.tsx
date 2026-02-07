@@ -10,6 +10,13 @@ interface Property {
   Restaurants?: Array<{ name: string; distance_km: number }>;
   Landmarks?: Array<{ name: string; distance_km: number }>;
   RecreationalActivities?: Array<{ name: string; distance_km: number }>;
+  distancesCardImages?: {
+    restaurants?: string;
+    shopping?: string;
+    landmarks?: string;
+    recreation?: string;
+    transportation?: string;
+  };
 }
 
 interface DistancesProps {
@@ -30,12 +37,14 @@ export default function Distances({ property }: DistancesProps) {
     return null;
   }
 
-  // Group entries by category
+  // Group entries by category – use Sanity image when set, else fallback
   const categoryCards = [
     {
       id: "restaurants",
       title: "Restaurants",
-      image: "/properties/distances/1.webp",
+      image:
+        property.distancesCardImages?.restaurants ||
+        "/properties/distances/1.webp",
       entries:
         property.Restaurants?.map(
           (item) => `${item.name} - ${item.distance_km}km`
@@ -44,7 +53,9 @@ export default function Distances({ property }: DistancesProps) {
     {
       id: "shopping",
       title: "Shopping",
-      image: "/properties/distances/2.webp",
+      image:
+        property.distancesCardImages?.shopping ||
+        "/properties/distances/2.webp",
       entries:
         property.Shopping?.map(
           (item) => `${item.name} - ${item.distance_km}km`
@@ -53,7 +64,9 @@ export default function Distances({ property }: DistancesProps) {
     {
       id: "landmarks",
       title: "Landmarks",
-      image: "/properties/distances/3.webp",
+      image:
+        property.distancesCardImages?.landmarks ||
+        "/properties/distances/3.webp",
       entries:
         property.Landmarks?.map(
           (item) => `${item.name} - ${item.distance_km}km`
@@ -62,7 +75,9 @@ export default function Distances({ property }: DistancesProps) {
     {
       id: "recreation",
       title: "Recreation",
-      image: "/properties/distances/4.webp",
+      image:
+        property.distancesCardImages?.recreation ||
+        "/properties/distances/4.webp",
       entries:
         property.RecreationalActivities?.map(
           (item) => `${item.name} - ${item.distance_km}km`
@@ -71,7 +86,9 @@ export default function Distances({ property }: DistancesProps) {
     {
       id: "transportation",
       title: "Transportation",
-      image: "/properties/distances/5.webp",
+      image:
+        property.distancesCardImages?.transportation ||
+        "/properties/distances/5.webp",
       entries:
         property.CityLinksAndTransportation?.map(
           (item) => `${item.name} - ${item.distance_km}km`

@@ -2,8 +2,10 @@ import { defineType } from "sanity";
 
 export default defineType({
   name: "homeOffPlanConfidenceSection",
-  title: "Home Off-the-Plan Confidence Section",
+  title: "Off-the-Plan Confidence (Home & Developer Pages)",
   type: "document",
+  description:
+    "Used on homepage and as image fallback for all developer pages (e.g. belmont-homes-developers). Edit the image here to change it across developer pages.",
   fields: [
     {
       name: "sectionLabel",
@@ -53,10 +55,11 @@ export default defineType({
     },
     {
       name: "image",
-      title: "Right Column Image",
+      title: "Section Image",
       type: "image",
       options: { hotspot: true },
-      description: "Image shown in the right column (building / architecture)",
+      description:
+        "Image for Off-the-Plan Confidence section. Used on homepage and as fallback on all developer pages (belmont-homes-developers, perth-townhouse-developers, etc.).",
     },
   ],
   preview: {

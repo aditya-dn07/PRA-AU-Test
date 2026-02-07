@@ -138,18 +138,18 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("homeBuyerPathwaysSection")
                 ),
 
-              // Standard Inclusions Section
+              // Standard Inclusions Section (images for home + developer pages)
               Sapi.listItem()
-                .title("Standard Inclusions Section")
+                .title("Standard Inclusions (images editable here)")
                 .child(
                   Sapi.document()
                     .schemaType("homeStandardInclusionsSection")
                     .documentId("homeStandardInclusionsSection")
                 ),
 
-              // Off-the-Plan Confidence Section
+              // Off-the-Plan Confidence Section (Home + Developer Pages image)
               Sapi.listItem()
-                .title("Off-the-Plan Confidence Section")
+                .title("Off-the-Plan Confidence (image for all developer pages)")
                 .child(
                   Sapi.document()
                     .schemaType("homeOffPlanConfidenceSection")
@@ -227,6 +227,15 @@ export const structure = (Sapi: StructureBuilder) =>
                   Sapi.document()
                     .schemaType("homeGetInTouchSection")
                     .documentId("homeGetInTouchSection")
+                ),
+
+              // Contact Us Section (Sales & Developer Pages)
+              Sapi.listItem()
+                .title("Contact Us Carousel (Sales & Developer Pages)")
+                .child(
+                  Sapi.document()
+                    .schemaType("homeContactUsSection")
+                    .documentId("homeContactUsSection")
                 ),
             ])
         ),

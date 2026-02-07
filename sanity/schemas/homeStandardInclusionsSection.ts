@@ -45,7 +45,7 @@ export default defineType({
       type: "array",
       of: [{ type: "image", options: { hotspot: true } }],
       description:
-        "Images shown on the right (e.g. kitchen, bathroom, living). Leave empty to use site defaults.",
+        "Images shown on the right on homepage and all developer pages (e.g. belmont-homes-developers). Add up to 6 images. Leave empty to use defaults.",
       validation: (Rule) => Rule.max(6),
     },
   ],

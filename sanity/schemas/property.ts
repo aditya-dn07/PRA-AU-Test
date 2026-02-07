@@ -495,6 +495,41 @@ export default defineType({
       type: "object",
       fields: [
         {
+          name: "restaurantsImage",
+          title: "Restaurants Card Image",
+          type: "image",
+          description: "Image for the Restaurants card (falls back to default if empty)",
+          options: { hotspot: true },
+        },
+        {
+          name: "shoppingImage",
+          title: "Shopping Card Image",
+          type: "image",
+          description: "Image for the Shopping card (falls back to default if empty)",
+          options: { hotspot: true },
+        },
+        {
+          name: "landmarksImage",
+          title: "Landmarks Card Image",
+          type: "image",
+          description: "Image for the Landmarks card (falls back to default if empty)",
+          options: { hotspot: true },
+        },
+        {
+          name: "recreationalActivitiesImage",
+          title: "Recreation Card Image",
+          type: "image",
+          description: "Image for the Recreation card (falls back to default if empty)",
+          options: { hotspot: true },
+        },
+        {
+          name: "cityLinksAndTransportationImage",
+          title: "Transportation Card Image",
+          type: "image",
+          description: "Image for the Transportation card (falls back to default if empty)",
+          options: { hotspot: true },
+        },
+        {
           name: "restaurants",
           title: "Restaurants",
           type: "array",

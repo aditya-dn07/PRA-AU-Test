@@ -7,7 +7,7 @@ import faqData from "../data/faq.json";
 import { getFAQSection, FAQSectionData } from "@/lib/faq-section";
 
 interface FAQItem {
-  id: number;
+  id?: number | null;
   question: string;
   answer: string;
 }
@@ -39,7 +39,11 @@ const FAQ: React.FC<FAQProps> = ({
   const getFAQItems = (): FAQItem[] => {
     // If customQuestions prop is provided, use it (for backward compatibility)
     if (customQuestions) {
-      return customQuestions;
+      return customQuestions.map((q, i) => ({
+        id: q.id ?? i + 1,
+        question: q.question,
+        answer: q.answer,
+      }));
     }
 
     // If Sanity data exists
@@ -111,10 +115,10 @@ const FAQ: React.FC<FAQProps> = ({
           {/* Right Column - FAQ Items */}
           <div className="space-y-0 col-span-2">
             {faqItems.map((item, index) => (
-              <div key={item.id}>
+              <div key={index}>
                 <div
                   className="py-6 cursor-pointer group"
-                  onClick={() => toggleExpanded(item.id)}
+                  onClick={() => toggleExpanded(item.id ?? index)}
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-medium text-zinc-800 pr-8 urw-bold">
@@ -123,7 +127,7 @@ const FAQ: React.FC<FAQProps> = ({
                     <div className="flex-shrink-0">
                       <div
                         className={`w-6 h-6 transition-transform duration-200 ${
-                          expandedItem === item.id ? "rotate-45" : ""
+                          expandedItem === (item.id ?? index) ? "rotate-45" : ""
                         }`}
                       >
                         <Image
@@ -141,7 +145,7 @@ const FAQ: React.FC<FAQProps> = ({
                 {/* Answer */}
                 <div
                   className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    expandedItem === item.id
+                    expandedItem === (item.id ?? index)
                       ? "max-h-[500px] opacity-100"
                       : "max-h-0 opacity-0"
                   }`}

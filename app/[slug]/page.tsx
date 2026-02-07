@@ -22,6 +22,7 @@ import {
   getTestimonialsSection,
   type TestimonialsSectionData,
 } from "@/lib/testimonials-section";
+import { getOffPlanConfidenceSection } from "@/lib/off-plan-confidence-section";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
@@ -115,6 +116,12 @@ export default async function SEOSlugPage({ params }: PageParams) {
       ? await getTestimonialsSection()
       : null;
 
+  // Off-the-Plan Confidence: global image fallback for developer pages (edit in Home Page → Off-the-Plan Confidence Section).
+  const offPlanConfidenceImageFallback =
+    pageData.pageVariant === "developer"
+      ? (await getOffPlanConfidenceSection())?.image ?? null
+      : null;
+
   return (
     <div>
       <PageStructuredData
@@ -130,6 +137,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
         whyChooseUsData={whyChooseUsData}
         buyerPathwaysData={buyerPathwaysData}
         testimonialsData={testimonialsData}
+        offPlanConfidenceImageFallback={offPlanConfidenceImageFallback}
       />
     </div>
   );

@@ -1,5 +1,7 @@
 import { createClient } from "@sanity/client";
 import { config } from "dotenv";
+import { readFile } from "fs/promises";
+import { join } from "path";
 
 config();
 
@@ -21,8 +23,36 @@ const client = createClient({
   token: apiToken,
 });
 
+async function uploadImage(path: string): Promise<string> {
+  const buffer = await readFile(path);
+  const asset = await client.assets.upload("image", buffer, {
+    filename: path.split("/").pop() || "image.webp",
+  });
+  return asset._id;
+}
+
 async function seedStandardInclusionsSection() {
   const docId = "homeStandardInclusionsSection";
+
+  const imagePaths = [
+    join(process.cwd(), "public", "homepage", "featuredproperties", "kitchen.webp"),
+    join(process.cwd(), "public", "homepage", "featuredproperties", "bathroom.webp"),
+    join(process.cwd(), "public", "homepage", "featuredproperties", "livingroom.webp"),
+  ];
+
+  const rightSideImages: { _type: string; asset: { _type: string; _ref: string } }[] = [];
+  for (const p of imagePaths) {
+    try {
+      const assetId = await uploadImage(p);
+      rightSideImages.push({
+        _type: "image",
+        asset: { _type: "reference", _ref: assetId },
+      });
+    } catch (err) {
+      console.warn("Could not upload", p, err);
+    }
+  }
+
   const data = {
     _id: docId,
     _type: "homeStandardInclusionsSection",
@@ -37,10 +67,14 @@ async function seedStandardInclusionsSection() {
     ],
     ctaText: "Download Full Inclusions List",
     ctaLink: "/inclusions-list",
+    ...(rightSideImages.length > 0 && { rightSideImages }),
   };
 
   await client.createOrReplace(data);
   console.log("Standard Inclusions section seeded:", docId);
+  if (rightSideImages.length > 0) {
+    console.log("  Added", rightSideImages.length, "images. Edit in Sanity: Home Page → Standard Inclusions (images editable here)");
+  }
 }
 
 seedStandardInclusionsSection()

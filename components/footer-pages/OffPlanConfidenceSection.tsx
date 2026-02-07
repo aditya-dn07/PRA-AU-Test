@@ -49,7 +49,7 @@ export default function OffPlanConfidenceSection({
         <div className="relative h-64 lg:h-auto lg:min-h-[480px] order-2 lg:order-1">
           <Image
             src={imageSrc}
-            alt={imageAlt}
+            alt={imageAlt || "Modern townhouse development"}
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"

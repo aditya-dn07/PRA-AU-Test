@@ -138,6 +138,13 @@ export interface Property {
   Landmarks?: Array<{ name: string; distance_km: number }>;
   RecreationalActivities?: Array<{ name: string; distance_km: number }>;
   CityLinksAndTransportation?: Array<{ name: string; distance_km: number }>;
+  distancesCardImages?: {
+    restaurants?: string;
+    shopping?: string;
+    landmarks?: string;
+    recreation?: string;
+    transportation?: string;
+  };
   bannerBackground?: string;
   brochureUrl?: string;
   buildUpdatesSection?: {
@@ -239,6 +246,21 @@ interface SanityProperty {
     text?: string; // Legacy field for backward compatibility
   };
   distancesSection?: {
+    restaurantsImage?: {
+      asset?: { _id?: string; _ref?: string; url?: string };
+    };
+    shoppingImage?: {
+      asset?: { _id?: string; _ref?: string; url?: string };
+    };
+    landmarksImage?: {
+      asset?: { _id?: string; _ref?: string; url?: string };
+    };
+    recreationalActivitiesImage?: {
+      asset?: { _id?: string; _ref?: string; url?: string };
+    };
+    cityLinksAndTransportationImage?: {
+      asset?: { _id?: string; _ref?: string; url?: string };
+    };
     restaurants?: Array<{ name?: string; distance_km?: number }>;
     shopping?: Array<{ name?: string; distance_km?: number }>;
     landmarks?: Array<{ name?: string; distance_km?: number }>;
@@ -338,6 +360,41 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
     text
   },
   distancesSection{
+    restaurantsImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    shoppingImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    landmarksImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    recreationalActivitiesImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
+    cityLinksAndTransportationImage{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
+    },
     restaurants[]{
       name,
       distance_km
@@ -512,6 +569,29 @@ export async function getPropertyBySlug(
             distance_km: c.distance_km || 0,
           }))
           .filter((c) => c.name) || undefined,
+      distancesCardImages: {
+        restaurants: sanityProperty.distancesSection?.restaurantsImage
+          ? getSanityImageUrl(sanityProperty.distancesSection.restaurantsImage)
+          : undefined,
+        shopping: sanityProperty.distancesSection?.shoppingImage
+          ? getSanityImageUrl(sanityProperty.distancesSection.shoppingImage)
+          : undefined,
+        landmarks: sanityProperty.distancesSection?.landmarksImage
+          ? getSanityImageUrl(sanityProperty.distancesSection.landmarksImage)
+          : undefined,
+        recreation: sanityProperty.distancesSection?.recreationalActivitiesImage
+          ? getSanityImageUrl(
+              sanityProperty.distancesSection.recreationalActivitiesImage
+            )
+          : undefined,
+        transportation:
+          sanityProperty.distancesSection?.cityLinksAndTransportationImage
+            ? getSanityImageUrl(
+                sanityProperty.distancesSection
+                  .cityLinksAndTransportationImage
+              )
+            : undefined,
+      },
       brochureUrl: sanityProperty.brochure?.asset?.url || undefined,
       buildUpdatesSection: sanityProperty.buildUpdatesSection
         ? {
