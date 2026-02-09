@@ -149,6 +149,21 @@ export interface SEOBuildingFeaturesSection {
   }>;
 }
 
+export interface SEOStandardInclusionsSection {
+  sectionLabel?: string;
+  heading?: string;
+  bullets?: string[];
+  ctaText?: string;
+  ctaLink?: string;
+  rightSideImages?: Array<{
+    asset?: {
+      _id?: string;
+      _ref?: string;
+      url?: string;
+    };
+  }>;
+}
+
 export interface SEOLivingInCCSection {
   showSection?: boolean;
   smallHeading?: string;
@@ -362,6 +377,7 @@ export interface SEOPageData {
   townhousesForYouSection?: SEOTownhousesForYouSection;
   townhousesIdealForSection?: SEOTownhousesIdealForSection;
   buildingFeaturesSection?: SEOBuildingFeaturesSection;
+  standardInclusionsSection?: SEOStandardInclusionsSection;
   currentTownhouseDevelopmentsSection?: SEOCurrentTownhouseDevelopmentsSection;
   boldVisionSection?: SEOBoldVisionSection;
   livingInCCSection?: SEOLivingInCCSection;
@@ -530,6 +546,20 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
       },
       title,
       description
+    }
+  },
+  standardInclusionsSection{
+    sectionLabel,
+    heading,
+    bullets,
+    ctaText,
+    ctaLink,
+    rightSideImages[]{
+      asset->{
+        _id,
+        _ref,
+        url
+      }
     }
   },
   currentTownhouseDevelopmentsSection{

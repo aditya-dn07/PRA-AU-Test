@@ -3,14 +3,13 @@ export function getSanityImageUrl(source: any): string {
   if (!source) {
     return "";
   }
-  
-  // If asset has a direct URL from the query, use it
-  if (source.asset?.url) {
-    return source.asset.url;
-  }
-  
+
+  // Handle case when source IS the asset (has url or _ref at top level)
+  if (source.url) return source.url;
+  if (source.asset?.url) return source.asset.url;
+
   // Otherwise construct from reference
-  const ref = source.asset?._ref;
+  const ref = source.asset?._ref ?? source._ref;
   if (!ref) {
     return "";
   }

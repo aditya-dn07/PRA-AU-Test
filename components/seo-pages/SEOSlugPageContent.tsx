@@ -1073,7 +1073,8 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "developer" && (
         <WhyChooseUs initialData={whyChooseUsData ?? undefined} />
       )}
-      {pageData.pageVariant === "developer" &&
+      {/* What Sets Us Apart section removed from all developer pages */}
+      {/* {pageData.pageVariant === "developer" &&
         strengthsMainHeading &&
         strengthsCards.length > 0 && (
           <BenefitsProperties
@@ -1086,7 +1087,7 @@ export default function SEOSlugPageContent({
             ctaLabel={pageData.strengthsSection?.ctaLabel}
             ctaUrl={pageData.strengthsSection?.ctaUrl ?? "/contact-us"}
           />
-        )}
+        )} */}
       {/* Developer pages: Testimonials, FAQ + Final CTA then footer (no LivingInCC, Benefits, WhyBuy, GetInTouch) */}
       {pageData.pageVariant === "developer" && (
         <>

@@ -897,6 +897,60 @@ export default defineType({
       ],
     },
     {
+      name: "standardInclusionsSection",
+      title: "Standard Inclusions Section (Developer pages only)",
+      type: "object",
+      description:
+        "Override Standard Inclusions content and images for this developer page. Leave empty to use the global Home Page → Standard Inclusions.",
+      hidden: ({ document }) => document?.pageVariant !== "developer",
+      fields: [
+        {
+          name: "sectionLabel",
+          title: "Section Label",
+          type: "string",
+          description:
+            "Small uppercase label above the heading (e.g. STANDARD INCLUSIONS)",
+          initialValue: "STANDARD INCLUSIONS",
+        },
+        {
+          name: "heading",
+          title: "Heading",
+          type: "string",
+          description: "e.g. What's Included in Every Home",
+          initialValue: "What's Included in Every Home",
+        },
+        {
+          name: "bullets",
+          title: "Bullet Points",
+          type: "array",
+          of: [{ type: "string" }],
+          description: "Leave empty to use global bullets",
+        },
+        {
+          name: "ctaText",
+          title: "CTA Button Text",
+          type: "string",
+          initialValue: "Download Full Inclusions List",
+        },
+        {
+          name: "ctaLink",
+          title: "CTA Button Link (URL)",
+          type: "string",
+          description: "e.g. /inclusions-list or full URL to PDF",
+          initialValue: "/inclusions-list",
+        },
+        {
+          name: "rightSideImages",
+          title: "Right Side Images",
+          type: "array",
+          of: [{ type: "image", options: { hotspot: true } }],
+          description:
+            "Images shown on the right. Add up to 6. Leave empty to use global images.",
+          validation: (Rule) => Rule.max(6),
+        },
+      ],
+    },
+    {
       name: "offPlanConfidenceSection",
       title: "Off-the-Plan Confidence (Developer pages only)",
       type: "object",
@@ -1394,6 +1448,7 @@ export default defineType({
         },
       ],
     },
+    /* What Sets Us Apart section - removed from all developer pages
     {
       name: "strengthsSection",
       title: "What Sets Us Apart (Developer pages only)",
@@ -1487,6 +1542,7 @@ export default defineType({
         },
       ],
     },
+    */
     {
       name: "whyBuySection",
       title: "Why Buy Section",

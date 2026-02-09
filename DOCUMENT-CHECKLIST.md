@@ -161,23 +161,24 @@ Mark items as done by changing `[ ]` to `[x]`.
 
 ---
 
-_Last updated: Feb 4, 2025_
+## Image & Content Changes (To Do)
 
+- [x] Welcome section: image swap (homepage)
+- [x] What We Do section: image/content update (home page)
+- [x] Featured properties section: image update (properties page)
+- [x] Off-the-plan confidence section: image swap (homepage)
+- [x] Latest blogs section: show featured blogs (home page)
+- [x] Properties page: remove image below hero section
+- [x] Portfolio page: add portfolio product
+- [x] Portfolio page: make images on the right side longer
+- [x] Exterior page: remove blogs section
+- [x] Contact us page: image swap component
+- [x] Perth townhouse developers page: image swap
+- [x] Perth 2-bedroom properties: add Living in Perth section
+- [x] PRA development blogs: content update
 
-// section where i have to change the image >
+---
 
-- welcome to pra devs image swap (homepage)
-- What We Do (home page)
-- featured properties (proptes page)
-- off the plan confidence (homepage)
-- blogs section featured blogs (home page)
-- properties page section image removeal below teh hero section
-- portfolio page a portfolio product 
-- portfolio page internal make the images on the right side long >
-- externiaor page remval of the blogs page 
-- contact us page images swapping them componenent 
-- perth town house developers page (image swap)
-- perth-2-bedroom protperties also in it living in perthtownhouse
-- pra development blogs
+_Last updated: Feb 7, 2025_
 
 

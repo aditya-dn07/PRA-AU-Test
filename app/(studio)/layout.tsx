@@ -13,13 +13,21 @@ export default function StudioLayout({
     const originalError = console.error;
     const filteredError = (...args: any[]) => {
       const message = args[0];
-      if (
-        typeof message === "string" &&
-        message.includes("React does not recognize the") &&
-        message.includes("prop on a DOM element")
-      ) {
+      if (typeof message === "string") {
         // Filter out styled-components prop warnings from Sanity Studio
-        return;
+        if (
+          message.includes("React does not recognize the") &&
+          message.includes("prop on a DOM element")
+        ) {
+          return;
+        }
+        // Filter out hydration mismatch from Sanity Studio styled-components
+        if (
+          message.includes("hydrated but some attributes") ||
+          message.includes("react-hydration-error")
+        ) {
+          return;
+        }
       }
       originalError.apply(console, args);
     };

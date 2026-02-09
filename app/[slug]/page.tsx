@@ -7,7 +7,10 @@ import {
   convertSEOAndOtherPageToMetadata,
 } from "@/lib/seo-pages";
 import { getCostValueInterestSection } from "@/lib/cost-value-interest-section";
-import { getStandardInclusionsSection } from "@/lib/standard-inclusions-section";
+import {
+  getStandardInclusionsSection,
+  convertPageStandardInclusionsToSectionData,
+} from "@/lib/standard-inclusions-section";
 import type { StandardInclusionsSectionData } from "@/lib/standard-inclusions-section";
 import { getPropertiesForSale } from "@/lib/properties";
 import {
@@ -92,10 +95,12 @@ export default async function SEOSlugPage({ params }: PageParams) {
       ? await getPropertiesForSale()
       : undefined;
 
-  // Standard Inclusions for developer pages: same as homepage (homeStandardInclusionsSection in Sanity).
+  // Standard Inclusions for developer pages: use page-specific if set, else global (Home Page → Standard Inclusions).
   const standardInclusionsData: StandardInclusionsSectionData | null =
     pageData.pageVariant === "developer"
-      ? await getStandardInclusionsSection()
+      ? convertPageStandardInclusionsToSectionData(
+          pageData.standardInclusionsSection ?? null
+        ) ?? (await getStandardInclusionsSection())
       : null;
 
   // Why Choose Us for developer pages: use global Sanity doc (homeWhyChooseUsSection).
