@@ -1038,9 +1038,12 @@ export default function SEOSlugPageContent({
           images={contactUsImages}
         />
       )}
-      {pageData.pageVariant === "developer" && (
-        <BuyerPathways initialData={buyerPathwaysData ?? undefined} />
-      )}
+      {pageData.pageVariant === "developer" &&
+        !["belmont-investment-property-developers", "perth-investment-property-developers"].includes(
+          pageData.slug?.current ?? ""
+        ) && (
+          <BuyerPathways initialData={buyerPathwaysData ?? undefined} />
+        )}
       {pageData.pageVariant === "developer" && (
         <StandardInclusions initialData={standardInclusionsData ?? undefined} />
       )}
