@@ -63,7 +63,9 @@ export interface HeaderSettingsData {
   navigationLinks?: NavigationLink[];
   callUsButton?: {
     enabled?: boolean;
+    actionType?: "redirect" | "call";
     label?: string;
+    url?: string;
     phoneNumber?: string;
   };
   sidebar?: SidebarSettings;
@@ -96,7 +98,9 @@ const HEADER_QUERY = `*[_type == "headerSettings" && _id == "headerSettings"][0]
   },
   callUsButton{
     enabled,
+    actionType,
     label,
+    url,
     phoneNumber
   },
   sidebar{

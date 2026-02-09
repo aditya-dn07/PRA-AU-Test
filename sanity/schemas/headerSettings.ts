@@ -174,37 +174,58 @@ export default defineType({
     },
     {
       name: "callUsButton",
-      title: "Call Us Button",
+      title: "Contact Button (Navbar)",
       type: "object",
+      description:
+        "The right-side CTA button in the navbar. Can be a link to Contact Us page or a phone call.",
       fields: [
         {
           name: "enabled",
-          title: "Enable Call Us Button",
+          title: "Enable Contact Button",
           type: "boolean",
           initialValue: true,
+        },
+        {
+          name: "actionType",
+          title: "Button Action",
+          type: "string",
+          description: "Link: redirects to a page. Call: opens phone dialer.",
+          options: {
+            list: [
+              { title: "Contact Us (redirect to page)", value: "redirect" },
+              { title: "Call Us (phone dialer)", value: "call" },
+            ],
+            layout: "radio",
+          },
+          initialValue: "redirect",
+          hidden: ({ parent }) => !parent?.enabled,
         },
         {
           name: "label",
           title: "Button Label",
           type: "string",
-          description: "Text displayed on the button (e.g., 'CALL US')",
-          initialValue: "CALL US",
+          description: "Text displayed on the button (e.g., 'CONTACT US', 'CALL US')",
+          initialValue: "CONTACT US",
           hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
+          name: "url",
+          title: "Redirect URL",
+          type: "string",
+          description:
+            "Where to redirect when action is 'Contact Us'. Internal route (e.g., '/contact-us') or external URL.",
+          initialValue: "/contact-us",
+          hidden: ({ parent }) =>
+            !parent?.enabled || parent?.actionType !== "redirect",
         },
         {
           name: "phoneNumber",
           title: "Phone Number",
           type: "string",
-          description: "Phone number in tel: format (e.g., '+64272696357')",
-          validation: (Rule) =>
-            Rule.custom((value, context) => {
-              const parent = context.parent as { enabled?: boolean };
-              if (parent?.enabled && !value) {
-                return "Phone number is required when button is enabled";
-              }
-              return true;
-            }),
-          hidden: ({ parent }) => !parent?.enabled,
+          description:
+            "Phone number for 'Call Us' action (e.g., '+64272696357')",
+          hidden: ({ parent }) =>
+            !parent?.enabled || parent?.actionType !== "call",
         },
       ],
     },

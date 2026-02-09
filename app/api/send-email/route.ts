@@ -652,7 +652,8 @@ export async function POST(request: NextRequest) {
       process.env.RESEND_FROM_EMAIL ||
       "PRA Developments <no-reply@pradevelopments.com.au>";
     const notificationEmail =
-      process.env.RESEND_NOTIFICATION_EMAIL || "paiman@pradevelopments.com.au";
+      process.env.RESEND_NOTIFICATION_EMAIL ||
+      "paiman@pradevelopments.com.au";
     const ccEmail = "arman@pradevelopments.com.au";
 
     // Check if we're using test mode (onboarding@resend.dev)

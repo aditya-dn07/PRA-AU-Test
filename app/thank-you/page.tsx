@@ -4,10 +4,10 @@ import { MdMarkEmailRead } from "react-icons/md";
 
 export default function ThankYouPage() {
   return (
-    <>
+    <div className="min-h-screen bg-white flex flex-col">
       <Navbar />
 
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4 py-8">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
         {/* Yellow Circle with Icon */}
         <div className="w-24 h-24 md:w-28 md:h-28 bg-[#ffcb05] rounded-full flex items-center justify-center mb-6">
           <MdMarkEmailRead className="w-12 h-12 md:w-14 md:h-14 text-white" />
@@ -31,7 +31,7 @@ export default function ThankYouPage() {
           BACK TO HOME
         </Link>
       </div>
-    </>
+    </div>
   );
 }
 

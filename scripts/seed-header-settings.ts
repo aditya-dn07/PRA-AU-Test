@@ -352,8 +352,9 @@ async function seedHeaderSettings() {
       navigationLinks: existingDoc?.navigationLinks || navigationLinks,
       callUsButton: existingDoc?.callUsButton || {
         enabled: true,
-        label: "CALL US",
-        phoneNumber: "+61 8 1234 5678",
+        actionType: "redirect",
+        label: "CONTACT US",
+        url: "/contact-us",
       },
       // Add sidebar data (will update if exists, add if doesn't)
       sidebar: sidebarData,

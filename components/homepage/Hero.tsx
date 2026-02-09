@@ -154,8 +154,9 @@ export default function Hero({
       ],
       callUsButton: {
         enabled: true,
-        label: "CALL US",
-        phoneNumber: "+64272696357",
+        actionType: "redirect",
+        label: "CONTACT US",
+        url: "/contact-us",
       },
     }),
     []
@@ -168,19 +169,20 @@ export default function Hero({
   const navigationLinks = settings.navigationLinks || [];
   const callUsButton = settings.callUsButton || {
     enabled: true,
-    label: "CALL US",
-    phoneNumber: "+64272696357",
+    actionType: "redirect" as const,
+    label: "CONTACT US",
+    url: "/contact-us",
   };
 
-  // Calculate button position when opening dropdown
+  // Calculate button position when opening dropdown (viewport coords for position: fixed)
   const calculateButtonPosition = (index: number) => {
     if (buttonRefs.current[index]) {
       const rect = buttonRefs.current[index]!.getBoundingClientRect();
       setButtonPositions((prev) => ({
         ...prev,
         [index]: {
-          top: rect.bottom + window.scrollY + 8,
-          left: rect.left + window.scrollX,
+          top: rect.bottom + 8,
+          left: rect.left,
         },
       }));
     }
@@ -461,49 +463,95 @@ export default function Hero({
                   })}
                 </div>
 
-                {/* Call Us Button */}
-                {callUsButton.enabled && callUsButton.phoneNumber && (
-                  <div className="flex items-center">
-                    <button
-                      onClick={() =>
-                        window.open(`tel:${callUsButton.phoneNumber}`, "_self")
-                      }
-                      className="bg-white text-black px-6 py-4 uppercase rounded-full font-semibold text-xs hover:bg-[#ffcb05] transition-colors urw-bold tracking-[0.2em] group flex items-center gap-2"
-                    >
-                      <span>{callUsButton.label || "Call Us"}</span>
-                      <div className="relative overflow-hidden">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          strokeWidth="2"
-                          stroke="currentColor"
-                          className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:-translate-x-full"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                          />
-                        </svg>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          strokeWidth="2"
-                          stroke="currentColor"
-                          className="w-4 h-4 text-white absolute inset-0 transition-all duration-300 translate-x-full group-hover:translate-x-0"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                          />
-                        </svg>
-                      </div>
-                    </button>
-                  </div>
-                )}
+                {/* Contact Button (redirect or call) */}
+                {callUsButton.enabled &&
+                  callUsButton.actionType === "call" &&
+                  callUsButton.phoneNumber && (
+                    <div className="flex items-center">
+                      <button
+                        onClick={() =>
+                          window.open(
+                            `tel:${callUsButton.phoneNumber}`,
+                            "_self"
+                          )
+                        }
+                        className="bg-white text-black px-6 py-4 uppercase rounded-full font-semibold text-xs hover:bg-[#ffcb05] transition-colors urw-bold tracking-[0.2em] group flex items-center gap-2"
+                      >
+                        <span>{callUsButton.label || "Call Us"}</span>
+                        <div className="relative overflow-hidden">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth="2"
+                            stroke="currentColor"
+                            className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:-translate-x-full"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                            />
+                          </svg>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth="2"
+                            stroke="currentColor"
+                            className="w-4 h-4 text-white absolute inset-0 transition-all duration-300 translate-x-full group-hover:translate-x-0"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                            />
+                          </svg>
+                        </div>
+                      </button>
+                    </div>
+                  )}
+                {callUsButton.enabled &&
+                  callUsButton.actionType !== "call" && (
+                    <div className="flex items-center">
+                      <Link
+                        href={callUsButton.url || "/contact-us"}
+                        className="bg-white text-black px-6 py-4 uppercase rounded-full font-semibold text-xs hover:bg-[#ffcb05] transition-colors urw-bold tracking-[0.2em] group flex items-center gap-2"
+                      >
+                        <span>{callUsButton.label || "Contact Us"}</span>
+                        <div className="relative overflow-hidden">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth="2"
+                            stroke="currentColor"
+                            className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:-translate-x-full"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                            />
+                          </svg>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth="2"
+                            stroke="currentColor"
+                            className="w-4 h-4 text-white absolute inset-0 transition-all duration-300 translate-x-full group-hover:translate-x-0"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                            />
+                          </svg>
+                        </div>
+                      </Link>
+                    </div>
+                  )}
               </div>
             </div>
           </div>
@@ -522,95 +570,75 @@ export default function Hero({
                 delay: 0.5,
               }}
             >
-              {/* Title: 3 lines – "A New" / "Standard of" / "Living" (with button beside Living) */}
+              {/* Title: Line 1 = all but last word, Line 2 = last word beside Explore button */}
               {(() => {
-                const title = displayHero?.title || "A New Standard of Living";
-                const titleParts = title.split("\n").map((s) => s.trim()).filter(Boolean);
+                const title = displayHero?.title || "The PRA Standard";
+                const normalized = title.replace(/\s+/g, " ").trim();
+                const words = normalized.split(" ").filter(Boolean);
 
-                let line1: string;
-                let line2: string;
-                let line3: string;
-
-                if (titleParts.length >= 3) {
-                  line1 = titleParts[0];
-                  line2 = titleParts[1];
-                  line3 = titleParts.slice(2).join(" ");
-                } else if (titleParts.length >= 2) {
-                  line1 = titleParts[0];
-                  line2 = titleParts[1];
-                  line3 = "";
-                } else {
-                  const single = titleParts[0] || title;
-                  // "A New Standard of Living" -> "A New" / "Standard of" / "Living"
-                  if (/A New Standard of Living/i.test(single)) {
-                    line1 = "A New";
-                    line2 = "Standard of";
-                    line3 = "Living";
-                  } else {
-                    const words = single.split(" ");
-                    const third = Math.ceil(words.length / 3);
-                    line1 = words.slice(0, third).join(" ");
-                    line2 = words.slice(third, third * 2).join(" ");
-                    line3 = words.slice(third * 2).join(" ");
-                  }
-                }
+                const line1 =
+                  words.length > 1 ? words.slice(0, -1).join(" ") : "";
+                const lastWord = words.length >= 1 ? words[words.length - 1] : "";
 
                 return (
                   <>
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold w-full text-center mb-0 leading-tight">
-                      {line1}
-                    </h1>
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold w-full text-center mb-0 mt-2 md:mt-3 leading-tight">
-                      {line2}
-                    </h1>
-                    <div className="flex items-center justify-center gap-3 md:gap-5 mt-2 md:mt-3 flex-wrap">
-                      {line3 && (
+                    {line1 && (
+                      <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold w-full text-center mb-0 leading-tight">
+                        {line1}
+                      </h1>
+                    )}
+                    <div
+                      className={`flex items-center justify-center gap-3 md:gap-5 flex-wrap ${line1 ? "mt-2 md:mt-3" : ""}`}
+                    >
+                      {lastWord && (
                         <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold leading-tight">
-                          {line3}
+                          {lastWord}
                         </h1>
                       )}
                       <button
-                  onClick={() => {
-                    if (displayHero?.ctaLink) {
-                      if (displayHero.ctaLink.startsWith("#")) {
-                        const section = document.getElementById(
-                          displayHero.ctaLink.substring(1)
-                        );
-                        if (section) {
-                          section.scrollIntoView({ behavior: "smooth" });
-                        }
-                      } else {
-                        window.location.href = displayHero.ctaLink;
-                      }
-                    } else {
-                      const propertiesSection =
-                        document.getElementById("properties-section");
-                      if (propertiesSection) {
-                        propertiesSection.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }
-                  }}
-                  className="relative overflow-hidden rounded-full px-6 py-4 md:px-10 md:py-6 hover:scale-105 transition-all duration-300 urw-bold text-sm md:text-lg lg:text-xl text-white border-2 border-white inline-flex items-center justify-center cursor-pointer flex-shrink-0"
-                >
-                  {/* YouTube Video Background */}
-                  <div className="absolute inset-0 z-0 overflow-hidden rounded-full">
-                    <iframe
-                      src={
-                        displayHero?.youtubeVideoUrl ||
-                        "https://www.youtube.com/embed/avOLvTqsERY?autoplay=1&mute=1&loop=1&playlist=avOLvTqsERY&controls=0&showinfo=0&rel=0&iv_load_policy=3&fs=0&modestbranding=1"
-                      }
-                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[250%] h-[250%]"
-                      allow="autoplay; encrypted-media"
-                      allowFullScreen
-                      style={{ pointerEvents: "none" }}
-                    />
-                  </div>
-                  {/* Dark overlay for text readability */}
-                  <div className="absolute inset-0 bg-black/40 z-10 rounded-full"></div>
-                  {/* Button text */}
-                  <span className="relative z-20 uppercase tracking-wider">
-                    {displayHero?.ctaText || "Explore Now"}
-                  </span>
+                        onClick={() => {
+                          if (displayHero?.ctaLink) {
+                            if (displayHero.ctaLink.startsWith("#")) {
+                              const section = document.getElementById(
+                                displayHero.ctaLink.substring(1)
+                              );
+                              if (section) {
+                                section.scrollIntoView({ behavior: "smooth" });
+                              }
+                            } else {
+                              window.location.href = displayHero.ctaLink;
+                            }
+                          } else {
+                            const propertiesSection =
+                              document.getElementById("properties-section");
+                            if (propertiesSection) {
+                              propertiesSection.scrollIntoView({
+                                behavior: "smooth",
+                              });
+                            }
+                          }
+                        }}
+                        className="relative overflow-hidden rounded-full px-6 py-4 md:px-10 md:py-6 hover:scale-105 transition-all duration-300 urw-bold text-sm md:text-lg lg:text-xl text-white border-2 border-white inline-flex items-center justify-center cursor-pointer flex-shrink-0"
+                      >
+                        {/* YouTube Video Background */}
+                        <div className="absolute inset-0 z-0 overflow-hidden rounded-full">
+                          <iframe
+                            src={
+                              displayHero?.youtubeVideoUrl ||
+                              "https://www.youtube.com/embed/avOLvTqsERY?autoplay=1&mute=1&loop=1&playlist=avOLvTqsERY&controls=0&showinfo=0&rel=0&iv_load_policy=3&fs=0&modestbranding=1"
+                            }
+                            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[250%] h-[250%]"
+                            allow="autoplay; encrypted-media"
+                            allowFullScreen
+                            style={{ pointerEvents: "none" }}
+                          />
+                        </div>
+                        {/* Dark overlay for text readability */}
+                        <div className="absolute inset-0 bg-black/40 z-10 rounded-full"></div>
+                        {/* Button text */}
+                        <span className="relative z-20 uppercase tracking-wider">
+                          {displayHero?.ctaText || "Explore Now"}
+                        </span>
                       </button>
                     </div>
                   </>

@@ -138,8 +138,9 @@ export default function Navbar() {
       ],
       callUsButton: {
         enabled: true,
-        label: "CALL US",
-        phoneNumber: "+61 8 1234 5678",
+        actionType: "redirect",
+        label: "CONTACT US",
+        url: "/contact-us",
       },
     }),
     []
@@ -153,8 +154,9 @@ export default function Navbar() {
   const navigationLinks = settings.navigationLinks || [];
   const callUsButton = settings.callUsButton || {
     enabled: true,
-    label: "CALL US",
-    phoneNumber: "+64272696357",
+    actionType: "redirect" as const,
+    label: "CONTACT US",
+    url: "/contact-us",
   };
 
   // Dynamic dropdown handlers
@@ -509,33 +511,60 @@ export default function Navbar() {
               {navigationLinks.map((link, index) => renderNavLink(link, index))}
             </div>
 
-            {/* Right Side - Call Us Button and Hamburger */}
+            {/* Right Side - Contact Button and Hamburger */}
             <div className="flex items-center space-x-4">
-              {/* Call Us Button */}
-              {callUsButton.enabled && callUsButton.phoneNumber && (
-                <button
-                  onClick={() =>
-                    window.open(`tel:${callUsButton.phoneNumber}`, "_self")
-                  }
-                  className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
-                >
-                  <span>{callUsButton.label || "CALL US"}</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:translate-x-2 group-hover:opacity-0 group-hover:animate-[slideIn_0.3s_ease-in-out_0.3s_forwards]"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                    />
-                  </svg>
-                </button>
-              )}
+              {/* Contact Button (redirect or call) */}
+              {callUsButton.enabled &&
+                (callUsButton.actionType === "call"
+                  ? callUsButton.phoneNumber && (
+                      <button
+                        onClick={() =>
+                          window.open(
+                            `tel:${callUsButton.phoneNumber}`,
+                            "_self"
+                          )
+                        }
+                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
+                      >
+                        <span>{callUsButton.label || "CALL US"}</span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth="2"
+                          stroke="currentColor"
+                          className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:translate-x-2 group-hover:opacity-0 group-hover:animate-[slideIn_0.3s_ease-in-out_0.3s_forwards]"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                          />
+                        </svg>
+                      </button>
+                    )
+                  : (callUsButton.url || "/contact-us") && (
+                      <Link
+                        href={callUsButton.url || "/contact-us"}
+                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
+                      >
+                        <span>{callUsButton.label || "CONTACT US"}</span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth="2"
+                          stroke="currentColor"
+                          className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:translate-x-2 group-hover:opacity-0 group-hover:animate-[slideIn_0.3s_ease-in-out_0.3s_forwards]"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                          />
+                        </svg>
+                      </Link>
+                    ))}
 
               {/* Hamburger Menu */}
               <button
