@@ -429,15 +429,27 @@ export default function SEOSlugPageContent({
       },
     ],
   };
+  const BUILDING_FEATURES_FALLBACK_IMAGES = [
+    "/heiglight_section/game-room.jpg",
+    "/heiglight_section/play.jpg",
+    "/heiglight_section/sauna.jpg",
+  ];
   const buildingFeaturesSectionRaw =
     buildingFeaturesRaw?.heading != null
       ? {
           ...buildingFeaturesRaw,
-          features: buildingFeaturesRaw.features?.map((f) => ({
-            title: f.title || "",
-            description: f.description || "",
-            icon: f.image ? getSanityImageUrl(f.image) : "",
-          })),
+          features: buildingFeaturesRaw.features?.map((f, i) => {
+            const imageUrl = f.image ? getSanityImageUrl(f.image) : "";
+            return {
+              title: f.title || "",
+              description: f.description || "",
+              icon:
+                imageUrl ||
+                BUILDING_FEATURES_FALLBACK_IMAGES[
+                  i % BUILDING_FEATURES_FALLBACK_IMAGES.length
+                ],
+            };
+          }),
         }
       : isDeveloperPage
         ? defaultBuildingFeatures

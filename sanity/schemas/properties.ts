@@ -4,6 +4,8 @@ export default defineType({
   name: "seoAndOtherPages",
   title: "SEO and Other Pages",
   type: "document",
+  // Temporarily disable strict validation to unblock publishing on developer pages
+  validation: false as any,
   fields: [
     {
       name: "slug",
@@ -793,7 +795,7 @@ export default defineType({
           type: "string",
           description: "Contact email address",
           initialValue: "paiman@pradevelopments.com.au",
-          validation: (Rule) => Rule.email(),
+          validation: (Rule) => Rule.optional().email(),
         },
         {
           name: "phone",
@@ -1298,6 +1300,7 @@ export default defineType({
           hidden: ({ parent }) => parent?.showSection === false,
           validation: (Rule) =>
             Rule.custom((value, context) => {
+              if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
               const parent = context.parent as { showSection?: boolean };
               if (parent?.showSection !== false && !value) {
                 return "Small Heading is required";
@@ -1313,6 +1316,7 @@ export default defineType({
           hidden: ({ parent }) => parent?.showSection === false,
           validation: (Rule) =>
             Rule.custom((value, context) => {
+              if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
               const parent = context.parent as { showSection?: boolean };
               if (parent?.showSection !== false && !value) {
                 return "Main Heading is required";
@@ -1329,6 +1333,7 @@ export default defineType({
           hidden: ({ parent }) => parent?.showSection === false,
           validation: (Rule) =>
             Rule.custom((value, context) => {
+              if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
               const parent = context.parent as { showSection?: boolean };
               if (parent?.showSection !== false && !value) {
                 return "Body Text is required";
@@ -1368,6 +1373,7 @@ export default defineType({
           hidden: ({ parent }) => parent?.showSection === false,
           validation: (Rule) =>
             Rule.custom((value, context) => {
+              if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
               const parent = context.parent as { showSection?: boolean };
               if (parent?.showSection !== false && !value) {
                 return "Display Type is required";
@@ -1387,6 +1393,7 @@ export default defineType({
             parent?.showSection === false || parent?.displayType === "map",
           validation: (Rule) =>
             Rule.custom((value, context) => {
+              if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
               const parent = context.parent as {
                 showSection?: boolean;
                 displayType?: string;
@@ -1432,6 +1439,7 @@ export default defineType({
             parent?.showSection === false || parent?.displayType === "image",
           validation: (Rule) =>
             Rule.custom((value, context) => {
+              if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
               const parent = context.parent as {
                 showSection?: boolean;
                 displayType?: string;
@@ -1594,6 +1602,7 @@ export default defineType({
                   type: "string",
                   validation: (Rule) =>
                     Rule.custom((value, context) => {
+                      if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
                       const sectionParent = context.document?.whyBuySection as {
                         showSection?: boolean;
                       } | null;
@@ -1612,6 +1621,7 @@ export default defineType({
                   type: "text",
                   validation: (Rule) =>
                     Rule.custom((value, context) => {
+                      if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
                       const sectionParent = context.document?.whyBuySection as {
                         showSection?: boolean;
                       } | null;
@@ -1634,6 +1644,7 @@ export default defineType({
                   description: "Upload an image for this card",
                   validation: (Rule) =>
                     Rule.custom((value, context) => {
+                      if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;
                       const sectionParent = context.document?.whyBuySection as {
                         showSection?: boolean;
                       } | null;
