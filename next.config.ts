@@ -36,6 +36,26 @@ const nextConfig: NextConfig = {
         destination: "/structure/:path*",
         permanent: false,
       },
+      {
+        source: "/investment-properties-in-perth",
+        destination: "/perth-investment-properties",
+        permanent: true,
+      },
+      {
+        source: "/properties-in-perth",
+        destination: "/properties",
+        permanent: true,
+      },
+      {
+        source: "/townhouses-in-perth",
+        destination: "/perth-townhouses",
+        permanent: true,
+      },
+      {
+        source: "/new-developments-in-perth",
+        destination: "/perth-developments",
+        permanent: true,
+      },
     ];
   },
 };

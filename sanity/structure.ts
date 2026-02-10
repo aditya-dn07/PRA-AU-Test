@@ -184,6 +184,15 @@ export const structure = (Sapi: StructureBuilder) =>
                     .documentId("homeNeighborhoodSection")
                 ),
 
+              // Marquee Section
+              Sapi.listItem()
+                .title("Marquee Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("homeMarqueeSection")
+                    .documentId("homeMarqueeSection")
+                ),
+
               // About Us Section
               Sapi.listItem()
                 .title("About Us Section")

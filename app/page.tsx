@@ -3,6 +3,7 @@ import Hero from "../components/homepage/Hero";
 import Welcome from "../components/homepage/Welcome";
 import WhatWeDo from "../components/homepage/WhatWeDo";
 import AboutUs from "../components/homepage/AboutUs";
+import Marquee from "../components/homepage/Marquee";
 import WhyChooseUs from "../components/homepage/WhyChooseUs";
 import Neighborhood from "../components/homepage/Neighborhood";
 import CostValueInterest from "../components/homepage/CostValueInterest";
@@ -38,6 +39,7 @@ import { getHomeHowWeWorkSection } from "@/lib/home-how-we-work-section";
 import { getWhyChooseUsSection } from "@/lib/why-choose-us-section";
 import { getNeighborhoodSection } from "@/lib/neighborhood-section";
 import { getAboutUsSection } from "@/lib/about-us-section";
+import { getMarqueeSection } from "@/lib/marquee-section";
 import { getTestimonialsSection } from "@/lib/testimonials-section";
 import { getLatestBlogsSection } from "@/lib/blogs";
 import { getFAQSection } from "@/lib/faq-section";
@@ -59,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [seoSettings, heroData, headerData, welcomeData, whatWeDoData, costValueData, propertiesSectionData, propertiesForSale, homeContactData, buildingPhilosophyData, buyerPathwaysData, standardInclusionsData, offPlanData, howWeWorkData, whyChooseUsData, neighborhoodData, aboutUsData, testimonialsData, latestBlogsData, faqData, getInTouchData] =
+  const [seoSettings, heroData, headerData, welcomeData, whatWeDoData, costValueData, propertiesSectionData, propertiesForSale, homeContactData, buildingPhilosophyData, buyerPathwaysData, standardInclusionsData, offPlanData, howWeWorkData, whyChooseUsData, neighborhoodData, aboutUsData, marqueeData, testimonialsData, latestBlogsData, faqData, getInTouchData] =
     await Promise.all([
       getPageSEOSettings("homeSEOSettings"),
       getHeroSection(),
@@ -78,6 +80,7 @@ export default async function Home() {
       getWhyChooseUsSection(),
       getNeighborhoodSection(),
       getAboutUsSection(),
+      getMarqueeSection(),
       getTestimonialsSection(),
       getLatestBlogsSection(),
       getFAQSection(),
@@ -103,6 +106,7 @@ export default async function Home() {
       <HowWeWork initialData={howWeWorkData} />
       <WhyChooseUs initialData={whyChooseUsData} />
       <Neighborhood initialData={neighborhoodData} />
+      <Marquee initialData={marqueeData} />
       <AboutUs initialData={aboutUsData} />
       <Testimonials initialData={testimonialsData} />
       <LatestBlogs initialData={latestBlogsData} />

@@ -6,11 +6,19 @@ import { FaLaptop } from "react-icons/fa";
 import { getMarqueeSection, MarqueeSectionData } from "@/lib/marquee-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function Marquee() {
+export interface MarqueeProps {
+  initialData?: MarqueeSectionData | null;
+}
+
+export default function Marquee({ initialData = null }: MarqueeProps) {
   const [marqueeSection, setMarqueeSection] =
-    useState<MarqueeSectionData | null>(null);
+    useState<MarqueeSectionData | null>(initialData);
 
   useEffect(() => {
+    if (initialData != null) {
+      setMarqueeSection(initialData);
+      return;
+    }
     const fetchMarqueeSection = async () => {
       try {
         const data = await getMarqueeSection();
@@ -20,7 +28,7 @@ export default function Marquee() {
       }
     };
     fetchMarqueeSection();
-  }, []);
+  }, [initialData]);
 
   // Icon components based on type
   const getIconByType = (iconType?: string) => {
