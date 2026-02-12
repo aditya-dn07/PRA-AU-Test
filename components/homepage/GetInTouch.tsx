@@ -334,7 +334,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase group disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
+                  className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase group disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                 >
                   <span>{isSubmitting ? "SENDING..." : "SUBMIT"}</span>
                   {!isSubmitting && (
@@ -421,7 +421,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
 
               {/* Main Heading */}
               <motion.h2
-                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 md:mb-8 text-left text-zinc-700 urw-bold break-words overflow-wrap-anywhere w-full max-w-full"
+                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-8 text-left text-zinc-700 urw-bold leading-tight break-words overflow-wrap-anywhere w-full max-w-full"
                 initial={{ opacity: 0, y: 50 }}
                 animate={
                   isRightSectionInView

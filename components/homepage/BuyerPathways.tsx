@@ -41,22 +41,22 @@ export default function BuyerPathways({ initialData }: BuyerPathwaysProps = {}) 
       className="relative pt-8 md:pt-12 pb-16 md:pb-24 px-4 sm:px-6 lg:px-8 bg-white"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Section label + line */}
+        {/* Section label + yellow underline */}
         <motion.div
-          className="flex items-center gap-4 mb-6"
+          className="mb-6"
           initial={{ opacity: 1, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap">
+          <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
             {sectionLabel}
+            <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
           </h3>
-          <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
         </motion.div>
 
         {/* Main heading */}
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 urw-bold leading-tight mb-12 md:mb-16 max-w-4xl"
+          className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight mb-12 md:mb-16 max-w-4xl"
           initial={{ opacity: 1, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}

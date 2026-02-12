@@ -38,7 +38,7 @@ export default function BlogsInternalCta({ data }: BlogsInternalCtaProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href={primaryHref}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#ffcb05] hover:bg-[#e6b800] text-zinc-900 font-semibold px-8 py-4 rounded-full transition-colors urw-bold text-sm tracking-[0.1em] uppercase"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#ffcb05] hover:bg-[#e6b800] text-black font-semibold px-8 py-4 rounded-full transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase"
           >
             {primaryLabel}
           </Link>

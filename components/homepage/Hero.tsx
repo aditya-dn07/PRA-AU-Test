@@ -570,7 +570,7 @@ export default function Hero({
                 delay: 0.5,
               }}
             >
-              {/* Title: Line 1 = all but last word, Line 2 = last word beside Explore button */}
+              {/* Title: first two lines = text only, then Explore Now button below */}
               {(() => {
                 const title = displayHero?.title || "The PRA Standard";
                 const normalized = title.replace(/\s+/g, " ").trim();
@@ -578,23 +578,25 @@ export default function Hero({
 
                 const line1 =
                   words.length > 1 ? words.slice(0, -1).join(" ") : "";
-                const lastWord = words.length >= 1 ? words[words.length - 1] : "";
+                const line2 =
+                  words.length >= 1 ? words[words.length - 1] : "";
 
                 return (
                   <>
+                    {/* Line 1 */}
                     {line1 && (
-                      <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold w-full text-center mb-0 leading-tight">
+                      <h1 className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold urw-bold w-full text-center mb-0 leading-tight">
                         {line1}
                       </h1>
                     )}
-                    <div
-                      className={`flex items-center justify-center gap-3 md:gap-5 flex-wrap ${line1 ? "mt-2 md:mt-3" : ""}`}
-                    >
-                      {lastWord && (
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold urw-bold leading-tight">
-                          {lastWord}
-                        </h1>
-                      )}
+                    {/* Line 2 */}
+                    {line2 && (
+                      <h1 className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold urw-bold w-full text-center leading-tight mt-2 md:mt-3">
+                        {line2}
+                      </h1>
+                    )}
+                    {/* Explore Now button below the two lines */}
+                    <div className="flex justify-center mt-6 md:mt-8">
                       <button
                         onClick={() => {
                           if (displayHero?.ctaLink) {
@@ -618,7 +620,7 @@ export default function Hero({
                             }
                           }
                         }}
-                        className="relative overflow-hidden rounded-full px-6 py-4 md:px-10 md:py-6 hover:scale-105 transition-all duration-300 urw-bold text-sm md:text-lg lg:text-xl text-white border-2 border-white inline-flex items-center justify-center cursor-pointer flex-shrink-0"
+                        className="relative overflow-hidden rounded-full px-8 py-5 md:px-12 md:py-7 hover:scale-105 transition-all duration-300 urw-bold text-base md:text-xl lg:text-2xl text-white border-2 border-white inline-flex items-center justify-center cursor-pointer"
                       >
                         {/* YouTube Video Background */}
                         <div className="absolute inset-0 z-0 overflow-hidden rounded-full">

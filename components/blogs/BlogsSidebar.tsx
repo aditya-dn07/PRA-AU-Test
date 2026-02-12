@@ -105,7 +105,7 @@ export default function BlogsSidebar({ data }: BlogsSidebarProps) {
               </p>
               <Link
                 href={leadMagnetUrl === "#" ? "#" : normalizeUrl(leadMagnetUrl)}
-                className="inline-flex items-center gap-2 bg-[#ffcb05] hover:bg-[#e6b800] text-zinc-900 font-semibold px-5 py-3 rounded-full transition-colors urw-bold text-sm tracking-wide"
+                className="inline-flex items-center gap-2 bg-[#ffcb05] hover:bg-[#e6b800] text-black font-semibold px-5 py-3 rounded-full transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase"
               >
                 {leadMagnetButton}
                 <GoArrowRight className="w-4 h-4" />

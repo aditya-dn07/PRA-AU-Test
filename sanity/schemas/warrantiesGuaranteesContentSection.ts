@@ -7,13 +7,13 @@ export default defineType({
   fields: [
     {
       name: "quickAnswerQuestion",
-      title: "Quick Answer – Question",
+      title: "Quick Answer: Question",
       type: "string",
       description: "e.g. Do new townhouses in Perth come with warranties?",
     },
     {
       name: "quickAnswerAnswer",
-      title: "Quick Answer – Answer",
+      title: "Quick Answer: Answer",
       type: "text",
       description: "Short answer (AI summary / critical info)",
     },

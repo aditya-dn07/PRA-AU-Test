@@ -43,7 +43,7 @@ const Benefits = () => {
   return (
     <section className="py-16 px-4 bg-[#f6f1ea]">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-12 urw-bold">
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight text-center mb-12">
           Benefits of Purchasing Off the Plan Townhouses for Sale in Perth
         </h2>
         

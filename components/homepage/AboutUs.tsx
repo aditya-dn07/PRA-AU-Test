@@ -48,7 +48,7 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
           <div className="space-y-8">
             {/* Main Heading */}
             <div>
-              <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
                 {aboutUsSection?.subtitle || "People behind the creation"}
               </h2>
             </div>

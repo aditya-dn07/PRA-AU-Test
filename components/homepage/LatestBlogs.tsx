@@ -70,7 +70,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
       <section className="py-16 md:py-24 px-8 md:px-16 bg-white mb-8 md:mb-32">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-zinc-700 urw-bold leading-tight">
               Our Latest Blogs
             </h2>
           </div>
@@ -87,7 +87,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-zinc-700 urw-bold leading-tight">
             {latestBlogsSection?.title || "Our Latest Blogs"}
           </h2>
           {latestBlogsSection?.subtitle && (

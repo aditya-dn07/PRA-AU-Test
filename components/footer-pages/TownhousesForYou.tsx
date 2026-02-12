@@ -33,13 +33,13 @@ export default function TownhousesForYou({
         {/* Header - same style as Properties section */}
         <div className="mb-16">
           <div className="mb-6 flex flex-col items-center">
-            <h3 className="text-sm md:text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
               {smallHeading}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto" />
             </h3>
           </div>
           <div className="flex justify-center">
-            <h2 className="text-5xl md:text-6xl font-bold text-center text-zinc-700 urw-bold">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-center text-zinc-700 urw-bold leading-tight">
               {heading}
             </h2>
           </div>
@@ -94,7 +94,7 @@ export default function TownhousesForYou({
                     {/* Explore overlay - desktop */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none bg-black/20">
                       <div className="bg-[#ffcb05] text-black w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center">
-                        <span className="font-sans font-light">EXPLORE</span>
+                        <span className="urw-bold text-[12px] tracking-[0.2em] uppercase">EXPLORE</span>
                         <GoArrowRight className="ml-1 w-5 h-5" />
                       </div>
                     </div>

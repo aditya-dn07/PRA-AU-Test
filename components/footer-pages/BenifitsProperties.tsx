@@ -184,7 +184,7 @@ const BenefitsNewDevelopments = (
   return (
     <section className="py-16 px-4 bg-[#f6f1ea]">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-base md:text-sm text-center uppercase tracking-[0.2em] urw-bold">
+        <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
           {sanitizedSmallHeading || "Our Strengths & Commitments"}
         </h2>
         <div className="w-16 mx-auto h-1 bg-[#ffcb05] mt-2"></div>
@@ -251,7 +251,7 @@ const BenefitsNewDevelopments = (
         <div className="flex justify-center mt-12">
           <Link
             href={ctaUrl ?? "/contact-us"}
-            className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm md:text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
+            className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
           >
             {ctaLabel}
             <GoArrowRight className="text-2xl mb-0.5" />

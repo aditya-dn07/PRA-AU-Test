@@ -202,7 +202,7 @@ export default function PropertiesHero() {
               {/* Primary CTA */}
               <motion.button
                 onClick={handlePrimaryClick}
-                className="bg-[#ffcb05] text-black px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-all duration-300 urw-bold text-xs md:text-sm tracking-[0.15em] uppercase group flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-105"
+                className="bg-[#ffcb05] text-black px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-all duration-300 urw-bold text-[12px] tracking-[0.2em] uppercase group flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-105"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -219,7 +219,7 @@ export default function PropertiesHero() {
               >
                 <Link
                   href={heroData?.secondaryCtaLink || "/contact-us"}
-                  className="border-2 border-white/90 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300 urw-bold text-xs md:text-sm tracking-[0.15em] uppercase group flex items-center gap-2 bg-black/30 hover:bg-white"
+                  className="border-2 border-white/90 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300 urw-bold text-[12px] tracking-[0.2em] uppercase group flex items-center gap-2 bg-black/30 hover:bg-white"
                 >
                   <span>
                     {heroData?.secondaryCtaText ||

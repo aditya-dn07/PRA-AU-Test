@@ -310,7 +310,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
+                  className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                 >
                   {isSubmitting ? "SUBMITTING..." : "SUBMIT"}
                   {!isSubmitting && (
@@ -412,7 +412,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 {phoneNumber && (
                   <button
                     onClick={() => window.open(`tel:${phoneNumber}`, "_self")}
-                    className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-200 urw-bold tracking-[0.1em] uppercase cursor-pointer"
+                    className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-200 urw-bold tracking-[0.2em] uppercase cursor-pointer hover:bg-[#e6b800]"
                   >
                     {buttonText}
                   </button>

@@ -65,7 +65,7 @@ export default function WhoInvestmentForSection({
           </h2>
           <Link
             href={section.ctaButtonLink || "/properties"}
-            className="inline-flex items-center gap-2 bg-[#ffcb05] text-zinc-800 hover:bg-[#e6b800] font-semibold py-3.5 px-6 rounded-full transition-colors urw-bold text-sm tracking-wide uppercase"
+            className="inline-flex items-center gap-2 bg-[#ffcb05] text-black hover:bg-[#e6b800] font-semibold py-3.5 px-6 rounded-full transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase"
           >
             <span>👉</span>
             {section.ctaButtonText || "Check out our latest properties"}

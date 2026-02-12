@@ -977,7 +977,7 @@ export default defineType({
           title: "Main Heading",
           type: "string",
           initialValue:
-            "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence",
+            "Buying an Off-the-Plan Townhouse in Perth With Confidence",
         },
         {
           name: "bodyText",

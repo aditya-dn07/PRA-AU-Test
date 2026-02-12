@@ -62,22 +62,22 @@ export default function StandardInclusions({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: label, heading, bullets, CTA */}
           <div>
-            {/* Section label + line */}
+            {/* Section label + yellow underline */}
             <motion.div
-              className="flex items-center gap-4 mb-6"
+              className="mb-6"
               initial={{ opacity: 1, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap">
+              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
                 {sectionLabel}
+                <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
               </h3>
-              <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
             </motion.div>
 
             {/* Main heading */}
             <motion.h2
-              className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 urw-bold leading-tight mb-10 md:mb-12 max-w-4xl"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight mb-10 md:mb-12 max-w-4xl"
               initial={{ opacity: 1, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
               transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
@@ -115,7 +115,7 @@ export default function StandardInclusions({
             >
               <Link
                 href={ctaLink}
-                className="inline-flex items-center gap-2 bg-[#ffcb05] hover:bg-[#e6b800] text-zinc-900 font-bold urw-bold px-6 py-3 rounded-lg transition-colors text-base group"
+                className="inline-flex items-center gap-2 bg-[#ffcb05] hover:bg-[#e6b800] text-black font-semibold urw-bold px-6 py-3 rounded-full transition-colors text-[12px] tracking-[0.2em] uppercase group"
               >
                 <span>{ctaText}</span>
                 <GoArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />

@@ -4,10 +4,13 @@ import Link from 'next/link';
 import { getHeaderSettings, SidebarSettings } from '@/lib/header-settings';
 import { getSanityImageUrl } from '@/lib/sanity-image';
 
+const SLIDESHOW_INTERVAL_MS = 4000;
+
 const Sidebar = () => {
   const [sidebarSettings, setSidebarSettings] = useState<SidebarSettings | null>(null);
   const [hoveredLinkIndex, setHoveredLinkIndex] = useState<number | null>(null);
   const [lastHoveredLinkIndex, setLastHoveredLinkIndex] = useState<number | null>(null);
+  const [slideshowIndex, setSlideshowIndex] = useState(0);
 
   // Fetch header settings on mount to get sidebar data
   useEffect(() => {
@@ -83,14 +86,32 @@ const Sidebar = () => {
   };
 
   // Helper function to get hover image URL
-  const getHoverImageUrl = (link: typeof navigationLinks[0]): string | null => {
+  const getHoverImageUrl = (link: (typeof navigationLinks)[0]): string | null => {
     if (link.hoverImage?.asset) {
       return getSanityImageUrl(link.hoverImage);
     }
     // Fallback to old pattern if no hover image is set
-    const linkKey = link.label.toLowerCase().replace(/\s+/g, '-');
+    const linkKey = link.label.toLowerCase().replace(/\s+/g, "-");
     return `/sidebar/${linkKey}.webp`;
   };
+
+  // Build list of all menu image URLs for slideshow (when no link is hovered)
+  const slideshowImageUrls = useMemo(() => {
+    return navigationLinks
+      .map((link) => getHoverImageUrl(link))
+      .filter((url): url is string => url != null);
+  }, [navigationLinks]);
+
+  // Auto-rotate slideshow when no link is hovered
+  useEffect(() => {
+    const isSlideshowActive =
+      hoveredLinkIndex === null && lastHoveredLinkIndex === null;
+    if (!isSlideshowActive || slideshowImageUrls.length === 0) return;
+    const interval = setInterval(() => {
+      setSlideshowIndex((prev) => (prev + 1) % slideshowImageUrls.length);
+    }, SLIDESHOW_INTERVAL_MS);
+    return () => clearInterval(interval);
+  }, [hoveredLinkIndex, lastHoveredLinkIndex, slideshowImageUrls.length]);
 
   return (
     <div className="flex h-screen bg-[#8C7368]">
@@ -142,39 +163,72 @@ const Sidebar = () => {
         </div>
       </div>
 
-      {/* Right Side - Dynamic Image Display */}
+      {/* Right Side - Dynamic Image Display (hover image or slideshow) */}
       <div className="w-1/2 hidden md:flex items-end justify-center p-8">
-        <div className="relative">
-          {(hoveredLinkIndex !== null || lastHoveredLinkIndex !== null) ? (() => {
-            const activeIndex = hoveredLinkIndex !== null ? hoveredLinkIndex : lastHoveredLinkIndex;
-            const activeLink = activeIndex !== null ? navigationLinks[activeIndex] : null;
-            const imageUrl = activeLink ? getHoverImageUrl(activeLink) : null;
-            
-            if (imageUrl) {
+        <div className="relative w-[400px] h-[600px]">
+          {(() => {
+            const showHover =
+              hoveredLinkIndex !== null || lastHoveredLinkIndex !== null;
+            const activeIndex =
+              hoveredLinkIndex !== null ? hoveredLinkIndex : lastHoveredLinkIndex;
+            const activeLink =
+              activeIndex !== null ? navigationLinks[activeIndex] : null;
+            const hoverImageUrl = activeLink
+              ? getHoverImageUrl(activeLink)
+              : null;
+            const showSlideshow =
+              !showHover &&
+              slideshowImageUrls.length > 0 &&
+              slideshowImageUrls[slideshowIndex];
+
+            if (showHover && hoverImageUrl) {
               return (
-                <div className="w-[400px] h-[600px] rounded-t-full overflow-hidden relative transition-all duration-500 ease-out transform translate-y-0">
+                <div
+                  key={`hover-${activeIndex}`}
+                  className="absolute inset-0 w-full h-full rounded-t-full overflow-hidden transition-opacity duration-500 ease-out"
+                >
                   <Image
-                    src={imageUrl}
-                    alt={`${activeLink?.label || ''} image`}
+                    src={hoverImageUrl}
+                    alt={`${activeLink?.label ?? ""} image`}
                     fill
                     className="object-cover"
+                    sizes="400px"
                     onError={(e) => {
-                      // Fallback if image doesn't exist
                       const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
+                      target.style.display = "none";
                     }}
                   />
                 </div>
               );
             }
-            return null;
-          })() : (
-            <div className="w-32 h-48 rounded-t-full bg-gray-200 flex items-center justify-center transition-all duration-500 ease-out transform translate-y-full">
-              <div className="text-gray-500 text-xs text-center px-2">
-                Hover over a link
+            if (showSlideshow) {
+              return (
+                <div
+                  key={`slideshow-${slideshowIndex}`}
+                  className="absolute inset-0 w-full h-full rounded-t-full overflow-hidden transition-opacity duration-500 ease-out"
+                >
+                  <Image
+                    src={showSlideshow}
+                    alt=""
+                    fill
+                    className="object-cover"
+                    sizes="400px"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = "none";
+                    }}
+                  />
+                </div>
+              );
+            }
+            return (
+              <div className="absolute inset-0 w-full h-full rounded-t-full bg-zinc-200 flex items-center justify-center transition-opacity duration-500">
+                <span className="text-zinc-500 text-xs text-center px-4">
+                  Hover over a link
+                </span>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
       </div>
     </div>

@@ -17,7 +17,7 @@ interface OffPlanConfidenceSectionProps {
 
 const defaultSmallHeading = "OFF‑THE‑PLAN CONFIDENCE";
 const defaultHeading =
-  "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence";
+  "Buying an Off-the-Plan Townhouse in Perth With Confidence";
 const defaultBody =
   "We understand that buyers can be cautious about off‑the‑plan purchases. That's why we focus on transparency, documentation and trust.";
 const defaultListTitle = "How We Reduce Risk:";
@@ -64,7 +64,7 @@ export default function OffPlanConfidenceSection({
               <h2 className="text-xs md:text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
                 {smallHeading}
               </h2>
-              <div className="h-[2px] bg-[#B4C3C7] mt-1.5 w-full" />
+              <div className="h-[2px] bg-[#ffcb05] mt-1.5 w-full" />
             </div>
 
             <h3 className="text-3xl md:text-4xl font-normal text-black leading-tight tracking-tight mb-6 urw-bold">

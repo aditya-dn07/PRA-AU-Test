@@ -71,7 +71,7 @@ export default function HowItWorksSection({ data }: HowItWorksSectionProps) {
           <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-500 urw-bold whitespace-nowrap">
             {sectionLabel}
           </h3>
-          <span className="h-px flex-1 max-w-[200px] bg-gray-300" />
+          <span className="h-px flex-1 max-w-[200px] bg-[#ffcb05]" />
         </motion.div>
 
         {/* Main heading */}

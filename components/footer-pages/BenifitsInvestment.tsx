@@ -43,11 +43,11 @@ const BenefitsInvestment = () => {
   return (
     <section className="py-16 px-4 bg-[#f6f1ea]">
       <div className="max-w-7xl mx-auto">
-      <h2 className="text-sm text-center uppercase tracking-[0.2em] urw-bold">
+      <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
         Our Strengths & Commitments
       </h2>
-      <div className="w-16 mx-auto h-1 bg-[#ffcb05] mt-2"></div>
-        <h2 className="text-4xl md:text-6xl text-zinc-700 text-center mb-12 urw-bold mt-12">
+      <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto" />
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight text-center mb-12 mt-12">
           What Sets Us Apart
         </h2>
         

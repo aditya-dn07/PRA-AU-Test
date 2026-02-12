@@ -11,7 +11,7 @@ const BoldVision = ({ heading, text }: BoldVisionProps) => {
           {/* Left Side - A BOLD VISION */}
           <div className="lg:col-span-3">
             <div className="text-white">
-              <h2 className="text-sm uppercase tracking-[0.2em] urw-bold">
+              <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
                 A BOLD VISION
               </h2>
               <div className="w-16 h-1 bg-[#ffcb05] mt-4"></div>
@@ -22,7 +22,7 @@ const BoldVision = ({ heading, text }: BoldVisionProps) => {
           <div className="lg:col-span-9">
             <div className="text-white">
               {/* Main Heading */}
-              <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold leading-tight mb-8 urw-bold">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 urw-bold">
                 {heading}
               </h1>
               

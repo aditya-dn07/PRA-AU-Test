@@ -92,8 +92,8 @@ export default async function Home() {
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Hero initialHeroData={heroData} initialHeaderData={headerData} />
       <Welcome initialData={welcomeData} />
-      <WhatWeDo initialData={whatWeDoData} />
       <CostValueInterest initialData={costValueData} />
+      <WhatWeDo initialData={whatWeDoData} />
       <Properties
         initialSectionData={propertiesSectionData}
         initialProperties={propertiesForSale}

@@ -10,7 +10,7 @@ export default defineType({
       title: "Main Heading (H1)",
       type: "string",
       description: "Main heading displayed below the banner",
-      initialValue: "Townhouse FAQs – Perth Buyers",
+      initialValue: "Townhouse FAQs: Perth Buyers",
           },
     {
       name: "introText",
@@ -25,7 +25,7 @@ export default defineType({
       name: "quickAnswerHeading",
       title: "Quick Answer Heading",
       type: "string",
-      initialValue: "Quick Answer (AI Summary – Must Have)",
+      initialValue: "Quick Answer (AI Summary: Must Have)",
     },
     {
       name: "quickAnswerQuestion",

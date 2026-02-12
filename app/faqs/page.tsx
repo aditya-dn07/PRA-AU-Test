@@ -84,7 +84,7 @@ export default function FAQsPage() {
         <div className="max-w-5xl mx-auto">
           {/* Main Heading */}
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-700 mb-6 urw-bold text-center">
-            {content?.mainHeading || "Townhouse FAQs – Perth Buyers"}
+            {content?.mainHeading || "Townhouse FAQs: Perth Buyers"}
           </h2>
 
           {/* Intro Text */}

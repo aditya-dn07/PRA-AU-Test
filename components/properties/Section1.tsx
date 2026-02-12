@@ -667,7 +667,7 @@ export default function Section1({ property }: Section1Props) {
             </button>
 
             {/* Modal Title */}
-            <h3 className="text-2xl md:text-3xl font-light text-black text-center mb-10 varela-round">
+            <h3 className="text-2xl md:text-3xl font-semibold text-black text-center mb-10 urw-bold">
               Download Brochure
             </h3>
 
@@ -726,7 +726,7 @@ export default function Section1({ property }: Section1Props) {
             {/* Download Button */}
             <button
               onClick={handleDownload}
-              className="w-full py-4 px-6 rounded-xl text-base md:text-lg montserrat font-light transition-all duration-200 flex items-center justify-center gap-3 bg-[#FFD700] text-white hover:bg-[#E6C200] cursor-pointer shadow-lg"
+              className="w-full py-4 px-6 rounded-xl text-base md:text-lg urw-bold transition-all duration-200 flex items-center justify-center gap-3 bg-[#FFD700] text-white hover:bg-[#E6C200] cursor-pointer shadow-lg"
             >
               Download Brochure
               <FaArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4" />

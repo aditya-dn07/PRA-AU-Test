@@ -279,12 +279,13 @@ export default defineType({
                 },
                 {
                   name: "hoverImage",
-                  title: "Hover Image",
+                  title: "Menu Image (Right Panel)",
                   type: "image",
                   options: {
                     hotspot: true,
                   },
-                  description: "Image displayed when hovering over this link (optional)",
+                  description:
+                    "Image shown on the right side of the menu when this link is hovered. Also used in the auto-rotating slideshow when no link is hovered. Upload one image per link to control what appears in the menu.",
                 },
               ],
               preview: {

@@ -124,11 +124,11 @@ export default function WhyBuy({
     <section className="py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-2 md:px-4">
         <div className="mb-12 md:mb-16">
-          <p className="text-[12px] tracking-[0.2em] uppercase text-zinc-900 urw-bold mb-2 text-center">
+          <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold mb-2 text-center">
             Where modern living meets premium build
           </p>
           <div className="w-32 h-[3px] bg-[#ffcb05] mx-auto mb-4" />
-          <h2 className="text-2xl md:text-3xl lg:text-4xl text-zinc-800 urw-bold tracking-tight leading-[1.2] text-center mx-auto max-w-5xl px-4 break-words">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight text-center mx-auto max-w-5xl px-4 break-words">
             {heading}
           </h2>
           {subHeading ? (

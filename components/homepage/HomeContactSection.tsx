@@ -45,37 +45,37 @@ export default function HomeContactSection({
     >
       <div className="flex flex-col md:flex-row h-auto md:min-h-[600px] lg:min-h-[700px]">
         {/* Contact Info - FIRST on mobile, right column on desktop */}
-        <div className="order-1 md:order-2 w-full md:w-1/2 bg-zinc-800 flex items-center justify-center md:items-end md:justify-end p-8 md:p-12 lg:p-16">
+        <div className="order-1 md:order-2 w-full md:w-1/2 bg-zinc-800 flex items-center justify-center md:items-center md:justify-start p-8 md:p-12 lg:p-16">
           <motion.div
-            className="w-full max-w-2xl text-center md:text-right"
+            className="w-full max-w-2xl text-left"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             {/* Heading */}
-            <div className="mb-8 md:mb-12 flex flex-col items-center md:items-end">
-              <h2 className="text-sm tracking-[0.2em] uppercase text-white urw-bold mb-2">
+            <div className="mb-8 md:mb-12 flex flex-col items-start">
+              <h2 className="text-base md:text-lg tracking-[0.2em] uppercase text-white urw-bold mb-2">
                 {heading}
               </h2>
-              <div className="h-1 w-20 bg-[#ffcb05]"></div>
+              <div className="h-1 w-20 bg-[#ffcb05]" />
             </div>
 
             {/* Main Call-to-Action Text */}
-            <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white urw-bold mb-12 md:mb-16 leading-tight text-center md:text-right">
+            <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-white urw-bold mb-12 md:mb-16 leading-tight text-left">
               {content}
             </p>
 
-            {/* Contact Information - left-aligned on mobile, right on desktop */}
-            <div className="space-y-6 flex flex-col items-start md:items-end">
+            {/* Contact Information - left aligned */}
+            <div className="space-y-6 flex flex-col items-start">
               {/* Email */}
               <a
                 href={`mailto:${email}`}
                 className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
-                  <HiMail className="w-6 h-6 text-black group-hover:text-black transition-colors" />
+                <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
+                  <HiMail className="w-7 h-7 text-black group-hover:text-black transition-colors" />
                 </div>
-                <span className="text-white text-lg md:text-xl sentient-light">
+                <span className="text-white text-xl md:text-2xl font-bold sentient-light">
                   {email}
                 </span>
               </a>
@@ -85,10 +85,10 @@ export default function HomeContactSection({
                 href={`tel:${phone.replace(/\s/g, "")}`}
                 className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
-                  <HiPhone className="w-6 h-6 text-black group-hover:text-black transition-colors" />
+                <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">
+                  <HiPhone className="w-7 h-7 text-black group-hover:text-black transition-colors" />
                 </div>
-                <span className="text-white text-lg md:text-xl sentient-light">
+                <span className="text-white text-xl md:text-2xl font-bold sentient-light">
                   {phone}
                 </span>
               </a>

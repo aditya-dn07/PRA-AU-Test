@@ -85,7 +85,7 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
             </div>
 
             {/* Main Heading */}
-            <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-zinc-700 urw-bold leading-tight">
               {display?.heading ||
                 "Find a Home that Elevates Your Lifestyle"}
             </h2>

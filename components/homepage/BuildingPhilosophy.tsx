@@ -69,7 +69,7 @@ export default function BuildingPhilosophy() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold">
+            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
               {sectionTitle}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
             </h3>

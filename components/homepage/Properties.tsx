@@ -143,7 +143,7 @@ export default function Properties({
 
           {/* Main Heading - Centered */}
           <div className="flex justify-center">
-            <h2 className="text-4xl md:text-6xl font-bold text-center text-zinc-700 urw-bold">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-center text-zinc-700 urw-bold leading-tight">
               {mainHeading ||
                 propertiesSection?.title ||
                 "Explore Our Properties"}
@@ -230,7 +230,7 @@ export default function Properties({
                                   }`}
                                 >
                                   <div className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center">
-                                    <span className="font-sans font-light">
+                                    <span className="urw-bold text-[12px] tracking-[0.2em] uppercase">
                                       EXPLORE
                                     </span>
                                     {hoveredCard === property._id && (

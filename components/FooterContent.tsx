@@ -264,19 +264,19 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
         </div>
 
         {/* Divider Line */}
-        <div className="border-t border-gray-600 mb-8"></div>
+        <div className="border-t border-gray-600" aria-hidden />
 
-        {/* Large Logo */}
+        {/* Large Logo - equal padding above/below so text is visually centered between lines */}
         {largeLogo.enabled && largeLogo.text && (
-          <div className="text-center overflow-hidden">
-            <div className="text-8xl md:text-[500px] select-none leading-none pb-2 md:pb-4">
+          <div className="flex justify-center items-center w-full overflow-hidden py-8 md:py-10">
+            <div className="text-8xl md:text-[500px] select-none leading-none text-center w-full">
               {largeLogo.text}
             </div>
           </div>
         )}
 
         {/* Divider Line */}
-        <div className="border-t border-gray-600 mt-4 md:mt-6 mb-8"></div>
+        <div className="border-t border-gray-600 mb-8" aria-hidden />
 
         {/* Bottom Footer Section */}
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">

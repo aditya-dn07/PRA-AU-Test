@@ -46,7 +46,7 @@ export default function Highlights() {
           >
             <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
               Highlights
-              <span className="block h-1 w-20 bg-gray-300 mt-2 mx-auto"></span>
+              <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto" />
             </h3>
           </motion.div>
 

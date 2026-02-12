@@ -113,7 +113,7 @@ export default function Newsletter() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#ffcb05] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm tracking-[0.2em] uppercase whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="bg-[#ffcb05] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>

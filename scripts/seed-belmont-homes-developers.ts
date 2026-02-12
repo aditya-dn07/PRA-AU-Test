@@ -380,7 +380,7 @@ async function seedBelmontHomesDevelopers() {
         smallHeading: "OFF‑THE‑PLAN CONFIDENCE",
         heading:
           offPlan.title ||
-          "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence",
+          "Buying an Off-the-Plan Townhouse in Perth With Confidence",
         bodyText: offPlan.content || "",
         listTitle: "How We Reduce Risk:",
         listItems: defaultListItems,

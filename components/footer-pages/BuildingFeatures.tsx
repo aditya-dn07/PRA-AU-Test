@@ -44,7 +44,7 @@ export default function BuildingFeatures({
               <h2 className="text-xs md:text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold mb-2">
                 {sectionTitle}
               </h2>
-              <div className="h-[2px] bg-[#B4C3C7] w-full" />
+              <div className="h-[2px] bg-[#ffcb05] w-full" />
             </div>
           </div>
 

@@ -407,7 +407,7 @@ export default function WarrantiesGuaranteesPageClient({
       <section className="bg-[#1a1a1a] py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <p className="urw-bold mb-2 text-xs uppercase tracking-[0.25em] text-[#ffcb05]">
-            Quick Answer (AI Summary – Critical)
+            Quick Answer (AI Summary: Critical)
           </p>
           <div className="mb-8 h-0.5 w-12 bg-[#ffcb05]" />
           <h2 className="urw-bold mb-6 text-2xl font-semibold text-white md:text-3xl lg:text-4xl">

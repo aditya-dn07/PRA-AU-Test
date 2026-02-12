@@ -179,7 +179,7 @@ export default function PortfolioPageClient({
                           }`}
                         >
                           <div className="bg-[#ffcb05] text-white w-24 h-24 rounded-full text-sm shadow-lg flex items-center justify-center">
-                            <span className="font-sans font-light">EXPLORE</span>
+                            <span className="urw-bold text-[12px] tracking-[0.2em] uppercase">EXPLORE</span>
                             {hoveredCard === property._id && (
                               <motion.span
                                 initial={{ x: -2, opacity: 0, scale: 1 }}

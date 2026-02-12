@@ -524,7 +524,7 @@ export default function Navbar() {
                             "_self"
                           )
                         }
-                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
+                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-[12px] font-semibold urw-bold uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
                       >
                         <span>{callUsButton.label || "CALL US"}</span>
                         <svg
@@ -546,7 +546,7 @@ export default function Navbar() {
                   : (callUsButton.url || "/contact-us") && (
                       <Link
                         href={callUsButton.url || "/contact-us"}
-                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-xs uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
+                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-[12px] font-semibold urw-bold uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
                       >
                         <span>{callUsButton.label || "CONTACT US"}</span>
                         <svg

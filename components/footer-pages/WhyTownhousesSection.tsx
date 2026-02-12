@@ -45,7 +45,7 @@ const LandmarkSection = ({
               <h2 className="text-xs md:text-[10px] uppercase tracking-[0.3em] text-zinc-900 font-bold">
                 {smallHeading}
               </h2>
-              <div className="h-[2px] bg-[#B4C3C7] mt-1 w-full" />
+              <div className="h-[2px] bg-[#ffcb05] mt-1 w-full" />
             </div>
             
             <h3 className="text-5xl md:text-5xl font-medium text-black leading-[1.1] mb-6 tracking-tight urw-bold">

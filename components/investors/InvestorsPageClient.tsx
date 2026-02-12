@@ -117,7 +117,7 @@ export default function InvestorsPageClient({
             {ctaText && (
               <Link
                 href={ctaLink || "/contact-us"}
-                className="inline-flex items-center gap-2 bg-[#ffcb05] text-black px-6 py-3.5 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm tracking-wide uppercase"
+                className="inline-flex items-center gap-2 bg-[#ffcb05] text-black px-6 py-3.5 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase"
               >
                 <span>👉</span>
                 {ctaText}

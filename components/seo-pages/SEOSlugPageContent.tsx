@@ -548,7 +548,7 @@ export default function SEOSlugPageContent({
     showSection: true,
     smallHeading: "OFF‑THE‑PLAN CONFIDENCE",
     heading:
-      "Buying an Off‑the‑Plan Townhouse in Perth — With Confidence",
+      "Buying an Off-the-Plan Townhouse in Perth With Confidence",
     bodyText:
       "We understand that buyers can be cautious about off‑the‑plan purchases. That's why we focus on transparency, documentation and trust.",
     listTitle: "How We Reduce Risk:",
@@ -577,17 +577,17 @@ export default function SEOSlugPageContent({
     heading: "Our Simple Buying Process",
     steps: [
       {
-        title: "Step 1 – Enquire",
+        title: "Step 1: Enquire",
         description:
           "Speak with our team about availability, pricing and timelines.",
       },
       {
-        title: "Step 2 – Review & Agreement",
+        title: "Step 2: Review & Agreement",
         description:
           "We provide clear contracts with transparent conditions.",
       },
       {
-        title: "Step 3 – Settlement & Handover",
+        title: "Step 3: Settlement & Handover",
         description:
           "Your townhouse is delivered exactly as promised.",
       },

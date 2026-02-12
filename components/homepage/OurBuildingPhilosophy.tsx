@@ -73,22 +73,22 @@ export default function OurBuildingPhilosophy({
       className="relative pt-16 md:pt-24 pb-8 md:pb-12 px-4 sm:px-6 lg:px-8 bg-white"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Section label + line */}
+        {/* Section label + yellow underline */}
         <motion.div
-          className="flex flex-col md:flex-row items-center md:items-center gap-4 mb-6"
+          className="mb-6"
           initial={{ opacity: 1, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h3 className="text-sm tracking-[0.2em] uppercase text-zinc-600 urw-bold whitespace-nowrap text-center md:text-left">
+          <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap text-center md:text-left">
             {sectionTitle}
+            <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto md:mx-0" />
           </h3>
-          <span className="h-px w-full md:flex-1 md:max-w-[200px] bg-gray-300 hidden md:block" />
         </motion.div>
 
         {/* Main section title */}
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 urw-bold leading-tight mb-6 max-w-4xl text-center md:text-left"
+          className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight mb-6 max-w-4xl text-center md:text-left"
           initial={{ opacity: 1, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
@@ -158,7 +158,7 @@ export default function OurBuildingPhilosophy({
         >
           <Link
             href={linkUrl}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ffcb05] hover:bg-[#e6b800] text-zinc-800 font-medium text-base rounded transition-colors urw-bold group"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#ffcb05] hover:bg-[#e6b800] text-black font-semibold urw-bold text-[12px] tracking-[0.2em] uppercase rounded-full transition-colors group"
           >
             <span>{linkText}</span>
             <GoArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />

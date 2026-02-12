@@ -32,7 +32,7 @@ export default function BlogsFooterCta({ data }: BlogsFooterCtaProps) {
         )}
         <Link
           href={href}
-          className="inline-flex items-center justify-center bg-[#ffcb05] hover:bg-[#e6b800] text-zinc-900 font-semibold px-8 py-4 rounded-full transition-colors urw-bold text-sm tracking-[0.15em] uppercase shadow-lg hover:shadow-xl"
+          className="inline-flex items-center justify-center bg-[#ffcb05] hover:bg-[#e6b800] text-black font-semibold px-8 py-4 rounded-full transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase shadow-lg hover:shadow-xl"
         >
           {buttonLabel}
         </Link>

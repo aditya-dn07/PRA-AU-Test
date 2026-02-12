@@ -365,7 +365,7 @@ export default function InvestmentOpportunitiesSection({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#ffcb05] text-zinc-800 hover:bg-[#e6b800] font-semibold py-3 px-6 rounded-full transition-colors urw-bold text-sm tracking-wide uppercase flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-[#ffcb05] text-black hover:bg-[#e6b800] font-semibold py-3 px-6 rounded-full transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span>{isSubmitting ? "SENDING..." : "SUBMIT"}</span>
                 {!isSubmitting && (

@@ -58,7 +58,7 @@ export default function Neighborhood({ property }: NeighborhoodProps) {
                   <span className="text-sm font-medium text-zinc-700 uppercase tracking-[0.2em] urw-bold block mb-2">
                     NEIGHBORHOOD
                   </span>
-                  <div className="w-full h-[2px] bg-black"></div>
+                  <div className="w-full h-[2px] bg-[#ffcb05]" />
                 </div>
               </div>
 

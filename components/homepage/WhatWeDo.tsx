@@ -84,92 +84,97 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
   const image = whatWeDoSection?.image;
 
   return (
-    <section className="relative min-h-screen flex flex-col md:flex-row bg-white py-16 overflow-hidden">
-      {/* Left Half - Image */}
-      <div className="flex-1 flex items-center justify-center px-8 order-2 md:order-1">
-        <div className="max-w-xl w-full">
-          <div className="relative h-96 md:h-[600px] rounded-lg overflow-hidden shadow-lg">
-            <Image
-              src={
-                image
-                  ? getSanityImageUrl(image) || "/homepage/welcome/house1.webp"
-                  : "/homepage/welcome/house1.webp"
-              }
-              alt={heading}
-              fill
-              className="object-cover"
-            />
+    <section className="relative min-h-screen bg-white py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      {/* Vertical divider line between left (55%) and right (45%) - hidden on mobile */}
+      <div
+        className="hidden lg:block absolute left-[55%] top-16 bottom-16 w-px bg-zinc-300 -translate-x-1/2 z-0"
+        aria-hidden
+      />
+
+      <div className="max-w-full mx-auto relative z-10">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-0">
+          {/* Left Side - Title, heading, image (wider: ~55%) */}
+          <div className="lg:w-[55%] flex items-center justify-center lg:pr-12">
+            <div className="max-w-xl w-full">
+              {/* Section Title + yellow underline */}
+              <div className="mb-6">
+                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+                  {sectionTitle}
+                  <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
+                </h3>
+              </div>
+
+              {/* Main Heading */}
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-zinc-700 urw-bold leading-tight">
+                {heading}
+              </h2>
+
+              {/* Image below title/heading */}
+              <div className="relative h-80 md:h-[500px] lg:h-[600px] rounded-lg overflow-hidden shadow-lg">
+                <Image
+                  src={
+                    image
+                      ? getSanityImageUrl(image) ||
+                        "/homepage/welcome/house1.webp"
+                      : "/homepage/welcome/house1.webp"
+                  }
+                  alt={heading}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Vertical Divider Line - Hidden on mobile */}
-      <div className="hidden md:block absolute left-1/2 top-10 bottom-10 w-px transform bg-gray-300 -translate-x-1/2"></div>
+          {/* Right Side - Services list (content, ~45%) */}
+          <div className="lg:w-[45%] flex flex-col justify-center lg:pl-12">
+            <div className="space-y-10 lg:space-y-12">
+              {services.map((service, index) => {
+                const desc = service.description || "";
+                const hasUrl = !!service.url;
+                const isLong = desc.length > DESCRIPTION_CHAR_LIMIT;
+                const isExpanded = expandedIndices.has(index);
+                const shouldTruncate = hasUrl
+                  ? isLong
+                  : isLong && !isExpanded;
+                const displayText = shouldTruncate
+                  ? desc.slice(0, DESCRIPTION_CHAR_LIMIT).trim() + "..."
+                  : desc;
 
-      {/* Right Half - Text Content */}
-      <div className="flex-1 flex items-center justify-center bg-white px-8 order-1 md:order-2">
-        <div className="max-w-xl">
-          {/* Section Title */}
-          <div className="mb-6">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
-              {sectionTitle}
-              <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
-            </h3>
-          </div>
-
-          {/* Main Heading */}
-          <h2 className="text-4xl md:text-6xl font-bold mb-8 text-zinc-700 urw-bold">
-            {heading}
-          </h2>
-
-          {/* Services List */}
-          <div className="space-y-8 mb-12">
-            {services.map((service, index) => {
-              const desc = service.description || "";
-              const hasUrl = !!service.url;
-              const isLong = desc.length > DESCRIPTION_CHAR_LIMIT;
-              const isExpanded = expandedIndices.has(index);
-              // When service has url: truncate if long, "Read more" links to page
-              // When no url: use expand/collapse for long content
-              const shouldTruncate = hasUrl
-                ? isLong
-                : isLong && !isExpanded;
-              const displayText = shouldTruncate
-                ? desc.slice(0, DESCRIPTION_CHAR_LIMIT).trim() + "..."
-                : desc;
-
-              return (
-                <div
-                  key={index}
-                  id={`what-we-do-service-${index}`}
-                  className="space-y-3 scroll-mt-24"
-                >
-                  <h3 className="text-2xl md:text-3xl font-bold text-zinc-800 urw-bold">
-                    {service.title}
-                  </h3>
-                  <p className="text-lg md:text-[20px] leading-relaxed text-zinc-700 sentient-light">
-                    {displayText}
-                  </p>
-                  {hasUrl && (
-                    <Link
-                      href={service.url!}
-                      className="inline-flex items-center text-[#ffcb05] hover:text-[#e6b800] font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-[#e6b800] transition-colors"
-                    >
-                      Read more
-                    </Link>
-                  )}
-                  {!hasUrl && isLong && (
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(index)}
-                      className="text-[#ffcb05] hover:text-[#e6b800] font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-[#e6b800] transition-colors"
-                    >
-                      {isExpanded ? "Read less" : "Read more"}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
+                return (
+                  <div
+                    key={index}
+                    id={`what-we-do-service-${index}`}
+                    className="space-y-3 scroll-mt-24"
+                  >
+                    <h3 className="text-2xl md:text-3xl font-bold text-[#ffcb05] urw-bold">
+                      {service.title}
+                    </h3>
+                    <p className="text-lg md:text-[20px] leading-relaxed text-zinc-700 sentient-light">
+                      {displayText}
+                    </p>
+                    {hasUrl && (
+                      <Link
+                        href={service.url!}
+                        className="inline-flex items-center text-[#ffcb05] hover:text-[#e6b800] font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-[#e6b800] transition-colors"
+                      >
+                        Read more
+                      </Link>
+                    )}
+                    {!hasUrl && isLong && (
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(index)}
+                        className="text-[#ffcb05] hover:text-[#e6b800] font-medium text-base sentient-light underline decoration-[#ffcb05]/50 hover:decoration-[#e6b800] transition-colors"
+                      >
+                        {isExpanded ? "Read less" : "Read more"}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
