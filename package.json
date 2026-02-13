@@ -66,6 +66,7 @@
     "patch:types-section-image": "tsx scripts/patch-types-section-image.ts",
     "patch:who-for-cards-six": "tsx scripts/patch-who-for-cards-six.ts",
     "patch:quick-answer-sales": "tsx scripts/patch-quick-answer-sales-pages.ts",
+    "migrate:seo-string-to-blocks": "tsx scripts/migrate-seo-string-fields-to-blocks.ts",
     "seed:perth-homes-developers": "tsx scripts/seed-perth-homes-developers.ts",
     "seed:perth-turnkey-homes-developers": "tsx scripts/seed-perth-turnkey-homes-developers.ts",
     "seed:perth-apartment-developers": "tsx scripts/seed-perth-apartment-developers.ts",

@@ -419,9 +419,9 @@ export default function PropertiesPageClient({
                           </span>
                         </div>
                         <div className="mt-auto pt-4">
-                          <span className="inline-flex items-center gap-2 text-[#ffcb05] font-semibold urw-bold text-sm group-hover:gap-3 transition-all">
+                          <span className="block w-full bg-[#ffcb05] text-black px-6 py-3 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm md:text-base flex items-center justify-center gap-2 group">
                             {bannerSection?.viewPropertyButtonText ?? "View Property"}
-                            <GoArrowRight className="w-4 h-4" />
+                            <GoArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </span>
                         </div>
                       </div>

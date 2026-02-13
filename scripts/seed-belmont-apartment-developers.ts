@@ -36,6 +36,33 @@ const client = createClient({
   useCdn: false,
 });
 
+/** Convert plain string to Sanity portable text (array of blocks) so schema validation passes. */
+function textToBlocks(text: string): Array<{
+  _type: "block";
+  _key: string;
+  style: string;
+  markDefs: unknown[];
+  children: Array<{ _type: "span"; _key: string; text: string; marks: string[] }>;
+}> {
+  if (!text || !String(text).trim()) return [];
+  return [
+    {
+      _type: "block",
+      _key: "block-0",
+      style: "normal",
+      markDefs: [],
+      children: [
+        {
+          _type: "span",
+          _key: "span-0",
+          text: String(text).trim(),
+          marks: [],
+        },
+      ],
+    },
+  ];
+}
+
 async function seedBelmontApartmentDevelopers() {
   try {
     console.log("Starting Belmont Apartment Developers page seeding...");
@@ -50,6 +77,34 @@ async function seedBelmontApartmentDevelopers() {
       `*[_type == "seoAndOtherPages" && slug.current == $slug][0]`,
       { slug: jsonData.slug }
     );
+
+    const raw = jsonData as {
+      slug: string;
+      pageVariant: string;
+      livingInCCSection?: { bodyText?: string; [k: string]: unknown };
+      getInTouchSection?: { description?: string; [k: string]: unknown };
+      [k: string]: unknown;
+    };
+
+    const livingInCCSection =
+      raw.livingInCCSection != null
+        ? {
+            ...raw.livingInCCSection,
+            bodyText: textToBlocks(
+              raw.livingInCCSection.bodyText ?? ""
+            ),
+          }
+        : undefined;
+
+    const getInTouchSection =
+      raw.getInTouchSection != null
+        ? {
+            ...raw.getInTouchSection,
+            description: textToBlocks(
+              raw.getInTouchSection.description ?? ""
+            ),
+          }
+        : undefined;
 
     const document: Record<string, unknown> = {
       _type: "seoAndOtherPages",
@@ -72,10 +127,10 @@ async function seedBelmontApartmentDevelopers() {
       offPlanConfidenceSection: jsonData.offPlanConfidenceSection,
       buyingProcessSection: jsonData.buyingProcessSection,
       finalCtaSection: jsonData.finalCtaSection,
-      livingInCCSection: jsonData.livingInCCSection,
+      livingInCCSection,
       whyBuySection: jsonData.whyBuySection,
       faqSection: jsonData.faqSection,
-      getInTouchSection: jsonData.getInTouchSection,
+      getInTouchSection,
     };
 
     let result;
