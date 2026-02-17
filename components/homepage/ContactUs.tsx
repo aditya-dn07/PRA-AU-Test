@@ -43,6 +43,7 @@ export default function ContactUs(
     useState<ContactUsSectionData | null>(null);
 
   const rightSectionRef = useRef(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
   const isRightSectionInView = useInView(rightSectionRef, {
     once: true,
     margin: "0px 0px -500px 0px",
@@ -92,6 +93,20 @@ export default function ContactUs(
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  };
+
+  const scrollMobileNext = () => {
+    const el = mobileScrollRef.current;
+    if (!el) return;
+    const width = el.offsetWidth;
+    el.scrollTo({ left: el.scrollLeft + width, behavior: "smooth" });
+  };
+
+  const scrollMobilePrev = () => {
+    const el = mobileScrollRef.current;
+    if (!el) return;
+    const width = el.offsetWidth;
+    el.scrollTo({ left: el.scrollLeft - width, behavior: "smooth" });
   };
 
   return (
@@ -281,11 +296,13 @@ export default function ContactUs(
           {/* Image block - second on mobile, left on desktop */}
           <div className="lg:w-[60%] order-last lg:order-1 flex min-h-[280px] md:min-h-[420px]">
             <div className="relative rounded-lg w-full h-full min-h-[280px] md:min-h-[420px]">
-              {/* Mobile: Full-width single image or native scroll */}
-              <div
-                className="lg:hidden flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory min-h-[280px] -mx-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] touch-pan-x"
-                style={{ WebkitOverflowScrolling: "touch" }}
-              >
+              {/* Mobile: Full-width single image or native scroll + arrow buttons */}
+              <div className="lg:hidden relative">
+                <div
+                  ref={mobileScrollRef}
+                  className="flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory min-h-[280px] -mx-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] touch-pan-x"
+                  style={{ WebkitOverflowScrolling: "touch" }}
+                >
                 {images.map((image, index) => (
                   <div
                     key={index}
@@ -308,6 +325,52 @@ export default function ContactUs(
                     </div>
                   </div>
                 ))}
+                </div>
+                {/* Mobile: side arrow buttons for image scroll */}
+                <div className="absolute inset-y-0 left-0 flex items-center pl-2 pointer-events-none">
+                  <button
+                    type="button"
+                    onClick={scrollMobilePrev}
+                    aria-label="Previous image"
+                    className="pointer-events-auto w-12 h-12 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-white/50 active:bg-white/60 transition-colors"
+                  >
+                    <svg
+                      className="w-6 h-6 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                  <button
+                    type="button"
+                    onClick={scrollMobileNext}
+                    aria-label="Next image"
+                    className="pointer-events-auto w-12 h-12 bg-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-white/50 active:bg-white/60 transition-colors"
+                  >
+                    <svg
+                      className="w-6 h-6 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </button>
+                </div>
               </div>
 
               {/* Desktop: Carousel with buttons */}

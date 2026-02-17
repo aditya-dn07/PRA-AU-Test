@@ -1454,6 +1454,22 @@ export default defineType({
               return true;
             }),
         },
+        {
+          name: "ctaLabel",
+          title: "CTA Button Text",
+          type: "string",
+          description: "Text for the Contact CTA button below the content (e.g. Contact Us)",
+          initialValue: "Contact Us",
+          hidden: ({ parent }) => parent?.showSection === false,
+        },
+        {
+          name: "ctaUrl",
+          title: "CTA Button Link",
+          type: "string",
+          description: "URL for the CTA button (e.g. /contact-us)",
+          initialValue: "/contact-us",
+          hidden: ({ parent }) => parent?.showSection === false,
+        },
       ],
     },
     /* What Sets Us Apart section - removed from all developer pages

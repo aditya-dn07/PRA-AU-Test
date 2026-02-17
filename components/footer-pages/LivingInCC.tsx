@@ -1,5 +1,7 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { GoArrowRight } from "react-icons/go";
 
 interface LivingInCCProps {
   smallHeading?: string;
@@ -9,6 +11,10 @@ interface LivingInCCProps {
   listItems?: string[];
   /** Optional closing paragraph after listItems. */
   closingText?: string;
+  /** CTA button text (editable in Sanity, e.g. Contact Us) */
+  ctaLabel?: string;
+  /** CTA button URL (editable in Sanity, e.g. /contact-us) */
+  ctaUrl?: string;
   displayType?: "image" | "map";
   imageSrc?: string;
   /** Second image, stacked below the first. When not provided, imageSrc is used for both. */
@@ -88,6 +94,8 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
   bodyText = "Exceptional Perth New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.",
   listItems,
   closingText,
+  ctaLabel = "Contact Us",
+  ctaUrl = "/contact-us",
   displayType = "image",
   imageSrc,
   imageSrc2,
@@ -142,6 +150,17 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
                 {closingText}
               </p>
             )}
+
+            {/* CTA button - left side below content (editable in Sanity) */}
+            <div className="flex justify-start mt-8">
+              <Link
+                href={ctaUrl ?? "/contact-us"}
+                className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
+              >
+                {ctaLabel ?? "Contact Us"}
+                <GoArrowRight className="text-2xl mb-0.5" />
+              </Link>
+            </div>
           </div>
 
           {/* Right side - 2 images stacked, or Map */}

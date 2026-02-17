@@ -171,6 +171,8 @@ export interface SEOLivingInCCSection {
   bodyText?: PortableTextBlock[] | null;
   listItems?: string[];
   closingText?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
   displayType?: "image" | "map";
   image?: {
     asset?: {
@@ -579,6 +581,8 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     bodyText,
     listItems,
     closingText,
+    ctaLabel,
+    ctaUrl,
     displayType,
     image{
       asset->{

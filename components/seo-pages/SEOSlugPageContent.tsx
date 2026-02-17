@@ -484,6 +484,8 @@ export default function SEOSlugPageContent({
   const livingInCCImageAlt =
     pageData.livingInCCSection?.imageAlt || "Location image";
   const livingInCCMapIframeUrl = pageData.livingInCCSection?.mapIframeUrl;
+  const livingInCCCtaLabel = pageData.livingInCCSection?.ctaLabel;
+  const livingInCCCtaUrl = pageData.livingInCCSection?.ctaUrl;
 
   const propertiesSmallHeading = pageData.propertiesSection?.smallHeading;
   const propertiesMainHeading = pageData.propertiesSection?.mainHeading;
@@ -983,6 +985,8 @@ export default function SEOSlugPageContent({
             bodyText={livingInCCBodyText}
             listItems={livingInCCListItems}
             closingText={livingInCCClosingText}
+            ctaLabel={livingInCCCtaLabel}
+            ctaUrl={livingInCCCtaUrl}
             displayType={livingInCCDisplayType}
             imageSrc={livingInCCImageSrc}
             imageSrc2={livingInCCImageSrc2}
