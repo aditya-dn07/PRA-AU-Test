@@ -38,6 +38,8 @@ export interface SEOWhyTownhousesSection {
   benefitsLabel?: string;
   benefits?: string[];
   closingText?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
 }
 
 export interface SEOWhyTownhousesPopularitySection {
@@ -453,7 +455,9 @@ const SEO_PAGE_QUERY = `*[_type == "seoAndOtherPages" && slug.current == $slug][
     bodyText,
     benefitsLabel,
     benefits,
-    closingText
+    closingText,
+    ctaLabel,
+    ctaUrl
   },
   whyTownhousesPopularitySection{
     showSection,

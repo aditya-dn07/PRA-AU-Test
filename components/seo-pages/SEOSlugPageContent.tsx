@@ -245,6 +245,8 @@ export default function SEOSlugPageContent({
     ],
     closingText:
       "As experienced townhouse developers in Perth, we ensure every project is positioned for both liveability and long‑term performance.",
+    ctaLabel: "EXPLORE RESIDENCES",
+    ctaUrl: "/properties",
   };
   const whyTownhousesSection =
     whyTownhousesRaw?.heading != null
@@ -1004,6 +1006,7 @@ export default function SEOSlugPageContent({
             }
             heading={whyTownhousesSection.heading}
             bodyText={whyTownhousesSection.bodyText || ""}
+            closingText={whyTownhousesSection.closingText}
             benefits={Array.from(
               { length: 6 },
               (_, i) =>
@@ -1017,6 +1020,8 @@ export default function SEOSlugPageContent({
                   "Contemporary layouts meeting current standards",
                 ][i]
             )}
+            ctaLabel={whyTownhousesSection.ctaLabel || "EXPLORE RESIDENCES"}
+            ctaUrl={whyTownhousesSection.ctaUrl || "/properties"}
           />
         )}
       {pageData.pageVariant === "developer" && (
