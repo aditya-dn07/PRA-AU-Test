@@ -150,44 +150,54 @@ export default function PrivacyPolicyPage() {
       ? pageData.contentSection.sections
       : fallbackSections;
 
-  // Process sections to handle nested structure for "Information We Collect"
-  // Note: Sanity data doesn't include the intro section (first section with no heading),
-  // so we'll handle that separately
+  // Process sections to handle nested structure for "Information We Collect".
+  // Only merge "Personal Information" and "Automatically Collected Information" when they
+  // appear immediately AFTER "Information We Collect". If they appear before or elsewhere,
+  // render them as standalone sections so they always appear on the page.
   const processedSections: (typeof rawSections[0] & { subSections?: typeof rawSections })[] = [];
   const skipIndices = new Set<number>();
-  
+
+  // First pass: mark indices that are sub-sections of "Information We Collect" (only when they follow it)
+  for (let i = 0; i < rawSections.length; i++) {
+    if (rawSections[i].heading !== "Information We Collect") continue;
+    let j = i + 1;
+    while (j < rawSections.length) {
+      const nextHeading = rawSections[j].heading;
+      if (
+        nextHeading === "Personal Information" ||
+        nextHeading === "Automatically Collected Information"
+      ) {
+        skipIndices.add(j);
+        j++;
+      } else {
+        break;
+      }
+    }
+  }
+
+  // Second pass: build processed list; only skip indices that were merged as sub-sections
   for (let i = 0; i < rawSections.length; i++) {
     if (skipIndices.has(i)) continue;
-    
+
     const section = rawSections[i];
-    
-    // Check if this is "Information We Collect" and if the next sections are sub-sections
+
     if (section.heading === "Information We Collect") {
       const subSections: Array<PrivacyPolicyContentSectionItem & { heading: string }> = [];
-      
-      // Look ahead for "Personal Information" and "Automatically Collected Information"
       let nextIndex = i + 1;
-      if (nextIndex < rawSections.length && rawSections[nextIndex].heading === "Personal Information") {
+      while (
+        nextIndex < rawSections.length &&
+        (rawSections[nextIndex].heading === "Personal Information" ||
+          rawSections[nextIndex].heading === "Automatically Collected Information")
+      ) {
         const nextSection = rawSections[nextIndex];
         if (nextSection.heading) {
           subSections.push(nextSection as PrivacyPolicyContentSectionItem & { heading: string });
         }
-        skipIndices.add(nextIndex);
         nextIndex++;
       }
-      if (nextIndex < rawSections.length && rawSections[nextIndex].heading === "Automatically Collected Information") {
-        const nextSection = rawSections[nextIndex];
-        if (nextSection.heading) {
-          subSections.push(nextSection as PrivacyPolicyContentSectionItem & { heading: string });
-        }
-        skipIndices.add(nextIndex);
-      }
-      
       processedSections.push({ ...section, subSections });
-    } else if (section.heading === "Personal Information" || section.heading === "Automatically Collected Information") {
-      // Skip these as they're already handled above
-      continue;
     } else {
+      // Render every other section (including "Personal Information" / "Automatically Collected Information" when not merged)
       processedSections.push(section);
     }
   }
@@ -280,16 +290,14 @@ export default function PrivacyPolicyPage() {
                 }
               }
 
-              // Special handling for "Information We Collect" section with nested sub-sections
+              // Special handling for "Information We Collect" section with nested sub-sections.
+              // Show sub-sections (Personal Information, Automatically Collected) first, then the intro paragraph,
+              // so "Personal Information" appears right under the heading instead of after another paragraph.
               if (sectionHeading === "Information We Collect" && (section as any).subSections) {
+                const introParagraph = contentTexts.length > 0 ? contentTexts[0] : null;
                 return (
                   <div key={actualIndex}>
                     <HeadingTag className={headingClasses}>{sectionHeading}</HeadingTag>
-                    {contentTexts.length > 0 && (
-                      <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                        {contentTexts[0]}
-                      </p>
-                    )}
                     <div className="space-y-4">
                       {(section as any).subSections.map((subSection: any, subIndex: number) => {
                         const subContent = extractTextFromBlocks(subSection.content || []);
@@ -309,6 +317,11 @@ export default function PrivacyPolicyPage() {
                         );
                       })}
                     </div>
+                    {introParagraph && (
+                      <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mt-4">
+                        {introParagraph}
+                      </p>
+                    )}
                   </div>
                 );
               }
@@ -325,34 +338,36 @@ export default function PrivacyPolicyPage() {
                       }`}
                     >
                       {listItems.map((item, itemIndex) => {
-                        // Check if item contains phone or email links
-                        if (
+                        // Contact Us: make all phone numbers and emails clickable (any +country code, any email)
+                        const hasPhoneOrEmail =
+                          /\+[\d\s\-]{8,}/.test(item) ||
+                          /[^\s]+@[^\s]+/.test(item) ||
                           item.includes("Phone:") ||
-                          item.includes("Email:") ||
-                          item.includes("+64")
-                        ) {
-                          const parts = item.split(
-                            /(\+64[^a-z\s]+|paiman@[^\s]+|arman@[^\s]+)/gi,
-                          );
+                          item.includes("Email:");
+                        if (hasPhoneOrEmail) {
+                          const phoneOrEmailRegex =
+                            /(\+\d{2,3}\s*[\d\s\-]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+                          const parts = item.split(phoneOrEmailRegex);
                           return (
                             <li key={itemIndex}>
                               {parts.map((part, partIndex) => {
-                                if (part.match(/^\+64/)) {
+                                const p = part.trim();
+                                if (p && p.match(/^\+\d{2,3}/)) {
                                   return (
                                     <a
                                       key={partIndex}
-                                      href={`tel:${part.replace(/\s/g, "")}`}
+                                      href={`tel:${p.replace(/\s/g, "")}`}
                                       className="underline hover:text-[#ffcb05]"
                                     >
                                       {part}
                                     </a>
                                   );
                                 }
-                                if (part.match(/^paiman@|^arman@/)) {
+                                if (p && p.match(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)) {
                                   return (
                                     <a
                                       key={partIndex}
-                                      href={`mailto:${part}`}
+                                      href={`mailto:${p}`}
                                       className="underline hover:text-[#ffcb05]"
                                     >
                                       {part}
@@ -378,16 +393,55 @@ export default function PrivacyPolicyPage() {
                       })}
                     </ul>
                   ) : (
-                    contentTexts.map((text, textIndex) => (
-                      <p
-                        key={textIndex}
-                        className={`text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light ${
-                          textIndex < contentTexts.length - 1 ? "mb-4" : ""
-                        }`}
-                      >
-                        {text}
-                      </p>
-                    ))
+                    contentTexts.map((text, textIndex) => {
+                      const linkClass =
+                        "underline hover:text-[#ffcb05]";
+                      const phoneOrEmailRegex =
+                        /(\+\d{2,3}\s*[\d\s\-]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+                      const shouldLinkify =
+                        sectionHeading === "Contact Us" &&
+                        (/\+\d{2,3}/.test(text) || /@/.test(text));
+                      return (
+                        <p
+                          key={textIndex}
+                          className={`text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light ${
+                            textIndex < contentTexts.length - 1 ? "mb-4" : ""
+                          }`}
+                        >
+                          {shouldLinkify
+                            ? text.split(phoneOrEmailRegex).map((part, i) => {
+                                const p = part.trim();
+                                if (p && p.match(/^\+\d{2,3}/))
+                                  return (
+                                    <a
+                                      key={i}
+                                      href={`tel:${p.replace(/\s/g, "")}`}
+                                      className={linkClass}
+                                    >
+                                      {part}
+                                    </a>
+                                  );
+                                if (
+                                  p &&
+                                  p.match(
+                                    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                                  )
+                                )
+                                  return (
+                                    <a
+                                      key={i}
+                                      href={`mailto:${p}`}
+                                      className={linkClass}
+                                    >
+                                      {part}
+                                    </a>
+                                  );
+                                return <span key={i}>{part}</span>;
+                              })
+                            : text}
+                        </p>
+                      );
+                    })
                   )}
                 </div>
               );
