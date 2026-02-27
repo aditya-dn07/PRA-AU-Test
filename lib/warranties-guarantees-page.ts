@@ -39,6 +39,16 @@ export interface WarrantiesGuaranteesContentSection {
   ctaHeading?: string;
   ctaText?: string;
   ctaButtons?: WarrantiesGuaranteesCTAButton[];
+  trustStripItems?: {
+    icon?: string;
+    label?: string;
+  }[];
+  warrantyQuestions?: {
+    question?: string;
+    answer?: string;
+  }[];
+  legalWarrantyPoints?: string[];
+  developerGuaranteePoints?: string[];
 }
 
 export interface WarrantiesGuaranteesPageData {
@@ -78,7 +88,17 @@ const WARRANTIES_GUARANTEES_PAGE_QUERY = `{
     ctaButtons[]{
       label,
       url
-    }
+    },
+    trustStripItems[]{
+      icon,
+      label
+    },
+    warrantyQuestions[]{
+      question,
+      answer
+    },
+    legalWarrantyPoints,
+    developerGuaranteePoints
   }
 }`;
 

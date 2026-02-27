@@ -7,6 +7,8 @@ import {
 } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const seoSettings =
     await getPageSEOSettings("warrantiesGuaranteesSEOSettings");

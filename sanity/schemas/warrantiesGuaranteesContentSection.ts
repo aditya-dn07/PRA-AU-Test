@@ -113,5 +113,53 @@ export default defineType({
         },
       ],
     },
+    {
+      name: "trustStripItems",
+      title: "Trust Strip Items",
+      type: "array",
+      description:
+        "Items shown in the small strip under the quick answer (e.g. Statutory warranties, Quality assured, Peace of mind). If empty, defaults will be used.",
+      of: [{ type: "trustStripItem" }],
+    },
+    {
+      name: "warrantyQuestions",
+      title: "Common Buyer Questions About Warranties",
+      type: "array",
+      description:
+        "Q&A items for the 'Common Buyer Questions About Warranties' section. If empty, helpful defaults will be shown.",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "question", title: "Question", type: "string" },
+            { name: "answer", title: "Answer", type: "text" },
+          ],
+          preview: {
+            select: { title: "question" },
+            prepare({ title }) {
+              return {
+                title: title || "Warranty question",
+              };
+            },
+          },
+        },
+      ],
+    },
+    {
+      name: "legalWarrantyPoints",
+      title: "Legal (Statutory) Warranty Points",
+      type: "array",
+      description:
+        "Bullet points for the 'Legal (Statutory) Warranties' card. If empty, defaults will be used.",
+      of: [{ type: "string" }],
+    },
+    {
+      name: "developerGuaranteePoints",
+      title: "Developer Guarantee Points",
+      type: "array",
+      description:
+        "Bullet points for the 'Developer Guarantees' card. If empty, defaults will be used.",
+      of: [{ type: "string" }],
+    },
   ],
 });

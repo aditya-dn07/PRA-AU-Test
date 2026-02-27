@@ -7,7 +7,7 @@ config();
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
-const apiToken = process.env.SANITY_API_TOKEN;
+const apiToken = "skr56T1eMHXhYQNYCGDnHcFFy8kMO8pkV18Zg55jbnu6A85fbqzGudb03eAPbmvis9ttGSBAt6M8xzQtrpuWGQIONJvgupr5HD6gqWb6Yv7T2NNS1NPEIO8EQgghffARW90OxWlfeVPpgckm55O53GwY1dxdHWg0rfAANE9LleJxnysz20E7";
 
 if (!projectId) {
   throw new Error("Missing NEXT_PUBLIC_SANITY_PROJECT_ID");
@@ -103,6 +103,23 @@ async function seedWarrantiesGuaranteesPage() {
         "Do new townhouses in Perth come with warranties?",
       quickAnswerAnswer:
         "Yes. New townhouses in Perth are covered by statutory building warranties, including structural and workmanship protections, as required under Western Australian building regulations. Buyers of ready-made townhouses receive these warranties at settlement.",
+      trustStripItems: [
+        {
+          _type: "trustStripItem",
+          icon: "shield",
+          label: "Statutory warranties",
+        },
+        {
+          _type: "trustStripItem",
+          icon: "check",
+          label: "Quality assured",
+        },
+        {
+          _type: "trustStripItem",
+          icon: "document",
+          label: "Peace of mind",
+        },
+      ],
       sections: [
         {
           _type: "object",
@@ -389,6 +406,33 @@ async function seedWarrantiesGuaranteesPage() {
           answer:
             "Yes. Appliances usually come with manufacturer warranties.",
         },
+      ],
+      warrantyQuestions: [
+        {
+          question: "Are warranties transferable if I sell the townhouse?",
+          answer:
+            "Yes. Statutory warranties generally transfer to subsequent owners within the coverage period.",
+        },
+        {
+          question: "Do townhouses have different warranties to houses?",
+          answer:
+            "No. Townhouses are covered under the same residential building warranty framework.",
+        },
+        {
+          question: "Should I still get an independent inspection?",
+          answer:
+            "Yes. Independent inspections are always recommended before settlement.",
+        },
+      ],
+      legalWarrantyPoints: [
+        "Required by WA law",
+        "Automatically apply to new builds",
+        "Enforceable regardless of developer",
+      ],
+      developerGuaranteePoints: [
+        "Offered in addition to legal requirements",
+        "Reflect the builder's confidence in quality",
+        "May include extended defect support",
       ],
       ctaHeading: "Buy with Confidence in Perth",
       ctaText:

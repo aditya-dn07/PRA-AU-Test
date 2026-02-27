@@ -200,6 +200,16 @@ const TRUST_STRIP_ITEMS = [
   },
 ];
 
+interface TrustStripItem {
+  icon: string;
+  label: string;
+}
+
+interface WarrantyQuestionItem {
+  question: string;
+  answer: string;
+}
+
 interface WarrantiesGuaranteesPageClientProps {
   data: WarrantiesGuaranteesPageData | null;
 }
@@ -297,6 +307,22 @@ export default function WarrantiesGuaranteesPageClient({
   const quickAnswer =
     contentSection?.quickAnswerAnswer || DEFAULT_QUICK_ANSWER;
 
+  const trustStripItems: TrustStripItem[] =
+    contentSection?.trustStripItems && contentSection.trustStripItems.length
+      ? contentSection.trustStripItems
+          .filter(
+            (item): item is TrustStripItem =>
+              !!item && typeof item.label === "string" && !!item.label,
+          )
+          .map((item) => ({
+            icon:
+              item.icon && typeof item.icon === "string" && item.icon.length
+                ? item.icon
+                : "document",
+            label: item.label,
+          }))
+      : TRUST_STRIP_ITEMS;
+
   const hasSanitySections =
     contentSection?.sections && contentSection.sections.length > 0;
   const sections = hasSanitySections
@@ -347,6 +373,14 @@ export default function WarrantiesGuaranteesPageClient({
         answer: item.answer || "",
       }))
     : DEFAULT_FAQ_ITEMS;
+  const legalWarrantyPoints =
+    contentSection?.legalWarrantyPoints && contentSection.legalWarrantyPoints.length
+      ? contentSection.legalWarrantyPoints
+      : SECTION_6_LEGAL_ITEMS;
+  const developerGuaranteePoints =
+    contentSection?.developerGuaranteePoints && contentSection.developerGuaranteePoints.length
+      ? contentSection.developerGuaranteePoints
+      : SECTION_6_DEVELOPER_ITEMS;
   const ctaHeading = contentSection?.ctaHeading || DEFAULT_CTA.heading;
   const ctaText = contentSection?.ctaText || DEFAULT_CTA.text;
   const ctaButtons =
@@ -424,7 +458,7 @@ export default function WarrantiesGuaranteesPageClient({
       {/* Trust strip */}
       <section className="border-y border-zinc-200 bg-zinc-50 py-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-12 gap-y-6">
-          {TRUST_STRIP_ITEMS.map((item, i) => (
+          {trustStripItems.map((item, i) => (
             <div
               key={i}
               className="flex items-center gap-3 text-zinc-800"
@@ -753,7 +787,7 @@ export default function WarrantiesGuaranteesPageClient({
                     className="sentient-light list-disc space-y-2 pl-5 text-lg text-zinc-700 md:pl-6"
                     role="list"
                   >
-                    {SECTION_6_LEGAL_ITEMS.map((item, i) => (
+                  {legalWarrantyPoints.map((item, i) => (
                       <li key={i} className="leading-relaxed">
                         {item}
                       </li>
@@ -779,7 +813,7 @@ export default function WarrantiesGuaranteesPageClient({
                     className="sentient-light list-disc space-y-2 pl-5 text-lg text-zinc-700 md:pl-6"
                     role="list"
                   >
-                    {SECTION_6_DEVELOPER_ITEMS.map((item, i) => (
+                  {developerGuaranteePoints.map((item, i) => (
                       <li key={i} className="leading-relaxed">
                         {item}
                       </li>
@@ -1004,16 +1038,29 @@ export default function WarrantiesGuaranteesPageClient({
                 {sections[8].heading}
               </h2>
               <div className="space-y-6">
-                {SECTION_10_QA.map((item, i) => (
+                {(contentSection?.warrantyQuestions &&
+                contentSection.warrantyQuestions.length
+                  ? contentSection.warrantyQuestions.map((item) => ({
+                      question: item.question || "",
+                      answer: item.answer || "",
+                    }))
+                  : SECTION_10_QA.map(
+                      (item) =>
+                        ({
+                          question: item.q,
+                          answer: item.a,
+                        }) as WarrantyQuestionItem,
+                    )
+                ).map((item, i) => (
                   <div
                     key={i}
                     className="border-b border-zinc-200 pb-6 last:border-0 last:pb-0"
                   >
                     <h3 className="urw-bold mb-2 text-lg font-semibold text-zinc-800 md:text-xl">
-                      {item.q}
+                      {item.question}
                     </h3>
                     <p className="sentient-light text-base leading-relaxed text-zinc-700 md:text-lg">
-                      {item.a}
+                      {item.answer}
                     </p>
                   </div>
                 ))}
