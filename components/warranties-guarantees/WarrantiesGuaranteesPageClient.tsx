@@ -365,14 +365,29 @@ export default function WarrantiesGuaranteesPageClient({
   const ctaImage = "/homepage/neighborhood/1.webp";
 
   const faqTitle = contentSection?.faqTitle || "FAQs";
-  const faqItems =
-    contentSection?.faqItems?.length ?
-      contentSection.faqItems.map((item, i) => ({
-        id: i + 1,
-        question: item.question || "",
-        answer: item.answer || "",
-      }))
-    : DEFAULT_FAQ_ITEMS;
+  const baseFaqItems =
+    contentSection?.faqItems?.length
+      ? contentSection.faqItems.map((item, i) => ({
+          id: i + 1,
+          question: item.question || "",
+          answer: item.answer || "",
+        }))
+      : DEFAULT_FAQ_ITEMS;
+
+  const warrantyFaqItems: { id: number; question: string; answer: string }[] =
+    contentSection?.warrantyQuestions && contentSection.warrantyQuestions.length
+      ? contentSection.warrantyQuestions.map((item, i) => ({
+          id: baseFaqItems.length + i + 1,
+          question: item.question || "",
+          answer: item.answer || "",
+        }))
+      : SECTION_10_QA.map((item, i) => ({
+          id: baseFaqItems.length + i + 1,
+          question: item.q,
+          answer: item.a,
+        }));
+
+  const faqItems = [...baseFaqItems, ...warrantyFaqItems];
   const legalWarrantyPoints =
     contentSection?.legalWarrantyPoints && contentSection.legalWarrantyPoints.length
       ? contentSection.legalWarrantyPoints
@@ -616,56 +631,71 @@ export default function WarrantiesGuaranteesPageClient({
         </div>
       </section>
 
-      {/* Section 3: What Is Not Covered? */}
+      {/* Section 3: What Is Not Covered? – premium panel layout */}
       <section
         ref={section3Ref}
-        className="bg-white py-16 px-4 sm:px-6 lg:px-8"
+        className="bg-zinc-50 py-16 px-4 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto max-w-3xl">
-          <motion.article
-            className="space-y-6"
+        <div className="mx-auto max-w-5xl">
+          <motion.div
+            className="overflow-hidden rounded-3xl border border-zinc-200 bg-white/80 p-6 shadow-sm sm:p-8 md:p-10"
             initial={{ opacity: 0, y: 24 }}
             animate={
               section3InView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }
             }
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <h2 className="urw-bold text-2xl font-semibold text-zinc-900 md:text-3xl">
-              {sections[2]?.heading}
-            </h2>
-            {sections[2]?.intro ? (
-              <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                {sections[2].intro}
-              </p>
-            ) : null}
-            {sections[2]?.introRest?.length
-              ? sections[2].introRest.map((para, i) => (
-                  <p
-                    key={i}
-                    className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl"
-                  >
-                    {para}
-                  </p>
-                ))
-              : null}
-            {sections[2]?.items?.length ? (
-              <ul
-                className="sentient-light list-disc space-y-2 pl-6 text-lg text-zinc-700 md:text-xl md:pl-8"
-                role="list"
-              >
-                {sections[2].items.map((item, i) => (
-                  <li key={i} className="leading-relaxed">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {sections[2]?.closing ? (
-              <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                {sections[2].closing}
-              </p>
-            ) : null}
-          </motion.article>
+            <article className="space-y-6">
+              <div className="max-w-3xl">
+                <p className="urw-bold text-xs uppercase tracking-[0.25em] text-[#ffcb05]">
+                  Warranty exclusions
+                </p>
+                <h2 className="urw-bold mt-2 text-2xl font-semibold text-zinc-900 md:text-3xl">
+                  {sections[2]?.heading}
+                </h2>
+              </div>
+
+              {sections[2]?.intro ? (
+                <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
+                  {sections[2].intro}
+                </p>
+              ) : null}
+              {sections[2]?.introRest?.length
+                ? sections[2].introRest.map((para, i) => (
+                    <p
+                      key={i}
+                      className="sentient-light text-base leading-relaxed text-zinc-700 md:text-lg"
+                    >
+                      {para}
+                    </p>
+                  ))
+                : null}
+
+              {sections[2]?.items?.length ? (
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  {sections[2].items.map((item, i) => (
+                    <div
+                      key={i}
+                      className="flex gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4"
+                    >
+                      <div className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-white">
+                        {i + 1}
+                      </div>
+                      <p className="sentient-light text-sm leading-relaxed text-zinc-800 md:text-base">
+                        {item}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
+              {sections[2]?.closing ? (
+                <p className="sentient-light text-sm text-zinc-600 md:text-base">
+                  {sections[2].closing}
+                </p>
+              ) : null}
+            </article>
+          </motion.div>
         </div>
       </section>
 
@@ -974,98 +1004,63 @@ export default function WarrantiesGuaranteesPageClient({
         </section>
       )}
 
-      {/* Section 9: How to Make a Warranty Claim */}
+      {/* Section 9: How to Make a Warranty Claim – vertical timeline */}
       {sections[7] && (
         <section
           ref={section8Ref}
-          className="bg-white py-16 px-4 sm:px-6 lg:px-8"
+          className="bg-zinc-50 py-16 px-4 sm:px-6 lg:px-8"
         >
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-4xl">
             <motion.article
-              className="space-y-6"
+              className="space-y-8 rounded-3xl border border-zinc-200 bg-white/80 p-6 shadow-sm sm:p-8 md:p-10"
               initial={{ opacity: 0, y: 24 }}
               animate={
                 section8InView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }
               }
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <h2 className="urw-bold text-2xl font-semibold text-zinc-900 md:text-3xl">
-                {sections[7].heading}
-              </h2>
-              {sections[7].intro ? (
-                <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                  {sections[7].intro}
-                </p>
-              ) : null}
+              <div className="max-w-2xl">
+                <h2 className="urw-bold text-2xl font-semibold text-zinc-900 md:text-3xl">
+                  {sections[7].heading}
+                </h2>
+                {sections[7].intro ? (
+                  <p className="sentient-light mt-3 text-lg leading-relaxed text-zinc-700 md:text-xl">
+                    {sections[7].intro}
+                  </p>
+                ) : null}
+              </div>
+
               {sections[7].items?.length ? (
-                <ul
-                  className="sentient-light list-disc space-y-2 pl-6 text-lg text-zinc-700 md:text-xl md:pl-8"
+                <ol
+                  className="sentient-light relative mt-4 space-y-4 pl-4"
                   role="list"
                 >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-2 left-4 w-px bg-zinc-200"
+                  />
                   {sections[7].items.map((item, i) => (
-                    <li key={i} className="leading-relaxed">
-                      {item}
+                    <li
+                      key={i}
+                      className="relative flex gap-4 rounded-2xl bg-white/80 p-4 pl-6 md:p-5 md:pl-7"
+                    >
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ffcb05]/90 text-sm font-semibold text-zinc-900">
+                        {i + 1}
+                      </div>
+                      <p className="leading-relaxed text-zinc-800 md:text-lg">
+                        {item}
+                      </p>
                     </li>
                   ))}
-                </ul>
+                </ol>
               ) : null}
+
               {sections[7].closing ? (
-                <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
+                <p className="sentient-light text-sm text-zinc-600">
                   {sections[7].closing}
                 </p>
               ) : null}
             </motion.article>
-          </div>
-        </section>
-      )}
-
-      {/* Section 10: Common Buyer Questions About Warranties */}
-      {sections[8] && (
-        <section
-          ref={section9Ref}
-          className="bg-zinc-50 py-16 px-4 sm:px-6 lg:px-8"
-        >
-          <div className="mx-auto max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={
-                section9InView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }
-              }
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="space-y-8"
-            >
-              <h2 className="urw-bold text-2xl font-semibold text-zinc-900 md:text-3xl">
-                {sections[8].heading}
-              </h2>
-              <div className="space-y-6">
-                {(contentSection?.warrantyQuestions &&
-                contentSection.warrantyQuestions.length
-                  ? contentSection.warrantyQuestions.map((item) => ({
-                      question: item.question || "",
-                      answer: item.answer || "",
-                    }))
-                  : SECTION_10_QA.map(
-                      (item) =>
-                        ({
-                          question: item.q,
-                          answer: item.a,
-                        }) as WarrantyQuestionItem,
-                    )
-                ).map((item, i) => (
-                  <div
-                    key={i}
-                    className="border-b border-zinc-200 pb-6 last:border-0 last:pb-0"
-                  >
-                    <h3 className="urw-bold mb-2 text-lg font-semibold text-zinc-800 md:text-xl">
-                      {item.question}
-                    </h3>
-                    <p className="sentient-light text-base leading-relaxed text-zinc-700 md:text-lg">
-                      {item.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
           </div>
         </section>
       )}
