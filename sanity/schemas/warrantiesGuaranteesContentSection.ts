@@ -6,6 +6,13 @@ export default defineType({
   type: "document",
   fields: [
     {
+      name: "quickAnswerLabel",
+      title: "Quick Answer: Label",
+      type: "string",
+      description:
+        'Small label above the quick answer (e.g. "Quick Answer (AI Summary: Critical)")',
+    },
+    {
       name: "quickAnswerQuestion",
       title: "Quick Answer: Question",
       type: "string",

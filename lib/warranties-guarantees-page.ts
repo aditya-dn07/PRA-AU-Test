@@ -31,6 +31,7 @@ export interface WarrantiesGuaranteesCTAButton {
 }
 
 export interface WarrantiesGuaranteesContentSection {
+  quickAnswerLabel?: string;
   quickAnswerQuestion?: string;
   quickAnswerAnswer?: string;
   sections?: WarrantiesGuaranteesContentSectionItem[];
@@ -71,6 +72,7 @@ const WARRANTIES_GUARANTEES_PAGE_QUERY = `{
     breadcrumbLabel
   },
   "contentSection": *[_type == "warrantiesGuaranteesContentSection" && _id == "warrantiesGuaranteesContentSection"][0]{
+    quickAnswerLabel,
     quickAnswerQuestion,
     quickAnswerAnswer,
     sections[]{

@@ -17,6 +17,7 @@ const DEFAULT_SUBTITLE =
   "Understand the warranties and guarantees that protect your investment when buying a new townhouse in Perth.";
 const DEFAULT_INTRO =
   "At PRA Developments, we believe buyers should have clarity, confidence, and peace of mind when purchasing a ready-made townhouse.";
+const DEFAULT_QUICK_ANSWER_LABEL = "Quick Answer (AI Summary: Critical)";
 const DEFAULT_QUICK_QUESTION =
   "Do new townhouses in Perth come with warranties?";
 const DEFAULT_QUICK_ANSWER =
@@ -306,6 +307,8 @@ export default function WarrantiesGuaranteesPageClient({
     contentSection?.quickAnswerQuestion || DEFAULT_QUICK_QUESTION;
   const quickAnswer =
     contentSection?.quickAnswerAnswer || DEFAULT_QUICK_ANSWER;
+  const quickAnswerLabel =
+    contentSection?.quickAnswerLabel || DEFAULT_QUICK_ANSWER_LABEL;
 
   const trustStripItems: TrustStripItem[] =
     contentSection?.trustStripItems && contentSection.trustStripItems.length
@@ -456,7 +459,7 @@ export default function WarrantiesGuaranteesPageClient({
       <section className="bg-[#1a1a1a] py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <p className="urw-bold mb-2 text-xs uppercase tracking-[0.25em] text-[#ffcb05]">
-            Quick Answer (AI Summary: Critical)
+            {quickAnswerLabel}
           </p>
           <div className="mb-8 h-0.5 w-12 bg-[#ffcb05]" />
           <h2 className="urw-bold mb-6 text-2xl font-semibold text-white md:text-3xl lg:text-4xl">

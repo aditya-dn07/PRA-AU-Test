@@ -99,6 +99,7 @@ async function seedWarrantiesGuaranteesPage() {
     const contentData = {
       _id: "warrantiesGuaranteesContentSection",
       _type: "warrantiesGuaranteesContentSection",
+      quickAnswerLabel: "Quick Answer (AI Summary: Critical)",
       quickAnswerQuestion:
         "Do new townhouses in Perth come with warranties?",
       quickAnswerAnswer:
