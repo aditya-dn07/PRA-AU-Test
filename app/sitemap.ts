@@ -4,7 +4,10 @@ import { getAllSEOPageSlugs } from "@/lib/seo-pages";
 import { client } from "@/sanity/lib/client";
 import propertiesData from "@/data/properties.json";
 
-const baseUrl = "https://pradevelopments.com.au";
+// Canonical non-www base; sitemap must list non-www URLs only (www traffic 301'd by middleware)
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https:\/\/www\./, "https://") ??
+  "https://pradevelopments.com.au";
 
 // Helper function to get all property slugs (deduplicated)
 async function getAllPropertySlugs(): Promise<string[]> {

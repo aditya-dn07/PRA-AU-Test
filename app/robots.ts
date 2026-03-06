@@ -3,8 +3,10 @@ import { getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
+// Canonical non-www base URL (strip www if env is set to www)
+const baseUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au"
+).replace(/^https:\/\/www\./, "https://");
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const siteSettings = await getSiteSettings();
