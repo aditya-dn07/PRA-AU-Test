@@ -56,16 +56,63 @@ async function seedFAQPage() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
   const pageUrl = `${baseUrl}/faqs`;
 
-  const faqs = data.contentSection?.faqs || [];
-  const structuredData = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((q: { question: string; answer: string }) => ({
-      "@type": "Question",
-      name: q.question,
-      acceptedAnswer: { "@type": "Answer", text: q.answer },
-    })),
-  }, null, 2);
+  const rawFaqs = data.contentSection?.faqs || [];
+
+  function answerToPlainText(answer: string | unknown[]): string {
+    if (typeof answer === "string") return answer;
+    if (!Array.isArray(answer)) return "";
+    return answer
+      .map((block: { children?: Array<{ text?: string }> }) =>
+        block?.children?.map((c) => c?.text ?? "").join("") ?? ""
+      )
+      .join("\n");
+  }
+
+  function stringToBlocks(text: string, index: number) {
+    return [
+      {
+        _type: "block",
+        _key: `faq-${index}`,
+        children: [{ _type: "span", text }],
+      },
+    ];
+  }
+
+  const structuredData = JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: rawFaqs.map(
+        (q: { question: string; answer: string | unknown[] }) => ({
+          "@type": "Question",
+          name: q.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answerToPlainText(q.answer),
+          },
+        })
+      ),
+    },
+    null,
+    2
+  );
+
+  const faqsForSanity = rawFaqs.map(
+    (q: { question: string; answer: string | unknown[] }, i: number) => ({
+      question: q.question,
+      answer:
+        typeof q.answer === "string"
+          ? stringToBlocks(q.answer, i)
+          : Array.isArray(q.answer) && q.answer.length > 0
+            ? q.answer
+            : stringToBlocks("", i),
+    })
+  );
+
+  const contentSection = {
+    ...data.contentSection,
+    faqs: faqsForSanity,
+  };
 
   // Seed SEO Settings
   await client.createOrReplace({
@@ -85,11 +132,11 @@ async function seedFAQPage() {
     breadcrumbLabel: data.bannerSection.breadcrumbLabel,
   });
 
-  // Seed Content Section
+  // Seed Content Section (answers as rich text blocks)
   await client.createOrReplace({
     _id: "faqPageContentSection",
     _type: "faqPageContentSection",
-    ...data.contentSection,
+    ...contentSection,
   });
 
   console.log("✓ FAQ page seeded successfully!");

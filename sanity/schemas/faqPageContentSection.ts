@@ -29,8 +29,9 @@ export default defineType({
             {
               name: "answer",
               title: "Answer",
-              type: "text",
-              rows: 3,
+              type: "array",
+              of: [{ type: "block" }],
+              description: "Rich text: paragraphs, bold, italic, lists.",
             },
           ],
           preview: {

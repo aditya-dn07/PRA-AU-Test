@@ -1,8 +1,18 @@
 import { client } from "@/sanity/lib/client";
 
+/** Portable text block (Sanity rich text) */
+export interface PortableTextBlock {
+  _type?: string;
+  _key?: string;
+  style?: string;
+  listItem?: "bullet" | "number";
+  children?: Array<{ _type?: string; text?: string; marks?: string[] }>;
+}
+
 export interface FAQQuestion {
   question: string;
-  answer: string;
+  /** Plain string (fallback JSON) or rich text blocks from Sanity */
+  answer: string | PortableTextBlock[];
 }
 
 export interface FAQPageCTASection {
