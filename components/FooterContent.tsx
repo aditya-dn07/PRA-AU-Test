@@ -83,6 +83,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
         { label: "Sell Your Land", url: "/sell-your-land" },
         { label: "Work With Us", url: "/work-with-us" },
         { label: "Resources", url: "/resources" },
+        { label: "FAQs", url: "/faqs" },
         { label: "Contact Us", url: "/contact-us" },
       ],
     },

@@ -175,6 +175,12 @@ async function seedHeaderSettings() {
             hasSubDropdown: false,
           },
           {
+            label: "FAQs",
+            url: "/faqs",
+            isExternal: false,
+            hasSubDropdown: false,
+          },
+          {
             label: "3D Walkthrough",
             url: "/resources",
             isExternal: false,

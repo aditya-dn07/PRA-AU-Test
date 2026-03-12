@@ -7,86 +7,37 @@ export default defineType({
   fields: [
     {
       name: "mainHeading",
-      title: "Main Heading (H1)",
+      title: "Section Heading",
       type: "string",
-      description: "Main heading displayed below the banner",
-      initialValue: "Townhouse FAQs: Perth Buyers",
-          },
-    {
-      name: "introText",
-      title: "Introduction Text",
-      type: "text",
-      description: "Text below the main heading",
-      initialValue:
-        "Clear answers to the most common questions buyers ask before purchasing a townhouse in Perth. This page covers pricing, ownership, warranties, inspections, finance, and settlement — all in one place.",
-      rows: 3,
+      description: "Heading shown next to the FAQ list (e.g. Frequently Asked Questions)",
+      initialValue: "Frequently Asked Questions",
     },
     {
-      name: "quickAnswerHeading",
-      title: "Quick Answer Heading",
-      type: "string",
-      initialValue: "Quick Answer (AI Summary: Must Have)",
-    },
-    {
-      name: "quickAnswerQuestion",
-      title: "Quick Answer Question",
-      type: "string",
-      initialValue: "What should I know before buying a townhouse in Perth?",
-    },
-    {
-      name: "quickAnswerText",
-      title: "Quick Answer Text",
-      type: "text",
-      initialValue:
-        "Before buying a townhouse in Perth, buyers should understand pricing, ownership type (strata or survey-strata), warranties, inspection requirements, and settlement timelines. Ready-made townhouses offer greater price certainty and immediate occupancy compared to off-the-plan purchases.",
-      rows: 3,
-    },
-    {
-      name: "faqCategories",
-      title: "FAQ Categories",
+      name: "faqs",
+      title: "FAQ List",
       type: "array",
+      description: "Single list of questions and answers. Order is preserved.",
       of: [
         {
           type: "object",
           fields: [
             {
-              name: "categoryTitle",
-              title: "Category Title",
+              name: "question",
+              title: "Question",
               type: "string",
-                          },
+            },
             {
-              name: "questions",
-              title: "Questions",
-              type: "array",
-              of: [
-                {
-                  type: "object",
-                  fields: [
-                    {
-                      name: "question",
-                      title: "Question",
-                      type: "string",
-                                          },
-                    {
-                      name: "answer",
-                      title: "Answer",
-                      type: "text",
-                      rows: 3,
-                                          },
-                  ],
-                  preview: {
-                    select: {
-                      title: "question",
-                      subtitle: "answer",
-                    },
-                  },
-                },
-              ],
+              name: "answer",
+              title: "Answer",
+              type: "text",
+              rows: 3,
             },
           ],
           preview: {
-            select: {
-              title: "categoryTitle",
+            select: { question: "question" },
+            prepare({ question }: { question?: string }) {
+              const q = question || "Untitled";
+              return { title: q.length > 60 ? q.slice(0, 60) + "…" : q };
             },
           },
         },
@@ -97,49 +48,13 @@ export default defineType({
       title: "CTA Section",
       type: "object",
       fields: [
-        {
-          name: "heading",
-          title: "CTA Heading",
-          type: "string",
-          initialValue: "Still Have Questions?",
-        },
-        {
-          name: "subheading",
-          title: "CTA Subheading",
-          type: "string",
-          initialValue: "Speak With a Local Expert",
-        },
-        {
-          name: "description",
-          title: "CTA Description",
-          type: "text",
-          initialValue:
-            "If your question isn't answered here, our team is happy to help.",
-        },
-        {
-          name: "primaryButtonText",
-          title: "Primary Button Text",
-          type: "string",
-          initialValue: "View Townhouses for Sale",
-        },
-        {
-          name: "primaryButtonUrl",
-          title: "Primary Button URL",
-          type: "string",
-          initialValue: "/properties",
-        },
-        {
-          name: "secondaryButtonText",
-          title: "Secondary Button Text",
-          type: "string",
-          initialValue: "Contact Our Team",
-        },
-        {
-          name: "secondaryButtonUrl",
-          title: "Secondary Button URL",
-          type: "string",
-          initialValue: "/contact-us",
-        },
+        { name: "heading", title: "CTA Heading", type: "string", initialValue: "Still Have Questions?" },
+        { name: "subheading", title: "CTA Subheading", type: "string", initialValue: "Speak With a Local Expert" },
+        { name: "description", title: "CTA Description", type: "text", initialValue: "If your question isn't answered here, our team is happy to help." },
+        { name: "primaryButtonText", title: "Primary Button Text", type: "string", initialValue: "View Properties" },
+        { name: "primaryButtonUrl", title: "Primary Button URL", type: "string", initialValue: "/properties" },
+        { name: "secondaryButtonText", title: "Secondary Button Text", type: "string", initialValue: "Contact Our Team" },
+        { name: "secondaryButtonUrl", title: "Secondary Button URL", type: "string", initialValue: "/contact-us" },
       ],
     },
   ],

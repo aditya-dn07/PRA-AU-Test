@@ -121,6 +121,11 @@ async function seedFooterSettings() {
             isExternal: false,
           },
           {
+            label: "FAQs",
+            url: "/faqs",
+            isExternal: false,
+          },
+          {
             label: "Contact Us",
             url: "/contact-us",
             isExternal: false,

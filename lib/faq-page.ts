@@ -5,11 +5,6 @@ export interface FAQQuestion {
   answer: string;
 }
 
-export interface FAQCategory {
-  categoryTitle: string;
-  questions: FAQQuestion[];
-}
-
 export interface FAQPageCTASection {
   heading?: string;
   subheading?: string;
@@ -22,11 +17,7 @@ export interface FAQPageCTASection {
 
 export interface FAQPageContentSection {
   mainHeading?: string;
-  introText?: string;
-  quickAnswerHeading?: string;
-  quickAnswerQuestion?: string;
-  quickAnswerText?: string;
-  faqCategories?: FAQCategory[];
+  faqs?: FAQQuestion[];
   ctaSection?: FAQPageCTASection;
 }
 
@@ -62,11 +53,7 @@ export async function getFAQPageData(): Promise<FAQPageData> {
     const contentData = await client.fetch<FAQPageContentSection>(
       `*[_type == "faqPageContentSection"][0]{
         mainHeading,
-        introText,
-        quickAnswerHeading,
-        quickAnswerQuestion,
-        quickAnswerText,
-        faqCategories,
+        faqs,
         ctaSection
       }`,
       {},

@@ -1,7 +1,7 @@
 {
   "seoSettings": {
-    "metaTitle": "Townhouse FAQs Perth | PRA Developments",
-    "metaDescription": "Clear answers to the most common questions buyers ask before purchasing a townhouse in Perth. Covers pricing, ownership, warranties, inspections, finance, and settlement.",
+    "metaTitle": "Frequently Asked Questions | PRA Developments Australia",
+    "metaDescription": "Answers to common questions about PRA Developments: our homes, buying process, townhouses, new builds, 2-bedroom properties, investment, and selling your land.",
     "canonicalUrl": "https://pradevelopments.com.au/faqs",
     "robotsIndex": "index",
     "robotsFollow": "follow"
@@ -12,137 +12,44 @@
     "breadcrumbLabel": "FAQs"
   },
   "contentSection": {
-    "mainHeading": "Townhouse FAQs: Perth Buyers",
-    "introText": "Clear answers to the most common questions buyers ask before purchasing a townhouse in Perth. This page covers pricing, ownership, warranties, inspections, finance, and settlement — all in one place.",
-    "quickAnswerHeading": "Quick Answer (AI Summary: Must Have)",
-    "quickAnswerQuestion": "What should I know before buying a townhouse in Perth?",
-    "quickAnswerText": "Before buying a townhouse in Perth, buyers should understand pricing, ownership type (strata or survey-strata), warranties, inspection requirements, and settlement timelines. Ready-made townhouses offer greater price certainty and immediate occupancy compared to off-the-plan purchases.",
-    "faqCategories": [
-      {
-        "categoryTitle": "Buying & Pricing FAQs",
-        "questions": [
-          {
-            "question": "How much do townhouses cost in Perth?",
-            "answer": "Townhouse prices in Perth vary based on suburb, size, finishes, and ownership structure. Ready-made townhouses typically offer fixed pricing with fewer unexpected costs."
-          },
-          {
-            "question": "Are townhouses cheaper than houses in Perth?",
-            "answer": "In many suburbs, townhouses are more affordable than detached houses, making them a popular choice for first-home buyers and investors."
-          },
-          {
-            "question": "Are there additional costs when buying a townhouse?",
-            "answer": "Buyers should budget for stamp duty, settlement fees, inspections, and any applicable strata levies."
-          }
-        ]
-      },
-      {
-        "categoryTitle": "Ownership & Legal FAQs",
-        "questions": [
-          {
-            "question": "What is the difference between strata and survey-strata?",
-            "answer": "Strata properties share common areas and have strata fees. Survey-strata townhouses usually have no shared property and fewer ongoing fees."
-          },
-          {
-            "question": "Do townhouses have body corporate fees?",
-            "answer": "Only strata-titled townhouses have body corporate fees. Survey-strata townhouses generally do not."
-          },
-          {
-            "question": "Can I renovate a townhouse?",
-            "answer": "Minor changes are usually allowed, but major structural changes may require approval depending on the title type."
-          }
-        ]
-      },
-      {
-        "categoryTitle": "Ready-Made vs Off-the-Plan FAQs",
-        "questions": [
-          {
-            "question": "What is a ready-made townhouse?",
-            "answer": "A ready-made townhouse is fully constructed or near completion and available for immediate purchase and settlement."
-          },
-          {
-            "question": "Is off-the-plan riskier than buying completed?",
-            "answer": "Yes. Off-the-plan purchases can involve construction delays, price changes, and design variations."
-          },
-          {
-            "question": "Can I inspect before buying?",
-            "answer": "Yes. Ready-made townhouses can be fully inspected before purchase."
-          }
-        ]
-      },
-      {
-        "categoryTitle": "Warranties & Quality FAQs",
-        "questions": [
-          {
-            "question": "Do new townhouses come with warranties?",
-            "answer": "Yes. New townhouses in Western Australia are covered by statutory building warranties for structural and workmanship defects."
-          },
-          {
-            "question": "Are warranties transferable?",
-            "answer": "Yes. Statutory warranties usually transfer to future owners within the warranty period."
-          },
-          {
-            "question": "Should I still get an independent inspection?",
-            "answer": "Yes. Independent inspections are recommended even for new homes."
-          }
-        ]
-      },
-      {
-        "categoryTitle": "Finance & Investment FAQs",
-        "questions": [
-          {
-            "question": "Can I get a mortgage for a townhouse?",
-            "answer": "Yes. Most lenders treat townhouses similarly to houses, subject to valuation."
-          },
-          {
-            "question": "Are townhouses a good investment in Perth?",
-            "answer": "Townhouses can offer strong rental demand, lower maintenance, and attractive yields in well-located suburbs."
-          },
-          {
-            "question": "Are townhouses easy to rent out?",
-            "answer": "Yes. Modern townhouses in connected suburbs are popular with tenants."
-          }
-        ]
-      },
-      {
-        "categoryTitle": "Settlement & After-Purchase FAQs",
-        "questions": [
-          {
-            "question": "How long does the settlement take?",
-            "answer": "Settlement timelines vary, but ready-made townhouses typically settle faster than off-the-plan purchases."
-          },
-          {
-            "question": "What do I receive at settlement?",
-            "answer": "Buyers usually receive keys, compliance certificates, warranty documentation, and appliance manuals."
-          },
-          {
-            "question": "What happens if defects are found after settlement?",
-            "answer": "Buyers can follow the warranty process outlined in their documentation."
-          }
-        ]
-      },
-      {
-        "categoryTitle": "Developer & Buying Support FAQs",
-        "questions": [
-          {
-            "question": "Who develops these townhouses?",
-            "answer": "PRA Developments specialises in ready-made townhouses across Perth, focusing on quality construction and transparent buying processes."
-          },
-          {
-            "question": "Can I speak with someone before buying?",
-            "answer": "Yes. Buyers are encouraged to speak with the sales team to understand pricing, inclusions, and availability."
-          },
-          {
-            "question": "Do I need a buyer's agent?",
-            "answer": "Not necessarily. Many buyers purchase directly once they have clear information and independent advice."
-          }
-        ]
-      }
+    "mainHeading": "Frequently Asked Questions",
+    "faqs": [
+      { "question": "What do you offer at PRA Developments?", "answer": "At PRA Developments Australia, we create modern, reliable, and affordable homes designed for comfortable living. Our developments focus on contemporary designs, practical layouts, and convenient locations close to essential urban amenities." },
+      { "question": "How is PRA Developments different from other property developers?", "answer": "PRA Developments stands out from other property developers because we focus on thoughtful design, high-quality construction, and sustainable building practices. Our goal is to deliver homes that provide long-term value, comfort, and modern living standards." },
+      { "question": "How do you build your properties?", "answer": "When building our homes, we prioritise premium construction materials, energy-efficient solutions, and modern architectural design. Our focus is on creating durable, comfortable homes that provide long-term value for homeowners and investors." },
+      { "question": "What happens if I like one of your properties?", "answer": "If you find a property you like while browsing our listings, simply contact us through the website or enquiry form. Our team will guide you through the next steps and provide all the necessary details about the property." },
+      { "question": "What is the process of buying a home with PRA Developments in Australia?", "answer": "The buying process is straightforward. Once you select a property, a contract of sale will be prepared. You can have your solicitor or conveyancer review the contract before signing. After any conditions such as finance approval are met, the contract becomes unconditional. Once settlement is completed, ownership is transferred and the property is handed over to you." },
+      { "question": "What is the difference between a conditional and unconditional contract?", "answer": "A conditional contract includes specific conditions that must be satisfied before the purchase is finalised. These conditions may include finance approval, building inspections, or legal checks. Once all conditions are satisfied and confirmed, the contract becomes unconditional, meaning the buyer is legally committed to completing the purchase." },
+      { "question": "How do you build your properties in Australia?", "answer": "As experienced property developers, we construct homes using modern building techniques and high-quality materials. Our developments incorporate practical designs, energy efficiency, and durable construction standards suitable for Australian living conditions." },
+      { "question": "How do you ensure your homes are weather-resistant?", "answer": "We ensure our homes are weather-resistant by using high-quality building materials and modern construction methods. This includes proper insulation, moisture protection systems, durable roofing, and high-performance windows and doors to protect against harsh weather conditions." },
+      { "question": "Are townhouses in Australia freehold or strata titled?", "answer": "Townhouses in Australia can be either freehold or strata titled. Freehold properties mean you own the land and the building outright. Strata titled properties involve shared ownership of common areas and may require owners to contribute to strata management fees." },
+      { "question": "Why are townhouses so popular in Australia?", "answer": "Townhouses are popular because they offer a balance between apartment living and standalone homes. They provide modern designs, efficient use of space, and low-maintenance living while often being located close to schools, transport, shops, and recreational facilities." },
+      { "question": "What should I look for when buying a townhouse?", "answer": "When buying a townhouse, consider the following factors: Location and accessibility; Quality of construction; Design and layout; Nearby amenities and infrastructure; Your budget; The reputation of the developer or builder." },
+      { "question": "Do your townhouses meet Australian building safety standards?", "answer": "Yes. All PRA Developments homes are built in accordance with the National Construction Code (NCC) and relevant Australian building regulations to ensure safety, durability, and compliance." },
+      { "question": "What additional costs should I budget for besides the purchase price?", "answer": "In addition to the purchase price, buyers should consider costs such as: Legal or conveyancing fees; Stamp duty (where applicable); Building inspections; Strata fees (if applicable); Insurance; Council rates and maintenance expenses." },
+      { "question": "What is the parking situation in your townhouses?", "answer": "Our townhouse developments are designed with convenient parking options. Many properties include dedicated parking spaces or garages, ensuring secure and practical parking solutions for residents." },
+      { "question": "Is buying a townhouse a good investment in Australia?", "answer": "Yes. Townhouses can be a strong investment option due to increasing urban population growth, demand for low-maintenance housing, and strong rental demand in many Australian cities. Their affordability compared to standalone houses also makes them attractive to both buyers and investors." },
+      { "question": "Why should I buy your newly built homes?", "answer": "Our newly built homes are designed for modern lifestyles. They are located close to key amenities such as schools, transport, parks, and shopping centres. Our homes feature contemporary layouts, energy-efficient designs, and quality construction, providing comfort and long-term value." },
+      { "question": "Do new homes in Australia meet building safety standards?", "answer": "Yes. All new homes are built in compliance with the National Construction Code (NCC) and local council building requirements. A Certificate of Occupancy or Compliance is issued upon completion to confirm that the property meets all relevant standards." },
+      { "question": "What should I look for when buying a 2-bedroom property?", "answer": "When purchasing a 2-bedroom property, consider: The location and accessibility to essential amenities; The condition and quality of the building; Modern features such as energy-efficient insulation and appliances; Practical layout and functional living spaces; Neighbourhood safety and long-term growth potential." },
+      { "question": "Is a 2-bedroom house a good first-home option?", "answer": "Yes. A 2-bedroom home is often a great option for first-home buyers, couples, and small families. These homes are typically more affordable and easier to maintain while still offering comfortable living space." },
+      { "question": "What extra costs should I budget for when buying a 2-bedroom house?", "answer": "Besides the purchase price, you should budget for: Legal and conveyancing fees; Stamp duty (if applicable); Property inspections; Insurance; Council rates; Potential upgrades or furnishings." },
+      { "question": "Will a 2-bedroom home have good resale or rental value?", "answer": "Yes. Smaller homes are often in strong demand among young professionals, couples, and downsizers. This demand can make them attractive for both rental income and long-term resale value." },
+      { "question": "What are typical rental yields for investment properties in Australia?", "answer": "Rental yields vary by city and suburb but typically range between 3% and 5%, depending on property type, demand, and location." },
+      { "question": "What are the legal obligations of homeowners in Australia?", "answer": "Homeowners must comply with local council regulations, maintain their property safely, and ensure compliance with building and zoning requirements. Owners must also pay council rates and comply with strata rules where applicable." },
+      { "question": "Are there tax benefits for property investors in Australia?", "answer": "Yes. Property investors in Australia may be able to claim deductions for expenses such as mortgage interest, property management fees, maintenance costs, insurance, and depreciation. It is advisable to consult a tax professional for specific advice." },
+      { "question": "What insurance options should I consider for my investment property?", "answer": "For investment properties, landlord insurance is recommended. This may cover: Property damage; Loss of rental income; Liability protection. Additional coverage may include building insurance and contents insurance for fixtures and fittings." },
+      { "question": "How do I know what my land is worth?", "answer": "Land value depends on factors such as location, zoning regulations, land size, and development potential. A professional property valuation or comparison with recent land sales in your area can help determine an accurate value." },
+      { "question": "How much does a builder pay for land?", "answer": "Builders may offer competitive prices if the land has strong development potential, such as subdivision or multi-unit development opportunities. However, offers will usually consider project costs, planning approvals, and development feasibility." },
+      { "question": "Do I need development approval before selling land to a builder?", "answer": "Not necessarily. In many cases, developers manage development approvals themselves after purchasing the land. However, land that is already approved for development may have a higher market value." },
+      { "question": "What legal checks should I do before selling land to a builder?", "answer": "Before selling land, it is important to: Review the title and zoning regulations; Check for easements or restrictions; Have a solicitor review the sale contract; Understand any development conditions that may affect the sale." },
+      { "question": "What is your land buying process in Australia?", "answer": "The process is simple. Contact our team and provide basic information about your land, including location and size. Our experts will assess the land based on planning regulations, development potential, and market demand. We will then present you with a fair, no-obligation offer. If you accept, we handle the paperwork and complete the purchase smoothly." }
     ],
     "ctaSection": {
       "heading": "Still Have Questions?",
       "subheading": "Speak With a Local Expert",
       "description": "If your question isn't answered here, our team is happy to help.",
-      "primaryButtonText": "View Townhouses for Sale",
+      "primaryButtonText": "View Properties",
       "primaryButtonUrl": "/properties",
       "secondaryButtonText": "Contact Our Team",
       "secondaryButtonUrl": "/contact-us"

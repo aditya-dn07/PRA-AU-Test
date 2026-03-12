@@ -56,16 +56,15 @@ async function seedFAQPage() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
   const pageUrl = `${baseUrl}/faqs`;
 
+  const faqs = data.contentSection?.faqs || [];
   const structuredData = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: data.contentSection?.faqCategories?.flatMap((cat: any) =>
-      cat.questions.map((q: any) => ({
-        "@type": "Question",
-        name: q.question,
-        acceptedAnswer: { "@type": "Answer", text: q.answer },
-      }))
-    ) || [],
+    mainEntity: faqs.map((q: { question: string; answer: string }) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
   }, null, 2);
 
   // Seed SEO Settings
@@ -97,9 +96,30 @@ async function seedFAQPage() {
   console.log("Visit:", pageUrl);
 }
 
+function isSanityPermissionError(err: unknown): boolean {
+  const body = err && typeof err === "object" && "responseBody" in err
+    ? String((err as { responseBody?: string }).responseBody)
+    : "";
+  return (
+    body.includes("insufficientPermissionsError") ||
+    body.includes("permission") ||
+    (err instanceof Error && err.message.includes("Insufficient permissions"))
+  );
+}
+
 seedFAQPage()
   .then(() => process.exit(0))
   .catch((err) => {
-    console.error("Fatal error:", err);
+    if (isSanityPermissionError(err)) {
+      console.error("\n❌ Sanity API permission error.");
+      console.error("Your SANITY_API_TOKEN does not have create/update permissions.");
+      console.error("\nFix:");
+      console.error("  1. Open https://www.sanity.io/manage → your project → API → Tokens");
+      console.error("  2. Create a token with role \"Editor\" (or at least create + update), or");
+      console.error("  3. Use an existing token that has document create/update (and optionally asset create for banner upload).");
+      console.error("\nThen set SANITY_API_TOKEN in .env or .env.local and run pnpm seed:faq-page again.\n");
+    } else {
+      console.error("Fatal error:", err);
+    }
     process.exit(1);
   });

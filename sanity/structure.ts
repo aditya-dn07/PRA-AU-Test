@@ -1179,11 +1179,39 @@ export const structure = (Sapi: StructureBuilder) =>
         .schemaType("property")
         .child(Sapi.documentTypeList("property").title("Property Pages")),
 
-      // FAQ Page → Sections - Commented out until schemas are created
-      // Sapi.divider(),
-      // Sapi.listItem()
-      //   .title("FAQ Page")
-      //   .child(...),
+      // FAQ Page → Sections
+      Sapi.divider(),
+      Sapi.listItem()
+        .id("faqPage")
+        .title("FAQ Page")
+        .child(
+          Sapi.list()
+            .title("FAQ Page Sections")
+            .items([
+              Sapi.listItem()
+                .title("SEO Settings")
+                .child(
+                  Sapi.document()
+                    .schemaType("faqPageSEOSettings")
+                    .documentId("faqPageSEOSettings")
+                ),
+              Sapi.divider(),
+              Sapi.listItem()
+                .title("Banner Section")
+                .child(
+                  Sapi.document()
+                    .schemaType("faqPageBannerSection")
+                    .documentId("faqPageBannerSection")
+                ),
+              Sapi.listItem()
+                .title("Content Section (FAQ List)")
+                .child(
+                  Sapi.document()
+                    .schemaType("faqPageContentSection")
+                    .documentId("faqPageContentSection")
+                ),
+            ])
+        ),
 
       // Gallery Page → Sections - Commented out until schemas are created
       // Sapi.divider(),
