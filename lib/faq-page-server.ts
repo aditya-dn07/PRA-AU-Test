@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "next-sanity";
 import type {
   FAQPageBannerSection,
@@ -21,7 +22,10 @@ function createFreshSanityClient() {
   });
 }
 
-export async function getFAQPageFresh(): Promise<{
+/**
+ * Deduplicate Sanity fetches when both generateMetadata and the page run in the same request.
+ */
+export const getFAQPageFresh = cache(async function getFAQPageFresh(): Promise<{
   pageData: FAQPageData;
   seoSettings: PageSEOSettings | null;
 }> {
@@ -68,4 +72,4 @@ export async function getFAQPageFresh(): Promise<{
     },
     seoSettings: seoData,
   };
-}
+});
