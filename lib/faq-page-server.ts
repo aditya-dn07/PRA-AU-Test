@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createClient } from "next-sanity";
+import { createSanityReadClient } from "@/sanity/lib/client";
 import type {
   FAQPageBannerSection,
   FAQPageContentSection,
@@ -7,16 +7,9 @@ import type {
 } from "@/lib/faq-page";
 import type { PageSEOSettings } from "@/lib/page-seo";
 
-/**
- * Sanity client that skips the CDN so published edits show up immediately
- * in production. The default app client uses useCdn: true in production,
- * which caches reads and delays CMS updates.
- */
+/** No CDN + published perspective; uses same safe fetch as the main app client. */
 function createFreshSanityClient() {
-  return createClient({
-    projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-    dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
-    apiVersion: "2024-01-01",
+  return createSanityReadClient({
     useCdn: false,
     perspective: "published",
   });

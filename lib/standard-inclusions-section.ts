@@ -1,13 +1,8 @@
-import { createClient } from "next-sanity";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { createSanityReadClient } from "@/sanity/lib/client";
 
-// Use no-CDN client for Standard Inclusions so Sanity image updates show immediately
-const client = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
-  apiVersion: "2024-01-01",
-  useCdn: false, // bypass CDN cache so image updates appear right after publish
-});
+// No CDN so image updates appear right after publish; fetch errors return null (safe)
+const client = createSanityReadClient({ useCdn: false });
 
 export interface StandardInclusionsSectionData {
   sectionLabel: string;

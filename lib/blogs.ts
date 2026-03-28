@@ -260,72 +260,101 @@ export interface LatestBlogsSectionData {
 }
 
 export async function getAllBlogs(): Promise<BlogSummary[]> {
-  const data = await client.fetch<BlogSummary[]>(ALL_BLOGS_QUERY);
-  return data ?? [];
+  try {
+    const data = await client.fetch<BlogSummary[]>(ALL_BLOGS_QUERY);
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("Error fetching all blogs:", error);
+    return [];
+  }
 }
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
-  const data = await client.fetch<Blog | null>(BLOG_BY_SLUG_QUERY, { slug });
-  return data ?? null;
+  try {
+    const data = await client.fetch<Blog | null>(BLOG_BY_SLUG_QUERY, { slug });
+    return data ?? null;
+  } catch (error) {
+    console.error("Error fetching blog by slug:", error);
+    return null;
+  }
 }
 
 const LATEST_BLOGS_IMAGE_FALLBACK = "/blogs/banner-bg.webp";
 
 export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
-  const { section, allBlogs, featuredBlogs } = await client.fetch<{
-    section: {
-      title?: string;
-      subtitle?: string;
-      showAllBlogs?: boolean;
-      selectedBlogs?: BlogSummary[];
-    } | null;
-    allBlogs: BlogSummary[];
-    featuredBlogs: BlogSummary[];
-  }>(LATEST_BLOGS_SECTION_WITH_BLOGS_QUERY);
+  try {
+    const raw = await client.fetch<{
+      section: {
+        title?: string;
+        subtitle?: string;
+        showAllBlogs?: boolean;
+        selectedBlogs?: BlogSummary[];
+      } | null;
+      allBlogs: BlogSummary[];
+      featuredBlogs: BlogSummary[];
+    }>(LATEST_BLOGS_SECTION_WITH_BLOGS_QUERY);
 
-  const title = section?.title ?? "Our Latest Blogs";
-  const subtitle = section?.subtitle;
+    if (!raw) {
+      return {
+        title: "Our Latest Blogs",
+        subtitle: undefined,
+        blogs: [],
+      };
+    }
 
-  let blogs: BlogSummary[] = [];
+    const { section, allBlogs, featuredBlogs } = raw;
 
-  // Prioritise featured blogs for homepage Latest Blogs section
-  if (featuredBlogs && featuredBlogs.length > 0) {
-    blogs = featuredBlogs;
-  } else if (section?.showAllBlogs) {
-    blogs = allBlogs ?? [];
-  } else if (section?.selectedBlogs && section.selectedBlogs.length > 0) {
-    blogs = section.selectedBlogs;
-  } else {
-    blogs = allBlogs ?? [];
+    const title = section?.title ?? "Our Latest Blogs";
+    const subtitle = section?.subtitle;
+
+    let blogs: BlogSummary[] = [];
+
+    // Prioritise featured blogs for homepage Latest Blogs section
+    if (featuredBlogs && featuredBlogs.length > 0) {
+      blogs = featuredBlogs;
+    } else if (section?.showAllBlogs) {
+      blogs = allBlogs ?? [];
+    } else if (section?.selectedBlogs && section.selectedBlogs.length > 0) {
+      blogs = section.selectedBlogs;
+    } else {
+      blogs = allBlogs ?? [];
+    }
+
+    // Ensure each blog has a valid image (use main image from Sanity, fallback if missing)
+    blogs = blogs
+      .filter((b) => b?.slug)
+      .map((b) => ({
+        ...b,
+        title: b.title ?? "Blog",
+        image: b.image || LATEST_BLOGS_IMAGE_FALLBACK,
+      }));
+
+    // Dedupe by slug so the same blog never appears twice (e.g. duplicate in selectedBlogs)
+    const seenSlugs = new Set<string>();
+    const deduped = blogs.filter((b) => {
+      const slug = b?.slug;
+      if (!slug || seenSlugs.has(slug)) return false;
+      seenSlugs.add(slug);
+      return true;
+    });
+
+    // Home page shows max 3 latest blogs to avoid layout overflow / overlap with FAQ
+    const HOME_LATEST_BLOGS_MAX = 3;
+    const cappedBlogs = deduped.slice(0, HOME_LATEST_BLOGS_MAX);
+
+    return {
+      title,
+      subtitle,
+      blogs: cappedBlogs,
+    };
+  } catch (error) {
+    console.error("Error fetching latest blogs section:", error);
+    return {
+      title: "Our Latest Blogs",
+      subtitle: undefined,
+      blogs: [],
+    };
   }
-
-  // Ensure each blog has a valid image (use main image from Sanity, fallback if missing)
-  blogs = blogs
-    .filter((b) => b?.slug)
-    .map((b) => ({
-      ...b,
-      title: b.title ?? "Blog",
-      image: b.image || LATEST_BLOGS_IMAGE_FALLBACK,
-    }));
-
-  // Dedupe by slug so the same blog never appears twice (e.g. duplicate in selectedBlogs)
-  const seenSlugs = new Set<string>();
-  const deduped = blogs.filter((b) => {
-    const slug = b?.slug;
-    if (!slug || seenSlugs.has(slug)) return false;
-    seenSlugs.add(slug);
-    return true;
-  });
-
-  // Home page shows max 3 latest blogs to avoid layout overflow / overlap with FAQ
-  const HOME_LATEST_BLOGS_MAX = 3;
-  const cappedBlogs = deduped.slice(0, HOME_LATEST_BLOGS_MAX);
-
-  return {
-    title,
-    subtitle,
-    blogs: cappedBlogs,
-  };
 }
 
 const FEATURED_BLOGS_QUERY = `*[_type == "blog" && featured == true] | order(publishedAt desc, _createdAt desc)[0...3]{
@@ -337,8 +366,13 @@ const FEATURED_BLOGS_QUERY = `*[_type == "blog" && featured == true] | order(pub
 
 /** Featured blogs shown at top of /blogs page (max 3). When a blog is featured it is excluded from the main grid to avoid showing it twice. */
 export async function getFeaturedBlogs(): Promise<BlogSummary[]> {
-  const data = await client.fetch<BlogSummary[]>(FEATURED_BLOGS_QUERY);
-  return data ?? [];
+  try {
+    const data = await client.fetch<BlogSummary[]>(FEATURED_BLOGS_QUERY);
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("Error fetching featured blogs:", error);
+    return [];
+  }
 }
 
 
