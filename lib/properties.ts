@@ -497,8 +497,7 @@ export async function getPropertyBySlug(
       id: parseInt(sanityProperty._id.replace(/[^0-9]/g, "")) || 0,
       title: sanityProperty.bannerSection?.title || "",
       image:
-        sanityProperty.propertyDetails?.mainImage?.asset?.url ||
-        "/properties/listings/default.webp",
+        getSanityImageUrl(sanityProperty.propertyDetails?.mainImage) || "",
       status: sanityProperty.propertyDetails?.status || "for-sale",
       bannerBackground: sanityProperty.bannerSection?.backgroundImage
         ? getSanityImageUrl(sanityProperty.bannerSection.backgroundImage)

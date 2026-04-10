@@ -2,7 +2,6 @@
 
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -12,6 +11,7 @@ import {
   HomeProperty,
 } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
 import type { PropertiesBannerSection } from "@/lib/properties-page";
 import PropertiesHero from "@/components/properties/PropertiesHero";
@@ -219,14 +219,10 @@ export default function PropertiesPageClient({
                 >
                   {/* Property Image */}
                   <div className="relative h-64 md:h-80">
-                    <Image
-                      src={
-                        getSanityImageUrl(property.mainImage) ||
-                        "/homepage/properties/property-placeholder.webp"
-                      }
+                    <PropertyImageSlot
+                      src={getSanityImageUrl(property.mainImage)}
                       alt={property.title}
-                      fill
-                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                     {/* Status Badge */}
                     <div
@@ -373,14 +369,10 @@ export default function PropertiesPageClient({
                     <Link href={propertyUrl} className="block flex flex-col flex-grow">
                       {/* Property Image */}
                       <div className="relative h-64 md:h-80">
-                        <Image
-                          src={
-                            getSanityImageUrl(property.mainImage) ||
-                            "/homepage/properties/property-placeholder.webp"
-                          }
+                        <PropertyImageSlot
+                          src={getSanityImageUrl(property.mainImage)}
                           alt={property.title}
-                          fill
-                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                         {/* Sold Out Badge */}
                         <div className="absolute top-4 left-4 text-white px-3 py-1.5 rounded-full text-xs md:text-sm urw-bold z-10 bg-zinc-600">

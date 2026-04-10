@@ -2,12 +2,12 @@
 
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { getPortfolioProperties, HomeProperty } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
 import type { PortfolioBannerSection } from "@/lib/portfolio-page";
 
@@ -149,14 +149,10 @@ export default function PortfolioPageClient({
                   >
                     {/* Property Image */}
                     <div className="relative h-64 md:h-80">
-                      <Image
-                        src={
-                          getSanityImageUrl(property.mainImage) ||
-                          "/homepage/properties/property-placeholder.webp"
-                        }
+                      <PropertyImageSlot
+                        src={getSanityImageUrl(property.mainImage)}
                         alt={property.title}
-                        fill
-                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                       {/* Status Badge */}
                       {isSoldOut ? (

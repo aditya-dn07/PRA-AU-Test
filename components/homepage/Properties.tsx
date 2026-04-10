@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
@@ -10,6 +9,7 @@ import {
 } from "@/lib/properties-section";
 import { getPropertiesForSale, HomeProperty } from "@/lib/properties";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
 
 interface PropertiesProps {
@@ -209,11 +209,10 @@ export default function Properties({
                           >
                             {/* Property Image */}
                             <div className="relative h-64 md:h-80">
-                              <Image
+                              <PropertyImageSlot
                                 src={getSanityImageUrl(property.mainImage)}
                                 alt={property.title}
-                                fill
-                                className="object-cover"
+                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                               />
                               {/* For Sale Badge */}
                               <div className="absolute bottom-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm urw-bold z-10">

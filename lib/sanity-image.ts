@@ -1,3 +1,8 @@
+/** True when `src` is a non-empty string (safe for Next/Image `src`). */
+export function hasValidImageUrl(src: string | undefined | null): boolean {
+  return typeof src === "string" && src.trim().length > 0;
+}
+
 // Helper function to get Sanity image URL
 export function getSanityImageUrl(source: any): string {
   if (!source) {

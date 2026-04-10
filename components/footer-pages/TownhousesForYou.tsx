@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
 import type { HomeProperty } from "@/lib/properties";
 
@@ -73,15 +73,11 @@ export default function TownhousesForYou({
                 >
                   {/* Property Image */}
                   <div className="relative h-64 md:h-80 flex-shrink-0">
-                    <Image
-                      src={
-                        getSanityImageUrl(property.mainImage) ||
-                        "/homepage/properties/house1.webp"
-                      }
+                    <PropertyImageSlot
+                      src={getSanityImageUrl(property.mainImage)}
                       alt={property.title}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      imageClassName="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     {/* Badge: For Sale or Coming Soon */}
                     <div

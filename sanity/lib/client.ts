@@ -2,16 +2,24 @@ import "dotenv/config";
 import { createClient, type SanityClient } from "next-sanity";
 
 /**
- * Default: do not use Sanity's API CDN (apicdn.sanity.io). CDN reads count against a
- * separate quota; when it is exceeded, Sanity returns 402 plan_limit_reached and every
- * fetch fails — breaking SSR and client-side refetches site-wide.
+ * Public reads use Sanity's API CDN (apicdn.sanity.io) by default so traffic counts
+ * against the CDN quota (higher limit) instead of API Requests.
  *
- * Re-enable after upgrading the plan: set NEXT_PUBLIC_SANITY_USE_CDN=true
+ * Set NEXT_PUBLIC_SANITY_USE_CDN=false to force the main API + token (e.g. private
+ * datasets or when CDN quota is exceeded).
+ *
+ * When CDN is on, we omit SANITY_API_TOKEN — authenticated requests never use the CDN,
+ * so leaving the token on would negate CDN usage entirely.
  */
-const useSanityCdn = process.env.NEXT_PUBLIC_SANITY_USE_CDN === "true";
+const useSanityCdn = process.env.NEXT_PUBLIC_SANITY_USE_CDN !== "false";
 
 const defaultProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
 const defaultDataset = process.env.NEXT_PUBLIC_SANITY_DATASET!;
+
+function tokenForReadClient(useCdn: boolean): string | undefined {
+  if (useCdn) return undefined;
+  return process.env.SANITY_API_TOKEN;
+}
 
 /**
  * Wraps client.fetch so network / quota / auth failures return null instead of throwing.
@@ -49,19 +57,23 @@ function withSafeFetch(clientInstance: SanityClient): SanityClient {
   }) as SanityClient;
 }
 
+const baseReadToken = tokenForReadClient(useSanityCdn);
+
 const baseClient = createClient({
   projectId: defaultProjectId,
   dataset: defaultDataset,
   apiVersion: "2024-01-01",
   useCdn: useSanityCdn,
-  token: process.env.SANITY_API_TOKEN,
+  ...(baseReadToken ? { token: baseReadToken } : {}),
 });
 
 /** Shared Sanity client for the Next.js app (browser + server). */
 export const client = withSafeFetch(baseClient);
 
 /**
- * Extra read clients (e.g. no CDN) with the same safe fetch behaviour.
+ * Extra read clients (e.g. useCdn: false for freshest published data) with the same
+ * safe fetch behaviour. Token is only attached when CDN is off, unless you pass
+ * `token` explicitly.
  */
 export function createSanityReadClient(
   options: Pick<
@@ -70,13 +82,28 @@ export function createSanityReadClient(
   > &
     Partial<Pick<Parameters<typeof createClient>[0], "projectId" | "dataset">>
 ): SanityClient {
+  const {
+    useCdn: useCdnOption,
+    token: tokenOption,
+    perspective,
+    apiVersion,
+    projectId,
+    dataset,
+  } = options;
+
+  const effectiveUseCdn = useCdnOption ?? useSanityCdn;
+  const effectiveToken =
+    tokenOption !== undefined
+      ? tokenOption
+      : tokenForReadClient(effectiveUseCdn);
+
   const instance = createClient({
-    projectId: defaultProjectId,
-    dataset: defaultDataset,
-    apiVersion: "2024-01-01",
-    useCdn: useSanityCdn,
-    token: process.env.SANITY_API_TOKEN,
-    ...options,
+    projectId: projectId ?? defaultProjectId,
+    dataset: dataset ?? defaultDataset,
+    apiVersion: apiVersion ?? "2024-01-01",
+    useCdn: effectiveUseCdn,
+    ...(perspective !== undefined ? { perspective } : {}),
+    ...(effectiveToken ? { token: effectiveToken } : {}),
   });
   return withSafeFetch(instance);
 }

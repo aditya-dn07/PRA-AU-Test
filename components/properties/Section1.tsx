@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import PropertyImageSlot from "@/components/PropertyImageSlot";
+import { hasValidImageUrl } from "@/lib/sanity-image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
@@ -299,6 +301,12 @@ export default function Section1({ property }: Section1Props) {
     return () => clearInterval(interval);
   }, [property.images, isCarouselOpen]);
 
+  const hasGallery = Boolean(property.images && property.images.length > 0);
+  const heroSrc = hasGallery
+    ? (property.images![currentImageIndex] ?? "")
+    : (property.image ?? "");
+  const hasHeroImage = hasValidImageUrl(heroSrc);
+
   // Generate time options from 8 AM to 5 PM
   const generateTimeOptions = () => {
     const times = [];
@@ -469,8 +477,14 @@ export default function Section1({ property }: Section1Props) {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           >
             <div
-              className="group relative h-72 md:h-[520px] cursor-pointer overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-xl"
-              onClick={openCarousel}
+              className={`group relative h-72 md:h-[520px] overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 ${
+                hasGallery
+                  ? "cursor-pointer hover:shadow-xl"
+                  : "cursor-default"
+              }`}
+              onClick={() => {
+                if (hasGallery) openCarousel();
+              }}
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -481,27 +495,24 @@ export default function Section1({ property }: Section1Props) {
                   exit={{ opacity: 0, x: -40 }}
                   transition={{ duration: 0.5, ease: "easeInOut" }}
                 >
-                  <Image
-                    src={
-                      property.images && property.images.length > 0
-                        ? property.images[currentImageIndex]
-                        : property.image
-                    }
+                  <PropertyImageSlot
+                    src={heroSrc}
                     alt={property.title}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    imageClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </motion.div>
               </AnimatePresence>
 
               {/* Center hover + icon with subtle zoom handled above */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-lg">
-                    <FaPlus className="h-5 w-5" />
+              {hasHeroImage && hasGallery && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div className="opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-lg">
+                      <FaPlus className="h-5 w-5" />
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* Slider navigation (only when multiple images exist) */}
               {property.images && property.images.length > 1 && (
