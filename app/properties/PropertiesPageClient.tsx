@@ -10,6 +10,10 @@ import {
   getSoldOutProperties,
   HomeProperty,
 } from "@/lib/properties";
+import {
+  getPropertyStatusBadgeClasses,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
@@ -88,8 +92,7 @@ export default function PropertiesPageClient({
         // Will work once we add constructionStatus field
         // filtered = filtered.filter((p) => p.constructionStatus === "under-construction");
       } else if (filters.status === "Coming Soon") {
-        // Will work once we add constructionStatus field
-        // filtered = filtered.filter((p) => p.constructionStatus === "coming-soon");
+        filtered = filtered.filter((p) => p.status === "coming-soon");
       }
     }
 
@@ -226,13 +229,9 @@ export default function PropertiesPageClient({
                     />
                     {/* Status Badge */}
                     <div
-                      className={`absolute top-4 left-4 text-white px-3 py-1.5 rounded-full text-xs md:text-sm urw-bold z-10 ${
-                        property.status === "for-sale"
-                          ? "bg-green-600"
-                          : "bg-orange-500"
-                      }`}
+                      className={`absolute top-4 left-4 px-3 py-1.5 rounded-full text-xs md:text-sm urw-bold z-10 ${getPropertyStatusBadgeClasses(property.status)}`}
                     >
-                      {property.status === "for-sale" ? "Available" : "Coming Soon"}
+                      {getPropertyStatusLabel(property.status)}
                     </div>
                   </div>
 

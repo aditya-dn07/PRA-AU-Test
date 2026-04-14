@@ -7,6 +7,10 @@ import { getSanityImageUrl } from "@/lib/sanity-image";
 import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
 import type { HomeProperty } from "@/lib/properties";
+import {
+  getPropertyStatusBadgeClasses,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 
 interface TownhousesForYouProps {
   smallHeading?: string;
@@ -55,8 +59,6 @@ export default function TownhousesForYou({
                 .replace(/\s+/g, "-")
                 .replace(/,/g, "");
             const propertyUrl = `/properties/${propertySlug}`;
-            const isComingSoon = property.status === "coming-soon";
-
             return (
               <Link key={property._id} href={propertyUrl} className="block">
                 <motion.div
@@ -79,13 +81,10 @@ export default function TownhousesForYou({
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       imageClassName="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    {/* Badge: For Sale or Coming Soon */}
                     <div
-                      className={`absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold z-10 ${
-                        isComingSoon ? "bg-amber-500" : "bg-green-600"
-                      }`}
+                      className={`absolute bottom-4 left-4 px-3 py-1 rounded text-sm urw-bold z-10 ${getPropertyStatusBadgeClasses(property.status)}`}
                     >
-                      {isComingSoon ? "Coming Soon" : "For Sale"}
+                      {getPropertyStatusLabel(property.status)}
                     </div>
                     {/* Explore overlay - desktop */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none bg-black/20">

@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createSanityReadClient } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import type {
   FAQPageBannerSection,
   FAQPageContentSection,
@@ -7,22 +7,14 @@ import type {
 } from "@/lib/faq-page";
 import type { PageSEOSettings } from "@/lib/page-seo";
 
-/** No CDN + published perspective; uses same safe fetch as the main app client. */
-function createFreshSanityClient() {
-  return createSanityReadClient({
-    useCdn: false,
-    perspective: "published",
-  });
-}
-
 /**
  * Deduplicate Sanity fetches when both generateMetadata and the page run in the same request.
+ * Uses the shared client (CDN unless NEXT_PUBLIC_SANITY_USE_CDN=false) to avoid burning API Request quota.
  */
 export const getFAQPageFresh = cache(async function getFAQPageFresh(): Promise<{
   pageData: FAQPageData;
   seoSettings: PageSEOSettings | null;
 }> {
-  const client = createFreshSanityClient();
 
   const [bannerData, contentData, seoData] = await Promise.all([
     client.fetch<FAQPageBannerSection | null>(

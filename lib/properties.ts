@@ -76,13 +76,19 @@ const BASE_PROPERTIES_PROJECTION = `{
   "specs": propertyDetails.specs
 }`;
 
-const PROPERTIES_FOR_SALE_QUERY = `*[_type == "property" && propertyDetails.status == "for-sale"]${BASE_PROPERTIES_PROJECTION}`;
+/** Live listings: for sale and coming soon (full detail pages, not sold). */
+const PROPERTIES_ACTIVE_LISTINGS_QUERY = `*[_type == "property" && propertyDetails.status in ["for-sale", "coming-soon"]]${BASE_PROPERTIES_PROJECTION} | order(_createdAt desc)`;
 
-const PROPERTIES_SOLD_OUT_QUERY = `*[_type == "property" && propertyDetails.status == "sold-out"]${BASE_PROPERTIES_PROJECTION}`;
+const PROPERTIES_SOLD_OUT_QUERY = `*[_type == "property" && propertyDetails.status == "sold-out"]${BASE_PROPERTIES_PROJECTION} | order(_createdAt desc)`;
+
+/** Completed (sold) and upcoming (coming soon) for the dedicated portfolio page. */
+const PORTFOLIO_PROPERTIES_QUERY = `*[_type == "property" && propertyDetails.status in ["sold-out", "coming-soon"]]${BASE_PROPERTIES_PROJECTION} | order(_createdAt desc)`;
 
 export async function getPropertiesForSale(): Promise<HomeProperty[]> {
   try {
-    const data = await client.fetch<HomeProperty[]>(PROPERTIES_FOR_SALE_QUERY);
+    const data = await client.fetch<HomeProperty[]>(
+      PROPERTIES_ACTIVE_LISTINGS_QUERY
+    );
     return data || [];
   } catch (error) {
     console.error("Error fetching properties for sale:", error);
@@ -100,10 +106,13 @@ export async function getSoldOutProperties(): Promise<HomeProperty[]> {
   }
 }
 
-/** Portfolio page: sold-out properties only. */
+/** Portfolio page: sold-out and coming-soon developments. */
 export async function getPortfolioProperties(): Promise<HomeProperty[]> {
   try {
-    return await getSoldOutProperties();
+    const data = await client.fetch<HomeProperty[]>(
+      PORTFOLIO_PROPERTIES_QUERY
+    );
+    return data || [];
   } catch (error) {
     console.error("Error fetching portfolio properties:", error);
     return [];

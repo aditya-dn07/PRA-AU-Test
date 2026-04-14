@@ -180,14 +180,18 @@ export default defineType({
           name: "status",
           title: "Status",
           type: "string",
+          description:
+            "For Sale = live on the market. Coming Soon = full listing visible, not yet for sale. Sold Out = completed / no longer available.",
           options: {
             list: [
               { title: "For Sale", value: "for-sale" },
               { title: "Coming Soon", value: "coming-soon" },
               { title: "Sold Out", value: "sold-out" },
             ],
+            layout: "radio",
           },
           initialValue: "for-sale",
+          validation: (Rule) => Rule.required(),
         },
         {
           name: "mainImage",

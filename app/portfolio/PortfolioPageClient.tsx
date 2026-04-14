@@ -6,6 +6,10 @@ import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { getPortfolioProperties, HomeProperty } from "@/lib/properties";
+import {
+  getPropertyStatusBadgeClasses,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
@@ -24,7 +28,7 @@ export default function PortfolioPageClient({
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -500px 0px" });
 
-  // Fetch portfolio properties (sold-out + for-sale) from Sanity on mount
+  // Fetch portfolio properties (sold-out + coming-soon) from Sanity on mount
   useEffect(() => {
     const fetchProperties = async () => {
       try {
@@ -125,8 +129,6 @@ export default function PortfolioPageClient({
                   .replace(/\s+/g, "-")
                   .replace(/,/g, "");
               const propertyUrl = `/properties/${propertySlug}`;
-              const isSoldOut = property.status === "sold-out";
-
               return (
                 <Link
                   key={property._id}
@@ -155,15 +157,11 @@ export default function PortfolioPageClient({
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                       {/* Status Badge */}
-                      {isSoldOut ? (
-                        <div className="absolute bottom-4 left-4 text-white px-3 py-1 rounded text-sm urw-bold bg-red-600 z-10">
-                          Sold Out
-                        </div>
-                      ) : (
-                        <div className="absolute bottom-4 left-4 text-zinc-800 px-3 py-1 rounded text-sm urw-bold bg-[#ffcb05] z-10">
-                          Available
-                        </div>
-                      )}
+                      <div
+                        className={`absolute bottom-4 left-4 px-3 py-1 rounded text-sm urw-bold z-10 ${getPropertyStatusBadgeClasses(property.status)}`}
+                      >
+                        {getPropertyStatusLabel(property.status)}
+                      </div>
 
                       {/* Explore Button - Desktop Only */}
                       {!isMobile && (

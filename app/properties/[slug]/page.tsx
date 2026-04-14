@@ -20,6 +20,10 @@ import {
 import { getPropertiesInquireSection } from "@/lib/properties-inquire-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
+import {
+  getPropertyStatusBadgeClasses,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 
 export async function generateMetadata({
   params,
@@ -159,10 +163,15 @@ export default async function PropertyPage({
           backgroundImage: `url('${bannerBackground}')`,
         }}
       >
-        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
+        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center gap-4">
           <h1 className="text-3xl md:text-5xl lg:text-6xl urw-bold text-white text-center px-4">
             {property.title}
           </h1>
+          <span
+            className={`inline-flex px-4 py-1.5 rounded-full text-sm urw-bold ${getPropertyStatusBadgeClasses(property.status)}`}
+          >
+            {getPropertyStatusLabel(property.status)}
+          </span>
         </div>
         
         {/* Bottom Section with Divider and Breadcrumb */}

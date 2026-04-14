@@ -8,6 +8,10 @@ import {
   PropertiesSectionData,
 } from "@/lib/properties-section";
 import { getPropertiesForSale, HomeProperty } from "@/lib/properties";
+import {
+  getPropertyStatusBadgeClasses,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import PropertyImageSlot from "@/components/PropertyImageSlot";
 import { GoArrowRight } from "react-icons/go";
@@ -214,9 +218,10 @@ export default function Properties({
                                 alt={property.title}
                                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                               />
-                              {/* For Sale Badge */}
-                              <div className="absolute bottom-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm urw-bold z-10">
-                                For Sale
+                              <div
+                                className={`absolute bottom-4 left-4 px-3 py-1 rounded text-sm urw-bold z-10 ${getPropertyStatusBadgeClasses(property.status)}`}
+                              >
+                                {getPropertyStatusLabel(property.status)}
                               </div>
 
                               {/* Explore Button - Desktop Only */}

@@ -7,6 +7,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { FaArrowRight, FaPlus } from "react-icons/fa";
+import {
+  getPropertyStatusBadgeClasses,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 
 interface Unit {
   name: string;
@@ -540,12 +544,11 @@ export default function Section1({ property }: Section1Props) {
                   </button>
                 </>
               )}
-              {/* Status Badge */}
-              {/* <div className={`absolute top-6 left-6 text-white px-4 py-2 rounded text-sm urw-bold ${
-                property.status === 'for-sale' ? 'bg-green-600' : 'bg-red-600'
-              }`}>
-                {property.status === 'for-sale' ? 'For Sale' : 'Sold Out'}
-              </div> */}
+              <div
+                className={`absolute top-6 left-6 px-4 py-2 rounded text-sm urw-bold ${getPropertyStatusBadgeClasses(property.status)}`}
+              >
+                {getPropertyStatusLabel(property.status)}
+              </div>
 
               {/* Click to view more indicator */}
               {property.images && property.images.length > 1 && (

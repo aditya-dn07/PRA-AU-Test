@@ -1,8 +1,7 @@
 import { getSanityImageUrl } from "@/lib/sanity-image";
-import { createSanityReadClient } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 
-// No CDN so image updates appear right after publish; fetch errors return null (safe)
-const client = createSanityReadClient({ useCdn: false });
+// Uses the shared Sanity client (CDN when NEXT_PUBLIC_SANITY_USE_CDN is not false) so reads count against CDN quota, not API Requests.
 
 export interface StandardInclusionsSectionData {
   sectionLabel: string;
