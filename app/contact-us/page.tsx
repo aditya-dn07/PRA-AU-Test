@@ -139,9 +139,12 @@ export default async function ContactUsPage() {
                   {contacts.map((contact, index) => (
                     <div key={index}>
                       {contact.phone && (
-                        <p className="text-xl md:text-2xl font-bold text-zinc-700 urw-bold">
+                        <a
+                          href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+                          className="block text-xl md:text-2xl font-bold text-zinc-700 urw-bold underline hover:text-gray-500 transition-colors"
+                        >
                           {contact.phone}
-                        </p>
+                        </a>
                       )}
                       {contact.email && (
                         <a 
