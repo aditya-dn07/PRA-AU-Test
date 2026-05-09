@@ -11,7 +11,7 @@ export default defineType({
       name: "title",
       title: "Title",
       type: "string",
-          },
+    },
     {
       name: "slug",
       title: "Slug",
@@ -20,7 +20,7 @@ export default defineType({
         source: "title",
         maxLength: 96,
       },
-          },
+    },
     {
       name: "publishedAt",
       title: "Published At",
@@ -44,36 +44,101 @@ export default defineType({
       validation: (Rule) => Rule.max(300),
     },
     {
-      name: "category",
-      title: "Category",
-      type: "string",
+      name: "useRichTextBody",
+      title: "Rich text article body",
+      type: "boolean",
       description:
-        "Used for the blog landing page filter bar. Filters are UI-only (no separate category pages).",
+        "Turn ON to edit the main article with the rich text editor (Portable Text). Turn OFF to use the original structured Content blocks (Heading / Paragraph / Image). Only one editor is shown at a time.",
+      initialValue: false,
       options: {
-        list: [
-          { title: "First‑Home Buyers", value: "first-home-buyers" },
-          { title: "Townhouses", value: "townhouses" },
-          { title: "Belmont & Perth Locations", value: "belmont-perth-locations" },
-          { title: "Off‑the‑Plan", value: "off-the-plan" },
-          {
-            title: "Investment & Market Insights",
-            value: "investment-market-insights",
-          },
-        ],
+        layout: "switch",
       },
     },
     {
-      name: "featured",
-      title: "Feature this blog",
-      type: "boolean",
+      name: "bodyRichText",
+      title: "Article body (rich text)",
+      type: "array",
       description:
-        "When enabled, this blog appears in the Featured section at the top of the /blogs page (and is not repeated in the main grid below).",
-      initialValue: false,
+        'Shown when "Rich text article body" is ON. Rich text plus Video, Table, Callout, Divider, Code — use the + menu to insert blocks.',
+      hidden: ({ document }) => document?.useRichTextBody !== true,
+      of: [
+        {
+          type: "block",
+          styles: [
+            { title: "Normal", value: "normal" },
+            { title: "Heading 2", value: "h2" },
+            { title: "Heading 3", value: "h3" },
+            { title: "Heading 4", value: "h4" },
+            { title: "Quote", value: "blockquote" },
+          ],
+          lists: [
+            { title: "Bullet", value: "bullet" },
+            { title: "Numbered", value: "number" },
+          ],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [
+                  {
+                    name: "href",
+                    title: "URL",
+                    type: "url",
+                    validation: (Rule) =>
+                      Rule.uri({
+                        scheme: ["http", "https", "mailto", "tel"],
+                        allowRelative: true,
+                      }),
+                  },
+                ],
+              },
+            ],
+          },
+        },
+        {
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            {
+              name: "alt",
+              title: "Alt text",
+              type: "string",
+              description: "Describe the image for accessibility.",
+            },
+            {
+              name: "caption",
+              title: "Caption",
+              type: "string",
+            },
+          ],
+        },
+        { type: "blogBodyVideo" },
+        { type: "blogBodyTable" },
+        { type: "blogBodyCallout" },
+        { type: "blogBodyDivider" },
+        { type: "blogBodyCodeBlock" },
+      ],
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          const doc = context.document as { useRichTextBody?: boolean } | undefined;
+          if (!doc?.useRichTextBody) return true;
+          if (!value || !Array.isArray(value) || value.length < 1) {
+            return "Add at least one block when rich text mode is enabled.";
+          }
+          return true;
+        }),
     },
     {
       name: "content",
       title: "Content",
       type: "array",
+      hidden: ({ document }) => document?.useRichTextBody === true,
       description:
         "Main article body. Add headings, paragraphs, and images. Order matters — blocks appear on the website in the exact order shown here. Drag to reorder. This section appears after the intro and before Key Benefits, Key Features, etc.",
       of: [
@@ -95,7 +160,7 @@ export default defineType({
                 ],
                 layout: "radio",
               },
-                          },
+            },
             {
               name: "level",
               title: "Heading Level",
@@ -142,7 +207,42 @@ export default defineType({
           ],
         },
       ],
-      validation: (Rule) => Rule.min(1),
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          const doc = context.document as { useRichTextBody?: boolean } | undefined;
+          if (doc?.useRichTextBody) return true;
+          if (!value || !Array.isArray(value) || value.length < 1) {
+            return "Add at least one content block when structured mode is enabled.";
+          }
+          return true;
+        }),
+    },
+    {
+      name: "category",
+      title: "Category",
+      type: "string",
+      description:
+        "Used for the blog landing page filter bar. Filters are UI-only (no separate category pages).",
+      options: {
+        list: [
+          { title: "First‑Home Buyers", value: "first-home-buyers" },
+          { title: "Townhouses", value: "townhouses" },
+          { title: "Belmont & Perth Locations", value: "belmont-perth-locations" },
+          { title: "Off‑the‑Plan", value: "off-the-plan" },
+          {
+            title: "Investment & Market Insights",
+            value: "investment-market-insights",
+          },
+        ],
+      },
+    },
+    {
+      name: "featured",
+      title: "Feature this blog",
+      type: "boolean",
+      description:
+        "When enabled, this blog appears in the Featured section at the top of the /blogs page (and is not repeated in the main grid below).",
+      initialValue: false,
     },
     {
       name: "keyBenefitsSection",
@@ -177,7 +277,7 @@ export default defineType({
                   title: "Paragraph",
                   type: "text",
                   rows: 4,
-                                  },
+                },
                 {
                   name: "image",
                   title: "Image (optional)",
@@ -226,7 +326,7 @@ export default defineType({
                   title: "Subheading (H3)",
                   type: "string",
                   description: "e.g. 'Rooftop Pool Club', 'Fitness Center', 'Bedroom Design'",
-                                  },
+                },
                 {
                   name: "points",
                   title: "Bullet Points / Checklist",
@@ -294,13 +394,13 @@ export default defineType({
                   title: "Block Title (H3)",
                   type: "string",
                   description: "e.g. 'Inspections Are Not Foolproof', 'Who might not need it'",
-                                  },
+                },
                 {
                   name: "body",
                   title: "Body Text",
                   type: "text",
                   rows: 4,
-                                  },
+                },
                 {
                   name: "icon",
                   title: "Icon",
@@ -355,13 +455,13 @@ export default defineType({
                   title: "Tip Title",
                   type: "string",
                   description: "e.g. 'Tip 1', 'Local Expertise', 'Premium Finishes'",
-                                  },
+                },
                 {
                   name: "description",
                   title: "Description",
                   type: "text",
                   rows: 4,
-                                  },
+                },
                 {
                   name: "icon",
                   title: "Icon (optional)",
@@ -403,7 +503,7 @@ export default defineType({
           rows: 4,
           description:
             "Wrap up the topic and confirm your key message (e.g. Yes — a well-planned layout is worth the investment.).",
-                  },
+        },
       ],
     },
     {
@@ -466,7 +566,7 @@ export default defineType({
           name: "metaTitle",
           title: "Meta Title",
           type: "string",
-                  },
+        },
         {
           name: "metaDescription",
           title: "Meta Description",

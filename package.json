@@ -34,6 +34,7 @@
     "seed:header": "tsx scripts/seed-header-settings.ts",
     "seed:header-settings": "tsx scripts/seed-header-settings.ts",
     "seed:footer": "tsx scripts/seed-footer-settings.ts",
+    "seed:sitemap-settings": "tsx scripts/seed-sitemap-settings.ts",
     "seed:buyer-pathways": "tsx scripts/seed-buyer-pathways-section.ts",
     "seed:standard-inclusions": "tsx scripts/seed-standard-inclusions-section.ts",
     "seed:off-plan-confidence": "tsx scripts/seed-off-plan-confidence-section.ts",
@@ -103,6 +104,7 @@
     "scrape:and-seed": "tsx scripts/scrape-and-seed-seo-page.ts"
   },
   "dependencies": {
+    "@portabletext/react": "^6.2.0",
     "@sanity/client": "^7.13.0",
     "@sanity/code-input": "^6.0.3",
     "@sanity/vision": "^4.18.0",

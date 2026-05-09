@@ -12,6 +12,15 @@ export const structure = (Sapi: StructureBuilder) =>
           Sapi.document().schemaType("siteSettings").documentId("siteSettings")
         ),
 
+      Sapi.listItem()
+        .id("sitemapSettings")
+        .title("Sitemap Settings")
+        .child(
+          Sapi.document()
+            .schemaType("sitemapSettings")
+            .documentId("sitemap-settings")
+        ),
+
       // Global SEO Settings - Commented out until schema is created
       // Sapi.divider(),
       // Sapi.listItem()
@@ -702,6 +711,7 @@ export const structure = (Sapi: StructureBuilder) =>
       // Blogs Page → Sections
       Sapi.divider(),
       Sapi.listItem()
+        .id("blogsPage")
         .title("Blogs Page")
         .child(
           Sapi.list()
@@ -786,6 +796,7 @@ export const structure = (Sapi: StructureBuilder) =>
 
               // Blog Posts
               Sapi.listItem()
+                .id("blogPosts")
                 .title("Blog Posts")
                 .schemaType("blog")
                 .child(Sapi.documentTypeList("blog").title("Blog Posts")),

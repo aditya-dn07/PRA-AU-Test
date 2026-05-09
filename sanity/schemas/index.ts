@@ -1,5 +1,6 @@
 import { SchemaTypeDefinition } from "sanity";
 import siteSettings from "./siteSettings";
+import sitemapSettings from "./sitemapSettings";
 import headerSettings from "./headerSettings";
 import footerSettings from "./footerSettings";
 import homeSEOSettings from "./homeSEOSettings";
@@ -114,9 +115,17 @@ import contactUsMapSection from "./contactUsMapSection";
 import seoAndOtherPages from "./properties";
 import property from "./property";
 import blog from "./blog";
+import {
+  blogBodyVideo,
+  blogBodyTable,
+  blogBodyCallout,
+  blogBodyDivider,
+  blogBodyCodeBlock,
+} from "./blogRichTextBlockTypes";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
+  sitemapSettings,
   headerSettings,
   footerSettings,
   homeSEOSettings,
@@ -230,5 +239,10 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   contactUsMapSection,
   seoAndOtherPages,
   property,
+  blogBodyVideo,
+  blogBodyTable,
+  blogBodyCallout,
+  blogBodyDivider,
+  blogBodyCodeBlock,
   blog,
 ];
