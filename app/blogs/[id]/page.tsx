@@ -18,6 +18,7 @@ import { getSanityImageUrl } from "@/lib/sanity-image";
 import BlogsInternalCta from "@/components/blogs/BlogsInternalCta";
 import BlogsFooterCta from "@/components/blogs/BlogsFooterCta";
 import BlogLimitationsAccordion from "@/components/blogs/BlogLimitationsAccordion";
+import BlogPortableBody from "@/components/blogs/BlogPortableBody";
 
 /**
  * Convert blog SEO settings to Next.js Metadata format
@@ -33,8 +34,8 @@ function convertBlogSEOToMetadata(
   const canonical = seo?.canonicalUrl;
   const ogTitle = seo?.ogTitle || title;
   const ogDescription = seo?.ogDescription || description;
-  const ogImageUrl = seo?.ogImage 
-    ? getSanityImageUrl(seo.ogImage) 
+  const ogImageUrl = seo?.ogImage
+    ? getSanityImageUrl(seo.ogImage)
     : blog?.image;
   const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || blog?.title;
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
@@ -46,11 +47,11 @@ function convertBlogSEOToMetadata(
     description: description || undefined,
     alternates: canonical
       ? {
-          canonical,
-        }
+        canonical,
+      }
       : {
-          canonical: blogUrl,
-        },
+        canonical: blogUrl,
+      },
     robots: {
       index: seo?.robotsIndex === "index" || seo?.robotsIndex === undefined,
       follow: seo?.robotsFollow === "follow" || seo?.robotsFollow === undefined,
@@ -60,13 +61,13 @@ function convertBlogSEOToMetadata(
       description: ogDescription || undefined,
       images: ogImageUrl
         ? [
-            {
-              url: ogImageUrl,
-              alt: ogImageAlt || undefined,
-              width: 1200,
-              height: 630,
-            },
-          ]
+          {
+            url: ogImageUrl,
+            alt: ogImageAlt || undefined,
+            width: 1200,
+            height: 630,
+          },
+        ]
         : undefined,
       url: blogUrl,
       type: "article",
@@ -104,53 +105,53 @@ export async function generateMetadata({
 }
 
 const renderContent = (content: BlogContentBlock[]) => {
-    return content.map((item, index) => {
-      switch (item.type) {
-        case "heading":
-          const headingClasses = {
-            1: "text-4xl md:text-5xl font-bold text-black mb-6 mt-8 urw-bold",
-            2: "text-3xl md:text-4xl font-bold text-black mb-5 mt-6 urw-bold",
-            3: "text-2xl md:text-3xl font-bold text-black mb-4 mt-6 urw-bold"
-          };
-          const level = item.level ?? 2;
-          const HeadingComponent = level === 1 ? "h2" : level === 2 ? "h2" : "h3";
-          return (
-            <HeadingComponent key={index} className={headingClasses[(level === 1 ? 1 : level) as keyof typeof headingClasses]}>
-              {item.text}
-            </HeadingComponent>
-          );
-        
-        case "paragraph":
-          return (
-            <p key={index} className="text-zinc-700 text-lg leading-relaxed mb-6 sentient-light">
-              {item.text}
-            </p>
-          );
-        
-        case "image":
-          return (
-            <div key={index} className="my-8">
-              <div className="relative h-64 md:h-96 overflow-hidden rounded-lg">
-                <Image
-                  src={item.src || ""}
-                  alt={item.alt || ""}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              {item.caption && (
-                <p className="text-sm text-gray-600 mt-3 text-center italic">
-                  {item.caption}
-                </p>
-              )}
+  return content.map((item, index) => {
+    switch (item.type) {
+      case "heading":
+        const headingClasses = {
+          1: "text-4xl md:text-5xl font-bold text-black mb-6 mt-8 urw-bold",
+          2: "text-3xl md:text-4xl font-bold text-black mb-5 mt-6 urw-bold",
+          3: "text-2xl md:text-3xl font-bold text-black mb-4 mt-6 urw-bold"
+        };
+        const level = item.level ?? 2;
+        const HeadingComponent = level === 1 ? "h2" : level === 2 ? "h2" : "h3";
+        return (
+          <HeadingComponent key={index} className={headingClasses[(level === 1 ? 1 : level) as keyof typeof headingClasses]}>
+            {item.text}
+          </HeadingComponent>
+        );
+
+      case "paragraph":
+        return (
+          <p key={index} className="text-zinc-700 text-lg leading-relaxed mb-6 sentient-light">
+            {item.text}
+          </p>
+        );
+
+      case "image":
+        return (
+          <div key={index} className="my-8">
+            <div className="relative h-64 md:h-96 overflow-hidden rounded-lg">
+              <Image
+                src={item.src || ""}
+                alt={item.alt || ""}
+                fill
+                className="object-cover"
+              />
             </div>
-          );
-        
-        default:
-          return null;
-      }
-    });
-  };
+            {item.caption && (
+              <p className="text-sm text-gray-600 mt-3 text-center italic">
+                {item.caption}
+              </p>
+            )}
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  });
+};
 
 export default async function BlogPage({
   params,
@@ -220,8 +221,21 @@ export default async function BlogPage({
       ? blog.excerpt.split(/\n\n+/).filter((p) => p.trim())
       : DEFAULT_INTRO;
 
+  const useRichTextBody = blog.useRichTextBody === true;
+  const richBlocks = blog.bodyRichText;
+  const hasRichBody =
+    Array.isArray(richBlocks) && richBlocks.length > 0;
+
   const bodyContent =
-    blog.content && blog.content.length > 0 ? blog.content : DEFAULT_CONTENT;
+    useRichTextBody
+      ? []
+      : blog.content && blog.content.length > 0
+        ? blog.content
+        : DEFAULT_CONTENT;
+
+  const showArticleSection =
+    (useRichTextBody && hasRichBody) ||
+    (!useRichTextBody && bodyContent.length > 0);
 
   const keyBenefits = blog.keyBenefitsSection;
   const hasKeyBenefits =
@@ -275,7 +289,7 @@ export default async function BlogPage({
    * Blog internal page sections (edit in Sanity):
    * 1. Hero      → Blog Post → Title, Main Image
    * 2. Intro    → same post → Excerpt
-   * 3. Content  → same post → Content (all blocks in order: Heading, Paragraph, Image — order matches Sanity list)
+   * 3. Content  → same post → Toggle “Rich text article body”: Portable Text OR structured Content blocks (Heading, Paragraph, Image)
    * 4. Key Benefits → same post → Why It Matters (title + items)
    * 5. Key Features → same post → Key Features / Checklist
    * 6. Limitations → same post → Limitations / Considerations
@@ -355,15 +369,19 @@ export default async function BlogPage({
         </div>
       )}
 
-      {/* 4. Article Content — from Blog Post Content (all blocks in order as added in Sanity) */}
-      {bodyContent.length > 0 && (
+      {/* 4. Article Content — rich text (Portable Text) or structured blocks, depending on Blog Post toggle */}
+      {showArticleSection && (
         <section
           className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
           aria-label="Article content"
         >
           <div className="max-w-4xl mx-auto">
             <div className="prose prose-lg max-w-none">
-              {renderContent(bodyContent)}
+              {useRichTextBody && hasRichBody ? (
+                <BlogPortableBody blocks={richBlocks ?? []} />
+              ) : (
+                renderContent(bodyContent)
+              )}
             </div>
             <div className="mt-6 h-px bg-zinc-200" aria-hidden="true" />
           </div>

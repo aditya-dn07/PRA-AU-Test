@@ -115,6 +115,13 @@ import contactUsMapSection from "./contactUsMapSection";
 import seoAndOtherPages from "./properties";
 import property from "./property";
 import blog from "./blog";
+import {
+  blogBodyVideo,
+  blogBodyTable,
+  blogBodyCallout,
+  blogBodyDivider,
+  blogBodyCodeBlock,
+} from "./blogRichTextBlockTypes";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
@@ -232,5 +239,10 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   contactUsMapSection,
   seoAndOtherPages,
   property,
+  blogBodyVideo,
+  blogBodyTable,
+  blogBodyCallout,
+  blogBodyDivider,
+  blogBodyCodeBlock,
   blog,
 ];

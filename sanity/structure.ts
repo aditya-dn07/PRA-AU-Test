@@ -711,6 +711,7 @@ export const structure = (Sapi: StructureBuilder) =>
       // Blogs Page → Sections
       Sapi.divider(),
       Sapi.listItem()
+        .id("blogsPage")
         .title("Blogs Page")
         .child(
           Sapi.list()
@@ -795,6 +796,7 @@ export const structure = (Sapi: StructureBuilder) =>
 
               // Blog Posts
               Sapi.listItem()
+                .id("blogPosts")
                 .title("Blog Posts")
                 .schemaType("blog")
                 .child(Sapi.documentTypeList("blog").title("Blog Posts")),

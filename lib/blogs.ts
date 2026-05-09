@@ -100,6 +100,10 @@ export interface BlogRelatedLink {
 }
 
 export interface Blog extends BlogSummary {
+  /** When true, main article body uses `bodyRichText` (Portable Text). When false, uses structured `content` blocks. */
+  useRichTextBody?: boolean;
+  /** Resolved Portable Text from Sanity (images include `url`). */
+  bodyRichText?: unknown[] | null;
   content: BlogContentBlock[];
   keyBenefitsSection?: BlogKeyBenefitsSection | null;
   keyFeaturesSection?: BlogKeyFeaturesSection | null;
@@ -145,6 +149,17 @@ const BLOG_BY_SLUG_QUERY = `*[_type == "blog" && slug.current == $slug][0]{
   title,
   excerpt,
   "image": mainImage.asset->url,
+  useRichTextBody,
+  "bodyRichText": bodyRichText[]{
+    ...,
+    _type == "image" => {
+      _type,
+      _key,
+      alt,
+      caption,
+      "url": asset->url
+    }
+  },
   content[]{
     type,
     level,

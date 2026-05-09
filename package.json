@@ -104,6 +104,7 @@
     "scrape:and-seed": "tsx scripts/scrape-and-seed-seo-page.ts"
   },
   "dependencies": {
+    "@portabletext/react": "^6.2.0",
     "@sanity/client": "^7.13.0",
     "@sanity/code-input": "^6.0.3",
     "@sanity/vision": "^4.18.0",

@@ -19,6 +19,9 @@ export default defineConfig({
   name: "default",
   title: "PRA Developments",
 
+  /** Must match the Next.js route where `<NextStudio />` is mounted (`app/(studio)/structure/...`). */
+  basePath: "/structure",
+
   projectId,
   dataset,
 
