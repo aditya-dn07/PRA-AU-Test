@@ -1,5 +1,6 @@
 import { SchemaTypeDefinition } from "sanity";
 import siteSettings from "./siteSettings";
+import sitemapSettings from "./sitemapSettings";
 import headerSettings from "./headerSettings";
 import footerSettings from "./footerSettings";
 import homeSEOSettings from "./homeSEOSettings";
@@ -117,6 +118,7 @@ import blog from "./blog";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
+  sitemapSettings,
   headerSettings,
   footerSettings,
   homeSEOSettings,

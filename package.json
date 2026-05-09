@@ -34,6 +34,7 @@
     "seed:header": "tsx scripts/seed-header-settings.ts",
     "seed:header-settings": "tsx scripts/seed-header-settings.ts",
     "seed:footer": "tsx scripts/seed-footer-settings.ts",
+    "seed:sitemap-settings": "tsx scripts/seed-sitemap-settings.ts",
     "seed:buyer-pathways": "tsx scripts/seed-buyer-pathways-section.ts",
     "seed:standard-inclusions": "tsx scripts/seed-standard-inclusions-section.ts",
     "seed:off-plan-confidence": "tsx scripts/seed-off-plan-confidence-section.ts",
