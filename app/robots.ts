@@ -10,8 +10,7 @@ const baseUrl = (
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const siteSettings = await getSiteSettings();
-  const isIndexable =
-    siteSettings?.searchEngineVisibility?.includes("index") ?? false;
+  const isIndexable = true; // Force allowing search engine indexing
 
   if (!isIndexable) {
     return {

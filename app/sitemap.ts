@@ -14,26 +14,7 @@ function normalizeSiteBase(url: string): string {
 }
 
 function resolveBaseUrl(sanityBase: string | null | undefined): string {
-  const trimmed =
-    typeof sanityBase === "string" && sanityBase.trim() !== ""
-      ? normalizeSiteBase(sanityBase)
-      : null;
-
-  const fromEnv =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https:\/\/www\./i, "https://")?.replace(
-      /\/+$/,
-      ""
-    ) ??
-    process.env.WEBSITE_URL?.replace(/\/+$/, "") ??
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null);
-
-  return normalizeSiteBase(
-    trimmed ||
-    fromEnv ||
-    (process.env.NODE_ENV === "development"
-      ? "http://localhost:3000"
-      : "https://pradevelopments.com.au")
-  );
+  return "https://pradevelopments.com.au";
 }
 
 function normalizeRoutePrefix(path: string | undefined, fallback: string): string {
