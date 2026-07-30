@@ -29,49 +29,7 @@ interface AboutPropertyProps {
   property: Property;
 }
 
-// Helper function to render portable text blocks
-const renderPortableText = (blocks: any[]): React.ReactNode => {
-  if (!blocks || !Array.isArray(blocks)) {
-    return null;
-  }
-
-  return blocks.map((block, blockIndex) => {
-    if (block._type !== "block" || !block.children) {
-      return null;
-    }
-
-    return (
-      <p
-        key={block._key || blockIndex}
-        className="text-zinc-700 leading-relaxed text-lg md:text-[22px] sentient-light"
-      >
-        {block.children.map((child: any, childIndex: number) => {
-          if (child._type !== "span" || !child.text) {
-            return null;
-          }
-
-          // Check if text has marks (bold, italic, etc.)
-          const marks = child.marks || [];
-          const isBold = marks.includes("strong");
-          const isItalic = marks.includes("em");
-
-          if (isBold || isItalic) {
-            return (
-              <span
-                key={child._key || childIndex}
-                className={isBold ? "font-bold" : isItalic ? "italic" : ""}
-              >
-                {child.text}
-              </span>
-            );
-          }
-
-          return <span key={child._key || childIndex}>{child.text}</span>;
-        })}
-      </p>
-    );
-  });
-};
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export default function AboutProperty({ property }: AboutPropertyProps) {
   const ref = useRef(null);
@@ -102,8 +60,8 @@ export default function AboutProperty({ property }: AboutPropertyProps) {
                 <div className="space-y-4">
                   {
                     isExpanded
-                      ? renderPortableText(property.about as any[])
-                      : renderPortableText([(property.about as any[])[0]]) // Only show first block
+                      ? <RichTextRenderer content={property.about as any[]} paragraphClassName="text-zinc-700 leading-relaxed text-lg md:text-[22px] sentient-light mb-4 last:mb-0" />
+                      : <RichTextRenderer content={[(property.about as any[])[0]]} paragraphClassName="text-zinc-700 leading-relaxed text-lg md:text-[22px] sentient-light mb-4 last:mb-0" /> // Only show first block
                   }
                 </div>
                 {hasMultipleBlocks && (

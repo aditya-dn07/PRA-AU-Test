@@ -13,6 +13,7 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { GoArrowRight } from "react-icons/go";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface AboutPageClientProps {
   data: AboutPageData | null;
@@ -84,32 +85,7 @@ function SalesProcessIcon({
   );
 }
 
-function renderParagraphs(
-  paragraphs?: AboutContentParagraph[],
-  className = "",
-  fallback?: string
-) {
-  const items =
-    paragraphs?.length ?
-      paragraphs.map((p) => p.text)
-    : fallback ?
-      [fallback]
-    : [];
-  if (!items.length) return null;
-
-  return (
-    <div className={className}>
-      {items.map((text, index) => (
-        <p
-          key={index}
-          className="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light"
-        >
-          {text}
-        </p>
-      ))}
-    </div>
-  );
-}
+// Removed renderParagraphs as we now use RichTextRenderer
 
 export default function AboutPageClient({ data }: AboutPageClientProps) {
   const firstSectionRef = useRef(null);
@@ -321,10 +297,15 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
               transition={{ duration: 0.7, delay: 0.4 }}
               className="flex items-start pt-0 lg:pt-12"
             >
-              {renderParagraphs(
-                content?.paragraphs,
-                "",
-                DUMMY_PARAGRAPH_RIGHT
+              {content?.paragraphs && content.paragraphs.filter((p: any) => p.text?.trim().length > 0 || p._type === 'block').length > 0 ? (
+                <RichTextRenderer
+                  content={content.paragraphs}
+                  paragraphClassName="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light mb-4 last:mb-0"
+                />
+              ) : (
+                <p className="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light">
+                  {DUMMY_PARAGRAPH_RIGHT}
+                </p>
               )}
             </motion.div>
           </div>
@@ -336,10 +317,15 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
             animate={secondSectionInView ? { y: 0, opacity: 1 } : {}}
             transition={{ duration: 0.7, delay: 0.5 }}
           >
-            {renderParagraphs(
-              content?.additionalParagraphs,
-              "",
-              DUMMY_PARAGRAPH_BELOW
+            {content?.additionalParagraphs && content.additionalParagraphs.filter((p: any) => p.text?.trim().length > 0 || p._type === 'block').length > 0 ? (
+              <RichTextRenderer
+                content={content.additionalParagraphs}
+                paragraphClassName="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light mb-4 last:mb-0"
+              />
+            ) : (
+              <p className="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light">
+                {DUMMY_PARAGRAPH_BELOW}
+              </p>
             )}
           </motion.div>
 
@@ -402,9 +388,10 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
                   <h3 className="text-xl md:text-2xl font-bold text-zinc-800 mb-4">
                     {step.title}
                   </h3>
-                  <p className="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light text-center">
-                    {step.description}
-                  </p>
+                  <RichTextRenderer
+                    content={step.description}
+                    paragraphClassName="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light text-center"
+                  />
                 </motion.div>
               );
             })}
@@ -435,10 +422,16 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
               animate={promiseInView ? { x: 0, opacity: 1 } : {}}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <p className="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light text-left">
-                {promise?.content ??
-                  "At PRA Developments we are proud to provide a unique selection of premium-quality properties to our buyers in desirable locations. Our properties are located in the prime neighbourhoods of the country and offer luxury living with stunning views. We carefully choose our locations so that you find convenience and are part of incredible communities. We make sure that we use only the best materials when it comes to developing your property. We work with a network of trusted construction companies who are guaranteed to produce premium quality homes and townhouses. From the foundations to the roofing and everything in between, PRA Developments are constructed from the best building materials available. Combining top quality construction with skilled tradespeople means your investment will look and feel great and stand the test of time."}
-              </p>
+              {promise?.content && (typeof promise.content === 'string' ? promise.content.trim().length > 0 : (promise.content as any).length > 0) ? (
+                <RichTextRenderer
+                  content={promise.content}
+                  paragraphClassName="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light text-left mb-4 last:mb-0"
+                />
+              ) : (
+                <p className="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light text-left">
+                  At PRA Developments we are proud to provide a unique selection of premium-quality properties to our buyers in desirable locations. Our properties are located in the prime neighbourhoods of the country and offer luxury living with stunning views. We carefully choose our locations so that you find convenience and are part of incredible communities. We make sure that we use only the best materials when it comes to developing your property. We work with a network of trusted construction companies who are guaranteed to produce premium quality homes and townhouses. From the foundations to the roofing and everything in between, PRA Developments are constructed from the best building materials available. Combining top quality construction with skilled tradespeople means your investment will look and feel great and stand the test of time.
+                </p>
+              )}
             </motion.div>
 
             {/* Right Column - Image (taller) */}

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import RichTextRenderer from "@/components/RichTextRenderer";
 import { GoArrowRight } from "react-icons/go";
 
 interface LivingInCCProps {
@@ -45,49 +46,6 @@ const extractIframeUrl = (input: string | undefined): string | undefined => {
   return input.trim();
 };
 
-// Helper to render simple Portable Text blocks (supports bold/italic)
-const renderPortableText = (blocks: any[]): React.ReactNode => {
-  if (!blocks || !Array.isArray(blocks)) {
-    return null;
-  }
-
-  return blocks.map((block, blockIndex) => {
-    if (block._type !== "block" || !block.children) {
-      return null;
-    }
-
-    return (
-      <p
-        key={block._key || blockIndex}
-        className="text-lg md:text-[22px] text-zinc-600 leading-relaxed sentient-light"
-      >
-        {block.children.map((child: any, childIndex: number) => {
-          if (child._type !== "span" || !child.text) {
-            return null;
-          }
-
-          const marks = child.marks || [];
-          const isBold = marks.includes("strong");
-          const isItalic = marks.includes("em");
-
-          if (isBold || isItalic) {
-            return (
-              <span
-                key={child._key || childIndex}
-                className={isBold ? "font-bold" : isItalic ? "italic" : ""}
-              >
-                {child.text}
-              </span>
-            );
-          }
-
-          return <span key={child._key || childIndex}>{child.text}</span>;
-        })}
-      </p>
-    );
-  });
-};
-
 const LivingInCC: React.FC<LivingInCCProps> = ({
   smallHeading = "LIVING IN PERTH",
   mainHeading = "Discover the Beat of Community Living",
@@ -124,7 +82,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
             {/* Body text */}
             <div>
               {Array.isArray(bodyText) && bodyText.length > 0 ? (
-                renderPortableText(bodyText as any[])
+                <RichTextRenderer content={bodyText as any[]} paragraphClassName="mt-6 text-zinc-700 sentient-light text-base md:text-[20px] leading-relaxed" />
               ) : (
                 bodyText && (
                   <p className="text-lg md:text-[22px] text-zinc-600 leading-relaxed sentient-light">

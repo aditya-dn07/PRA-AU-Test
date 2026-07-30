@@ -9,48 +9,7 @@ import {
 } from "@/lib/properties-intro-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-// Helper function to render portable text
-const renderPortableText = (blocks: any[]): React.ReactNode => {
-  if (!blocks || !Array.isArray(blocks)) {
-    return null;
-  }
-
-  return blocks.map((block, blockIndex) => {
-    if (block._type !== "block" || !block.children) {
-      return null;
-    }
-
-    return (
-      <p
-        key={block._key || blockIndex}
-        className="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed"
-      >
-        {block.children.map((child: any, childIndex: number) => {
-          if (child._type !== "span" || !child.text) {
-            return null;
-          }
-
-          const marks = child.marks || [];
-          const isBold = marks.includes("strong");
-          const isItalic = marks.includes("em");
-
-          if (isBold || isItalic) {
-            return (
-              <span
-                key={child._key || childIndex}
-                className={isBold ? "font-bold" : isItalic ? "italic" : ""}
-              >
-                {child.text}
-              </span>
-            );
-          }
-
-          return <span key={child._key || childIndex}>{child.text}</span>;
-        })}
-      </p>
-    );
-  });
-};
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export default function PropertiesIntro() {
   const ref = useRef(null);
@@ -97,7 +56,7 @@ export default function PropertiesIntro() {
             {/* Content Paragraphs */}
             <div className="space-y-6">
               {introData?.content && Array.isArray(introData.content) ? (
-                renderPortableText(introData.content)
+                <RichTextRenderer content={introData.content} paragraphClassName="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed mb-4 last:mb-0" />
               ) : (
                 <>
                   <p className="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed">

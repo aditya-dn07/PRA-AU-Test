@@ -16,48 +16,7 @@ type WhyBuyProps = {
   cards?: Array<WhyBuyCard>;
 };
 
-// Helper to render simple Portable Text blocks (supports bold/italic)
-const renderPortableText = (blocks: any[]): React.ReactNode => {
-  if (!blocks || !Array.isArray(blocks)) {
-    return null;
-  }
-
-  return blocks.map((block, blockIndex) => {
-    if (block._type !== "block" || !block.children) {
-      return null;
-    }
-
-    return (
-      <p
-        key={block._key || blockIndex}
-        className="mt-6 text-zinc-700 sentient-light text-base md:text-[20px] leading-relaxed max-w-4xl mx-auto text-center"
-      >
-        {block.children.map((child: any, childIndex: number) => {
-          if (child._type !== "span" || !child.text) {
-            return null;
-          }
-
-          const marks = child.marks || [];
-          const isBold = marks.includes("strong");
-          const isItalic = marks.includes("em");
-
-          if (isBold || isItalic) {
-            return (
-              <span
-                key={child._key || childIndex}
-                className={isBold ? "font-bold" : isItalic ? "italic" : ""}
-              >
-                {child.text}
-              </span>
-            );
-          }
-
-          return <span key={child._key || childIndex}>{child.text}</span>;
-        })}
-      </p>
-    );
-  });
-};
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export default function WhyBuy({
   heading,
@@ -138,7 +97,7 @@ export default function WhyBuy({
           ) : null}
           {introText
             ? Array.isArray(introText) && introText.length > 0
-              ? renderPortableText(introText as any[])
+              ? <RichTextRenderer content={introText as any[]} paragraphClassName="mt-6 text-zinc-700 sentient-light text-base md:text-[20px] leading-relaxed max-w-4xl mx-auto text-center" />
               : (
                   <p className="mt-6 text-zinc-700 sentient-light text-base md:text-[20px] leading-relaxed max-w-4xl mx-auto text-center">
                     {introText}

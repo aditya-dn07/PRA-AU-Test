@@ -136,12 +136,8 @@ const ABOUT_PAGE_QUERY = `{
     mainImageAlt,
     experienceNumber,
     experienceLabel,
-    paragraphs[]{
-      text
-    },
-    additionalParagraphs[]{
-      text
-    },
+    paragraphs,
+    additionalParagraphs,
     ctaButtonText,
     ctaButtonLink
   },

@@ -9,6 +9,7 @@ import {
   getBuildingPhilosophySection,
   BuildingPhilosophySectionData,
 } from "@/lib/building-philosophy-section";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 /** Default images from public (used when Sanity has no image for the feature). */
 const DEFAULT_IMAGES = [
@@ -140,9 +141,10 @@ export default function OurBuildingPhilosophy({
                   {feature.title}
                 </h3>
                 {feature.description && (
-                  <p className="text-zinc-600 sentient-light leading-relaxed text-center md:text-left">
-                    {feature.description}
-                  </p>
+                  <RichTextRenderer 
+                    content={feature.description} 
+                    paragraphClassName="text-zinc-600 sentient-light leading-relaxed text-center md:text-left mb-4 last:mb-0" 
+                  />
                 )}
               </motion.div>
             );

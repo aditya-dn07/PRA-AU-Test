@@ -53,8 +53,27 @@ export default defineType({
             { name: "title", type: "string", title: "Title" },
             {
               name: "description",
-              type: "text",
-              rows: 2,
+      type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
               title: "Description (optional)",
             },
           ],

@@ -423,8 +423,28 @@ export default defineType({
                 },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                   description: "e.g. Benefits, risks, and suitability.",
                 },
               ],
@@ -501,8 +521,28 @@ export default defineType({
                 },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                 },
               ],
             },
@@ -564,8 +604,28 @@ export default defineType({
                 },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                 },
               ],
             },
@@ -666,8 +726,28 @@ export default defineType({
                                   },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                   description: "Short description for the card.",
                 },
                 {
@@ -1076,8 +1156,28 @@ export default defineType({
                 { name: "title", title: "Title", type: "string" },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                 },
               ],
               preview: {
@@ -1129,8 +1229,28 @@ export default defineType({
                 { name: "title", title: "Title", type: "string" },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                 },
               ],
               preview: {
@@ -1191,8 +1311,28 @@ export default defineType({
                                   },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                 },
                 {
                   name: "icon",
@@ -1527,8 +1667,28 @@ export default defineType({
                                   },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                                   },
                 {
                   name: "icon",
@@ -1649,8 +1809,28 @@ export default defineType({
                 },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                   validation: (Rule) =>
                     Rule.custom((value, context) => {
                       if ((context.document as { pageVariant?: string })?.pageVariant === "developer") return true;

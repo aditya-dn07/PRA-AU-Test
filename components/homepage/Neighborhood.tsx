@@ -20,49 +20,7 @@ function useIsMobile() {
   return isMobile;
 }
 
-// Helper function to render portable text with bold support
-const renderPortableText = (blocks: any[]): React.ReactNode => {
-  if (!blocks || !Array.isArray(blocks)) {
-    return null;
-  }
-
-  return blocks.map((block, blockIndex) => {
-    if (block._type !== "block" || !block.children) {
-      return null;
-    }
-
-    return (
-      <p
-        key={blockIndex}
-        className="text-sm md:text-base text-zinc-800 leading-relaxed text-center"
-      >
-        {block.children.map((child: any, childIndex: number) => {
-          if (child._type !== "span" || !child.text) {
-            return null;
-          }
-
-          // Check if text has marks (bold, italic, etc.)
-          const marks = child.marks || [];
-          const isBold = marks.includes("strong");
-          const isItalic = marks.includes("em");
-
-          if (isBold || isItalic) {
-            return (
-              <span
-                key={childIndex}
-                className={isBold ? "font-semibold" : isItalic ? "italic" : ""}
-              >
-                {child.text}
-              </span>
-            );
-          }
-
-          return <span key={childIndex}>{child.text}</span>;
-        })}
-      </p>
-    );
-  });
-};
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface NeighborhoodProps {
   initialData?: NeighborhoodSectionData | null;
@@ -160,7 +118,7 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
               "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"}
           </h2>
           {neighborhoodSection?.description ? (
-            <div>{renderPortableText(neighborhoodSection.description)}</div>
+            <RichTextRenderer content={neighborhoodSection.description} paragraphClassName="text-sm md:text-base text-zinc-800 leading-relaxed text-center mb-4 last:mb-0" />
           ) : (
             <p className="text-sm text-zinc-800 leading-relaxed">
               Experience the charm of Perth with PRA Developments, specialists
@@ -220,7 +178,7 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
               "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"}
           </h2>
           {neighborhoodSection?.description ? (
-            <div>{renderPortableText(neighborhoodSection.description)}</div>
+            <RichTextRenderer content={neighborhoodSection.description} paragraphClassName="text-sm md:text-base text-zinc-800 leading-relaxed text-center mb-4 last:mb-0" />
           ) : (
             <p className="text-sm md:text-base text-zinc-800 leading-relaxed">
               Experience the charm of Perth with PRA Developments, specialists

@@ -15,7 +15,8 @@ export default defineType({
     {
       name: "content",
       title: "Content Text",
-      type: "text",
+      type: "array",
+      of: [{ type: "block" }],
       description: "Main paragraph content",
           },
     {

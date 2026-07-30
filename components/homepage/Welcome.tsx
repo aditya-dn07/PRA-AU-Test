@@ -9,49 +9,29 @@ import {
   BlockContent,
 } from "@/lib/welcome-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import { PortableText } from "@portabletext/react";
 
-// Helper function to render portable text with bold support
-const renderPortableText = (blocks: BlockContent[]): React.ReactNode => {
-  if (!blocks || !Array.isArray(blocks)) {
-    return null;
-  }
-
-  return blocks.map((block, blockIndex) => {
-    if (block._type !== "block" || !block.children) {
-      return null;
-    }
-
-    return (
-      <p
-        key={block._key || blockIndex}
-        className="text-lg md:text-[22px] leading-relaxed sentient-light"
-      >
-        {block.children.map((child: any, childIndex: number) => {
-          if (child._type !== "span" || !child.text) {
-            return null;
-          }
-
-          // Check if text has marks (bold, italic, etc.)
-          const marks = child.marks || [];
-          const isBold = marks.includes("strong");
-          const isItalic = marks.includes("em");
-
-          if (isBold || isItalic) {
-            return (
-              <span
-                key={child._key || childIndex}
-                className={isBold ? "font-bold" : isItalic ? "italic" : ""}
-              >
-                {child.text}
-              </span>
-            );
-          }
-
-          return <span key={child._key || childIndex}>{child.text}</span>;
-        })}
+const portableTextComponents = {
+  block: {
+    normal: ({ children }: any) => (
+      <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
+        {children}
       </p>
-    );
-  });
+    ),
+  },
+  marks: {
+    strong: ({ children }: any) => <span className="font-bold">{children}</span>,
+    em: ({ children }: any) => <span className="italic">{children}</span>,
+    link: ({ children, value }: any) => {
+      const rel = !value?.href?.startsWith('/') ? 'noreferrer noopener' : undefined;
+      const target = !value?.href?.startsWith('/') ? '_blank' : undefined;
+      return (
+        <a href={value?.href} rel={rel} target={target} className="underline text-[#ffcb05] hover:text-[#e6b800] transition-colors">
+          {children}
+        </a>
+      );
+    },
+  },
 };
 
 interface WelcomeProps {
@@ -98,9 +78,12 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
                 typeof display.paragraphs[0] === "object" &&
                 "_type" in display.paragraphs[0] ? (
                   // Render block content with rich text support
-                  renderPortableText(
-                    display.paragraphs as BlockContent[]
-                  )
+                  <div className="space-y-6">
+                    <PortableText 
+                      value={display.paragraphs as any} 
+                      components={portableTextComponents} 
+                    />
+                  </div>
                 ) : (
                   // Render plain text (backward compatibility)
                   (display.paragraphs as string[]).map(

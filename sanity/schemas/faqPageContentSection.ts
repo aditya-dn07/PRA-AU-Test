@@ -51,7 +51,28 @@ export default defineType({
       fields: [
         { name: "heading", title: "CTA Heading", type: "string", initialValue: "Still Have Questions?" },
         { name: "subheading", title: "CTA Subheading", type: "string", initialValue: "Speak With a Local Expert" },
-        { name: "description", title: "CTA Description", type: "text", initialValue: "If your question isn't answered here, our team is happy to help." },
+        { name: "description",
+      title: "CTA Description", type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ], initialValue: "If your question isn't answered here, our team is happy to help." },
         { name: "primaryButtonText", title: "Primary Button Text", type: "string", initialValue: "View Properties" },
         { name: "primaryButtonUrl", title: "Primary Button URL", type: "string", initialValue: "/properties" },
         { name: "secondaryButtonText", title: "Secondary Button Text", type: "string", initialValue: "Contact Our Team" },

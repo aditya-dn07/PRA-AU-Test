@@ -28,49 +28,7 @@ interface BuildUpdatesProps {
   property: Property;
 }
 
-// Helper function to render portable text blocks
-const renderPortableText = (blocks: any[]): React.ReactNode => {
-  if (!blocks || !Array.isArray(blocks)) {
-    return null;
-  }
-
-  return blocks.map((block, blockIndex) => {
-    if (block._type !== "block" || !block.children) {
-      return null;
-    }
-
-    return (
-      <p
-        key={block._key || blockIndex}
-        className="text-zinc-700 leading-relaxed text-lg md:text-[22px] sentient-light"
-      >
-        {block.children.map((child: any, childIndex: number) => {
-          if (child._type !== "span" || !child.text) {
-            return null;
-          }
-
-          // Check if text has marks (bold, italic, etc.)
-          const marks = child.marks || [];
-          const isBold = marks.includes("strong");
-          const isItalic = marks.includes("em");
-
-          if (isBold || isItalic) {
-            return (
-              <span
-                key={child._key || childIndex}
-                className={isBold ? "font-bold" : isItalic ? "italic" : ""}
-              >
-                {child.text}
-              </span>
-            );
-          }
-
-          return <span key={child._key || childIndex}>{child.text}</span>;
-        })}
-      </p>
-    );
-  });
-};
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export default function BuildUpdates({ property }: BuildUpdatesProps) {
   const [activeCategory, setActiveCategory] = useState<Category>("Building");
@@ -167,7 +125,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
           >
-            <div className="space-y-4">{renderPortableText(content)}</div>
+            <div className="space-y-4"><RichTextRenderer content={content} paragraphClassName="text-zinc-700 leading-relaxed text-lg md:text-[22px] sentient-light" /></div>
           </motion.div>
         )}
 

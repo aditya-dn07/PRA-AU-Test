@@ -8,6 +8,7 @@ import {
   WhatWeDoSectionData,
 } from "@/lib/what-we-do-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 const DESCRIPTION_CHAR_LIMIT = 180;
 
@@ -131,16 +132,15 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
           <div className="lg:w-[45%] flex flex-col justify-center lg:pl-12">
             <div className="space-y-10 lg:space-y-12">
               {services.map((service, index) => {
-                const desc = service.description || "";
+                const desc = service.description;
                 const hasUrl = !!service.url;
-                const isLong = desc.length > DESCRIPTION_CHAR_LIMIT;
+                
+                // For strings, we can check length. For portable text arrays, we just assume it might be long
+                // and rely on line-clamp if it's truncated.
+                const isString = typeof desc === 'string';
+                const isLong = isString ? (desc as string).length > DESCRIPTION_CHAR_LIMIT : true; 
                 const isExpanded = expandedIndices.has(index);
-                const shouldTruncate = hasUrl
-                  ? isLong
-                  : isLong && !isExpanded;
-                const displayText = shouldTruncate
-                  ? desc.slice(0, DESCRIPTION_CHAR_LIMIT).trim() + "..."
-                  : desc;
+                const shouldTruncate = hasUrl ? true : (!isExpanded && isLong);
 
                 return (
                   <div
@@ -151,9 +151,12 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
                     <h3 className="text-2xl md:text-3xl font-bold text-[#ffcb05] urw-bold">
                       {service.title}
                     </h3>
-                    <p className="text-lg md:text-[20px] leading-relaxed text-zinc-700 sentient-light">
-                      {displayText}
-                    </p>
+                    <div className={shouldTruncate ? "line-clamp-3 overflow-hidden" : ""}>
+                      <RichTextRenderer 
+                        content={desc} 
+                        paragraphClassName="text-lg md:text-[20px] leading-relaxed text-zinc-700 sentient-light"
+                      />
+                    </div>
                     {hasUrl && (
                       <Link
                         href={service.url!}

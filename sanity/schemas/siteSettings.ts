@@ -13,7 +13,27 @@ export default defineType({
     defineField({
       name: "description",
       title: "Site Description",
-      type: "text",
+      type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
           }),
     defineField({
       name: "keywords",

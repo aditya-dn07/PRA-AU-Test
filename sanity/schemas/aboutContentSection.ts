@@ -49,14 +49,7 @@ export default defineType({
       type: "array",
       of: [
         {
-          type: "object",
-          fields: [
-            {
-              name: "text",
-              title: "Paragraph Text",
-              type: "text",
-                          },
-          ],
+          type: "block"
         },
       ],
       validation: (Rule) => Rule.min(1),
@@ -68,14 +61,7 @@ export default defineType({
       description: "Paragraphs shown below the main content section",
       of: [
         {
-          type: "object",
-          fields: [
-            {
-              name: "text",
-              title: "Paragraph Text",
-              type: "text",
-                          },
-          ],
+          type: "block"
         },
       ],
     },

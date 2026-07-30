@@ -8,6 +8,7 @@ import {
   WhyChooseUsSectionData,
 } from "@/lib/why-choose-us-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface WhyChooseUsProps {
   initialData?: WhyChooseUsSectionData | null;
@@ -166,9 +167,10 @@ export default function WhyChooseUs({ initialData }: WhyChooseUsProps = {}) {
               <h3 className="text-3xl font-bold text-zinc-700 mb-4 urw-bold">
                 {feature.title}
               </h3>
-              <p className="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light">
-                {feature.description}
-              </p>
+              <RichTextRenderer 
+                content={feature.description} 
+                paragraphClassName="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light mb-4 last:mb-0" 
+              />
             </motion.div>
           ))}
 
@@ -204,9 +206,10 @@ export default function WhyChooseUs({ initialData }: WhyChooseUsProps = {}) {
                 <h3 className="text-3xl font-bold text-zinc-700 mb-4 urw-bold">
                   {feature.title}
                 </h3>
-                <p className="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light">
-                  {feature.description}
-                </p>
+                <RichTextRenderer 
+                  content={feature.description} 
+                  paragraphClassName="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light mb-4 last:mb-0" 
+                />
               </motion.div>
             ))}
 

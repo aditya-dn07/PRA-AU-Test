@@ -8,6 +8,7 @@ import {
   FeaturedPropertiesSectionData,
 } from "@/lib/featured-properties-section";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface FeaturedPropertiesProps {
   /** Server-provided or default data (e.g. for developer pages). When set, used instead of client fetch. */
@@ -113,9 +114,10 @@ export default function FeaturedProperties({
                   <h3 className="text-3xl md:text-4xl font-bold text-black mb-4 urw-bold">
                     {section.title}
                   </h3>
-                  <p className="text-zinc-700 leading-relaxed sentient-light text-base md:text-lg">
-                    {section.description}
-                  </p>
+                  <RichTextRenderer 
+                    content={section.description} 
+                    paragraphClassName="text-zinc-700 leading-relaxed sentient-light text-base md:text-lg mb-4 last:mb-0" 
+                  />
                 </div>
                 
                 {/* Horizontal Divider Line - Only on mobile */}
@@ -150,16 +152,17 @@ export default function FeaturedProperties({
                 {resolvedSection?.heading || "Step Inside Your Future Home"}
               </motion.h2>
 
-              {/* Descriptive Text */}
-              <motion.p 
-                className="text-lg text-zinc-700 mb-8 leading-relaxed sentient-light"
+              <motion.div 
+                className="mb-8"
                 initial={{ opacity: 0, y: 50 }}
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                {resolvedSection?.description ||
-                  "Discover modern luxury in Perth – beautifully designed units, featuring sleek aesthetics and versatile layouts in Perth's vibrant CBD and surrounds."}
-              </motion.p>
+                <RichTextRenderer 
+                  content={resolvedSection?.description || "Discover modern luxury in Perth – beautifully designed units, featuring sleek aesthetics and versatile layouts in Perth's vibrant CBD and surrounds."}
+                  paragraphClassName="text-lg text-zinc-700 leading-relaxed sentient-light mb-4 last:mb-0"
+                />
+              </motion.div>
 
               {/* Property Image */}
               {resolvedSection?.heroImage && (

@@ -1,10 +1,11 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getHeaderSettings, SidebarSettings } from '@/lib/header-settings';
 import { getSanityImageUrl } from '@/lib/sanity-image';
 
 const SLIDESHOW_INTERVAL_MS = 4000;
+const EMPTY_NAV_LINKS: any[] = [];
 
 const Sidebar = () => {
   const [sidebarSettings, setSidebarSettings] = useState<SidebarSettings | null>(null);
@@ -78,7 +79,7 @@ const Sidebar = () => {
     ? getSanityImageUrl(settings.logo)
     : "/main-logo-white.png";
   const logoAlt = settings.logoAlt || "PRA Developments Logo";
-  const navigationLinks = settings.navigationLinks || [];
+  const navigationLinks = settings.navigationLinks || EMPTY_NAV_LINKS;
   const contactLink = settings.contactLink || {
     label: "Contact Us",
     url: "/contact-us",
@@ -86,21 +87,21 @@ const Sidebar = () => {
   };
 
   // Helper function to get hover image URL
-  const getHoverImageUrl = (link: (typeof navigationLinks)[0]): string | null => {
+  const getHoverImageUrl = useCallback((link: (typeof navigationLinks)[0]): string | null => {
     if (link.hoverImage?.asset) {
       return getSanityImageUrl(link.hoverImage);
     }
     // Fallback to old pattern if no hover image is set
     const linkKey = link.label.toLowerCase().replace(/\s+/g, "-");
     return `/sidebar/${linkKey}.webp`;
-  };
+  }, []);
 
   // Build list of all menu image URLs for slideshow (when no link is hovered)
   const slideshowImageUrls = useMemo(() => {
     return navigationLinks
       .map((link) => getHoverImageUrl(link))
       .filter((url): url is string => url != null);
-  }, [navigationLinks]);
+  }, [navigationLinks, getHoverImageUrl]);
 
   // Auto-rotate slideshow when no link is hovered
   useEffect(() => {

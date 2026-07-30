@@ -26,73 +26,7 @@ function toFAQItems(faqs: FAQQuestion[] | undefined): FAQItem[] {
   }));
 }
 
-function renderPortableText(blocks: unknown): React.ReactNode {
-  if (!blocks || !Array.isArray(blocks)) return null;
-  const listClass =
-    "list-disc list-inside space-y-2 text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 ml-4";
-  const paragraphClass =
-    "text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 last:mb-0";
-
-  const result: React.ReactNode[] = [];
-  let listItems: Array<{ listItem: string; nodes: React.ReactNode }> = [];
-  let currentList: "bullet" | "number" | null = null;
-
-  function flushList() {
-    if (listItems.length === 0) return;
-    const ListTag = currentList === "number" ? "ol" : "ul";
-    result.push(
-      <ListTag key={`list-${result.length}`} className={listClass}>
-        {listItems.map((item, i) => (
-          <li key={i}>{item.nodes}</li>
-        ))}
-      </ListTag>
-    );
-    listItems = [];
-    currentList = null;
-  }
-
-  function renderSpan(
-    child: { _type?: string; text?: string; marks?: string[] },
-    key: number
-  ) {
-    if (child._type !== "span" || child.text == null) return null;
-    const marks = child.marks || [];
-    const isBold = marks.includes("strong");
-    const isItalic = marks.includes("em");
-    let content: React.ReactNode = child.text;
-    if (isBold && isItalic) content = <span className="font-bold italic">{child.text}</span>;
-    else if (isBold) content = <span className="font-bold">{child.text}</span>;
-    else if (isItalic) content = <span className="italic">{child.text}</span>;
-    return <span key={key}>{content}</span>;
-  }
-
-  for (let i = 0; i < blocks.length; i++) {
-    const block = blocks[i] as PortableTextBlock;
-    if (block._type !== "block" || !block.children) continue;
-
-    const listItem = block.listItem;
-    if (listItem === "bullet" || listItem === "number") {
-      if (listItem !== currentList) {
-        flushList();
-        currentList = listItem;
-      }
-      listItems.push({
-        listItem,
-        nodes: <>{block.children.map((child, j) => renderSpan(child, j))}</>,
-      });
-      continue;
-    }
-
-    flushList();
-    result.push(
-      <p key={block._key ?? i} className={paragraphClass}>
-        {block.children.map((child, j) => renderSpan(child, j))}
-      </p>
-    );
-  }
-  flushList();
-  return <>{result}</>;
-}
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export interface FAQsPageClientProps {
   initialData: FAQPageData;
@@ -256,7 +190,12 @@ export default function FAQsPageClient({
                           </p>
                         ) : (
                           <div className="faq-answer-content">
-                            {renderPortableText(item.answer)}
+                            <RichTextRenderer 
+                              content={item.answer} 
+                              paragraphClassName="text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 last:mb-0"
+                              listClassName="list-inside space-y-2 text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 ml-4"
+                              listItemClassName="text-zinc-700 leading-relaxed sentient-light md:text-[18px]"
+                            />
                           </div>
                         )}
                       </div>

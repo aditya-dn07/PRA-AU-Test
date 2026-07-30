@@ -8,6 +8,7 @@ import {
   getGetInTouchSection,
   GetInTouchSectionData,
 } from "@/lib/get-in-touch-section";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export interface GetInTouchProps {
   heading?: string;
@@ -459,64 +460,19 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                 }
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                {Array.isArray(description) && description.length > 0 ? (
-                  description.map((block: any, blockIndex: number) => {
-                    if (block._type !== "block" || !block.children) {
-                      return null;
-                    }
-
-                    return (
-                      <p
-                        key={block._key || blockIndex}
-                        className="text-zinc-700 leading-relaxed text-base sm:text-lg md:text-xl lg:text-[22px] break-words overflow-wrap-anywhere w-full max-w-full text-left"
-                      >
-                        {block.children.map(
-                          (child: any, childIndex: number) => {
-                            if (child._type !== "span" || !child.text) {
-                              return null;
-                            }
-
-                            const marks = child.marks || [];
-                            const isBold = marks.includes("strong");
-                            const isItalic = marks.includes("em");
-
-                            if (isBold || isItalic) {
-                              return (
-                                <span
-                                  key={child._key || childIndex}
-                                  className={
-                                    isBold ? "font-bold" : isItalic ? "italic" : ""
-                                  }
-                                >
-                                  {child.text}
-                                </span>
-                              );
-                            }
-
-                            return (
-                              <span key={child._key || childIndex}>
-                                {child.text}
-                              </span>
-                            );
-                          }
-                        )}
-                      </p>
-                    );
-                  })
-                ) : (
-                  <p>
-                    {description || getInTouchSection?.description || (
-                      <>
-                        Get in touch today to explore our premium properties. As
-                        leading experts in{" "}
-                        <span className="sentient-medium-italic">
-                          Property Development Perth
-                        </span>
-                        , we&apos;ll help you find your dream home!
-                      </>
-                    )}
-                  </p>
-                )}
+                <RichTextRenderer 
+                  content={description || getInTouchSection?.description || (
+                    <>
+                      Get in touch today to explore our premium properties. As
+                      leading experts in{" "}
+                      <span className="sentient-medium-italic">
+                        Property Development Perth
+                      </span>
+                      , we&apos;ll help you find your dream home!
+                    </>
+                  )}
+                  paragraphClassName="text-zinc-700 leading-relaxed text-base sm:text-lg md:text-xl lg:text-[22px] break-words overflow-wrap-anywhere w-full max-w-full text-left mb-4 last:mb-0" 
+                />
               </motion.div>
             </div>
           </div>

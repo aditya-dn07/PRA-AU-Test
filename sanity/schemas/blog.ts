@@ -336,9 +336,28 @@ export default defineType({
                 },
                 {
                   name: "description",
-                  title: "Description (optional)",
-                  type: "text",
-                  rows: 3,
+      title: "Description (optional)",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                   description: "Short paragraph if you prefer prose instead of or in addition to bullet points.",
                 },
                 {
@@ -458,9 +477,28 @@ export default defineType({
                 },
                 {
                   name: "description",
-                  title: "Description",
-                  type: "text",
-                  rows: 4,
+      title: "Description",
+                  type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
                 },
                 {
                   name: "icon",

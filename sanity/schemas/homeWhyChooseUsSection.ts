@@ -30,8 +30,28 @@ export default defineType({
             },
             {
               name: "description",
-              title: "Feature Description",
-              type: "text",
+      title: "Feature Description",
+              type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [],
+          marks: {
+            decorators: [
+              { title: "Strong", value: "strong" },
+              { title: "Emphasis", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        },
+      ],
             },
             {
               name: "icon",

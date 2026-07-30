@@ -30,17 +30,7 @@ export interface WelcomeSectionData {
 const WELCOME_QUERY = `*[_type == "homeWelcomeSection" && _id == "homeWelcomeSection"][0]{
   smallTitle,
   heading,
-  paragraphs[]{
-    _type,
-    _key,
-    style,
-    children[]{
-      _type,
-      _key,
-      text,
-      marks
-    }
-  },
+  paragraphs,
   ctaText,
   ctaLink,
   images[]{
