@@ -136,7 +136,7 @@ export interface Blog extends BlogSummary {
   };
 }
 
-const ALL_BLOGS_QUERY = `*[_type == "blog"] | order(publishedAt desc, _createdAt desc) {
+const ALL_BLOGS_QUERY = `*[_type == "blog" && isPublished != false] | order(publishedAt desc, _createdAt desc) {
   "slug": slug.current,
   title,
   excerpt,
@@ -144,7 +144,7 @@ const ALL_BLOGS_QUERY = `*[_type == "blog"] | order(publishedAt desc, _createdAt
   "image": mainImage.asset->url
 }`;
 
-const BLOG_BY_SLUG_QUERY = `*[_type == "blog" && slug.current == $slug][0]{
+const BLOG_BY_SLUG_QUERY = `*[_type == "blog" && slug.current == $slug && isPublished != false][0]{
   "slug": slug.current,
   title,
   excerpt,
@@ -250,18 +250,18 @@ const LATEST_BLOGS_SECTION_WITH_BLOGS_QUERY = `{
     title,
     subtitle,
     showAllBlogs,
-    selectedBlogs[]->{
+    selectedBlogs[@->isPublished != false]->{
       "slug": slug.current,
       title,
       "image": mainImage.asset->url
     }
   },
-  "allBlogs": *[_type == "blog"] | order(publishedAt desc, _createdAt desc)[0...10]{
+  "allBlogs": *[_type == "blog" && isPublished != false] | order(publishedAt desc, _createdAt desc)[0...10]{
     "slug": slug.current,
     title,
     "image": mainImage.asset->url
   },
-  "featuredBlogs": *[_type == "blog" && featured == true] | order(publishedAt desc, _createdAt desc)[0...3]{
+  "featuredBlogs": *[_type == "blog" && featured == true && isPublished != false] | order(publishedAt desc, _createdAt desc)[0...3]{
     "slug": slug.current,
     title,
     "image": mainImage.asset->url
@@ -372,7 +372,7 @@ export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
   }
 }
 
-const FEATURED_BLOGS_QUERY = `*[_type == "blog" && featured == true] | order(publishedAt desc, _createdAt desc)[0...3]{
+const FEATURED_BLOGS_QUERY = `*[_type == "blog" && featured == true && isPublished != false] | order(publishedAt desc, _createdAt desc)[0...3]{
   "slug": slug.current,
   title,
   excerpt,

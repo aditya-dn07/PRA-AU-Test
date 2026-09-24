@@ -245,6 +245,13 @@ export default defineType({
       initialValue: false,
     },
     {
+      name: "isPublished",
+      title: "Is Published",
+      type: "boolean",
+      description: "When disabled, this blog post will be hidden from the website.",
+      initialValue: true,
+    },
+    {
       name: "keyBenefitsSection",
       title: "Why It Matters / Key Benefits",
       type: "object",
