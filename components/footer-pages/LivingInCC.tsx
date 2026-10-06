@@ -75,9 +75,9 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
             </div>
 
             {/* Main heading */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
               {mainHeading}
-            </h1>
+            </h2>
 
             {/* Body text */}
             <div>

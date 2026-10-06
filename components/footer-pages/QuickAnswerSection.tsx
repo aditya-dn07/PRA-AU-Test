@@ -16,9 +16,9 @@ const QuickAnswerSection = ({
           {/* Left Side - Small label (e.g. QUICK ANSWER) */}
           <div className="lg:col-span-3">
             <div className="text-white">
-              <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
+              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
                 {smallHeading}
-              </h2>
+              </h3>
               <div className="w-16 h-1 bg-[#ffcb05] mt-4"></div>
             </div>
           </div>

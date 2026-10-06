@@ -11,9 +11,9 @@ const BoldVision = ({ heading, text }: BoldVisionProps) => {
           {/* Left Side - A BOLD VISION */}
           <div className="lg:col-span-3">
             <div className="text-white">
-              <h2 className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
+              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
                 A BOLD VISION
-              </h2>
+              </h3>
               <div className="w-16 h-1 bg-[#ffcb05] mt-4"></div>
             </div>
           </div>
@@ -21,10 +21,9 @@ const BoldVision = ({ heading, text }: BoldVisionProps) => {
           {/* Right Side - Dynamic Content */}
           <div className="lg:col-span-9">
             <div className="text-white">
-              {/* Main Heading */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 urw-bold">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 urw-bold">
                 {heading}
-              </h1>
+              </h2>
               
               {/* Separator Line */}
               <div className="w-full h-px bg-white mb-8"></div>
