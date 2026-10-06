@@ -98,7 +98,7 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
     return (
       <section className="relative bg-white py-16 md:py-24 px-6 md:px-8">
         <div className="max-w-5xl mx-auto text-center">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
+          <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
             <span
               className="inline-block"
               style={{
@@ -112,11 +112,11 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
             >
               {neighborhoodSection?.title || "Neighbourhood"}
             </span>
-          </h1>
-          <h2 className="text-2xl font-semibold text-[#ffcb05] mb-6 urw-bold">
+          </h2>
+          <h3 className="text-2xl font-semibold text-[#ffcb05] mb-6 urw-bold">
             {neighborhoodSection?.subtitle ||
               "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"}
-          </h2>
+          </h3>
           {neighborhoodSection?.description ? (
             <RichTextRenderer content={neighborhoodSection.description} paragraphClassName="text-sm md:text-base text-zinc-800 leading-relaxed text-center mb-4 last:mb-0" />
           ) : (
@@ -158,7 +158,7 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
     <section ref={ref} className="relative h-[450vh] bg-white">
       <div className="sticky top-0 h-screen flex flex-col items-center justify-start pt-24 px-8">
         <div className="max-w-5xl text-center">
-          <h1 className="text-4xl md:text-8xl lg:text-9xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
+          <h2 className="text-4xl md:text-8xl lg:text-9xl font-bold text-transparent bg-clip-text bg-cover bg-center bg-no-repeat urw-bold leading-tight">
             <span
               className="inline-block"
               style={{
@@ -172,11 +172,11 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
             >
               {neighborhoodSection?.title || "Neighbourhood"}
             </span>
-          </h1>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#ffcb05] mb-6 md:mb-8 urw-bold">
+          </h2>
+          <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#ffcb05] mb-6 md:mb-8 urw-bold">
             {neighborhoodSection?.subtitle ||
               "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"}
-          </h2>
+          </h3>
           {neighborhoodSection?.description ? (
             <RichTextRenderer content={neighborhoodSection.description} paragraphClassName="text-sm md:text-base text-zinc-800 leading-relaxed text-center mb-4 last:mb-0" />
           ) : (

@@ -583,18 +583,20 @@ export default function Hero({
 
                 return (
                   <>
-                    {/* Line 1 */}
-                    {line1 && (
-                      <h1 className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold urw-bold w-full text-center mb-0 leading-tight">
-                        {line1}
-                      </h1>
-                    )}
-                    {/* Line 2 */}
-                    {line2 && (
-                      <h1 className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold urw-bold w-full text-center leading-tight mt-2 md:mt-3">
-                        {line2}
-                      </h1>
-                    )}
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold urw-bold w-full text-center leading-tight flex flex-col">
+                      {/* Line 1 */}
+                      {line1 && (
+                        <span className="mb-0">
+                          {line1}
+                        </span>
+                      )}
+                      {/* Line 2 */}
+                      {line2 && (
+                        <span className="mt-2 md:mt-3">
+                          {line2}
+                        </span>
+                      )}
+                    </h1>
                     {/* Explore Now button below the two lines */}
                     <div className="flex justify-center mt-6 md:mt-8">
                       <button
