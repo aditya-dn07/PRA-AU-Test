@@ -84,33 +84,27 @@ export default function PropertiesBuyerPathways() {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             className="group"
           >
-            <Link href={firstHomeBuyerCtaLink} className="block h-full">
-              <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col border-t-4 border-[#ffcb05]">
-                {/* Image */}
-                <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={firstHomeBuyerImage}
-                    alt={firstHomeBuyerTitle}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-8 flex flex-col flex-grow">
-                  <h3 className="text-2xl md:text-3xl font-bold text-zinc-700 mb-4 urw-bold">
-                    {firstHomeBuyerTitle}
-                  </h3>
-                  <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed mb-6 flex-grow">
-                    {firstHomeBuyerDescription}
-                  </p>
-                  <div className="inline-flex items-center gap-2 text-[#ffcb05] hover:text-[#e6b800] transition-colors urw-bold text-base md:text-lg group-hover:gap-3 transition-all">
-                    <span>{firstHomeBuyerCtaText}</span>
-                    <GoArrowRight className="w-5 h-5" />
-                  </div>
-                </div>
+            <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col border-t-4 border-[#ffcb05]">
+              {/* Image */}
+              <div className="relative h-64 overflow-hidden">
+                <Image
+                  src={firstHomeBuyerImage}
+                  alt={firstHomeBuyerTitle}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
               </div>
-            </Link>
+
+              {/* Content */}
+              <div className="p-8 flex flex-col flex-grow">
+                <h3 className="text-2xl md:text-3xl font-bold text-zinc-700 mb-4 urw-bold">
+                  {firstHomeBuyerTitle}
+                </h3>
+                <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed flex-grow">
+                  {firstHomeBuyerDescription}
+                </p>
+              </div>
+            </div>
           </motion.div>
 
           {/* Investors Card */}
@@ -120,33 +114,27 @@ export default function PropertiesBuyerPathways() {
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
             className="group"
           >
-            <Link href={investorCtaLink} className="block h-full">
-              <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col border-t-4 border-[#ffcb05]">
-                {/* Image */}
-                <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={investorImage}
-                    alt={investorTitle}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-8 flex flex-col flex-grow">
-                  <h3 className="text-2xl md:text-3xl font-bold text-zinc-700 mb-4 urw-bold">
-                    {investorTitle}
-                  </h3>
-                  <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed mb-6 flex-grow">
-                    {investorDescription}
-                  </p>
-                  <div className="inline-flex items-center gap-2 text-[#ffcb05] hover:text-[#e6b800] transition-colors urw-bold text-base md:text-lg group-hover:gap-3 transition-all">
-                    <span>{investorCtaText}</span>
-                    <GoArrowRight className="w-5 h-5" />
-                  </div>
-                </div>
+            <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col border-t-4 border-[#ffcb05]">
+              {/* Image */}
+              <div className="relative h-64 overflow-hidden">
+                <Image
+                  src={investorImage}
+                  alt={investorTitle}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
               </div>
-            </Link>
+
+              {/* Content */}
+              <div className="p-8 flex flex-col flex-grow">
+                <h3 className="text-2xl md:text-3xl font-bold text-zinc-700 mb-4 urw-bold">
+                  {investorTitle}
+                </h3>
+                <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed flex-grow">
+                  {investorDescription}
+                </p>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

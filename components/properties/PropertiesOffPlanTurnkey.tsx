@@ -119,28 +119,22 @@ export default function PropertiesOffPlanTurnkey() {
             transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
             className="group"
           >
-            <Link href={buyingOffPlanLink} className="block">
-              <div className="relative h-80 md:h-96 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
-                <Image
-                  src={offPlanImage}
-                  alt={buyingOffPlanText}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                {/* Dark overlay */}
-                <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors"></div>
-                {/* Content */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
-                  <h3 className="text-3xl md:text-4xl font-bold text-white mb-4 urw-bold">
-                    {buyingOffPlanText}
-                  </h3>
-                  <div className="flex items-center gap-2 text-white urw-bold text-lg group-hover:translate-x-2 transition-transform">
-                    <span>Learn More</span>
-                    <GoArrowRight className="w-5 h-5" />
-                  </div>
-                </div>
+            <div className="relative h-80 md:h-96 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+              <Image
+                src={offPlanImage}
+                alt={buyingOffPlanText}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+              {/* Dark overlay */}
+              <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors"></div>
+              {/* Content */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+                <h3 className="text-3xl md:text-4xl font-bold text-white mb-4 urw-bold">
+                  {buyingOffPlanText}
+                </h3>
               </div>
-            </Link>
+            </div>
           </motion.div>
 
           {/* Turnkey Homes Card */}

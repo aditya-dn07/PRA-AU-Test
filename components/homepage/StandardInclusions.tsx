@@ -107,20 +107,7 @@ export default function StandardInclusions({
               ))}
             </motion.ul>
 
-            {/* CTA Button */}
-            <motion.div
-              initial={{ opacity: 1, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
-              transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
-            >
-              <Link
-                href={ctaLink}
-                className="inline-flex items-center gap-2 bg-[#ffcb05] hover:bg-[#e6b800] text-black font-semibold urw-bold px-6 py-3 rounded-full transition-colors text-[12px] tracking-[0.2em] uppercase group"
-              >
-                <span>{ctaText}</span>
-                <GoArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-              </Link>
-            </motion.div>
+
           </div>
 
           {/* Right: images grid (from Sanity or defaults) */}
