@@ -1,5 +1,11 @@
 import { client } from "@/sanity/lib/client";
 import type { PortableTextBlock } from "sanity";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  DEFAULT_TWITTER_SITE,
+  SITE_NAME,
+  SITE_URL,
+} from "./seo-defaults";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import type { Metadata } from "next";
 
@@ -783,8 +789,9 @@ export function convertSEOAndOtherPageToMetadata(
   const ogDescription = seo?.ogDescription || description;
   const ogImageUrl = seo?.ogImage ? getSanityImageUrl(seo.ogImage) : undefined;
   const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || title;
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
+  const socialImage = ogImageUrl
+    ? { url: ogImageUrl, alt: ogImageAlt || DEFAULT_SOCIAL_IMAGE.alt }
+    : DEFAULT_SOCIAL_IMAGE;
 
   return {
     title: title || undefined,
@@ -802,16 +809,10 @@ export function convertSEOAndOtherPageToMetadata(
     openGraph: {
       title: ogTitle || undefined,
       description: ogDescription || undefined,
-      images: ogImageUrl
-        ? [
-            {
-              url: ogImageUrl,
-              alt: ogImageAlt || undefined,
-            },
-          ]
-        : undefined,
-      url: canonical || baseUrl,
+      images: [socialImage],
+      url: canonical || SITE_URL,
       type: "website",
+      siteName: SITE_NAME,
     },
     twitter: {
       card:
@@ -822,8 +823,8 @@ export function convertSEOAndOtherPageToMetadata(
           | "player") || "summary_large_image",
       title: ogTitle || undefined,
       description: ogDescription || undefined,
-      images: ogImageUrl ? [ogImageUrl] : undefined,
-      site: seo?.twitterSite || undefined,
+      images: [socialImage.url],
+      site: seo?.twitterSite || DEFAULT_TWITTER_SITE,
       creator: seo?.twitterCreator || undefined,
     },
   };

@@ -24,6 +24,12 @@ import {
   getPropertyStatusBadgeClasses,
   getPropertyStatusLabel,
 } from "@/lib/property-status";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  DEFAULT_TWITTER_SITE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo-defaults";
 
 export async function generateMetadata({
   params,
@@ -49,15 +55,13 @@ export async function generateMetadata({
   const description =
     seoSettings?.metaDescription ||
     `Explore ${propertyTitle} - Premium property development by PRA Developments in Perth.`;
-  const canonical = seoSettings?.canonicalUrl || `${process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au"}/properties/${slug}`;
+  const canonical = seoSettings?.canonicalUrl || `${SITE_URL}/properties/${slug}`;
   const ogTitle = seoSettings?.ogTitle || title;
   const ogDescription = seoSettings?.ogDescription || description;
   const ogImageUrl = seoSettings?.ogImage
     ? getSanityImageUrl(seoSettings.ogImage)
-    : property?.image || undefined;
+    : property?.image || DEFAULT_SOCIAL_IMAGE.url;
   const ogImageAlt = seoSettings?.ogImageAltText || seoSettings?.ogImage?.alt || propertyTitle || title;
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
 
   return {
     title: title || undefined,
@@ -83,8 +87,9 @@ export async function generateMetadata({
             },
           ]
         : undefined,
-      url: canonical || `${baseUrl}/properties/${slug}`,
+      url: canonical || `${SITE_URL}/properties/${slug}`,
       type: "website",
+      siteName: SITE_NAME,
     },
     twitter: {
       card:
@@ -93,7 +98,7 @@ export async function generateMetadata({
       title: ogTitle || undefined,
       description: ogDescription || undefined,
       images: ogImageUrl ? [ogImageUrl] : undefined,
-      site: seoSettings?.twitterSite || undefined,
+      site: seoSettings?.twitterSite || DEFAULT_TWITTER_SITE,
       creator: seoSettings?.twitterCreator || undefined,
     },
   };

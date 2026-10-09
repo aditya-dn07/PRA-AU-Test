@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import type { PortableTextBlock } from "sanity";
 
 export interface HowWeBuildBannerSection {
   title?: string;
@@ -24,7 +25,7 @@ export interface HowWeBuildPhase {
   phaseNumber?: number;
   title?: string;
   shortTitle?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
   images?: HowWeBuildPhaseImage[];
 }
 
@@ -97,5 +98,4 @@ export async function getHowWeBuildPageData(): Promise<HowWeBuildPageData | null
     return null;
   }
 }
-
 

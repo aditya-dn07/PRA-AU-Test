@@ -35,15 +35,22 @@ export function parseRawHTMLForMetadata(rawHtml: string): {
     if (nameMatch) {
       const name = nameMatch[1];
       
-      // Handle Google site verification specially
+      // Metadata managed by Next.js must have exactly one source. HeadScripts
+      // deliberately skips meta tags, so only retain values that are not
+      // already represented by the typed metadata fields.
       if (name === "google-site-verification") {
         googleVerification = content;
-      } else {
+      } else if (
+        !["description", "keywords", "robots"].includes(name.toLowerCase()) &&
+        !name.toLowerCase().startsWith("twitter:")
+      ) {
         other[name] = content;
       }
     } else if (propertyMatch) {
       const property = propertyMatch[1];
-      other[property] = content;
+      if (!property.toLowerCase().startsWith("og:")) {
+        other[property] = content;
+      }
     } else if (httpEquivMatch) {
       const httpEquiv = httpEquivMatch[1];
       other[httpEquiv] = content;

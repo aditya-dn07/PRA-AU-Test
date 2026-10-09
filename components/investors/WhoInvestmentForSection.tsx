@@ -5,6 +5,7 @@ import type {
   InvestorsWhoInvestmentForSection,
   InvestorsWhoInvestmentForItem,
 } from "@/lib/investors-page";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 // Simple inline icons for each card (people, portfolio, home, handshake, partner)
 const CARD_ICONS: React.ReactNode[] = [
@@ -98,9 +99,10 @@ export default function WhoInvestmentForSection({
                 {item.title}
               </h3>
               {item.description && (
-                <p className="text-zinc-600 sentient-light leading-relaxed text-base">
-                  {item.description}
-                </p>
+                <RichTextRenderer
+                  content={item.description}
+                  paragraphClassName="text-zinc-600 sentient-light leading-relaxed text-base"
+                />
               )}
             </div>
           ))}

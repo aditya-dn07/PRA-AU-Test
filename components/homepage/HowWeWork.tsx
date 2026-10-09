@@ -7,6 +7,7 @@ import {
   fallbackHowWeWorkData,
   type HomeHowWeWorkSectionData,
 } from "@/lib/home-how-we-work-section";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface HowWeWorkProps {
   initialData?: HomeHowWeWorkSectionData | null;
@@ -121,9 +122,10 @@ export default function HowWeWork({ initialData }: HowWeWorkProps = {}) {
                 <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
                   {step.title}
                 </h3>
-                <p className="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed max-w-xs mx-auto">
-                  {step.description}
-                </p>
+                <RichTextRenderer
+                  content={step.description}
+                  paragraphClassName="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed max-w-xs mx-auto"
+                />
               </motion.div>
             ))}
           </div>

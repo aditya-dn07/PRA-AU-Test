@@ -19,6 +19,7 @@ import {
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import { getPageSEOSettings } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export default function SellYourLandPage() {
   const router = useRouter();
@@ -195,9 +196,10 @@ export default function SellYourLandPage() {
               </h2>
 
               {/* Description */}
-              <p className="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light">
-                {mainDescription}
-              </p>
+              <RichTextRenderer
+                content={mainDescription}
+                paragraphClassName="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light"
+              />
 
               {/* Contact Information */}
               <div className="space-y-4">
@@ -344,9 +346,10 @@ export default function SellYourLandPage() {
                   <h3 className="text-2xl font-bold text-zinc-700 urw-bold mb-3">
                     {step.title}
                   </h3>
-                  <p className="text-lg md:text-xl text-zinc-600 sentient-light">
-                    {step.description}
-                  </p>
+                  <RichTextRenderer
+                    content={step.description}
+                    paragraphClassName="text-lg md:text-xl text-zinc-600 sentient-light"
+                  />
                 </motion.div>
               ))}
             </div>

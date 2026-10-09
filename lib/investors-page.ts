@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import type { PortableTextBlock } from "sanity";
 
 export interface InvestorsBannerSection {
   title?: string;
@@ -38,7 +39,7 @@ export interface InvestorsOpportunitiesSection {
 
 export interface InvestorsWhyInvestBenefit {
   title?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
 }
 
 export interface InvestorsWhyInvestSection {
@@ -61,7 +62,7 @@ export interface InvestorsWhyInvestSection {
 
 export interface InvestorsHowItWorksStep {
   title?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
 }
 
 export interface InvestorsHowItWorksSection {
@@ -72,7 +73,7 @@ export interface InvestorsHowItWorksSection {
 
 export interface InvestorsWhoInvestmentForItem {
   title?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
 }
 
 export interface InvestorsWhoInvestmentForSection {

@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import type { PortableTextBlock } from "sanity";
 
 export interface BlogContentBlock {
   type: "heading" | "paragraph" | "image";
@@ -43,7 +44,7 @@ export interface BlogKeyBenefitsSection {
 export interface BlogKeyFeatureItem {
   heading?: string;
   points?: string[];
-  description?: string;
+  description?: string | PortableTextBlock[];
   image?: string;
 }
 
@@ -68,7 +69,7 @@ export interface BlogLimitationsSection {
 /** One card in Section 8 (How to Get the Most Value / Tips): icon, title, description. */
 export interface BlogTipItem {
   title?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
   icon?: string;
 }
 
@@ -389,5 +390,4 @@ export async function getFeaturedBlogs(): Promise<BlogSummary[]> {
     return [];
   }
 }
-
 

@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import type { WorkWithUsRaisingTheBarSection } from "@/lib/work-with-us-page";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface RaisingTheBarProps {
   data?: WorkWithUsRaisingTheBarSection | null;
@@ -35,14 +36,17 @@ const RaisingTheBar: React.FC<RaisingTheBarProps> = ({ data }) => {
         </motion.h2>
 
         {/* Description Paragraph */}
-        <motion.p
+        <motion.div
           className="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light mb-12 max-w-6xl mx-auto"
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          {description}
-        </motion.p>
+          <RichTextRenderer
+            content={description}
+            paragraphClassName="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light"
+          />
+        </motion.div>
 
         {/* Contact Information */}
         <motion.div

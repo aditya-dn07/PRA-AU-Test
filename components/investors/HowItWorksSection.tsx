@@ -6,6 +6,7 @@ import type {
   InvestorsHowItWorksSection,
   InvestorsHowItWorksStep,
 } from "@/lib/investors-page";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 const DEFAULT_STEPS: InvestorsHowItWorksStep[] = [
   {
@@ -130,9 +131,10 @@ export default function HowItWorksSection({ data }: HowItWorksSectionProps) {
                 <h3 className="text-xl md:text-2xl font-bold text-zinc-700 urw-bold mb-3">
                   {step.title}
                 </h3>
-                <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed max-w-xs mx-auto">
-                  {step.description}
-                </p>
+                <RichTextRenderer
+                  content={step.description}
+                  paragraphClassName="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed max-w-xs mx-auto"
+                />
               </motion.div>
             ))}
           </div>

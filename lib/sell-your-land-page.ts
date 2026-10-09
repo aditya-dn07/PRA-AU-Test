@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import type { PortableTextBlock } from "sanity";
 
 export interface SellYourLandBannerSection {
   title?: string;
@@ -14,7 +15,7 @@ export interface SellYourLandBannerSection {
 
 export interface SellYourLandMainContentSection {
   heading?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
   email?: string;
   phone?: string;
   image?: {
@@ -35,7 +36,7 @@ export interface SellYourLandHowItWorksStep {
     };
   };
   title?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
 }
 
 export interface SellYourLandHowItWorksSection {
@@ -121,5 +122,4 @@ export async function getSellYourLandPageData(): Promise<SellYourLandPageData | 
     return null;
   }
 }
-
 

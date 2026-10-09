@@ -1,9 +1,9 @@
 import { client } from "@/sanity/lib/client";
-import { getSanityImageUrl } from "./sanity-image";
+import type { PortableTextBlock } from "sanity";
 
 export interface SiteSettingsData {
   title?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
   keywords?: string[];
   ogImage?: {
     asset?: {
@@ -24,6 +24,7 @@ export interface SiteSettingsData {
   };
   searchEngineVisibility?: string;
   structuredData?: string | { code?: string; language?: string };
+  twitterSite?: string;
 }
 
 const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
@@ -48,7 +49,8 @@ const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"]
     }
   },
   searchEngineVisibility,
-  structuredData
+  structuredData,
+  twitterSite
 }`;
 
 export async function getSiteSettings(): Promise<SiteSettingsData | null> {

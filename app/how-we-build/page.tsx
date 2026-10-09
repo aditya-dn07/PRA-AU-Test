@@ -15,6 +15,7 @@ import {
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import { getPageSEOSettings } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 export default function HowWeBuildPage() {
   const [activePhase, setActivePhase] = useState(1);
@@ -353,9 +354,10 @@ export default function HowWeBuildPage() {
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
                     {phases[0]?.title?.replace(/^Phase 1:\s*/, "") || "Phase 1"}
                   </h2>
-                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[0]?.text || ""}
-                  </p>
+                  <RichTextRenderer
+                    content={phases[0]?.text}
+                    paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
+                  />
                 </div>
               </div>
 
@@ -397,9 +399,10 @@ export default function HowWeBuildPage() {
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
                     {phases[1]?.title?.replace(/^Phase 2:\s*/, "") || "Phase 2"}
                   </h2>
-                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[1]?.text || ""}
-                  </p>
+                  <RichTextRenderer
+                    content={phases[1]?.text}
+                    paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
+                  />
                 </div>
               </div>
 
@@ -441,9 +444,10 @@ export default function HowWeBuildPage() {
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
                     {phases[2]?.title?.replace(/^Phase 3:\s*/, "") || "Phase 3"}
                   </h2>
-                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[2]?.text || ""}
-                  </p>
+                  <RichTextRenderer
+                    content={phases[2]?.text}
+                    paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
+                  />
                 </div>
               </div>
 
@@ -485,9 +489,10 @@ export default function HowWeBuildPage() {
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
                     {phases[3]?.title?.replace(/^Phase 4:\s*/, "") || "Phase 4"}
                   </h2>
-                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[3]?.text || ""}
-                  </p>
+                  <RichTextRenderer
+                    content={phases[3]?.text}
+                    paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
+                  />
                 </div>
               </div>
 
@@ -529,9 +534,10 @@ export default function HowWeBuildPage() {
                   <h2 className="text-4xl md:text-6xl font-bold text-zinc-700 mb-6 urw-bold">
                     {phases[4]?.title?.replace(/^Phase 5:\s*/, "") || "Phase 5"}
                   </h2>
-                  <p className="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]">
-                    {phases[4]?.text || ""}
-                  </p>
+                  <RichTextRenderer
+                    content={phases[4]?.text}
+                    paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
+                  />
                 </div>
               </div>
 

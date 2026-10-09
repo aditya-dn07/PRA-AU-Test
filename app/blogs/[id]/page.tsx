@@ -19,6 +19,13 @@ import BlogsInternalCta from "@/components/blogs/BlogsInternalCta";
 import BlogsFooterCta from "@/components/blogs/BlogsFooterCta";
 import BlogLimitationsAccordion from "@/components/blogs/BlogLimitationsAccordion";
 import BlogPortableBody from "@/components/blogs/BlogPortableBody";
+import RichTextRenderer from "@/components/RichTextRenderer";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  DEFAULT_TWITTER_SITE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo-defaults";
 
 /**
  * Convert blog SEO settings to Next.js Metadata format
@@ -36,13 +43,12 @@ function convertBlogSEOToMetadata(
   const ogDescription = seo?.ogDescription || description;
   const ogImageUrl = seo?.ogImage
     ? getSanityImageUrl(seo.ogImage)
-    : blog?.image;
+    : blog?.image || DEFAULT_SOCIAL_IMAGE.url;
   const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || blog?.title;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
-  const blogUrl = canonical || `${baseUrl}/blogs/${blog?.slug}`;
+  const blogUrl = canonical || `${SITE_URL}/blogs/${blog?.slug}`;
 
   return {
-    metadataBase: new URL(baseUrl),
+    metadataBase: new URL(SITE_URL),
     title: title || undefined,
     description: description || undefined,
     alternates: canonical
@@ -71,7 +77,7 @@ function convertBlogSEOToMetadata(
         : undefined,
       url: blogUrl,
       type: "article",
-      siteName: "PR Developments",
+      siteName: SITE_NAME,
     },
     twitter: {
       card:
@@ -80,7 +86,7 @@ function convertBlogSEOToMetadata(
       title: ogTitle || undefined,
       description: ogDescription || undefined,
       images: ogImageUrl ? [ogImageUrl] : undefined,
-      site: seo?.twitterSite || undefined,
+      site: seo?.twitterSite || DEFAULT_TWITTER_SITE,
       creator: seo?.twitterCreator || undefined,
     },
   };
@@ -469,9 +475,10 @@ export default async function BlogPage({
                       {item.heading}
                     </h3>
                     {item.description && (
-                      <p className="text-zinc-700 text-lg leading-relaxed sentient-light">
-                        {item.description}
-                      </p>
+                      <RichTextRenderer
+                        content={item.description}
+                        paragraphClassName="text-zinc-700 text-lg leading-relaxed sentient-light"
+                      />
                     )}
                     {item.points && item.points.length > 0 && (
                       <ul className="list-disc list-inside space-y-2 text-zinc-700 text-lg sentient-light">
@@ -562,9 +569,10 @@ export default async function BlogPage({
                     <h3 className="text-xl md:text-2xl font-bold text-black mb-3 urw-bold">
                       {item.title}
                     </h3>
-                    <p className="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light">
-                      {item.description}
-                    </p>
+                    <RichTextRenderer
+                      content={item.description}
+                      paragraphClassName="text-base md:text-lg text-zinc-700 leading-relaxed sentient-light"
+                    />
                   </div>
                 );
               })}

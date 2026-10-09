@@ -664,7 +664,9 @@ export default defineType({
         {
           name: "twitterSite",
           title: "Twitter Site",
-          type: "url",
+          type: "string",
+          description:
+            "Twitter/X handle including the @ (for example, @PRADevelopments)",
         },
         {
           name: "twitterCreator",
@@ -728,5 +730,4 @@ export default defineType({
     },
   },
 });
-
 

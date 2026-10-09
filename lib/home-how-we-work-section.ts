@@ -1,8 +1,9 @@
 import { client } from "@/sanity/lib/client";
+import type { PortableTextBlock } from "sanity";
 
 export interface HowWeWorkStep {
   title: string;
-  description: string;
+  description: string | PortableTextBlock[];
 }
 
 export interface HomeHowWeWorkSectionData {

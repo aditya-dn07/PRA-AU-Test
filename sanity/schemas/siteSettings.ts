@@ -50,6 +50,20 @@ export default defineType({
       },
     }),
     defineField({
+      name: "twitterSite",
+      title: "Default Twitter/X Handle",
+      type: "string",
+      initialValue: "@PRADevelopments",
+      description:
+        "Default twitter:site value used when a page does not provide an override (include the @).",
+      validation: (Rule) =>
+        Rule.custom((value) =>
+          !value || /^@[A-Za-z0-9_]{1,15}$/.test(value)
+            ? true
+            : "Enter a valid Twitter/X handle beginning with @"
+        ),
+    }),
+    defineField({
       name: "rawHeader",
       title: "Raw Head Injection (HTML)",
       type: "code",

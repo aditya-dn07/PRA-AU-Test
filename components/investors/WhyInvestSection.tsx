@@ -6,6 +6,7 @@ import type {
   InvestorsWhyInvestBenefit,
 } from "@/lib/investors-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 const DEFAULT_BENEFITS: InvestorsWhyInvestBenefit[] = [
   {
@@ -87,9 +88,10 @@ export default function WhyInvestSection({ data }: WhyInvestSectionProps) {
               <h3 className="text-lg md:text-xl font-semibold text-zinc-800 urw-bold mb-3">
                 {benefit.title}
               </h3>
-              <p className="text-zinc-600 sentient-light text-base leading-relaxed">
-                {benefit.description}
-              </p>
+              <RichTextRenderer
+                content={benefit.description}
+                paragraphClassName="text-zinc-600 sentient-light text-base leading-relaxed"
+              />
             </div>
           ))}
         </div>

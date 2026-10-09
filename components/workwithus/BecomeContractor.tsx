@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import type { WorkWithUsBecomeContractorSection } from "@/lib/work-with-us-page";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface ContractorFormData {
   companyName: string;
@@ -386,7 +387,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
               </motion.h2>
 
               {/* Description */}
-              <motion.p
+              <motion.div
                 className="text-zinc-700 leading-relaxed text-lg md:text-[22px] md:text-left text-center sentient-light"
                 initial={{ opacity: 0, y: 50 }}
                 animate={
@@ -396,8 +397,11 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 }
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                {description}
-              </motion.p>
+                <RichTextRenderer
+                  content={description}
+                  paragraphClassName="text-zinc-700 leading-relaxed text-lg md:text-[22px] md:text-left text-center sentient-light"
+                />
+              </motion.div>
 
               {/* Call Now Button */}
               <motion.div

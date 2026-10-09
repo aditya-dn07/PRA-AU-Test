@@ -8,6 +8,13 @@ import HeadScripts from "@/components/SEO/HeadScripts";
 import BodyScripts from "@/components/SEO/BodyScripts";
 import FooterWrapper from "@/components/FooterWrapper";
 import { parseRawHTMLForMetadata } from "@/lib/parse-raw-html";
+import { headers } from "next/headers";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  DEFAULT_TWITTER_SITE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo-defaults";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -105,6 +112,47 @@ const urwGothic = localFont({
   variable: "--font-urw-gothic",
 });
 
+type JsonLdNode = Record<string, unknown>;
+
+function plainText(value: unknown): string | undefined {
+  if (typeof value === "string") return value;
+  if (!Array.isArray(value)) return undefined;
+
+  const text = value
+    .flatMap((block) =>
+      block && typeof block === "object" && "children" in block
+        ? (block.children as unknown[])
+        : []
+    )
+    .map((child) =>
+      child && typeof child === "object" && "text" in child
+        ? String(child.text)
+        : ""
+    )
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+
+  return text || undefined;
+}
+
+function schemaNodes(value: unknown): JsonLdNode[] {
+  if (Array.isArray(value)) {
+    return value.flatMap(schemaNodes);
+  }
+  if (!value || typeof value !== "object") return [];
+
+  const node = value as JsonLdNode;
+  return Array.isArray(node["@graph"])
+    ? (node["@graph"] as unknown[]).flatMap(schemaNodes)
+    : [node];
+}
+
+function hasSchemaType(node: JsonLdNode, type: string): boolean {
+  const value = node["@type"];
+  return value === type || (Array.isArray(value) && value.includes(type));
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings();
 
@@ -114,11 +162,11 @@ export async function generateMetadata(): Promise<Metadata> {
     "Welcome to PRA Developments, a dynamic, family-owned real estate development firm operating in Perth, Australia. Founded by Ali and his two sons, Paiman and Arman, our trio combines a wealth of entrepreneurial experience with a shared passion for delivering the best real estate experiences possible. With a background of owning and managing several successful businesses overseas, we bring a global perspective and deep expertise to every project we undertake.";
 
   const title = siteSettings?.title || defaultTitle;
-  const description = siteSettings?.description || defaultDescription;
+  const description = plainText(siteSettings?.description) || defaultDescription;
   const keywords = siteSettings?.keywords || [];
   const ogImageUrl = siteSettings?.ogImage
     ? getSanityImageUrl(siteSettings.ogImage)
-    : undefined;
+    : DEFAULT_SOCIAL_IMAGE.url;
   const siteIconUrl = siteSettings?.siteIcon
     ? getSanityImageUrl(siteSettings.siteIcon)
     : undefined;
@@ -181,6 +229,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : {};
 
   return {
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     keywords: keywords.length > 0 ? keywords.join(", ") : undefined,
@@ -207,12 +256,14 @@ export async function generateMetadata(): Promise<Metadata> {
         : undefined,
       url: baseUrl,
       type: "website",
+      siteName: SITE_NAME,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       images: ogImageUrl ? [ogImageUrl] : undefined,
+      site: siteSettings?.twitterSite || DEFAULT_TWITTER_SITE,
     },
     icons,
     ...rawHTMLMetadata,
@@ -225,7 +276,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const siteSettings = await getSiteSettings();
-  let structuredData = null;
+  let structuredData: unknown = null;
   if (
     siteSettings?.structuredData &&
     typeof siteSettings.structuredData === "string"
@@ -263,12 +314,64 @@ export default async function RootLayout({
         ? siteSettings.gtmBodyScript.code
         : undefined;
 
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get("x-pathname") || "/";
+  const pageUrl = new URL(pathname, SITE_URL).toString();
+  const customNodes = schemaNodes(structuredData);
+  const customWebsite = customNodes.find((node) =>
+    hasSchemaType(node, "WebSite")
+  );
+  const customWebPage = customNodes.find((node) =>
+    hasSchemaType(node, "WebPage")
+  );
+
+  const websiteSchema: JsonLdNode = {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: SITE_NAME,
+    inLanguage: "en-AU",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    ...customWebsite,
+  };
+
+  const webPageSchema: JsonLdNode = {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    inLanguage: "en-AU",
+    ...customWebPage,
+  };
+
+  const defaultStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...customNodes.filter(
+        (node) =>
+          !hasSchemaType(node, "WebSite") &&
+          !hasSchemaType(node, "WebPage")
+      ),
+      websiteSchema,
+      webPageSchema,
+    ],
+  };
+
   return (
     <html lang="en">
+      <head>
+        <script
+          id="default-website-webpage-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(defaultStructuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${sentient.variable} ${urwGothic.variable} antialiased`}
       >
-        <HeadScripts rawHeader={rawHeader} structuredData={structuredData} />
+        <HeadScripts rawHeader={rawHeader} />
         <BodyScripts gtmBodyScript={gtmBodyScript} />
         {children}
         <FooterWrapper />

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import type { WorkWithUsWhyWorkWithUsSection } from "@/lib/work-with-us-page";
+import RichTextRenderer from "@/components/RichTextRenderer";
 
 interface WhyWorkWithUsProps {
   data?: WorkWithUsWhyWorkWithUsSection | null;
@@ -96,9 +97,10 @@ export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              <p className="text-lg md:text-[22px] leading-relaxed sentient-light">
-                {description}
-              </p>
+              <RichTextRenderer
+                content={description}
+                paragraphClassName="text-lg md:text-[22px] leading-relaxed text-zinc-700 sentient-light"
+              />
             </motion.div>
 
              {/* Benefits List */}

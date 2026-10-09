@@ -10,7 +10,9 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get("host") ?? request.nextUrl.host;
 
   if (!host || !host.startsWith("www.")) {
-    return NextResponse.next();
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-pathname", request.nextUrl.pathname);
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const nonWwwHost = host.replace(/^www\./, "");

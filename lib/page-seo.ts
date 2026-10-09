@@ -1,6 +1,11 @@
 import { client } from "@/sanity/lib/client";
 import { getSanityImageUrl } from "./sanity-image";
 import type { Metadata } from "next";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  DEFAULT_TWITTER_SITE,
+  SITE_URL,
+} from "./seo-defaults";
 
 export interface PageSEOSettings {
   metaTitle?: string;
@@ -79,8 +84,12 @@ export function convertSEOSettingsToMetadata(
   const ogImageAlt = seoSettings?.ogImageAltText || seoSettings?.ogImage?.alt || title;
 
   // Get base URL
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
+  const socialImage = ogImageUrl
+    ? {
+        url: ogImageUrl,
+        alt: ogImageAlt || title || DEFAULT_SOCIAL_IMAGE.alt,
+      }
+    : DEFAULT_SOCIAL_IMAGE;
 
   return {
     title: title || undefined,
@@ -101,16 +110,10 @@ export function convertSEOSettingsToMetadata(
     openGraph: {
       title: seoSettings?.ogTitle || title || undefined,
       description: seoSettings?.ogDescription || description || undefined,
-      images: ogImageUrl
-        ? [
-            {
-              url: ogImageUrl,
-              alt: ogImageAlt || title || undefined,
-            },
-          ]
-        : undefined,
-      url: seoSettings?.canonicalUrl || baseUrl,
+      images: [socialImage],
+      url: seoSettings?.canonicalUrl || SITE_URL,
       type: "website",
+      siteName: "PRA Developments",
     },
     twitter: {
       card:
@@ -118,8 +121,8 @@ export function convertSEOSettingsToMetadata(
         "summary_large_image",
       title: seoSettings?.ogTitle || title || undefined,
       description: seoSettings?.ogDescription || description || undefined,
-      images: ogImageUrl ? [ogImageUrl] : undefined,
-      site: seoSettings?.twitterSite || undefined,
+      images: [socialImage.url],
+      site: seoSettings?.twitterSite || DEFAULT_TWITTER_SITE,
       creator: seoSettings?.twitterCreator || undefined,
     },
   };

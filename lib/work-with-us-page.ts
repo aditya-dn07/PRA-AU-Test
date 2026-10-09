@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import type { PortableTextBlock } from "sanity";
 
 export interface WorkWithUsBannerSection {
   title?: string;
@@ -26,7 +27,7 @@ export interface WorkWithUsBenefit {
 export interface WorkWithUsWhyWorkWithUsSection {
   smallTitle?: string;
   mainHeading?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
   benefits?: WorkWithUsBenefit[];
   image?: {
     asset?: {
@@ -39,14 +40,14 @@ export interface WorkWithUsWhyWorkWithUsSection {
 
 export interface WorkWithUsBecomeContractorSection {
   title?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
   callToActionButtonText?: string;
   phoneNumber?: string;
 }
 
 export interface WorkWithUsRaisingTheBarSection {
   heading?: string;
-  description?: string;
+  description?: string | PortableTextBlock[];
   email?: string;
   phone?: string;
 }
@@ -115,5 +116,4 @@ export async function getWorkWithUsPageData(): Promise<WorkWithUsPageData | null
     return null;
   }
 }
-
 
