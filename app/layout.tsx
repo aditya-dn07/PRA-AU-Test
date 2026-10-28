@@ -324,6 +324,8 @@ export default async function RootLayout({
 
   const requestHeaders = await headers();
   const pathname = requestHeaders.get("x-pathname") || "/";
+  const isStudioRoute =
+  pathname.startsWith("/structure") || pathname.startsWith("/studio");
   const pageUrl = new URL(pathname, SITE_URL).toString();
   const customNodes = schemaNodes(structuredData);
   const customWebsite = customNodes.find((node) =>
@@ -385,7 +387,7 @@ export default async function RootLayout({
         <HeaderSettingsProvider settings={headerSettings}>
           <main id="main-content" tabIndex={-1}>{children}</main>
           <FooterWrapper footerData={footerSettings} />
-          <StickyEnquiryCTA />
+          {!isStudioRoute && <StickyEnquiryCTA />}
         </HeaderSettingsProvider>
       </body>
     </html>
