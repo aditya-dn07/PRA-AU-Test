@@ -24,7 +24,7 @@ export default defineType({
       name: "buttonLabel",
       title: "Button Label",
       type: "string",
-      initialValue: "Request Pricing & Availability",
+      initialValue: "Contact Us",
     },
     {
       name: "buttonUrl",

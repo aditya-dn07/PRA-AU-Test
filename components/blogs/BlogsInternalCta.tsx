@@ -1,3 +1,5 @@
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 import Link from "next/link";
 import type { BlogsInternalCtaSection } from "@/lib/blogs-page";
 
@@ -10,7 +12,7 @@ const DEFAULT_TEXT =
   "Explore our current projects or speak with our team about available and upcoming homes.";
 const DEFAULT_PRIMARY_LABEL = "View Projects";
 const DEFAULT_PRIMARY_URL = "/properties";
-const DEFAULT_SECONDARY_LABEL = "Contact PRA";
+const DEFAULT_SECONDARY_LABEL = "Contact Us";
 const DEFAULT_SECONDARY_URL = "/contact-us";
 
 export default function BlogsInternalCta({ data }: BlogsInternalCtaProps) {
@@ -30,11 +32,11 @@ export default function BlogsInternalCta({ data }: BlogsInternalCtaProps) {
         <h2 className="text-2xl md:text-3xl font-bold text-zinc-800 urw-bold mb-4 leading-tight">
           {title}
         </h2>
-        {text && (
+        {<RichContent value={getRichField(data, "text")} fallback={text && (
           <p className="text-zinc-600 text-lg sentient-light mb-8 max-w-2xl mx-auto">
             {text}
           </p>
-        )}
+        )} />}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href={primaryHref}

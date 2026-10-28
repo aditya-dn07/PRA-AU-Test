@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useRef } from "react";
 import Image from "next/image";
@@ -15,7 +17,8 @@ interface BuildUpdateImage {
 
 interface Property {
   buildUpdatesSection?: {
-    content?: any[]; // Portable text blocks
+    content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[]; // Portable text blocks
     images?: Array<{
       image?: string;
       category?: string;
@@ -118,7 +121,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
         </motion.h2>
 
         {/* Text Content */}
-        {content && Array.isArray(content) && content.length > 0 && (
+        {<RichContent value={getRichField(property.buildUpdatesSection, "content")} fallback={content && Array.isArray(content) && content.length > 0 && (
           <motion.div
             className="max-w-4xl mx-auto mb-12 md:mb-16"
             initial={{ opacity: 0, y: 20 }}
@@ -127,7 +130,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
           >
             <div className="space-y-4"><RichTextRenderer content={content} paragraphClassName="text-zinc-700 leading-relaxed text-lg md:text-[22px] sentient-light" /></div>
           </motion.div>
-        )}
+        )} />}
 
         {/* Category Filters */}
         <motion.div
@@ -177,7 +180,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
                   src={image.image}
                   alt={image.alt}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
                 />
                 {/* Overlay on hover */}
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>

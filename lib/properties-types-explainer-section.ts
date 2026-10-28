@@ -3,8 +3,11 @@ import { client } from "@/sanity/lib/client";
 export interface PropertiesTypesExplainerSectionData {
   heading: string;
   townhousesDescription: string;
+  townhousesDescriptionRich?: import("sanity").PortableTextBlock[];
   housesDescription: string;
+  housesDescriptionRich?: import("sanity").PortableTextBlock[];
   availabilityNote: string;
+  availabilityNoteRich?: import("sanity").PortableTextBlock[];
 }
 
 export async function getPropertiesTypesExplainerSection(): Promise<PropertiesTypesExplainerSectionData> {

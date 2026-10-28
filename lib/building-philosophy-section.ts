@@ -1,3 +1,4 @@
+import { getRichField } from "@/lib/rich-text";
 import { client } from "@/sanity/lib/client";
 
 export interface BuildingPhilosophyFeature {
@@ -16,6 +17,7 @@ export interface BuildingPhilosophySectionData {
   sectionTitle: string;
   heading: string;
   bodyText: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   features: Array<{
     icon?: string;
     title: string;
@@ -56,6 +58,7 @@ export async function getBuildingPhilosophySection(): Promise<
       sectionTitle: data.sectionTitle,
       heading: data.heading,
       bodyText: data.bodyText,
+      bodyTextRich: getRichField(data, "bodyText"),
       features:
         data.features?.map((feature: BuildingPhilosophyFeature) => ({
           icon: feature.icon?.asset?.url || "",

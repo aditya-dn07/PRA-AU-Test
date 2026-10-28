@@ -223,7 +223,7 @@ export default function PropertiesHero() {
                 >
                   <span>
                     {heroData?.secondaryCtaText ||
-                      "👉 Contact for Pricing & Availability"}
+                      "Contact Us"}
                   </span>
                   <GoArrowRight className="text-lg md:text-xl group-hover:translate-x-2 transition-transform duration-300" />
                 </Link>

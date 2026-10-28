@@ -1,4 +1,6 @@
 "use client";
+import AccessibleField from "@/components/AccessibleField";
+import { useDialog } from "@/lib/use-dialog";
 
 import Image from "next/image";
 import PropertyImageSlot from "@/components/PropertyImageSlot";
@@ -64,6 +66,8 @@ export default function Section1({ property }: Section1Props) {
     email: "",
     phone: "",
   });
+  const downloadInFlight = useRef(false);
+  const [downloadSubmitting, setDownloadSubmitting] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const [isBookVisitModalOpen, setIsBookVisitModalOpen] = useState(false);
@@ -154,6 +158,7 @@ export default function Section1({ property }: Section1Props) {
   };
 
   const handleDownload = async () => {
+    if (downloadInFlight.current) return;
     // Clear previous errors
     setDownloadError(null);
 
@@ -161,6 +166,8 @@ export default function Section1({ property }: Section1Props) {
       return;
     }
 
+    downloadInFlight.current = true;
+    setDownloadSubmitting(true);
     try {
       // Always send email first
       const emailResponse = await fetch("/api/send-email", {
@@ -184,6 +191,9 @@ export default function Section1({ property }: Section1Props) {
       if (property.brochureUrl) {
         try {
           const response = await fetch(property.brochureUrl);
+          if (!response.ok) {
+            throw new Error("Brochure download failed");
+          }
           const blob = await response.blob();
           const url = window.URL.createObjectURL(blob);
           const a = document.createElement("a");
@@ -198,9 +208,9 @@ export default function Section1({ property }: Section1Props) {
           setDownloadSuccess(true);
 
           // Close modal after a brief delay to show success
-          setTimeout(() => {
-            closeDownloadModal();
-          }, 500);
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          closeDownloadModal();
+          router.push("/thank-you");
         } catch (downloadError) {
           console.error("Error downloading brochure:", downloadError);
           // Email was sent successfully, but PDF download failed
@@ -213,6 +223,9 @@ export default function Section1({ property }: Section1Props) {
     } catch (error) {
       console.error("Error in handleDownload:", error);
       setDownloadError("Failed to process your request. Please try again.");
+    } finally {
+      downloadInFlight.current = false;
+      setDownloadSubmitting(false);
     }
   };
 
@@ -290,6 +303,10 @@ export default function Section1({ property }: Section1Props) {
     }
   };
 
+  const galleryDialog = useDialog(isCarouselOpen, closeCarousel);
+  const brochureDialog = useDialog(isDownloadModalOpen, closeDownloadModal);
+  const bookingDialog = useDialog(isBookVisitModalOpen, closeBookVisitModal);
+
   // Auto-advance the hero image slider on the right when multiple images exist
   useEffect(() => {
     if (!property.images || property.images.length <= 1 || isCarouselOpen) {
@@ -322,7 +339,7 @@ export default function Section1({ property }: Section1Props) {
   };
 
   return (
-    <section ref={ref} className="relative h-auto bg-white py-16 px-8">
+    <section ref={ref} className="overflow-x-clip relative h-auto bg-white py-16 px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Unit Information - 50% (Left Side) */}
@@ -341,7 +358,7 @@ export default function Section1({ property }: Section1Props) {
 
             {/* Unit Selection Dropdown */}
             <div className="relative">
-              <select
+              <AccessibleField label="Select unit"><select
                 value={selectedUnit.name}
                 onChange={(e) => {
                   const unit = property.units.find(
@@ -359,7 +376,7 @@ export default function Section1({ property }: Section1Props) {
                     {unit.name}
                   </option>
                 ))}
-              </select>
+              </select></AccessibleField>
               {/* Custom Dropdown Arrow */}
               <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
                 <svg
@@ -565,6 +582,11 @@ export default function Section1({ property }: Section1Props) {
       {isCarouselOpen && property.images && (
         <div
           className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          ref={galleryDialog}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Property gallery"
+          tabIndex={-1}
           onClick={closeCarousel}
         >
           <div
@@ -573,6 +595,7 @@ export default function Section1({ property }: Section1Props) {
           >
             {/* Close Button */}
             <button
+              aria-label="Close property gallery"
               onClick={closeCarousel}
               className="absolute top-4 right-4 z-10 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-colors duration-200"
             >
@@ -597,7 +620,7 @@ export default function Section1({ property }: Section1Props) {
                 src={property.images[currentImageIndex]}
                 alt={`${property.title} - Image ${currentImageIndex + 1}`}
                 fill
-                className="object-contain"
+                className="object-contain" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
             </div>
 
@@ -637,7 +660,7 @@ export default function Section1({ property }: Section1Props) {
                     src={image}
                     alt={`Thumbnail ${index + 1}`}
                     fill
-                    className="object-cover"
+                    className="object-cover" sizes="64px"
                   />
                 </button>
               ))}
@@ -650,10 +673,15 @@ export default function Section1({ property }: Section1Props) {
       {isDownloadModalOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+          ref={brochureDialog}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Download Brochure"
+          tabIndex={-1}
           onClick={closeDownloadModal}
         >
           <motion.div
-            className="bg-white rounded-2xl p-12 w-full max-w-2xl mx-auto relative shadow-2xl"
+            className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white rounded-2xl p-12 w-full max-w-2xl mx-auto relative shadow-2xl"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
@@ -662,6 +690,7 @@ export default function Section1({ property }: Section1Props) {
           >
             {/* Close Button */}
             <button
+              aria-label="Close download brochure"
               onClick={closeDownloadModal}
               className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition-colors duration-200"
             >
@@ -688,7 +717,7 @@ export default function Section1({ property }: Section1Props) {
             {/* Form Fields */}
             <div className="space-y-5 mb-8">
               {/* Name Field */}
-              <input
+              <AccessibleField label="Full Name"><input
                 type="text"
                 value={downloadForm.name}
                 onChange={(e) =>
@@ -696,11 +725,11 @@ export default function Section1({ property }: Section1Props) {
                 }
                 className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
                 placeholder="Full Name"
-              />
+              /></AccessibleField>
 
               {/* Email Field */}
               <div>
-                <input
+                <AccessibleField label="Email"><input
                   type="email"
                   value={downloadForm.email}
                   onChange={(e) =>
@@ -708,7 +737,7 @@ export default function Section1({ property }: Section1Props) {
                   }
                   className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
                   placeholder="Email"
-                />
+                /></AccessibleField>
                 {downloadForm.email &&
                   !isValidEmail(downloadForm.email) && (
                     <p className="mt-1 text-sm text-red-600">
@@ -719,7 +748,7 @@ export default function Section1({ property }: Section1Props) {
 
               {/* Phone Field */}
               <div>
-                <input
+                <AccessibleField label="Phone"><input
                   type="tel"
                   value={downloadForm.phone}
                   onChange={(e) =>
@@ -727,7 +756,7 @@ export default function Section1({ property }: Section1Props) {
                   }
                   className="w-full p-4 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-[#FFD700] focus:outline-none outline-none transition-all duration-200 text-zinc-700 text-lg placeholder:text-gray-400"
                   placeholder="Phone"
-                />
+                /></AccessibleField>
                 {downloadForm.phone &&
                   !isValidPhone(downloadForm.phone) && (
                     <p className="mt-1 text-sm text-red-600">
@@ -740,9 +769,11 @@ export default function Section1({ property }: Section1Props) {
             {/* Download Button */}
             <button
               onClick={handleDownload}
+              disabled={downloadSubmitting}
+              aria-busy={downloadSubmitting}
               className="w-full py-4 px-6 rounded-xl text-base md:text-lg urw-bold transition-all duration-200 flex items-center justify-center gap-3 bg-[#FFD700] text-white hover:bg-[#E6C200] cursor-pointer shadow-lg"
             >
-              Download Brochure
+              {downloadSubmitting ? "Submitting..." : "Download Brochure"}
               <FaArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4" />
             </button>
 
@@ -766,7 +797,7 @@ export default function Section1({ property }: Section1Props) {
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
-                <span className="text-sm md:text-base font-medium">
+                <span className="text-sm md:text-base font-medium" role="alert" aria-live="polite">
                   {downloadError}
                 </span>
               </motion.div>
@@ -805,10 +836,15 @@ export default function Section1({ property }: Section1Props) {
       {isBookVisitModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          ref={bookingDialog}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Book A Visit"
+          tabIndex={-1}
           onClick={closeBookVisitModal}
         >
           <motion.div
-            className="relative mx-auto w-full max-w-4xl rounded-3xl bg-white p-8 md:p-12 shadow-2xl"
+            className="max-h-[calc(100dvh-2rem)] overflow-y-auto relative mx-auto w-full max-w-4xl rounded-3xl bg-white p-8 md:p-12 shadow-2xl"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
@@ -817,6 +853,7 @@ export default function Section1({ property }: Section1Props) {
           >
             {/* Close Button */}
             <button
+              aria-label="Close book a visit"
               onClick={closeBookVisitModal}
               className="absolute right-6 top-6 text-gray-400 transition-colors duration-200 hover:text-gray-600"
             >
@@ -843,7 +880,7 @@ export default function Section1({ property }: Section1Props) {
             {/* Form Grid */}
             <div className="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2">
               {/* Full Name */}
-              <input
+              <AccessibleField label="Full Name"><input
                 type="text"
                 value={bookVisitForm.name}
                 onChange={(e) =>
@@ -851,11 +888,11 @@ export default function Section1({ property }: Section1Props) {
                 }
                 placeholder="Full Name"
                 className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
-              />
+              /></AccessibleField>
 
               {/* Phone */}
               <div>
-                <input
+                <AccessibleField label="Phone"><input
                   type="tel"
                   value={bookVisitForm.phone}
                   onChange={(e) =>
@@ -863,7 +900,7 @@ export default function Section1({ property }: Section1Props) {
                   }
                   placeholder="Phone"
                   className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
-                />
+                /></AccessibleField>
                 {bookVisitForm.phone &&
                   !isValidPhone(bookVisitForm.phone) && (
                     <p className="mt-1 text-xs md:text-sm text-red-600">
@@ -873,7 +910,7 @@ export default function Section1({ property }: Section1Props) {
               </div>
 
               {/* Date */}
-              <input
+              <AccessibleField label="Preferred date"><input
                 type="date"
                 value={bookVisitForm.date}
                 onChange={(e) =>
@@ -881,11 +918,11 @@ export default function Section1({ property }: Section1Props) {
                 }
                 min={new Date().toISOString().split("T")[0]}
                 className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
-              />
+              /></AccessibleField>
 
               {/* Select time */}
               <div className="relative">
-                <select
+                <AccessibleField label="Preferred time"><select
                   value={bookVisitForm.time}
                   onChange={(e) =>
                     handleBookVisitFormChange("time", e.target.value)
@@ -898,7 +935,7 @@ export default function Section1({ property }: Section1Props) {
                       {time}
                     </option>
                   ))}
-                </select>
+                </select></AccessibleField>
                 <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-500">
                   <svg
                     className="h-4 w-4"
@@ -917,7 +954,7 @@ export default function Section1({ property }: Section1Props) {
               </div>
 
               {/* Preference 1 */}
-              <input
+              <AccessibleField label="Preference 1"><input
                 type="text"
                 value={bookVisitForm.preference1}
                 onChange={(e) =>
@@ -925,10 +962,10 @@ export default function Section1({ property }: Section1Props) {
                 }
                 placeholder="Preference 1"
                 className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
-              />
+              /></AccessibleField>
 
               {/* Preference 2 */}
-              <input
+              <AccessibleField label="Preference 2"><input
                 type="text"
                 value={bookVisitForm.preference2}
                 onChange={(e) =>
@@ -936,11 +973,11 @@ export default function Section1({ property }: Section1Props) {
                 }
                 placeholder="Preference 2"
                 className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
-              />
+              /></AccessibleField>
 
               {/* Email - full width */}
               <div className="md:col-span-2">
-                <input
+                <AccessibleField label="Email"><input
                   type="email"
                   value={bookVisitForm.email}
                   onChange={(e) =>
@@ -948,7 +985,7 @@ export default function Section1({ property }: Section1Props) {
                   }
                   placeholder="Email"
                   className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
-                />
+                /></AccessibleField>
                 {bookVisitForm.email &&
                   !isValidEmail(bookVisitForm.email) && (
                     <p className="mt-1 text-xs md:text-sm text-red-600">
@@ -968,12 +1005,12 @@ export default function Section1({ property }: Section1Props) {
                   : "opacity-70 cursor-not-allowed"
               }`}
             >
-              {bookVisitSubmitting ? "Booking..." : "Book A Visit"}
+              {bookVisitSubmitting ? "Submitting..." : "Book A Visit"}
               <FaArrowRight className="h-4 w-4" />
             </button>
 
             {bookVisitError && (
-              <p className="mt-4 text-center text-sm text-red-600">
+              <p className="mt-4 text-center text-sm text-red-600" role="alert" aria-live="polite">
                 {bookVisitError}
               </p>
             )}

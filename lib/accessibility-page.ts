@@ -14,7 +14,8 @@ export interface AccessibilityBannerSection {
 
 export interface AccessibilityContentSectionItem {
   heading?: string;
-  content?: any[]; // Block content
+  content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[]; // Block content
   items?: string[]; // List items
 }
 

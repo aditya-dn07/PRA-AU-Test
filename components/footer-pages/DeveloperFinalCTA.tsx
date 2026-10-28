@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
@@ -8,6 +10,7 @@ import { GoArrowRight } from "react-icons/go";
 interface DeveloperFinalCTAProps {
   heading?: string;
   content?: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   primaryCtaText?: string;
   primaryCtaLink?: string;
   secondaryCtaText?: string;
@@ -19,12 +22,12 @@ const defaultContent =
   "Explore our current townhouse developments or speak with our team today to understand your best options in Belmont and surrounding Perth suburbs.";
 const defaultPrimaryText = "👉 View Available Townhouses";
 const defaultPrimaryLink = "#properties-section";
-const defaultSecondaryText = "👉 Contact PRA Developments";
+const defaultSecondaryText = "Contact Us";
 const defaultSecondaryLink = "/contact-us";
 
 export default function DeveloperFinalCTA({
   heading = defaultHeading,
-  content = defaultContent,
+  content = defaultContent, contentRich,
   primaryCtaText = defaultPrimaryText,
   primaryCtaLink = defaultPrimaryLink,
   secondaryCtaText = defaultSecondaryText,
@@ -70,7 +73,7 @@ export default function DeveloperFinalCTA({
           animate={isInView ? { y: 0, opacity: 1 } : { y: 30, opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
         >
-          {content}
+          {<RichContent value={contentRich} fallback={content} />}
         </motion.p>
 
         <motion.div

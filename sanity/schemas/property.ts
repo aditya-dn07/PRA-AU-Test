@@ -6,6 +6,15 @@ export default defineType({
   type: "document",
   fields: [
     {
+      name: "relatedLinks",
+      title: "Related pages",
+      type: "array",
+      of: [{
+        type: "reference",
+        to: [{ type: "property" }, { type: "blog" }, { type: "seoAndOtherPages" }],
+      }],
+    },
+    {
       name: "slug",
       title: "Slug",
       type: "slug",

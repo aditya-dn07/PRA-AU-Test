@@ -13,7 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Contact Us | PRA Developments",
-    "Get in touch with PRA Developments. Contact us for inquiries about our premium property developments in Australia. We're here to help with your property needs."
+    "Get in touch with PRA Developments. Contact us for inquiries about our premium property developments in Australia. We're here to help with your property needs.",
+    "/contact-us"
   );
 }
 
@@ -114,12 +115,12 @@ export default async function ContactUsPage() {
       {/* Contact Form Section */}
       <section className="py-16 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] gap-12 lg:gap-16">
             {/* Left Column - Contact Form */}
             <ContactForm formTitle={formTitle} />
 
             {/* Right Column - Contact Information */}
-            <div className="flex flex-col justify-start space-y-8">
+            <div className="min-w-0 break-words flex flex-col justify-start space-y-8">
               {/* Address */}
               <div>
                 <h3 className="text-xs tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold mb-3">

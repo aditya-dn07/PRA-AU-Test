@@ -1,4 +1,5 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
 
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
@@ -37,7 +38,7 @@ export default function PropertiesIntro() {
   return (
     <section
       ref={ref}
-      className="relative bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8"
+      className="overflow-x-clip relative bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -56,7 +57,7 @@ export default function PropertiesIntro() {
             {/* Content Paragraphs */}
             <div className="space-y-6">
               {introData?.content && Array.isArray(introData.content) ? (
-                <RichTextRenderer content={introData.content} paragraphClassName="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed mb-4 last:mb-0" />
+                <RichTextRenderer content={(getRichField(introData, "content") || introData.content)} paragraphClassName="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed mb-4 last:mb-0" />
               ) : (
                 <>
                   <p className="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed">
@@ -86,9 +87,9 @@ export default function PropertiesIntro() {
           >
             <Image
               src={imageUrl}
-              alt={introData?.imageAlt || "PRA Developments properties in Perth"}
+              alt={introData?.imageAlt?.trim().toLowerCase() === "whatever" ? "PRA Developments properties in Perth" : introData?.imageAlt || "PRA Developments properties in Perth"}
               fill
-              className="object-cover"
+              className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
             />
           </motion.div>
         </div>

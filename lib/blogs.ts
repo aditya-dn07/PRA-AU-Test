@@ -5,6 +5,7 @@ export interface BlogContentBlock {
   type: "heading" | "paragraph" | "image";
   level?: number;
   text?: string;
+  textRich?: import("sanity").PortableTextBlock[];
   src?: string;
   alt?: string;
   caption?: string;
@@ -25,6 +26,7 @@ export interface BlogSummary {
   title: string;
   image: string;
   excerpt?: string;
+  excerptRich?: import("sanity").PortableTextBlock[];
   category?: string;
 }
 
@@ -32,6 +34,7 @@ export interface BlogSummary {
 export interface BlogKeyBenefitItem {
   heading?: string;
   text?: string;
+  textRich?: import("sanity").PortableTextBlock[];
   image?: string;
 }
 
@@ -57,12 +60,14 @@ export interface BlogKeyFeaturesSection {
 export interface BlogLimitationItem {
   title?: string;
   body?: string;
+  bodyRich?: import("sanity").PortableTextBlock[];
   icon?: "warning" | "wrench" | "info" | "none";
 }
 
 export interface BlogLimitationsSection {
   title?: string;
   intro?: string;
+  introRich?: import("sanity").PortableTextBlock[];
   items?: BlogLimitationItem[];
 }
 
@@ -82,6 +87,7 @@ export interface BlogTipsSection {
 export interface BlogConclusionSection {
   title?: string;
   body?: string;
+  bodyRich?: import("sanity").PortableTextBlock[];
 }
 
 /** Section 10 (Author / Business Info): company name, address, email, phone, services link. */
@@ -101,11 +107,14 @@ export interface BlogRelatedLink {
 }
 
 export interface Blog extends BlogSummary {
+  publishedAt?: string;
+  _updatedAt?: string;
   /** When true, main article body uses `bodyRichText` (Portable Text). When false, uses structured `content` blocks. */
   useRichTextBody?: boolean;
   /** Resolved Portable Text from Sanity (images include `url`). */
   bodyRichText?: unknown[] | null;
   content: BlogContentBlock[];
+  contentRich?: import("sanity").PortableTextBlock[];
   keyBenefitsSection?: BlogKeyBenefitsSection | null;
   keyFeaturesSection?: BlogKeyFeaturesSection | null;
   limitationsSection?: BlogLimitationsSection | null;
@@ -146,6 +155,8 @@ const ALL_BLOGS_QUERY = `*[_type == "blog" && isPublished != false] | order(publ
 }`;
 
 const BLOG_BY_SLUG_QUERY = `*[_type == "blog" && slug.current == $slug && isPublished != false][0]{
+  publishedAt,
+  _updatedAt,
   "slug": slug.current,
   title,
   excerpt,
@@ -153,6 +164,7 @@ const BLOG_BY_SLUG_QUERY = `*[_type == "blog" && slug.current == $slug && isPubl
   useRichTextBody,
   "bodyRichText": bodyRichText[]{
     ...,
+    markDefs[]{..., _type == "internalLink" => {"slug": reference->slug.current, "documentType": reference->_type}},
     _type == "image" => {
       _type,
       _key,
@@ -272,6 +284,7 @@ const LATEST_BLOGS_SECTION_WITH_BLOGS_QUERY = `{
 export interface LatestBlogsSectionData {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   blogs: BlogSummary[];
 }
 
@@ -303,6 +316,7 @@ export async function getLatestBlogsSection(): Promise<LatestBlogsSectionData> {
       section: {
         title?: string;
         subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
         showAllBlogs?: boolean;
         selectedBlogs?: BlogSummary[];
       } | null;

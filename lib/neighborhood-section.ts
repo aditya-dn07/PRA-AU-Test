@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface NeighborhoodSectionData {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   description?: any[]; // Block content (portable text)
   neighborhoods?: Array<{
     name?: string;

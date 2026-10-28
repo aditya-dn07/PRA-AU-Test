@@ -40,7 +40,7 @@ const Inquire = ({
                 src="/properties/properties.webp"
                 alt="Properties"
                 fill
-                className="object-cover transition-opacity duration-300"
+                className="object-cover transition-opacity duration-300" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
               <div className="absolute inset-0 bg-black/20 bg-opacity-40 transition-opacity duration-300"></div>
             </div>
@@ -68,7 +68,7 @@ const Inquire = ({
                 src="/properties/portfolio.webp"
                 alt="Portfolio"
                 fill
-                className="object-cover transition-opacity duration-300"
+                className="object-cover transition-opacity duration-300" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
               <div className="absolute inset-0 bg-black/20 bg-opacity-40 transition-opacity duration-300"></div>
             </div>

@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import type { InvestorsRiskManagementSection } from "@/lib/investors-page";
 
@@ -36,11 +38,11 @@ export default function RiskManagementSection({
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-zinc-800 urw-bold mb-6">
           {section.heading}
         </h2>
-        {section.introParagraph && (
+        {<RichContent value={getRichField(section, "introParagraph")} fallback={section.introParagraph && (
           <p className="text-zinc-600 sentient-light text-base md:text-lg leading-relaxed mb-8">
             {section.introParagraph}
           </p>
-        )}
+        )} />}
         {section.focusLabel && (
           <p className="text-zinc-700 urw-bold text-base mb-4">
             {section.focusLabel}
@@ -51,11 +53,11 @@ export default function RiskManagementSection({
             <li key={i}>{item}</li>
           ))}
         </ul>
-        {section.closingParagraph && (
+        {<RichContent value={getRichField(section, "closingParagraph")} fallback={section.closingParagraph && (
           <p className="text-zinc-600 sentient-light text-base md:text-lg leading-relaxed">
             {section.closingParagraph}
           </p>
-        )}
+        )} />}
       </div>
     </section>
   );

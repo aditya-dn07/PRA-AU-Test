@@ -9,7 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Legal | PRA Developments",
-    "Legal information, terms and conditions, and important notices from PRA Developments."
+    "Legal information, terms and conditions, and important notices from PRA Developments.",
+    "/legal"
   );
 }
 

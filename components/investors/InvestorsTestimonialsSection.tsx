@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Testimonials from "@/components/Testimonials";
 import type { TestimonialsSectionData } from "@/lib/testimonials-section";
@@ -36,6 +38,7 @@ export default function InvestorsTestimonialsSection({
           name: t.name,
           role: t.role,
           content: t.content,
+      contentRich: getRichField(t, "content"),
           image: t.image,
           rating: t.rating,
         })),
@@ -52,12 +55,12 @@ export default function InvestorsTestimonialsSection({
               {title}
             </h2>
             <p className="text-zinc-600 sentient-light text-base md:text-lg max-w-2xl">
-              {subtitle}
+              {<RichContent value={getRichField(section, "subtitle")} fallback={subtitle} />}
             </p>
           </>
         ) : (
           <p className="text-zinc-600 sentient-light text-base md:text-lg max-w-2xl mb-10">
-            {subtitle}
+            {<RichContent value={getRichField(section, "subtitle")} fallback={subtitle} />}
           </p>
         )}
 

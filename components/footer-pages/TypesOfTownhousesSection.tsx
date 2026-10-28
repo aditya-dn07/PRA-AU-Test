@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +14,7 @@ interface TypesOfTownhousesSectionProps {
   smallHeading: string;
   heading: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   imageSrc?: string;
   imageAlt?: string;
   items?: TypesOfTownhousesItem[];
@@ -22,11 +25,11 @@ interface TypesOfTownhousesSectionProps {
 export default function TypesOfTownhousesSection({
   smallHeading,
   heading,
-  bodyText,
+  bodyText, bodyTextRich,
   imageSrc,
   imageAlt = "Townhouse development",
   items = [],
-  ctaLabel = "INQUIRE NOW",
+  ctaLabel = "Contact Us",
   ctaUrl = "/contact-us",
 }: TypesOfTownhousesSectionProps) {
   return (
@@ -64,7 +67,7 @@ export default function TypesOfTownhousesSection({
 
             {bodyText ? (
               <p className="text-lg text-zinc-500 leading-relaxed mb-8 max-w-xl sentient-light">
-                {bodyText}
+                {<RichContent value={bodyTextRich} fallback={bodyText} />}
               </p>
             ) : null}
 

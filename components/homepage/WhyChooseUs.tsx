@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -133,15 +135,15 @@ export default function WhyChooseUs({ initialData }: WhyChooseUsProps = {}) {
         >
           {/* Small Title */}
           <div className="mb-6">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+            <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
               {whyChooseUsSection?.title || "WHY CHOOSE US"}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
-            </h3>
+            </p>
           </div>
 
           {/* Main Heading */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
-            {whyChooseUsSection?.subtitle || "Experience Excellence With Us!"}
+            {<RichContent value={getRichField(whyChooseUsSection, "subtitle")} fallback={whyChooseUsSection?.subtitle || "Experience Excellence With Us!"} />}
           </h2>
         </motion.div>
 

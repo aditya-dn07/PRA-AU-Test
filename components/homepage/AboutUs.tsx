@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -38,10 +40,10 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
           {/* First Column - About Us Title */}
           <div className="flex items-center justify-start lg:justify-center">
             <div>
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center lg:text-left">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center lg:text-left">
                 {aboutUsSection?.title || "About Us"}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto lg:mx-0"></span>
-              </h3>
+              </p>
             </div>
           </div>
 
@@ -50,7 +52,7 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
             {/* Main Heading */}
             <div>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight">
-                {aboutUsSection?.subtitle || "People behind the creation"}
+                {<RichContent value={getRichField(aboutUsSection, "subtitle")} fallback={aboutUsSection?.subtitle || "People behind the creation"} />}
               </h2>
             </div>
 
@@ -60,7 +62,7 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
                 src={middleImage}
                 alt={aboutUsSection?.subtitle || "People behind the creation"}
                 fill
-                className="object-cover"
+                className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
               />
             </div>
           </div>
@@ -73,7 +75,7 @@ export default function AboutUs({ initialData }: AboutUsProps = {}) {
                 src={sideImage}
                 alt="Ali and his sons Paiman and Arman"
                 fill
-                className="object-cover"
+                className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
               />
             </div>
 

@@ -102,7 +102,7 @@ export default function FeaturedProperties({
                     src={section.image}
                     alt={section.title}
                     fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
                   />
                 </div>
                 
@@ -136,10 +136,10 @@ export default function FeaturedProperties({
                 animate={isRightSectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.6, delay: 0 }}
               >
-                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+                <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                   {resolvedSection?.smallTitle || "Featured Properties"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
-                </h3>
+                </p>
               </motion.div>
 
               {/* Main Heading */}
@@ -183,7 +183,7 @@ export default function FeaturedProperties({
                     }
                     alt="Featured property"
                     fill
-                    className="object-cover"
+                    className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
                   />
                 </motion.div>
               )}
@@ -198,7 +198,7 @@ export default function FeaturedProperties({
                     src="/homepage/featuredproperties/house1.webp"
                     alt="Featured Property on Cashel Street"
                     fill
-                    className="object-cover"
+                    className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
                   />
                 </motion.div>
               )}

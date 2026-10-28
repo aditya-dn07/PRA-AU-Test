@@ -1,3 +1,4 @@
+import { internalReferenceHref } from "@/lib/rich-text";
 import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 
@@ -11,6 +12,8 @@ type MarkDef = {
   _key?: string;
   _type?: string;
   href?: string;
+  slug?: string;
+  documentType?: string;
 };
 
 type PtBlock = {

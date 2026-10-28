@@ -1,3 +1,6 @@
+import RelatedPages from "@/components/RelatedPages";
+import { getRelatedLinks } from "@/lib/related-links";
+import { getGetInTouchSection } from "@/lib/get-in-touch-section";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -29,6 +32,7 @@ import {
   DEFAULT_TWITTER_SITE,
   SITE_NAME,
   SITE_URL,
+  canonicalUrl,
 } from "@/lib/seo-defaults";
 
 export async function generateMetadata({
@@ -55,7 +59,7 @@ export async function generateMetadata({
   const description =
     seoSettings?.metaDescription ||
     `Explore ${propertyTitle} - Premium property development by PRA Developments in Perth.`;
-  const canonical = seoSettings?.canonicalUrl || `${SITE_URL}/properties/${slug}`;
+  const canonical = canonicalUrl(`/properties/${slug}`, seoSettings?.canonicalUrl);
   const ogTitle = seoSettings?.ogTitle || title;
   const ogDescription = seoSettings?.ogDescription || description;
   const ogImageUrl = seoSettings?.ogImage
@@ -77,6 +81,7 @@ export async function generateMetadata({
       follow: seoSettings?.robotsFollow === "follow" || seoSettings?.robotsFollow === undefined,
     },
     openGraph: {
+      locale: "en_AU",
       title: ogTitle || undefined,
       description: ogDescription || undefined,
       images: ogImageUrl
@@ -111,6 +116,7 @@ export default async function PropertyPage({
 }) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
+  const getInTouchData = await getGetInTouchSection();
 
   // Try to fetch from Sanity first
   let property: Property | null = await getPropertyBySlug(slug);
@@ -155,6 +161,8 @@ export default async function PropertyPage({
     getPropertySEOSettings(slug),
     getPropertiesInquireSection(),
   ]);
+
+  const relatedPages = await getRelatedLinks("property", slug);
 
   return (
     <>
@@ -222,7 +230,7 @@ export default async function PropertyPage({
       {/* Process Component */}
       <Process />
 
-      <GetInTouch />
+      <GetInTouch initialData={getInTouchData} />
 
       <Inquire
         propertiesLabel={inquireSection.propertiesLabel}
@@ -232,6 +240,7 @@ export default async function PropertyPage({
         inquireEmail={inquireSection.inquireEmail}
       />
 
+          <RelatedPages links={relatedPages} />
     </>
   );
 }

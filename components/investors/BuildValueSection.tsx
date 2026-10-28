@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -9,9 +11,9 @@ const DEFAULT_SECTION: InvestorsBuildValueSection = {
   heading: "Let's Build Value Together",
   introParagraph:
     "If you're looking to invest with a development partner who prioritises transparency, quality, and long-term performance, PRA Developments is ready to work with you.",
-  cta1Text: "Speak with our investment team",
+  cta1Text: "Contact Us",
   cta1Link: "/contact-us",
-  cta2Text: "Register your interest in upcoming opportunities",
+  cta2Text: "Contact Us",
   cta2Link: "/contact-us",
 };
 
@@ -39,11 +41,11 @@ export default function BuildValueSection({ data }: BuildValueSectionProps) {
       <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white urw-bold mb-6 drop-shadow-sm">
         {heading}
       </h2>
-      {intro && (
+      {<RichContent value={getRichField(section, "introParagraph")} fallback={intro && (
         <p className="text-white/95 sentient-light text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto drop-shadow-sm">
           {intro}
         </p>
-      )}
+      )} />}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
         {cta1Text && (
           <Link

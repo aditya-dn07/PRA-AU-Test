@@ -130,10 +130,10 @@ export default function ContactUs(
                 }
                 transition={{ duration: 0.6, delay: 0 }}
               >
-                <h3 className="text-sm md:text-[12px] tracking-[0.2em] uppercase font-medium text-white urw-bold">
+                <p className="text-sm md:text-[12px] tracking-[0.2em] uppercase font-medium text-white urw-bold">
                   {smallHeading || contactUsSection?.title || "Contact Us"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto lg:mx-0"></span>
-                </h3>
+                </p>
               </motion.div>
 
               {/* Main Call-to-Action Text */}
@@ -389,7 +389,7 @@ export default function ContactUs(
                           src={image.src}
                           alt={`Contact Us Image ${index + 1}`}
                           fill
-                          className="object-cover"
+                          className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                         />
                       </div>
                     </div>

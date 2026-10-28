@@ -1,3 +1,5 @@
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -26,7 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Blogs | PRA Developments",
-    "Read our latest blogs about real estate development, property investment, and more."
+    "Read our latest blogs about real estate development, property investment, and more.",
+    "/blogs"
   );
 }
 
@@ -96,7 +99,7 @@ export default async function BlogsPage() {
                 {heroTitle}
               </h1>
               <p className="text-white/95 text-lg md:text-xl sentient-light leading-relaxed max-w-3xl mx-auto">
-                {heroIntro}
+                {<RichContent value={getRichField(banner, "introText")} fallback={heroIntro} />}
               </p>
             </div>
           </div>

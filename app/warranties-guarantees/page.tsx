@@ -16,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     seoSettings,
     "Townhouse Warranties & Guarantees in Perth | PRA Developments",
     "Understand the warranties and guarantees that protect your investment when buying a new townhouse in Perth. PRA Developments offers clarity and peace of mind.",
+    "/warranties-guarantees",
   );
 }
 

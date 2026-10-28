@@ -30,7 +30,7 @@ export default function Error({
             alt="500 Error Background"
             fill
             className="object-cover"
-            priority
+            priority sizes="100vw"
           />
           <div className="absolute inset-0 bg-black/60" />
         </div>
@@ -91,7 +91,7 @@ export default function Error({
             </button>
 
             <Link href="/">
-              <button className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-black transition-colors urw-bold text-sm tracking-[0.2em] uppercase group flex items-center gap-2">
+              <span className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-black transition-colors urw-bold text-sm tracking-[0.2em] uppercase group flex items-center gap-2">
                 <span>Go Home</span>
                 <div className="relative overflow-hidden">
                   <svg
@@ -123,7 +123,7 @@ export default function Error({
                     />
                   </svg>
                 </div>
-              </button>
+              </span>
             </Link>
           </div>
         </div>

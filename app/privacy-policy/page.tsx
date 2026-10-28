@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
@@ -250,8 +252,8 @@ export default function PrivacyPolicyPage() {
               </p>
               {/* Intro paragraph from Sanity */}
               <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
-                {pageData?.contentSection?.introText ||
-                  fallbackSections[0].content[0]}
+                {<RichContent value={getRichField(pageData?.contentSection, "introText")} fallback={pageData?.contentSection?.introText ||
+                  fallbackSections[0].content[0]} />}
               </p>
             </div>
 

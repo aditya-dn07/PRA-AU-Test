@@ -12,7 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Portfolio | PRA Developments",
-    "View our portfolio of completed and current properties. Explore successful developments by PRA Developments across Australia."
+    "View our portfolio of completed and current properties. Explore successful developments by PRA Developments across Australia.",
+    "/portfolio"
   );
 }
 

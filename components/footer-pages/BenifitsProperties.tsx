@@ -11,6 +11,7 @@ interface BenefitsPropertiesProps {
   mainHeading?: string;
   /** Optional intro paragraph below main heading (e.g. Our Perth townhouses are ideal for:) */
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   cards?: Array<{
     title?: string;
     description?: string;
@@ -70,7 +71,7 @@ const BenefitsNewDevelopments = (
   {
     smallHeading,
     mainHeading,
-    bodyText,
+    bodyText, bodyTextRich,
     cards,
     ctaLabel = "Contact Us",
     ctaUrl = "/contact-us",

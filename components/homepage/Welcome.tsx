@@ -58,10 +58,10 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
           <div className="max-w-xl">
             {/* Small Title */}
             <div className="mb-6">
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                 {display?.smallTitle || "Welcome to PRA Developments"}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
-              </h3>
+              </p>
             </div>
 
             {/* Main Heading */}
@@ -185,9 +185,9 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
                     getSanityImageUrl(display.images[0]) ||
                     "/homepage/welcome/house1.webp"
                   }
-                  alt="Beautiful Home 1"
+                  alt="PRA Developments home"
                   fill
-                  className="object-cover"
+                  className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                 />
               </div>
             )}
@@ -196,9 +196,9 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
               <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src="/homepage/welcome/house1.webp"
-                  alt="Beautiful Home 1"
+                  alt="PRA Developments home"
                   fill
-                  className="object-cover"
+                  className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                 />
               </div>
             )}
@@ -211,9 +211,9 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
                     getSanityImageUrl(display.images[1]) ||
                     "/homepage/welcome/house2.webp"
                   }
-                  alt="Beautiful Home 2"
+                  alt="PRA Developments home"
                   fill
-                  className="object-cover"
+                  className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                 />
               </div>
             )}
@@ -221,9 +221,9 @@ export default function Welcome({ initialData }: WelcomeProps = {}) {
               <div className="relative h-60 md:h-100 rounded-lg overflow-hidden shadow-lg">
                 <Image
                   src="/homepage/welcome/house2.webp"
-                  alt="Beautiful Home 2"
+                  alt="PRA Developments home"
                   fill
-                  className="object-cover"
+                  className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                 />
               </div>
             )}

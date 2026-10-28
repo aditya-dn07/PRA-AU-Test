@@ -8,6 +8,7 @@ export interface BlockContent {
     _type: "span";
     _key: string;
     text: string;
+  textRich?: import("sanity").PortableTextBlock[];
     marks?: string[];
   }>;
 }

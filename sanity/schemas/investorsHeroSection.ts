@@ -29,7 +29,7 @@ export default defineType({
       title: "Primary CTA Text",
       type: "string",
       description: "e.g. Let's get started",
-      initialValue: "Let's get started",
+      initialValue: "Contact Us",
     },
     {
       name: "ctaLink",

@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -12,6 +14,7 @@ type WhyBuyCard = {
 type WhyBuyProps = {
   heading: string; // e.g., "Townhouses in Perth"
   introText?: string | any[] | null;
+  introTextRich?: import("sanity").PortableTextBlock[];
   subHeading?: string;
   cards?: Array<WhyBuyCard>;
 };
@@ -20,7 +23,7 @@ import RichTextRenderer from "@/components/RichTextRenderer";
 
 export default function WhyBuy({
   heading,
-  introText,
+  introText, introTextRich,
   subHeading,
   cards,
 }: WhyBuyProps) {
@@ -100,7 +103,7 @@ export default function WhyBuy({
               ? <RichTextRenderer content={introText as any[]} paragraphClassName="mt-6 text-zinc-700 sentient-light text-base md:text-[20px] leading-relaxed max-w-4xl mx-auto text-center" />
               : (
                   <p className="mt-6 text-zinc-700 sentient-light text-base md:text-[20px] leading-relaxed max-w-4xl mx-auto text-center">
-                    {introText}
+                    {<RichContent value={introTextRich} fallback={introText} />}
                   </p>
                 )
             : null}

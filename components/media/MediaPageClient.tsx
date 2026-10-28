@@ -73,7 +73,7 @@ export default function MediaPageClient({ data }: MediaPageClientProps) {
       {/* Media Content Section: Featured Article Card only */}
       <section
         ref={cardSectionRef}
-        className="py-16 px-4 sm:px-6 lg:px-8 bg-white"
+        className="overflow-x-clip py-16 px-4 sm:px-6 lg:px-8 bg-white"
       >
         <div className="max-w-7xl mx-auto">
           {showFeaturedArticle && (
@@ -93,7 +93,7 @@ export default function MediaPageClient({ data }: MediaPageClientProps) {
                     src={featuredImageUrl}
                     alt={featuredArticle.heading ?? "Featured article"}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
                   />
                   <div className="absolute inset-0 bg-black/50" />
                   <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 md:p-10">

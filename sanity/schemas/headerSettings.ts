@@ -205,7 +205,7 @@ export default defineType({
           title: "Button Label",
           type: "string",
           description: "Text displayed on the button (e.g., 'CONTACT US', 'CALL US')",
-          initialValue: "CONTACT US",
+          initialValue: "Contact Us",
           hidden: ({ parent }) => !parent?.enabled,
         },
         {
@@ -322,7 +322,7 @@ export default defineType({
               title: "URL/Route",
               type: "string",
               description: "Internal route (e.g., '/contact') or external URL",
-              initialValue: "/contact",
+              initialValue: "/contact-us",
                           },
             {
               name: "isExternal",

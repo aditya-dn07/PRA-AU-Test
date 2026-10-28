@@ -16,7 +16,7 @@ export default function NotFound() {
             alt="404 Background"
             fill
             className="object-cover"
-            priority
+            priority sizes="100vw"
           />
           <div className="absolute inset-0 bg-black/60" />
         </div>
@@ -40,7 +40,7 @@ export default function NotFound() {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/">
-              <button className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm tracking-[0.2em] uppercase group flex items-center gap-2">
+              <span className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm tracking-[0.2em] uppercase group flex items-center gap-2">
                 <span>Go Home</span>
                 <div className="relative overflow-hidden">
                   <svg
@@ -72,11 +72,11 @@ export default function NotFound() {
                     />
                   </svg>
                 </div>
-              </button>
+              </span>
             </Link>
 
             <Link href="/properties">
-              <button className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-black transition-colors urw-bold text-sm tracking-[0.2em] uppercase group flex items-center gap-2">
+              <span className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-black transition-colors urw-bold text-sm tracking-[0.2em] uppercase group flex items-center gap-2">
                 <span>View Properties</span>
                 <div className="relative overflow-hidden">
                   <svg
@@ -108,7 +108,7 @@ export default function NotFound() {
                     />
                   </svg>
                 </div>
-              </button>
+              </span>
             </Link>
           </div>
         </div>

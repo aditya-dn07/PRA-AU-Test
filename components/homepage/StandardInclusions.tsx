@@ -56,7 +56,7 @@ export default function StandardInclusions({
   return (
     <section
       ref={ref}
-      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white"
+      className="overflow-x-clip relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -69,10 +69,10 @@ export default function StandardInclusions({
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
                 {sectionLabel}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
-              </h3>
+              </p>
             </motion.div>
 
             {/* Main heading */}

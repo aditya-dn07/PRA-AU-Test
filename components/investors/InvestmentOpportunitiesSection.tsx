@@ -1,4 +1,7 @@
 "use client";
+import AccessibleField from "@/components/AccessibleField";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -149,11 +152,11 @@ export default function InvestmentOpportunitiesSection({
         <h2 className="text-2xl md:text-4xl font-bold text-zinc-800 urw-bold mb-4">
           {section.sectionHeading}
         </h2>
-        {section.sectionDescription && (
+        {<RichContent value={getRichField(section, "sectionDescription")} fallback={section.sectionDescription && (
           <p className="text-zinc-600 sentient-light text-base md:text-lg mb-10 max-w-3xl">
             {section.sectionDescription}
           </p>
-        )}
+        )} />}
 
         {/* Search filters */}
         <div className="mb-12">
@@ -165,7 +168,7 @@ export default function InvestmentOpportunitiesSection({
               <label className="block text-sm font-medium text-zinc-600 mb-1.5 urw-bold">
                 {section.locationLabel}
               </label>
-              <select
+              <AccessibleField label="Select unit"><select
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 className="w-full px-3 py-2.5 border border-zinc-300 rounded-md bg-white text-zinc-800 focus:border-[#ffcb05] focus:ring-1 focus:ring-[#ffcb05] outline-none sentient-light"
@@ -176,13 +179,13 @@ export default function InvestmentOpportunitiesSection({
                     {opt}
                   </option>
                 ))}
-              </select>
+              </select></AccessibleField>
             </div>
             <div>
               <label className="block text-sm font-medium text-zinc-600 mb-1.5 urw-bold">
                 {section.bedroomsLabel}
               </label>
-              <select
+              <AccessibleField label="Select unit"><select
                 value={bedrooms}
                 onChange={(e) => setBedrooms(e.target.value)}
                 className="w-full px-3 py-2.5 border border-zinc-300 rounded-md bg-white text-zinc-800 focus:border-[#ffcb05] focus:ring-1 focus:ring-[#ffcb05] outline-none sentient-light"
@@ -193,13 +196,13 @@ export default function InvestmentOpportunitiesSection({
                     {opt}
                   </option>
                 ))}
-              </select>
+              </select></AccessibleField>
             </div>
             <div>
               <label className="block text-sm font-medium text-zinc-600 mb-1.5 urw-bold">
                 {section.priceRangeLabel}
               </label>
-              <select
+              <AccessibleField label="Select unit"><select
                 value={priceRange}
                 onChange={(e) => setPriceRange(e.target.value)}
                 className="w-full px-3 py-2.5 border border-zinc-300 rounded-md bg-white text-zinc-800 focus:border-[#ffcb05] focus:ring-1 focus:ring-[#ffcb05] outline-none sentient-light"
@@ -210,7 +213,7 @@ export default function InvestmentOpportunitiesSection({
                     {opt}
                   </option>
                 ))}
-              </select>
+              </select></AccessibleField>
             </div>
           </div>
         </div>
@@ -230,11 +233,11 @@ export default function InvestmentOpportunitiesSection({
               <li key={i}>{item}</li>
             ))}
           </ul>
-          {section.featuredClosing && (
+          {<RichContent value={getRichField(section, "featuredClosing")} fallback={section.featuredClosing && (
             <p className="text-zinc-700 sentient-light text-base">
               {section.featuredClosing}
             </p>
-          )}
+          )} />}
         </div>
 
         {/* Inquiry form – white card, matching image */}
@@ -252,13 +255,13 @@ export default function InvestmentOpportunitiesSection({
                     : "bg-red-50 text-red-800 border border-red-200"
                 }`}
               >
-                <p className="text-sm font-medium">{submitStatus.message}</p>
+                <p className="text-sm font-medium" role="alert" aria-live="polite">{submitStatus.message}</p>
               </div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <input
+                <AccessibleField label="First Name"><input
                   type="text"
                   name="firstName"
                   value={formData.firstName}
@@ -266,10 +269,10 @@ export default function InvestmentOpportunitiesSection({
                   placeholder="First Name*"
                   required
                   className="w-full px-0 py-2 border-0 border-b border-zinc-300 focus:border-zinc-600 focus:outline-none bg-transparent placeholder-zinc-500"
-                />
+                /></AccessibleField>
               </div>
               <div>
-                <input
+                <AccessibleField label="Last Name"><input
                   type="text"
                   name="lastName"
                   value={formData.lastName}
@@ -277,12 +280,12 @@ export default function InvestmentOpportunitiesSection({
                   placeholder="Last Name*"
                   required
                   className="w-full px-0 py-2 border-0 border-b border-zinc-300 focus:border-zinc-600 focus:outline-none bg-transparent placeholder-zinc-500"
-                />
+                /></AccessibleField>
               </div>
             </div>
 
             <div>
-              <input
+              <AccessibleField label="Phone"><input
                 type="tel"
                 name="phone"
                 value={formData.phone}
@@ -290,11 +293,11 @@ export default function InvestmentOpportunitiesSection({
                 placeholder="Phone*"
                 required
                 className="w-full px-0 py-2 border-0 border-b border-zinc-300 focus:border-zinc-600 focus:outline-none bg-transparent placeholder-zinc-500"
-              />
+              /></AccessibleField>
             </div>
 
             <div>
-              <input
+              <AccessibleField label="Email"><input
                 type="email"
                 name="email"
                 value={formData.email}
@@ -302,18 +305,18 @@ export default function InvestmentOpportunitiesSection({
                 placeholder="Email*"
                 required
                 className="w-full px-0 py-2 border-0 border-b border-zinc-300 focus:border-zinc-600 focus:outline-none bg-transparent placeholder-zinc-500"
-              />
+              /></AccessibleField>
             </div>
 
             <div>
-              <textarea
+              <AccessibleField label="Message"><textarea
                 name="message"
                 value={formData.message}
                 onChange={handleInputChange}
                 placeholder="Message"
                 rows={4}
                 className="w-full px-0 py-2 border-0 border-b border-zinc-300 focus:border-zinc-600 focus:outline-none bg-transparent placeholder-zinc-500 resize-y"
-              />
+              /></AccessibleField>
             </div>
 
             <div>
@@ -367,7 +370,7 @@ export default function InvestmentOpportunitiesSection({
                 disabled={isSubmitting}
                 className="bg-[#ffcb05] text-black hover:bg-[#e6b800] font-semibold py-3 px-6 rounded-full transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span>{isSubmitting ? "SENDING..." : "SUBMIT"}</span>
+                <span>{isSubmitting ? "Submitting..." : "Submit"}</span>
                 {!isSubmitting && (
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

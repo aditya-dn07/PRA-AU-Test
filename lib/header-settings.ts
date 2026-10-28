@@ -134,7 +134,7 @@ const HEADER_QUERY = `*[_type == "headerSettings" && _id == "headerSettings"][0]
 
 export async function getHeaderSettings(): Promise<HeaderSettingsData | null> {
   try {
-    const data = await client.fetch<HeaderSettingsData>(HEADER_QUERY);
+    const data = await client.fetch<HeaderSettingsData>(HEADER_QUERY, {}, { next: { revalidate: 0 } });
     return data;
   } catch (error) {
     console.error("Error fetching header settings:", error);

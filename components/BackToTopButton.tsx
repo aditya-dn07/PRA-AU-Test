@@ -8,9 +8,10 @@ interface BackToTopButtonProps {
 
 const BackToTopButton: React.FC<BackToTopButtonProps> = ({ label = "BACK TO TOP" }) => {
   return (
-    <div className="flex items-center space-x-2">
+    <div className="site-back-to-top flex items-center space-x-2">
       <span className="text-[12px] tracking-[0.2em] uppercase text-white urw-bold">{label}</span>
       <button
+        aria-label={label}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-[#ffcb05] text-black transition-colors"
       >

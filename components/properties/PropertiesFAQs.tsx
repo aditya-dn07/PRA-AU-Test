@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
@@ -13,6 +15,7 @@ interface FAQItem {
   id: number;
   question: string;
   answer: string;
+  answerRich?: import("sanity").PortableTextBlock[];
 }
 
 export default function PropertiesFAQs() {
@@ -42,6 +45,7 @@ export default function PropertiesFAQs() {
         id: index + 1,
         question: faq.question,
         answer: faq.answer,
+      answerRich: getRichField(faq, "answer"),
       }))
     : [
         {
@@ -114,6 +118,10 @@ export default function PropertiesFAQs() {
                 <div
                   className="py-6 cursor-pointer group"
                   onClick={() => toggleExpanded(item.id)}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={expandedItem === (item.id)}
+                  onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleExpanded(item.id); } }}
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-medium text-zinc-800 pr-8 urw-bold">
@@ -147,7 +155,7 @@ export default function PropertiesFAQs() {
                 >
                   <div className="pb-6 pt-2">
                     <p className="text-zinc-700 leading-relaxed sentient-light md:text-[18px]">
-                      {item.answer}
+                      {<RichContent value={getRichField(item, "answer")} fallback={item.answer} />}
                     </p>
                   </div>
                 </div>

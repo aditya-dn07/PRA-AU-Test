@@ -14,7 +14,8 @@ export interface LegalBannerSection {
 
 export interface LegalContentSectionItem {
   heading?: string;
-  content?: any[]; // Block content
+  content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[]; // Block content
   items?: string[]; // List items
 }
 

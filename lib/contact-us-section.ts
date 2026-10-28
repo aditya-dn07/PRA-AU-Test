@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface ContactUsSectionData {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   contactInfo?: {
     phone?: string;
     email?: string;

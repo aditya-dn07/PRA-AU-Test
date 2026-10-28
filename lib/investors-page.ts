@@ -17,6 +17,7 @@ export interface InvestorsHeroSection {
   tagline?: string;
   heading?: string;
   body?: string;
+  bodyRich?: import("sanity").PortableTextBlock[];
   ctaText?: string;
   ctaLink?: string;
   secondaryCtaText?: string;
@@ -26,6 +27,7 @@ export interface InvestorsHeroSection {
 export interface InvestorsOpportunitiesSection {
   sectionHeading?: string;
   sectionDescription?: string;
+  sectionDescriptionRich?: import("sanity").PortableTextBlock[];
   searchHeading?: string;
   locationLabel?: string;
   bedroomsLabel?: string;
@@ -34,6 +36,7 @@ export interface InvestorsOpportunitiesSection {
   featuredIntro?: string;
   featuredItems?: string[];
   featuredClosing?: string;
+  featuredClosingRich?: import("sanity").PortableTextBlock[];
   formTitle?: string;
 }
 
@@ -46,8 +49,10 @@ export interface InvestorsWhyInvestSection {
   tagline?: string;
   heading?: string;
   introParagraph?: string;
+  introParagraphRich?: import("sanity").PortableTextBlock[];
   benefits?: InvestorsWhyInvestBenefit[];
   closingParagraph?: string;
+  closingParagraphRich?: import("sanity").PortableTextBlock[];
   showImagePanel?: boolean;
   panelImage?: {
     asset?: {
@@ -58,6 +63,7 @@ export interface InvestorsWhyInvestSection {
   };
   panelHeading?: string;
   panelText?: string;
+  panelTextRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface InvestorsHowItWorksStep {
@@ -82,16 +88,20 @@ export interface InvestorsWhoInvestmentForSection {
   ctaButtonLink?: string;
   sectionHeading?: string;
   sectionIntro?: string;
+  sectionIntroRich?: import("sanity").PortableTextBlock[];
   items?: InvestorsWhoInvestmentForItem[];
   closingText?: string;
+  closingTextRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface InvestorsDevelopmentApproachSection {
   heading?: string;
   introParagraph?: string;
+  introParagraphRich?: import("sanity").PortableTextBlock[];
   approachIncludesLabel?: string;
   items?: string[];
   closingParagraph?: string;
+  closingParagraphRich?: import("sanity").PortableTextBlock[];
   image?: {
     asset?: {
       _id?: string;
@@ -104,14 +114,17 @@ export interface InvestorsDevelopmentApproachSection {
 export interface InvestorsRiskManagementSection {
   heading?: string;
   introParagraph?: string;
+  introParagraphRich?: import("sanity").PortableTextBlock[];
   focusLabel?: string;
   items?: string[];
   closingParagraph?: string;
+  closingParagraphRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface InvestorsFAQItem {
   question?: string;
   answer?: string;
+  answerRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface InvestorsFAQSection {
@@ -123,6 +136,7 @@ export interface InvestorsTestimonialItem {
   name?: string;
   role?: string;
   content?: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   image?: {
     asset?: {
       _id?: string;
@@ -136,12 +150,14 @@ export interface InvestorsTestimonialItem {
 export interface InvestorsTestimonialsSection {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   testimonials?: InvestorsTestimonialItem[];
 }
 
 export interface InvestorsBuildValueSection {
   heading?: string;
   introParagraph?: string;
+  introParagraphRich?: import("sanity").PortableTextBlock[];
   cta1Text?: string;
   cta1Link?: string;
   cta2Text?: string;

@@ -1,14 +1,18 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 interface HomeownersInvestorsSectionProps {
   /** Left tile */
   leftHeading?: string;
   leftSubheading?: string;
   leftBody?: string;
+  leftBodyRich?: import("sanity").PortableTextBlock[];
   /** Right tile */
   rightHeading?: string;
   rightSubheading?: string;
   rightBody?: string;
+  rightBodyRich?: import("sanity").PortableTextBlock[];
 }
 
 const defaultLeft = {
@@ -28,10 +32,10 @@ const defaultRight = {
 export default function HomeownersInvestorsSection({
   leftHeading = defaultLeft.heading,
   leftSubheading = defaultLeft.subheading,
-  leftBody = defaultLeft.body,
+  leftBody = defaultLeft.body, leftBodyRich,
   rightHeading = defaultRight.heading,
   rightSubheading = defaultRight.subheading,
-  rightBody = defaultRight.body,
+  rightBody = defaultRight.body, rightBodyRich,
 }: HomeownersInvestorsSectionProps) {
   return (
     <section className="bg-white py-16 md:py-20 px-6 lg:px-16 border-b border-zinc-200">
@@ -49,13 +53,13 @@ export default function HomeownersInvestorsSection({
                 {leftSubheading}
               </h3>
             )}
-            {leftBody && (
+            {<RichContent value={leftBodyRich} fallback={leftBody && (
               <div className="text-zinc-600 text-base leading-relaxed space-y-4">
                 {leftBody.split(/\n\n+/).map((para, i) => (
                   <p key={i}>{para.trim()}</p>
                 ))}
               </div>
-            )}
+            )} />}
           </div>
 
           {/* Right tile – left border is the middle line */}
@@ -70,13 +74,13 @@ export default function HomeownersInvestorsSection({
                 {rightSubheading}
               </h3>
             )}
-            {rightBody && (
+            {<RichContent value={rightBodyRich} fallback={rightBody && (
               <div className="text-zinc-600 text-base leading-relaxed space-y-4">
                 {rightBody.split(/\n\n+/).map((para, i) => (
                   <p key={i}>{para.trim()}</p>
                 ))}
               </div>
-            )}
+            )} />}
           </div>
         </div>
       </div>

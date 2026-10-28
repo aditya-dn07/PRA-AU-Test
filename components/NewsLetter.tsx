@@ -1,4 +1,5 @@
 "use client";
+import AccessibleField from "@/components/AccessibleField";
 
 import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -97,11 +98,11 @@ export default function Newsletter() {
                     : "bg-red-50 text-red-800 border border-red-200"
                 }`}
               >
-                <p className="font-medium">{submitStatus.message}</p>
+                <p className="font-medium" role="alert" aria-live="polite">{submitStatus.message}</p>
               </div>
             )}
             <div className="flex flex-col sm:flex-row gap-4">
-              <input
+              <AccessibleField label="Enter your email address"><input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -109,7 +110,7 @@ export default function Newsletter() {
                 required
                 disabled={isSubmitting}
                 className="flex-1 px-4 py-3 rounded-full border-1 focus:outline-none focus:ring-2 focus:ring-black/50 text-gray-900 placeholder-gray-800 min-w-[250px] disabled:opacity-50 disabled:cursor-not-allowed"
-              />
+              /></AccessibleField>
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -137,7 +138,7 @@ export default function Newsletter() {
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                       ></path>
                     </svg>
-                    SUBSCRIBING...
+                    Submitting...
                   </>
                 ) : (
                   "Submit"

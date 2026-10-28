@@ -4,6 +4,7 @@ export interface PropertiesBuyerPathwaysSectionData {
   heading: string;
   firstHomeBuyerTitle: string;
   firstHomeBuyerDescription: string;
+  firstHomeBuyerDescriptionRich?: import("sanity").PortableTextBlock[];
   firstHomeBuyerCtaText: string;
   firstHomeBuyerCtaLink: string;
   firstHomeBuyerImage?: {
@@ -15,6 +16,7 @@ export interface PropertiesBuyerPathwaysSectionData {
   };
   investorTitle: string;
   investorDescription: string;
+  investorDescriptionRich?: import("sanity").PortableTextBlock[];
   investorCtaText: string;
   investorCtaLink: string;
   investorImage?: {

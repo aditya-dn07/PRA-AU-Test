@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -60,7 +62,7 @@ const DEFAULT_HERO: InvestorsHeroSection = {
     "Smart property investment starts with choosing the right development partner.",
     "At PRA Developments, we work closely with investors to deliver high-quality residential developments designed for long-term value, strong rental demand, and sustainable growth. From site selection to project delivery, our team manages the entire process, giving investors clarity, confidence, and peace of mind at every stage.",
   ].join("\n\n"),
-  ctaText: "Let's get started",
+  ctaText: "Contact Us",
   ctaLink: "/contact-us",
   secondaryCtaText: "Download our Investors Guide",
   secondaryCtaLink: "/resources",
@@ -108,7 +110,7 @@ export default function InvestorsPageClient({
           {/* Body paragraph(s) */}
           <div className="max-w-3xl">
             <p className="text-base md:text-lg text-white/95 sentient-light leading-relaxed whitespace-pre-line">
-              {body}
+              {<RichContent value={getRichField(hero, "body")} fallback={body} />}
             </p>
           </div>
 
@@ -185,7 +187,8 @@ export default function InvestorsPageClient({
                 const items =
                   section?.items?.length ?
                     section.items.filter(
-                      (i): i is { question: string; answer: string } =>
+                      (i): i is { question: string; answer: string
+  answerRich?: import("sanity").PortableTextBlock[]; } =>
                         Boolean(i.question && i.answer),
                     )
                   : DEFAULT_FAQ_ITEMS;

@@ -1,4 +1,5 @@
 "use client";
+import AccessibleField from "@/components/AccessibleField";
 
 import React, { useState } from "react";
 import { motion, useInView } from "framer-motion";
@@ -156,14 +157,14 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                       : "bg-red-50 text-red-800 border border-red-200"
                   }`}
                 >
-                  <p className="text-sm font-medium">{submitStatus.message}</p>
+                  <p className="text-sm font-medium" role="alert" aria-live="polite">{submitStatus.message}</p>
                 </div>
               )}
 
               {/* Company Name and Trade Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <input
+                  <AccessibleField label="Name of Company"><input
                     type="text"
                     name="companyName"
                     value={formData.companyName}
@@ -171,10 +172,10 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                     placeholder="Name of Company*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
                 <div>
-                  <input
+                  <AccessibleField label="What is your trade?"><input
                     type="text"
                     name="trade"
                     value={formData.trade}
@@ -182,14 +183,14 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                     placeholder="What is your trade?*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
               </div>
 
               {/* First Name and Last Name Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <input
+                  <AccessibleField label="First Name"><input
                     type="text"
                     name="firstName"
                     value={formData.firstName}
@@ -197,10 +198,10 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                     placeholder="First Name*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
                 <div>
-                  <input
+                  <AccessibleField label="Last Name"><input
                     type="text"
                     name="lastName"
                     value={formData.lastName}
@@ -208,14 +209,14 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                     placeholder="Last Name*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
               </div>
 
               {/* Phone and Email Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <input
+                  <AccessibleField label="Phone"><input
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -223,10 +224,10 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                     placeholder="Phone*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
                 <div>
-                  <input
+                  <AccessibleField label="Contact Email"><input
                     type="email"
                     name="email"
                     value={formData.email}
@@ -234,13 +235,13 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                     placeholder="Contact Email*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
               </div>
 
               {/* City Field */}
               <div>
-                <input
+                <AccessibleField label="What city do you operate in?"><input
                   type="text"
                   name="city"
                   value={formData.city}
@@ -248,12 +249,12 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                   placeholder="What city do you operate in?*"
                   required
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                />
+                /></AccessibleField>
               </div>
 
               {/* Team Size Field */}
               <div>
-                <input
+                <AccessibleField label="What's your team size and current availability?"><input
                   type="text"
                   name="teamSize"
                   value={formData.teamSize}
@@ -261,24 +262,24 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                   placeholder="What's your team size and current availability?*"
                   required
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                />
+                /></AccessibleField>
               </div>
 
               {/* Years Trading Field */}
               <div>
-                <input
+                <AccessibleField label="How many years has the company been trading?"><input
                   type="text"
                   name="yearsTrading"
                   value={formData.yearsTrading}
                   onChange={handleInputChange}
                   placeholder="How many years has the company been trading?"
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                />
+                /></AccessibleField>
               </div>
 
               {/* Health & Safety Policy Dropdown */}
               <div>
-                <select
+                <AccessibleField label="health Safety Policy"><select
                   name="healthSafetyPolicy"
                   value={formData.healthSafetyPolicy}
                   onChange={handleInputChange}
@@ -290,19 +291,19 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                   <option value="yes">Yes</option>
                   <option value="no">No</option>
                   <option value="in-progress">In Progress</option>
-                </select>
+                </select></AccessibleField>
               </div>
 
               {/* Additional Notes Field */}
               <div>
-                <textarea
+                <AccessibleField label="Additional Notes"><textarea
                   name="additionalNotes"
                   value={formData.additionalNotes}
                   onChange={handleInputChange}
                   placeholder="Additional Notes"
                   rows={1}
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500 resize-none"
-                />
+                /></AccessibleField>
               </div>
 
               {/* Required Fields Note and Submit Button */}
@@ -313,7 +314,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                   disabled={isSubmitting}
                   className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                 >
-                  {isSubmitting ? "SUBMITTING..." : "SUBMIT"}
+                  {isSubmitting ? "Submitting..." : "Submit"}
                   {!isSubmitting && (
                     <svg
                       className="ml-2 w-5 h-5"

@@ -1,4 +1,6 @@
 "use client";
+import { useHeaderSettings } from "@/components/HeaderSettingsProvider";
+import { useDialog } from "@/lib/use-dialog";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -14,8 +16,9 @@ import {
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
 export default function Navbar() {
+  const initialHeaderSettings = useHeaderSettings();
   const [headerSettings, setHeaderSettings] =
-    useState<HeaderSettingsData | null>(null);
+    useState<HeaderSettingsData | null>(initialHeaderSettings ?? null);
   const [openDropdowns, setOpenDropdowns] = useState<{
     [key: number]: boolean;
   }>({});
@@ -28,8 +31,12 @@ export default function Navbar() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  // Fetch header settings on mount
+  // Standalone usage can fetch; the app supplies settings from the server.
   useEffect(() => {
+    if (initialHeaderSettings !== undefined) {
+      setHeaderSettings(initialHeaderSettings);
+      return;
+    }
     const fetchHeaderSettings = async () => {
       try {
         const settings = await getHeaderSettings();
@@ -39,7 +46,7 @@ export default function Navbar() {
       }
     };
     fetchHeaderSettings();
-  }, []);
+  }, [initialHeaderSettings]);
 
   // Fallback values (current hardcoded data)
   const defaultSettings: HeaderSettingsData = useMemo(
@@ -145,7 +152,7 @@ export default function Navbar() {
       callUsButton: {
         enabled: true,
         actionType: "redirect",
-        label: "CONTACT US",
+        label: "Contact Us",
         url: "/contact-us",
       },
     }),
@@ -161,7 +168,7 @@ export default function Navbar() {
   const callUsButton = settings.callUsButton || {
     enabled: true,
     actionType: "redirect" as const,
-    label: "CONTACT US",
+    label: "Contact Us",
     url: "/contact-us",
   };
 
@@ -249,18 +256,9 @@ export default function Navbar() {
     };
   }, [dropdownTimeouts]);
 
-  // Prevent body scroll when sidebar is open
-  useEffect(() => {
-    if (isSidebarOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
 
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isSidebarOpen]);
+
+  const menuDialog = useDialog(isSidebarOpen, handleSidebarToggle);
 
   const renderNavLink = (link: NavigationLink, index: number) => {
     if (
@@ -273,7 +271,7 @@ export default function Navbar() {
           key={index}
           className="relative"
           onMouseEnter={() => handleDropdownMouseEnter(index)}
-          onMouseLeave={() => handleDropdownMouseLeave(index)}
+          onMouseLeave={() => handleDropdownMouseLeave(index)} onFocus={() => handleDropdownMouseEnter(index)}
         >
           {link.url ? (
             <Link
@@ -288,21 +286,21 @@ export default function Navbar() {
               </span>
             </Link>
           ) : (
-            <div className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer">
+            <button className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer" type="button" aria-expanded={!!openDropdowns[index]} onFocus={() => handleDropdownMouseEnter(index)} onClick={() => handleDropdownMouseEnter(index)}>
               <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                 {link.label}
               </span>
               <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
                 {link.label}
               </span>
-            </div>
+            </button>
           )}
 
           {openDropdowns[index] && (
             <div
               className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50 urw-bold"
               onMouseEnter={() => handleDropdownMouseEnter(index)}
-              onMouseLeave={() => handleDropdownMouseLeave(index)}
+              onMouseLeave={() => handleDropdownMouseLeave(index)} onFocus={() => handleDropdownMouseEnter(index)}
             >
               <div className="py-2">
                 {link.dropdownItems!.map(
@@ -324,7 +322,7 @@ export default function Navbar() {
                             handleSubDropdownMouseLeave(index, itemIndex)
                           }
                         >
-                          <div className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200 cursor-pointer">
+                          <button className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200 cursor-pointer" type="button" aria-expanded={!!openSubDropdowns[subKey]} onFocus={() => handleSubDropdownMouseEnter(index, itemIndex)}>
                             {item.label}
                             <svg
                               className="inline-block ml-2 w-4 h-4"
@@ -339,7 +337,7 @@ export default function Navbar() {
                                 d="M9 5l7 7-7 7"
                               />
                             </svg>
-                          </div>
+                          </button>
 
                           {openSubDropdowns[subKey] && (
                             <div
@@ -435,7 +433,7 @@ export default function Navbar() {
 
       {/* Sidebar */}
       {isSidebarOpen && (
-        <div className="fixed inset-0 z-[9999] overflow-hidden">
+        <div ref={menuDialog} role="dialog" aria-modal="true" aria-label="Navigation menu" tabIndex={-1} className="fixed inset-0 z-[9999] overflow-y-auto">
           {/* Animated Background Circle */}
           <div
             className={`absolute top-0 left-1/2 bg-[#8C7368] transition-all duration-800 ease-out ${
@@ -471,7 +469,9 @@ export default function Navbar() {
 
           {/* Close button */}
           <button
-            onClick={handleSidebarToggle}
+            aria-label="Open navigation menu"
+                    aria-expanded={isSidebarOpen}
+                    onClick={handleSidebarToggle}
             className={`absolute top-4 right-4 text-white hover:text-gray-300 transition-all duration-300 z-[10000] ${
               isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
             }`}
@@ -554,7 +554,7 @@ export default function Navbar() {
                         href={callUsButton.url || "/contact-us"}
                         className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-[12px] font-semibold urw-bold uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
                       >
-                        <span>{callUsButton.label || "CONTACT US"}</span>
+                        <span>{callUsButton.label || "Contact Us"}</span>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           fill="none"
@@ -574,7 +574,9 @@ export default function Navbar() {
 
               {/* Hamburger Menu */}
               <button
-                onClick={handleSidebarToggle}
+                aria-label="Open navigation menu"
+                    aria-expanded={isSidebarOpen}
+                    onClick={handleSidebarToggle}
                 className="text-black hover:text-gray-600 transition-colors"
               >
                 <svg

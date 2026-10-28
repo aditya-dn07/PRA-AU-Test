@@ -1,4 +1,6 @@
+import { normalizeCMSLinks } from "@/lib/internal-links";
 import "dotenv/config";
+import { withRichTextProjection } from "@/lib/rich-text";
 import { createClient, type SanityClient } from "next-sanity";
 
 /**
@@ -37,12 +39,12 @@ function withSafeFetch(clientInstance: SanityClient): SanityClient {
         ) => {
           try {
             if (options !== undefined) {
-              return await rawFetch(query, params ?? {}, options);
+              return normalizeCMSLinks(await rawFetch(withRichTextProjection(query), params ?? {}, options));
             }
             if (params !== undefined) {
-              return await rawFetch(query, params);
+              return normalizeCMSLinks(await rawFetch(withRichTextProjection(query), params));
             }
-            return await rawFetch(query);
+            return normalizeCMSLinks(await rawFetch(withRichTextProjection(query)));
           } catch (error) {
             console.error("[sanity] fetch failed:", error);
             return null;

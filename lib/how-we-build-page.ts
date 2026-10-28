@@ -40,6 +40,7 @@ export interface HowWeBuildBuildingProcessSection {
 export interface HowWeBuildCTASection {
   heading?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   email?: string;
   phone?: string;
 }

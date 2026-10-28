@@ -5,6 +5,7 @@ import {
   DEFAULT_TWITTER_SITE,
   SITE_NAME,
   SITE_URL,
+  canonicalUrl,
 } from "./seo-defaults";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import type { Metadata } from "next";
@@ -20,6 +21,7 @@ export interface SEOBannerSection {
     };
   };
   subheading?: string;
+  subheadingRich?: import("sanity").PortableTextBlock[];
   trustSignals?: string[];
   breadcrumbLabel?: string;
 }
@@ -27,6 +29,7 @@ export interface SEOBannerSection {
 export interface SEOBoldVisionSection {
   heading?: string;
   text?: string;
+  textRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface SEOQuickAnswerSection {
@@ -34,6 +37,7 @@ export interface SEOQuickAnswerSection {
   smallHeading?: string;
   heading?: string;
   text?: string;
+  textRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface SEOWhyTownhousesSection {
@@ -41,9 +45,11 @@ export interface SEOWhyTownhousesSection {
   smallHeading?: string;
   heading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   benefitsLabel?: string;
   benefits?: string[];
   closingText?: string;
+  closingTextRich?: import("sanity").PortableTextBlock[];
   ctaLabel?: string;
   ctaUrl?: string;
 }
@@ -53,8 +59,10 @@ export interface SEOWhyTownhousesPopularitySection {
   smallHeading?: string;
   heading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   benefits?: string[];
   closingText?: string;
+  closingTextRich?: import("sanity").PortableTextBlock[];
   ctaLabel?: string;
   ctaUrl?: string;
 }
@@ -64,6 +72,7 @@ export interface SEOTypesOfTownhousesSection {
   smallHeading?: string;
   heading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   image?: {
     asset?: {
       _id?: string;
@@ -84,6 +93,7 @@ export interface SEOWhyBuyReadyMadeSection {
   sectionTitle?: string;
   heading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   features?: Array<{
     image?: {
       asset?: {
@@ -103,6 +113,7 @@ export interface SEOTownhousesIdealForSection {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   cards?: Array<{
     title?: string;
     description?: string;
@@ -137,6 +148,7 @@ export interface SEOCurrentTownhouseDevelopmentsSection {
   smallHeading?: string;
   heading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface SEOBuildingFeaturesSection {
@@ -144,6 +156,7 @@ export interface SEOBuildingFeaturesSection {
   sectionTitle?: string;
   heading?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   features?: Array<{
     image?: {
       asset?: {
@@ -177,8 +190,10 @@ export interface SEOLivingInCCSection {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: PortableTextBlock[] | null;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   listItems?: string[];
   closingText?: string;
+  closingTextRich?: import("sanity").PortableTextBlock[];
   ctaLabel?: string;
   ctaUrl?: string;
   displayType?: "image" | "map";
@@ -218,6 +233,7 @@ export interface SEOWhyBuySection {
   heading?: string;
   subHeading?: string;
   introText?: PortableTextBlock[] | null;
+  introTextRich?: import("sanity").PortableTextBlock[];
   cards?: SEOWhyBuyCard[];
 }
 
@@ -229,6 +245,7 @@ export interface SEOFAQSection {
     id: number;
     question: string;
     answer: string;
+  answerRich?: import("sanity").PortableTextBlock[];
   }>;
 }
 
@@ -261,9 +278,11 @@ export interface SEOHomeownersInvestorsSection {
   leftHeading?: string;
   leftSubheading?: string;
   leftBody?: string;
+  leftBodyRich?: import("sanity").PortableTextBlock[];
   rightHeading?: string;
   rightSubheading?: string;
   rightBody?: string;
+  rightBodyRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface SEOOffPlanConfidenceSection {
@@ -271,6 +290,7 @@ export interface SEOOffPlanConfidenceSection {
   smallHeading?: string;
   heading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   listTitle?: string;
   listItems?: string[];
   ctaLabel?: string;
@@ -309,6 +329,7 @@ export interface SEOWhatMakesPRADifferentSection {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   cards?: Array<{
     title?: string;
     description?: string;
@@ -322,6 +343,7 @@ export interface SEOFinalCtaSection {
   showSection?: boolean;
   heading?: string;
   content?: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   primaryCtaText?: string;
   primaryCtaLink?: string;
   secondaryCtaText?: string;
@@ -782,10 +804,10 @@ export function convertSEOAndOtherPageToMetadata(
   fallbackDescription?: string
 ): Metadata {
   const seo = pageData?.seoSettings;
-  const title = seo?.metaTitle || fallbackTitle;
+  const title = (seo?.metaTitle || fallbackTitle)?.replace("PRA Developmts", "PRA Developments");
   const description = seo?.metaDescription || fallbackDescription;
-  const canonical = seo?.canonicalUrl;
-  const ogTitle = seo?.ogTitle || title;
+  const canonical = canonicalUrl(`/${pageData?.slug?.current || ""}`, seo?.canonicalUrl);
+  const ogTitle = (seo?.ogTitle || title)?.replace("PRA Developmts", "PRA Developments");
   const ogDescription = seo?.ogDescription || description;
   const ogImageUrl = seo?.ogImage ? getSanityImageUrl(seo.ogImage) : undefined;
   const ogImageAlt = seo?.ogImageAltText || seo?.ogImage?.alt || title;
@@ -807,6 +829,7 @@ export function convertSEOAndOtherPageToMetadata(
       follow: seo?.robotsFollow === "follow" || seo?.robotsFollow === undefined,
     },
     openGraph: {
+      locale: "en_AU",
       title: ogTitle || undefined,
       description: ogDescription || undefined,
       images: [socialImage],

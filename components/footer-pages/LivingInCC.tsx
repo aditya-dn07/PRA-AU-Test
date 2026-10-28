@@ -1,3 +1,5 @@
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,10 +10,12 @@ interface LivingInCCProps {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: string | any[] | null;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   /** Optional bullet list (e.g. Coastal charm, Excellent schools). Rendered after bodyText when provided. */
   listItems?: string[];
   /** Optional closing paragraph after listItems. */
   closingText?: string;
+  closingTextRich?: import("sanity").PortableTextBlock[];
   /** CTA button text (editable in Sanity, e.g. Contact Us) */
   ctaLabel?: string;
   /** CTA button URL (editable in Sanity, e.g. /contact-us) */
@@ -49,9 +53,9 @@ const extractIframeUrl = (input: string | undefined): string | undefined => {
 const LivingInCC: React.FC<LivingInCCProps> = ({
   smallHeading = "LIVING IN PERTH",
   mainHeading = "Discover the Beat of Community Living",
-  bodyText = "Exceptional Perth New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.",
+  bodyText = "Exceptional Perth New Developments for Sale. Experience the natural beauty of rolling hills, sandy beaches, and lush green parks. Connect with a vibrant community that offers a welcoming atmosphere and a perfect blend of tradition and contemporary style, creating a true sense of belonging.", bodyTextRich,
   listItems,
-  closingText,
+  closingText, closingTextRich,
   ctaLabel = "Contact Us",
   ctaUrl = "/contact-us",
   displayType = "image",
@@ -68,9 +72,9 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
           <div className="space-y-6">
             {/* Small heading with yellow underline */}
             <div className="space-y-2">
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                 {smallHeading}
-              </h3>
+              </p>
               <div className="w-16 h-1 bg-[#ffcb05]"></div>
             </div>
 
@@ -86,7 +90,7 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
               ) : (
                 bodyText && (
                   <p className="text-lg md:text-[22px] text-zinc-600 leading-relaxed sentient-light">
-                    {bodyText}
+                    {<RichContent value={bodyTextRich} fallback={bodyText} />}
                   </p>
                 )
               )}
@@ -103,11 +107,11 @@ const LivingInCC: React.FC<LivingInCCProps> = ({
               </ul>
             )}
             {/* Optional closing paragraph */}
-            {closingText && (
+            {<RichContent value={closingTextRich} fallback={closingText && (
               <p className="text-lg md:text-[22px] text-zinc-600 leading-relaxed sentient-light pt-2">
                 {closingText}
               </p>
-            )}
+            )} />}
 
             {/* CTA button - left side below content (editable in Sanity) */}
             <div className="flex justify-start mt-8">

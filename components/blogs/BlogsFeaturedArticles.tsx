@@ -1,3 +1,5 @@
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 import Link from "next/link";
 import Image from "next/image";
 import { GoArrowRight } from "react-icons/go";
@@ -62,11 +64,11 @@ export default function BlogsFeaturedArticles({
                 <h3 className="text-lg md:text-xl font-bold text-zinc-800 urw-bold leading-tight mb-2 group-hover:text-[#ffcb05] transition-colors line-clamp-2">
                   {article.title}
                 </h3>
-                {article.excerpt && (
+                {<RichContent value={getRichField(article, "excerpt")} fallback={article.excerpt && (
                   <p className="text-zinc-600 text-sm md:text-base sentient-light line-clamp-2 mb-4 flex-1">
                     {article.excerpt}
                   </p>
-                )}
+                )} />}
                 <span className="inline-flex items-center gap-2 text-zinc-700 group-hover:text-[#ffcb05] transition-colors sentient-bold text-sm">
                   Read article
                   <GoArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

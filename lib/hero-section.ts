@@ -3,7 +3,9 @@ import { client } from "@/sanity/lib/client";
 export interface HeroSectionData {
   title?: string;
   subheadline?: string;
+  subheadlineRich?: import("sanity").PortableTextBlock[];
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   image?: {
     asset?: {
       _id?: string;

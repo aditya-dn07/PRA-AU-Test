@@ -1,8 +1,10 @@
 "use client";
+import Link from "next/link";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
   getLatestBlogsSection,
   LatestBlogsSectionData,
@@ -22,7 +24,6 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
   );
   const [latestBlogsSection, setLatestBlogsSection] =
     useState<LatestBlogsSectionData | null>(initialData ?? null);
-  const router = useRouter();
 
   useEffect(() => {
     if (initialData !== undefined) return;
@@ -42,9 +43,6 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
     setCurrentIndex((prev) => (prev - 1 + blogCards.length) % blogCards.length);
   };
 
-  const handleCardClick = (slug: string) => {
-    router.push(`/blogs/${slug}`);
-  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const touchStartX = e.touches[0].clientX;
@@ -90,26 +88,26 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-zinc-700 urw-bold leading-tight">
             {latestBlogsSection?.title || "Our Latest Blogs"}
           </h2>
-          {latestBlogsSection?.subtitle && (
+          {<RichContent value={getRichField(latestBlogsSection, "subtitle")} fallback={latestBlogsSection?.subtitle && (
             <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
               {latestBlogsSection.subtitle}
             </p>
-          )}
+          )} />}
         </div>
 
         {/* Desktop View - 3 cards in a row */}
         <div className="hidden md:grid md:grid-cols-3 md:gap-8">
           {blogCards.map((card) => (
-            <div
+            <Link
               key={card.slug}
-              className="relative h-80 md:h-[500px] overflow-hidden group cursor-pointer"
-              onClick={() => handleCardClick(card.slug)}
+              className="block relative h-80 md:h-[500px] overflow-hidden group cursor-pointer"
+              href={`/blogs/${card.slug}`}
             >
               <Image
                 src={card.image}
                 alt={card.title}
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
               />
               <div className="absolute inset-0 bg-black/20 bg-opacity-40" />
               <div className="absolute bottom-6 left-6 right-6">
@@ -117,7 +115,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
                   {card.title}
                 </h3>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -133,15 +131,15 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
             >
               {blogCards.map((card) => (
                 <div key={card.slug} className="w-full flex-shrink-0 px-4">
-                  <div
-                    className="relative h-96 overflow-hidden cursor-pointer"
-                    onClick={() => handleCardClick(card.slug)}
+                  <Link
+                    className="block relative h-96 overflow-hidden cursor-pointer"
+                    href={`/blogs/${card.slug}`}
                   >
                     <Image
                       src={card.image}
                       alt={card.title}
                       fill
-                      className="object-cover"
+                      className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
                     />
                     <div className="absolute inset-0 bg-black/20 bg-opacity-40" />
                     <div className="absolute bottom-6 left-6 right-6">
@@ -149,7 +147,7 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
                         {card.title}
                       </h3>
                     </div>
-                  </div>
+                  </Link>
                 </div>
               ))}
             </div>
@@ -160,6 +158,8 @@ const LatestBlogs: React.FC<LatestBlogsProps> = ({
             {blogCards.map((_, index) => (
               <button
                 key={index}
+                aria-label={`Go to article ${index + 1}`}
+                aria-current={index === currentIndex ? "true" : undefined}
                 onClick={() => setCurrentIndex(index)}
                 className={`w-3 h-3 rounded-full transition-colors duration-200 ${
                   index === currentIndex ? "bg-gray-800" : "bg-gray-300"

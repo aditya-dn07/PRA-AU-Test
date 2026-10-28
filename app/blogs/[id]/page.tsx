@@ -1,3 +1,7 @@
+import RelatedPages from "@/components/RelatedPages";
+import { getRelatedLinks } from "@/lib/related-links";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
@@ -25,6 +29,7 @@ import {
   DEFAULT_TWITTER_SITE,
   SITE_NAME,
   SITE_URL,
+  canonicalUrl,
 } from "@/lib/seo-defaults";
 
 /**
@@ -38,7 +43,7 @@ function convertBlogSEOToMetadata(
   const seo = blog?.seo;
   const title = seo?.metaTitle || fallbackTitle || blog?.title;
   const description = seo?.metaDescription || fallbackDescription || blog?.excerpt;
-  const canonical = seo?.canonicalUrl;
+  const canonical = canonicalUrl(`/blogs/${blog?.slug || ""}`, seo?.canonicalUrl);
   const ogTitle = seo?.ogTitle || title;
   const ogDescription = seo?.ogDescription || description;
   const ogImageUrl = seo?.ogImage
@@ -63,6 +68,7 @@ function convertBlogSEOToMetadata(
       follow: seo?.robotsFollow === "follow" || seo?.robotsFollow === undefined,
     },
     openGraph: {
+      locale: "en_AU",
       title: ogTitle || undefined,
       description: ogDescription || undefined,
       images: ogImageUrl
@@ -123,14 +129,14 @@ const renderContent = (content: BlogContentBlock[]) => {
         const HeadingComponent = level === 1 ? "h2" : level === 2 ? "h2" : "h3";
         return (
           <HeadingComponent key={index} className={headingClasses[(level === 1 ? 1 : level) as keyof typeof headingClasses]}>
-            {item.text}
+            {<RichContent value={getRichField(item, "text")} fallback={item.text} />}
           </HeadingComponent>
         );
 
       case "paragraph":
         return (
           <p key={index} className="text-zinc-700 text-lg leading-relaxed mb-6 sentient-light">
-            {item.text}
+            {<RichContent value={getRichField(item, "text")} fallback={item.text} />}
           </p>
         );
 
@@ -142,7 +148,7 @@ const renderContent = (content: BlogContentBlock[]) => {
                 src={item.src || ""}
                 alt={item.alt || ""}
                 fill
-                className="object-cover"
+                className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
             </div>
             {item.caption && (
@@ -176,6 +182,21 @@ export default async function BlogPage({
     getAllBlogs(),
     getBlogsPageData(),
   ]);
+
+  const articleUrl = canonicalUrl(`/blogs/${slug}`, blog.seo?.canonicalUrl);
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${articleUrl}#article`,
+    headline: blog.title,
+    description: blog.excerpt,
+    image: blog.image ? [new URL(blog.image, SITE_URL).toString()] : undefined,
+    mainEntityOfPage: articleUrl,
+    datePublished: blog.publishedAt && !Number.isNaN(Date.parse(blog.publishedAt)) ? blog.publishedAt : undefined,
+    dateModified: blog._updatedAt && !Number.isNaN(Date.parse(blog._updatedAt)) ? blog._updatedAt : undefined,
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    ...(blog.authorBusinessBlock?.companyName ? { author: { "@type": "Organization", name: blog.authorBusinessBlock.companyName } } : {}),
+  };
 
   const currentIndex = allBlogs.findIndex((b) => b.slug === slug);
   const prevBlog =
@@ -263,7 +284,7 @@ export default async function BlogPage({
   const tipsTitle = tips?.title ?? "Tips to Maximize Your Design";
 
   const conclusion = blog.conclusionSection;
-  const hasConclusion = conclusion?.body && conclusion.body.trim().length > 0;
+  const hasConclusion = getRichField(conclusion, "body") || (conclusion?.body && conclusion.body.trim().length > 0);
   const conclusionTitle = conclusion?.title ?? "Conclusion";
   const conclusionBody = conclusion?.body?.trim() ?? "";
 
@@ -306,8 +327,11 @@ export default async function BlogPage({
    * 11. Internal CTA / Footer CTA → Blogs Page settings
    */
 
+  const relatedPages = await getRelatedLinks("blog", slug);
+
   return (
     <>
+      <script type="application/ld+json" id="article-schema" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
       <PageStructuredData structuredData={blog.seo?.structuredData} />
       <Navbar />
 
@@ -357,7 +381,7 @@ export default async function BlogPage({
         >
           <div className="max-w-4xl mx-auto">
             <div className="space-y-4">
-              {introParagraphs.map((paragraph, i) => (
+              {getRichField(blog, "excerpt") ? <RichTextRenderer content={getRichField(blog, "excerpt")} paragraphClassName="text-zinc-700 text-lg md:text-xl leading-relaxed sentient-light" /> : introParagraphs.map((paragraph, i) => (
                 <p
                   key={i}
                   className="text-zinc-700 text-lg md:text-xl leading-relaxed sentient-light"
@@ -429,7 +453,7 @@ export default async function BlogPage({
                         </h3>
                       )}
                       <p className="text-zinc-700 text-lg leading-relaxed sentient-light">
-                        {item.text}
+                        {<RichContent value={getRichField(item, "text")} fallback={item.text} />}
                       </p>
                     </div>
                   </div>
@@ -524,14 +548,14 @@ export default async function BlogPage({
             <h2 className="text-3xl md:text-4xl font-bold text-black mb-4 urw-bold">
               {limitationsTitle}
             </h2>
-            {limitations?.intro && limitations.intro.trim() && (
+            {<RichContent value={getRichField(limitations, "intro")} fallback={limitations?.intro && limitations.intro.trim() && (
               <p
                 className="text-lg md:text-xl mb-8 sentient-light"
                 style={{ color: "#b91c1c" }}
               >
                 {limitations.intro.trim()}
               </p>
-            )}
+            )} />}
             <BlogLimitationsAccordion items={limitations!.items!} />
             <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
@@ -583,7 +607,7 @@ export default async function BlogPage({
       )}
 
       {/* 9. Conclusion — from Blog Post → Conclusion Section (styled block: light green bg, left green accent); rendered last */}
-      {hasConclusion && (
+      {<RichContent value={getRichField(conclusion, "body")} fallback={hasConclusion && (
         <section
           className="py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white"
           aria-label="Conclusion"
@@ -600,13 +624,13 @@ export default async function BlogPage({
                 {conclusionTitle}
               </h2>
               <p className="text-zinc-700 text-lg leading-relaxed sentient-light">
-                {conclusionBody}
+                <RichContent value={getRichField(conclusion, "body")} fallback={conclusionBody} />
               </p>
             </div>
             <div className="mt-8 h-px bg-zinc-200" aria-hidden="true" />
           </div>
         </section>
-      )}
+      )} />}
 
       {/* 10. Author / Business Info Block — from Blog Post → Author Business Block */}
       {hasAuthorBusiness && (
@@ -682,7 +706,7 @@ export default async function BlogPage({
                       src={prevBlog.image}
                       alt={prevBlog.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                     />
                   </div>
                   <div className="p-6">
@@ -693,7 +717,7 @@ export default async function BlogPage({
                       {prevBlog.title}
                     </h3>
                     <p className="text-gray-600 text-sm line-clamp-2">
-                      {prevBlog.excerpt}
+                      {<RichContent value={getRichField(prevBlog, "excerpt")} fallback={prevBlog.excerpt} />}
                     </p>
                   </div>
                 </div>
@@ -711,7 +735,7 @@ export default async function BlogPage({
                       src={nextBlog.image}
                       alt={nextBlog.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                     />
                   </div>
                   <div className="p-6">
@@ -722,7 +746,7 @@ export default async function BlogPage({
                       {nextBlog.title}
                     </h3>
                     <p className="text-gray-600 text-sm line-clamp-2">
-                      {nextBlog.excerpt}
+                      {<RichContent value={getRichField(nextBlog, "excerpt")} fallback={nextBlog.excerpt} />}
                     </p>
                   </div>
                 </div>
@@ -767,6 +791,7 @@ export default async function BlogPage({
         </div>
       </section>
 
+          <RelatedPages links={relatedPages} />
     </>
   );
 }

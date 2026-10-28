@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface PropertiesBelmontFocusSectionData {
   heading: string;
   content: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   bulletPoints: string[];
   ctaText: string;
   ctaLink: string;

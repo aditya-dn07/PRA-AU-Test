@@ -1,4 +1,5 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
 
 import Banner from "@/components/footer-pages/Banner";
 import QuickAnswerSection from "@/components/footer-pages/QuickAnswerSection";
@@ -217,7 +218,7 @@ export default function SEOSlugPageContent({
         description: "Ownership structure comparison.",
       },
     ],
-    ctaLabel: "INQUIRE NOW",
+    ctaLabel: "Contact Us",
     ctaUrl: "/contact-us",
   };
   const typesOfTownhousesSection =
@@ -542,6 +543,7 @@ export default function SEOSlugPageContent({
     smallHeading: string;
     heading: string;
     bodyText: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
     listTitle: string;
     listItems: string[];
     ctaLabel: string;
@@ -563,7 +565,7 @@ export default function SEOSlugPageContent({
       "Proven delivery track record",
       "Full plans and approvals shared upfront",
     ],
-    ctaLabel: "INQUIRE NOW",
+    ctaLabel: "Contact Us",
     ctaUrl: "/contact-us",
   };
   const offPlanConfidenceSection =
@@ -755,7 +757,7 @@ export default function SEOSlugPageContent({
       "Explore our current townhouse developments or speak with our team today to understand your best options in Belmont and surrounding Perth suburbs.",
     primaryCtaText: "👉 View Available Townhouses",
     primaryCtaLink: "#properties-section",
-    secondaryCtaText: "👉 Contact PRA Developments",
+    secondaryCtaText: "Contact Us",
     secondaryCtaLink: "/contact-us",
   };
   const finalCtaSection =
@@ -832,7 +834,8 @@ export default function SEOSlugPageContent({
   let faqPage: keyof typeof faqData = "general";
   let faqCustomTitle: string | undefined;
   let faqCustomQuestions:
-    | Array<{ id: number; question: string; answer: string }>
+    | Array<{ id: number; question: string; answer: string
+  answerRich?: import("sanity").PortableTextBlock[]; }>
     | undefined;
 
   if (pageData.faqSection) {
@@ -863,7 +866,7 @@ export default function SEOSlugPageContent({
               quickAnswerSection.smallHeading || "QUICK ANSWER"
             }
             heading={(quickAnswerSection.heading || "").replace(/\.+$/, "")}
-            text={quickAnswerSection.text || ""}
+            text={quickAnswerSection.text || ""} textRich={getRichField(quickAnswerSection, "text")}
           />
         )}
       {pageData.pageVariant === "forSale" &&
@@ -875,8 +878,8 @@ export default function SEOSlugPageContent({
               whyTownhousesPopularitySection.smallHeading || "MARKET SNAPSHOT"
             }
             heading={whyTownhousesPopularitySection.heading}
-            bodyText={whyTownhousesPopularitySection.bodyText || ""}
-            closingText={whyTownhousesPopularitySection.closingText}
+            bodyText={whyTownhousesPopularitySection.bodyText || ""} bodyTextRich={getRichField(whyTownhousesPopularitySection, "bodyText")}
+            closingText={whyTownhousesPopularitySection.closingText} closingTextRich={getRichField(whyTownhousesPopularitySection, "closingText")}
             benefits={whyTownhousesPopularityBenefitsPadded}
             ctaLabel={whyTownhousesPopularitySection.ctaLabel || "EXPLORE RESIDENCES"}
             ctaUrl={whyTownhousesPopularitySection.ctaUrl || "/properties"}
@@ -891,7 +894,7 @@ export default function SEOSlugPageContent({
               typesOfTownhousesSection.smallHeading || "TYPES"
             }
             heading={typesOfTownhousesSection.heading}
-            bodyText={typesOfTownhousesSection.bodyText}
+            bodyText={typesOfTownhousesSection.bodyText} bodyTextRich={getRichField(typesOfTownhousesSection, "bodyText")}
             imageSrc={
               typesOfTownhousesSection &&
               "image" in typesOfTownhousesSection &&
@@ -901,7 +904,7 @@ export default function SEOSlugPageContent({
             }
             imageAlt="Types of properties and homes"
             items={typesOfTownhousesSection.items || []}
-            ctaLabel={typesOfTownhousesSection.ctaLabel || "INQUIRE NOW"}
+            ctaLabel={typesOfTownhousesSection.ctaLabel || "Contact Us"}
             ctaUrl={typesOfTownhousesSection.ctaUrl || "/contact-us"}
           />
         )}
@@ -945,7 +948,7 @@ export default function SEOSlugPageContent({
               townhousesIdealForSection.smallHeading || "WHO THEY'RE FOR"
             }
             mainHeading={townhousesIdealForSection.mainHeading}
-            bodyText={townhousesIdealForSection.bodyText}
+            bodyText={townhousesIdealForSection.bodyText} bodyTextRich={getRichField(townhousesIdealForSection, "bodyText")}
             cards={townhousesIdealForCards}
             ctaLabel={townhousesIdealForSection.ctaLabel}
             ctaUrl={townhousesIdealForSection.ctaUrl ?? "/contact-us"}
@@ -973,7 +976,7 @@ export default function SEOSlugPageContent({
               "BUILDING DREAMS, ONE HOME AT A TIME"
             }
             mainHeading={whatMakesPRADifferentSection.mainHeading}
-            bodyText={whatMakesPRADifferentSection.bodyText}
+            bodyText={whatMakesPRADifferentSection.bodyText} bodyTextRich={getRichField(whatMakesPRADifferentSection, "bodyText")}
             cards={whatMakesPRADifferentCards}
             ctaLabel={whatMakesPRADifferentSection.ctaLabel}
             ctaUrl={whatMakesPRADifferentSection.ctaUrl ?? "/contact-us"}
@@ -984,9 +987,9 @@ export default function SEOSlugPageContent({
           <LivingInCC
             smallHeading={livingInCCSmallHeading}
             mainHeading={livingInCCMainHeading}
-            bodyText={livingInCCBodyText}
+            bodyText={livingInCCBodyText} bodyTextRich={getRichField(pageData.livingInCCSection, "bodyText")}
             listItems={livingInCCListItems}
-            closingText={livingInCCClosingText}
+            closingText={livingInCCClosingText} closingTextRich={getRichField(pageData.livingInCCSection, "closingText")}
             ctaLabel={livingInCCCtaLabel}
             ctaUrl={livingInCCCtaUrl}
             displayType={livingInCCDisplayType}
@@ -1005,8 +1008,8 @@ export default function SEOSlugPageContent({
               whyTownhousesSection.smallHeading || "MARKET SNAPSHOT"
             }
             heading={whyTownhousesSection.heading}
-            bodyText={whyTownhousesSection.bodyText || ""}
-            closingText={whyTownhousesSection.closingText}
+            bodyText={whyTownhousesSection.bodyText || ""} bodyTextRich={getRichField(whyTownhousesSection, "bodyText")}
+            closingText={whyTownhousesSection.closingText} closingTextRich={getRichField(whyTownhousesSection, "closingText")}
             benefits={Array.from(
               { length: 6 },
               (_, i) =>
@@ -1041,7 +1044,7 @@ export default function SEOSlugPageContent({
               currentTownhouseDevelopmentsSection?.heading ||
               "Our Townhouse Projects"
             }
-            bodyText={currentTownhouseDevelopmentsSection?.bodyText}
+            bodyText={currentTownhouseDevelopmentsSection?.bodyText} bodyTextRich={getRichField(currentTownhouseDevelopmentsSection, "bodyText")}
             initialProperties={initialProperties}
           />
         ) : (
@@ -1073,7 +1076,7 @@ export default function SEOSlugPageContent({
           <OffPlanConfidenceSection
             smallHeading={offPlanConfidenceSection?.smallHeading}
             heading={offPlanConfidenceSection?.heading}
-            bodyText={offPlanConfidenceSection?.bodyText}
+            bodyText={offPlanConfidenceSection?.bodyText} bodyTextRich={getRichField(offPlanConfidenceSection, "bodyText")}
             listTitle={offPlanConfidenceSection?.listTitle}
             listItems={offPlanConfidenceSection?.listItems}
             ctaLabel={offPlanConfidenceSection?.ctaLabel}
@@ -1124,7 +1127,7 @@ export default function SEOSlugPageContent({
           {finalCtaSection?.showSection !== false && (
             <DeveloperFinalCTA
               heading={finalCtaSection?.heading}
-              content={finalCtaSection?.content}
+              content={finalCtaSection?.content} contentRich={getRichField(finalCtaSection, "content")}
               primaryCtaText={finalCtaSection?.primaryCtaText}
               primaryCtaLink={finalCtaSection?.primaryCtaLink}
               secondaryCtaText={finalCtaSection?.secondaryCtaText}

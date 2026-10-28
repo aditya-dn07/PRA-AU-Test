@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +9,7 @@ interface OffPlanConfidenceSectionProps {
   smallHeading?: string;
   heading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   listTitle?: string;
   listItems?: string[];
   ctaLabel?: string;
@@ -34,10 +37,10 @@ const DEFAULT_IMAGE = "/homepage/featuredproperties/house1.webp";
 export default function OffPlanConfidenceSection({
   smallHeading = defaultSmallHeading,
   heading = defaultHeading,
-  bodyText = defaultBody,
+  bodyText = defaultBody, bodyTextRich,
   listTitle = defaultListTitle,
   listItems = defaultListItems,
-  ctaLabel = "INQUIRE NOW",
+  ctaLabel = "Contact Us",
   ctaUrl = "/contact-us",
   imageSrc = DEFAULT_IMAGE,
   imageAlt = "Modern townhouse development",
@@ -71,11 +74,11 @@ export default function OffPlanConfidenceSection({
               {heading}
             </h3>
 
-            {bodyText && (
+            {<RichContent value={bodyTextRich} fallback={bodyText && (
               <p className="text-zinc-600 text-base leading-relaxed mb-8">
                 {bodyText}
               </p>
-            )}
+            )} />}
 
             {listTitle && listItems && listItems.length > 0 && (
               <div className="mb-8">

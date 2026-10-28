@@ -1,4 +1,5 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
 
 import Navbar from "@/components/Navbar";
 import NewsLetter from "@/components/NewsLetter";
@@ -138,7 +139,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
     promise?.image?.asset?.url ?? "/about/aboutus-home2.webp";
 
   return (
-    <>
+    <div className="overflow-x-clip">
       <Navbar />
 
       {/* Banner Section */}
@@ -241,9 +242,9 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
               {/* Section Header with Yellow Bar */}
               <div>
                 <div className="inline-block mb-4">
-                  <h3 className="text-[11px] tracking-[0.3em] font-bold text-zinc-900 uppercase">
+                  <p className="text-[11px] tracking-[0.3em] font-bold text-zinc-900 uppercase">
                     {content?.smallTitle ?? "PRA DEVELOPMENTS"}
-                  </h3>
+                  </p>
                   <div className="h-[4px] w-full bg-[#ffcb05] mt-1" />
                 </div>
 
@@ -344,7 +345,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
               href={content?.ctaButtonLink ?? cta?.buttonLink ?? "/contact-us"}
               className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
             >
-              {content?.ctaButtonText ?? cta?.buttonText ?? "Schedule an Appointment"}
+              {content?.ctaButtonText ?? cta?.buttonText ?? "Contact Us"}
               <GoArrowRight className="text-2xl mb-0.5" />
             </Link>
           </motion.div>
@@ -424,7 +425,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
             >
               {promise?.content && (typeof promise.content === 'string' ? promise.content.trim().length > 0 : (promise.content as any).length > 0) ? (
                 <RichTextRenderer
-                  content={promise.content}
+                  content={(getRichField(promise, "content") || promise.content)}
                   paragraphClassName="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light text-left mb-4 last:mb-0"
                 />
               ) : (
@@ -455,7 +456,7 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
 
       <Testimonials />
       <NewsLetter />
-    </>
+    </div>
   );
 }
 

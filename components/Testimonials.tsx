@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useRef, useEffect } from "react";
 import {
@@ -31,6 +33,7 @@ function QuoteIcon() {
 
 interface Testimonial {
   text: string;
+  textRich?: import("sanity").PortableTextBlock[];
   author: string;
 }
 
@@ -254,7 +257,7 @@ export default function Testimonials({
             {/* Testimonial Text */}
             <div className="mb-4 md:mb-6">
               <p className="text-lg md:text-2xl text-black leading-tight urw-bold">
-                {testimonials[currentTestimonial].text}
+                {<RichContent value={getRichField(testimonials[currentTestimonial], "text")} fallback={testimonials[currentTestimonial].text} />}
               </p>
             </div>
 

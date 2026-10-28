@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -182,7 +184,7 @@ const DEFAULT_CTA = {
   buttons: [
     { label: "View Townhouses for Sale", url: "/properties" },
     { label: "Download Warranty Information", url: "/resources" },
-    { label: "Speak With Our Team", url: "/contact-us" },
+    { label: "Contact Us", url: "/contact-us" },
   ],
 };
 
@@ -209,6 +211,7 @@ interface TrustStripItem {
 interface WarrantyQuestionItem {
   question: string;
   answer: string;
+  answerRich?: import("sanity").PortableTextBlock[];
 }
 
 interface WarrantiesGuaranteesPageClientProps {
@@ -354,7 +357,8 @@ export default function WarrantiesGuaranteesPageClient({
       })
     : DEFAULT_SECTIONS.map((s) => ({
         heading: s.heading,
-        intro: (s as { intro?: string }).intro ?? "",
+        intro: (s as { intro?: string
+  introRich?: import("sanity").PortableTextBlock[]; }).intro ?? "",
         introRest: (s as { introRest?: string[] }).introRest ?? [],
         items: s.items,
         closing: (s as { closing?: string }).closing ?? "",
@@ -377,7 +381,8 @@ export default function WarrantiesGuaranteesPageClient({
         }))
       : DEFAULT_FAQ_ITEMS;
 
-  const warrantyFaqItems: { id: number; question: string; answer: string }[] =
+  const warrantyFaqItems: { id: number; question: string; answer: string
+  answerRich?: import("sanity").PortableTextBlock[]; }[] =
     contentSection?.warrantyQuestions && contentSection.warrantyQuestions.length
       ? contentSection.warrantyQuestions.map((item, i) => ({
           id: baseFaqItems.length + i + 1,
@@ -388,6 +393,7 @@ export default function WarrantiesGuaranteesPageClient({
           id: baseFaqItems.length + i + 1,
           question: item.q,
           answer: item.a,
+      answerRich: getRichField(item, "a"),
         }));
 
   const faqItems = [...baseFaqItems, ...warrantyFaqItems];
@@ -407,7 +413,7 @@ export default function WarrantiesGuaranteesPageClient({
     : DEFAULT_CTA.buttons;
 
   return (
-    <>
+    <div className="overflow-x-clip">
       <Navbar />
 
       {/* Hero */}
@@ -429,10 +435,10 @@ export default function WarrantiesGuaranteesPageClient({
               {title}
             </h1>
             <p className="sentient-light mt-6 text-lg md:text-xl text-white/95 max-w-2xl leading-relaxed">
-              {subtitle}
+              {<RichContent value={getRichField(banner, "subtitle")} fallback={subtitle} />}
             </p>
             <p className="sentient-light mt-4 text-base md:text-lg text-white/90 max-w-2xl leading-relaxed">
-              {intro}
+              {<RichContent value={getRichField(banner, "intro")} fallback={intro} />}
             </p>
           </div>
           <div className="flex justify-center border-t border-white/30 pt-6 pb-8">
@@ -467,7 +473,7 @@ export default function WarrantiesGuaranteesPageClient({
           </h2>
           <div className="border-l-4 border-[#ffcb05] bg-white/5 pl-6 pr-4 py-5 md:pl-8 md:pr-6">
             <p className="sentient-light text-lg leading-relaxed text-white md:text-xl">
-              {quickAnswer}
+              {<RichContent value={getRichField(contentSection, "quickAnswerAnswer")} fallback={quickAnswer} />}
             </p>
           </div>
         </div>
@@ -528,7 +534,7 @@ export default function WarrantiesGuaranteesPageClient({
               </h2>
               {sections[0]?.intro ? (
                 <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                  {sections[0].intro}
+                  {<RichContent value={getRichField(sections[0], "intro")} fallback={sections[0].intro} />}
                 </p>
               ) : null}
               {sections[0]?.introRest?.length
@@ -583,7 +589,7 @@ export default function WarrantiesGuaranteesPageClient({
               </h2>
               {sections[1]?.intro ? (
                 <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                  {sections[1].intro}
+                  {<RichContent value={getRichField(sections[1], "intro")} fallback={sections[1].intro} />}
                 </p>
               ) : null}
               {sections[1]?.introRest?.length
@@ -660,7 +666,7 @@ export default function WarrantiesGuaranteesPageClient({
 
               {sections[2]?.intro ? (
                 <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                  {sections[2].intro}
+                  {<RichContent value={getRichField(sections[2], "intro")} fallback={sections[2].intro} />}
                 </p>
               ) : null}
               {sections[2]?.introRest?.length
@@ -738,7 +744,7 @@ export default function WarrantiesGuaranteesPageClient({
               </h2>
               {sections[3]?.intro ? (
                 <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                  {sections[3].intro}
+                  {<RichContent value={getRichField(sections[3], "intro")} fallback={sections[3].intro} />}
                 </p>
               ) : null}
               {sections[3]?.introRest?.length
@@ -794,7 +800,7 @@ export default function WarrantiesGuaranteesPageClient({
                 </h2>
                 {sections[4].intro ? (
                   <p className="sentient-light mt-4 text-lg leading-relaxed text-zinc-700 md:text-xl">
-                    {sections[4].intro}
+                    {<RichContent value={getRichField(sections[4], "intro")} fallback={sections[4].intro} />}
                   </p>
                 ) : null}
               </div>
@@ -880,7 +886,7 @@ export default function WarrantiesGuaranteesPageClient({
                 </h2>
                 {sections[5].intro ? (
                   <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                    {sections[5].intro}
+                    {<RichContent value={getRichField(sections[5], "intro")} fallback={sections[5].intro} />}
                   </p>
                 ) : null}
                 {sections[5].introRest?.length
@@ -971,7 +977,7 @@ export default function WarrantiesGuaranteesPageClient({
                 </h2>
                 {sections[6].intro ? (
                   <p className="sentient-light text-lg leading-relaxed text-zinc-700 md:text-xl">
-                    {sections[6].intro}
+                    {<RichContent value={getRichField(sections[6], "intro")} fallback={sections[6].intro} />}
                   </p>
                 ) : null}
                 {sections[6].introRest?.length
@@ -1028,7 +1034,7 @@ export default function WarrantiesGuaranteesPageClient({
                 </h2>
                 {sections[7].intro ? (
                   <p className="sentient-light mt-3 text-lg leading-relaxed text-zinc-700 md:text-xl">
-                    {sections[7].intro}
+                    {<RichContent value={getRichField(sections[7], "intro")} fallback={sections[7].intro} />}
                   </p>
                 ) : null}
               </div>
@@ -1124,6 +1130,6 @@ export default function WarrantiesGuaranteesPageClient({
           </div>
         </motion.div>
       </section>
-    </>
+    </div>
   );
 }

@@ -135,7 +135,7 @@ export default function Marquee({ initialData = null }: MarqueeProps) {
           alt="Urban Development Background"
           fill
           className="object-cover"
-          priority
+          priority sizes="100vw"
         />
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/50"></div>

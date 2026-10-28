@@ -1,9 +1,12 @@
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 interface BoldVisionProps {
   heading: string;
   text: string;
+  textRich?: import("sanity").PortableTextBlock[];
 }
 
-const BoldVision = ({ heading, text }: BoldVisionProps) => {
+const BoldVision = ({ heading, text, textRich }: BoldVisionProps) => {
   return (
     <div className="bg-[#303030] py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -11,9 +14,9 @@ const BoldVision = ({ heading, text }: BoldVisionProps) => {
           {/* Left Side - A BOLD VISION */}
           <div className="lg:col-span-3">
             <div className="text-white">
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
                 A BOLD VISION
-              </h3>
+              </p>
               <div className="w-16 h-1 bg-[#ffcb05] mt-4"></div>
             </div>
           </div>
@@ -30,7 +33,7 @@ const BoldVision = ({ heading, text }: BoldVisionProps) => {
               
               {/* Body Text */}
               <p className="text-lg md:text-[22px] leading-relaxed text-white sentient-light">
-                {text}
+                {<RichContent value={textRich} fallback={text} />}
               </p>
             </div>
           </div>

@@ -99,10 +99,10 @@ export default function WhatWeDo({ initialData }: WhatWeDoProps = {}) {
             <div className="max-w-xl w-full">
               {/* Section Title + yellow underline */}
               <div className="mb-6">
-                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+                <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                   {sectionTitle}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
-                </h3>
+                </p>
               </div>
 
               {/* Main Heading */}

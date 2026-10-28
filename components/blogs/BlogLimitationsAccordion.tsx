@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState } from "react";
 import type { BlogLimitationItem } from "@/lib/blogs";
@@ -97,7 +99,7 @@ export default function BlogLimitationsAccordion({
               className="bg-zinc-100 border-t border-zinc-200"
             >
               <div className="px-4 py-4 text-zinc-700 text-lg leading-relaxed sentient-light">
-                {item.body}
+                {<RichContent value={getRichField(item, "body")} fallback={item.body} />}
               </div>
             </div>
           </div>

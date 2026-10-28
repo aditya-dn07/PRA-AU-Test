@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface AboutUsSectionData {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   description?: string;
   images?: Array<{
     asset?: {

@@ -41,6 +41,7 @@ export interface FooterSettingsData {
   largeLogo?: {
     enabled?: boolean;
     text?: string;
+  textRich?: import("sanity").PortableTextBlock[];
   };
   bottomSection?: {
     copyright?: {
@@ -108,7 +109,7 @@ const FOOTER_QUERY = `*[_type == "footerSettings" && _id == "footerSettings"][0]
 
 export async function getFooterSettings(): Promise<FooterSettingsData | null> {
   try {
-    const data = await client.fetch<FooterSettingsData>(FOOTER_QUERY);
+    const data = await client.fetch<FooterSettingsData>(FOOTER_QUERY, {}, { next: { revalidate: 0 } });
     return data;
   } catch (error) {
     console.error("Error fetching footer settings:", error);

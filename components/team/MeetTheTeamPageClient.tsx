@@ -142,7 +142,7 @@ export default function MeetTheTeamPageClient({
                       src={imageUrl}
                       alt={`${member.name ?? ""} - ${member.role ?? ""}`}
                       fill
-                      className="object-cover"
+                      className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
                     />
                   </div>
                   <div className="space-y-1">

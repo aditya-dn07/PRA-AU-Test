@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
@@ -42,12 +44,10 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
 
   // Fetch footer settings on mount if not provided as prop
   useEffect(() => {
-    if (!initialFooterData) {
+    if (initialFooterData === undefined) {
       const fetchFooterSettings = async () => {
         try {
-          console.log("[FooterContent] Fetching footer settings from Sanity...");
           const data = await getFooterSettings();
-          console.log("[FooterContent] Footer settings fetched successfully:", data);
           setFooterData(data);
         } catch (error) {
           console.error("[FooterContent] Failed to fetch footer settings:", error);
@@ -55,7 +55,6 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
       };
       fetchFooterSettings();
     } else {
-      console.log("[FooterContent] Using provided footer data:", initialFooterData);
     }
   }, [initialFooterData]);
   // Fallback values to maintain UI if data is not available (matches footer design: Address, Quick Links, Property links)
@@ -190,6 +189,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                       <a
                         key={index}
                         href={social.url}
+                        aria-label={social.platform}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-14 h-14 bg-[#303030] border border-white/70 rounded-xl flex items-center justify-center hover:bg-white hover:text-[#ffcb05] transition-colors"
@@ -271,7 +271,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
         {largeLogo.enabled && largeLogo.text && (
           <div className="flex justify-center items-center w-full overflow-hidden py-8 md:py-10">
             <div className="text-8xl md:text-[500px] select-none leading-none text-center w-full">
-              {largeLogo.text}
+              {<RichContent value={getRichField(largeLogo, "text")} fallback={largeLogo.text} />}
             </div>
           </div>
         )}

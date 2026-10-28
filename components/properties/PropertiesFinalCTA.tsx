@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
@@ -50,7 +52,7 @@ export default function PropertiesFinalCTA() {
     ctaData?.primaryCtaText || "👉 View Available Properties";
   const primaryCtaLink = ctaData?.primaryCtaLink || "#properties-grid";
   const secondaryCtaText =
-    ctaData?.secondaryCtaText || "👉 Contact PRA Developments";
+    ctaData?.secondaryCtaText || "Contact Us";
   const secondaryCtaLink = ctaData?.secondaryCtaLink || "/contact-us";
 
   return (
@@ -82,7 +84,7 @@ export default function PropertiesFinalCTA() {
           animate={isInView ? { y: 0, opacity: 1 } : { y: 30, opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
         >
-          {content}
+          {<RichContent value={getRichField(ctaData, "content")} fallback={content} />}
         </motion.p>
 
         {/* CTA Buttons */}

@@ -1,4 +1,7 @@
 "use client";
+import { useDialog } from "@/lib/use-dialog";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -41,8 +44,8 @@ export default function Hero({
   const [buttonPositions, setButtonPositions] = useState<{
     [key: number]: { top: number; left: number };
   }>({});
-  const dropdownRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
-  const buttonRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
+  const dropdownRefs = useRef<{ [key: number]: HTMLElement | null }>({});
+  const buttonRefs = useRef<{ [key: number]: HTMLElement | null }>({});
   const dropdownTimeouts = useRef<{ [key: string]: NodeJS.Timeout | null }>({});
 
   // Fetch header settings only when not provided from server
@@ -155,7 +158,7 @@ export default function Hero({
       callUsButton: {
         enabled: true,
         actionType: "redirect",
-        label: "CONTACT US",
+        label: "Contact Us",
         url: "/contact-us",
       },
     }),
@@ -170,7 +173,7 @@ export default function Hero({
   const callUsButton = settings.callUsButton || {
     enabled: true,
     actionType: "redirect" as const,
-    label: "CONTACT US",
+    label: "Contact Us",
     url: "/contact-us",
   };
 
@@ -259,18 +262,7 @@ export default function Hero({
     };
   }, []);
 
-  // Prevent body scroll when sidebar is open
-  useEffect(() => {
-    if (isSidebarOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
 
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isSidebarOpen]);
 
   // Find the dropdown link and sub-dropdown item
   const getOpenDropdownData = () => {
@@ -279,6 +271,8 @@ export default function Hero({
     if (!link || !link.hasDropdown || !link.dropdownItems) return null;
     return { link, index: openDropdownIndex };
   };
+
+  const menuDialog = useDialog(isSidebarOpen, handleSidebarToggle);
 
   const openDropdownData = getOpenDropdownData();
 
@@ -296,7 +290,7 @@ export default function Hero({
 
       {/* Sidebar */}
       {isSidebarOpen && (
-        <div className="fixed inset-0 z-[9999] overflow-hidden">
+        <div ref={menuDialog} role="dialog" aria-modal="true" aria-label="Navigation menu" tabIndex={-1} className="fixed inset-0 z-[9999] overflow-y-auto">
           {/* Animated Background Circle */}
           <div
             className={`absolute top-0 left-1/2 bg-[#8C7368] transition-all duration-800 ease-out ${
@@ -332,7 +326,9 @@ export default function Hero({
 
           {/* Close button */}
           <button
-            onClick={handleSidebarToggle}
+            aria-label="Open navigation menu"
+                    aria-expanded={isSidebarOpen}
+                    onClick={handleSidebarToggle}
             className={`absolute top-4 right-4 text-white hover:text-gray-300 transition-all duration-300 z-[10000] ${
               isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
             }`}
@@ -370,7 +366,7 @@ export default function Hero({
             fill
             className="object-cover"
             priority
-            fetchPriority="high"
+            fetchPriority="high" sizes="100vw"
           />
           {/* Overlay for better text readability */}
           <div className="absolute inset-0 bg-black/40"></div>
@@ -395,6 +391,8 @@ export default function Hero({
                 {/* Hamburger Menu */}
                 <div className="flex items-center">
                   <button
+                    aria-label="Open navigation menu"
+                    aria-expanded={isSidebarOpen}
                     onClick={handleSidebarToggle}
                     className="text-white hover:text-gray-300 transition-colors"
                   >
@@ -429,11 +427,11 @@ export default function Hero({
                           onMouseEnter={() => handleDropdownMouseEnter(index)}
                           onMouseLeave={() => handleDropdownMouseLeave(index)}
                         >
-                          <div
+                          <button
                             ref={(el) => {
                               buttonRefs.current[index] = el;
                             }}
-                            className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase cursor-pointer"
+                            className="group relative overflow-hidden text-white urw-bold tracking-widest uppercase cursor-pointer" type="button" aria-expanded={openDropdownIndex === index} onFocus={() => handleDropdownMouseEnter(index)} onClick={() => handleDropdownMouseEnter(index)}
                           >
                             <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                               {link.label}
@@ -441,7 +439,7 @@ export default function Hero({
                             <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
                               {link.label}
                             </span>
-                          </div>
+                          </button>
                         </div>
                       );
                     }
@@ -650,7 +648,7 @@ export default function Hero({
               })()}
 
               {/* Subheadline Section */}
-              {displayHero?.subheadline && (
+              {<RichContent value={getRichField(displayHero, "subheadline")} fallback={displayHero?.subheadline?.trim() && (
                 <motion.h2
                   className="text-xl md:text-2xl lg:text-3xl mt-8 md:mt-12 text-white/90 font-light max-w-3xl mx-auto text-center"
                   initial={{ y: 50, opacity: 0 }}
@@ -663,10 +661,10 @@ export default function Hero({
                 >
                   {displayHero.subheadline}
                 </motion.h2>
-              )}
+              )} />}
 
               {/* Subtitle Section */}
-              {displayHero?.subtitle && (
+              {<RichContent value={getRichField(displayHero, "subtitle")} fallback={displayHero?.subtitle && (
                 <motion.p
                   className="text-base md:text-lg lg:text-xl mt-6 md:mt-8 text-white/90 max-w-2xl mx-auto"
                   initial={{ y: 50, opacity: 0 }}
@@ -679,7 +677,7 @@ export default function Hero({
                 >
                   {displayHero.subtitle}
                 </motion.p>
-              )}
+              )} />}
 
               {/* Support badges (from Sanity or default) */}
               {(() => {
@@ -772,9 +770,9 @@ export default function Hero({
                           )
                         }
                       >
-                        <div className="block px-4 py-3 text-sm text-zinc-800 hover:bg-zinc-50 hover:text-black transition-colors duration-200 urw-bold cursor-pointer">
+                        <button className="block px-4 py-3 text-sm text-zinc-800 hover:bg-zinc-50 hover:text-black transition-colors duration-200 urw-bold cursor-pointer" type="button" aria-expanded={openSubDropdownKey === subKey} onFocus={() => handleNestedDropdownEnter(openDropdownData.index, itemIndex)}>
                           {item.label}
-                        </div>
+                        </button>
                         {isSubDropdownOpen && (
                           <div
                             className="absolute left-full top-0 ml-1 w-40 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg border border-white/20 z-[10000]"

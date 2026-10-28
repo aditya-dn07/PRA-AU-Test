@@ -48,10 +48,10 @@ export default function BuyerPathways({ initialData }: BuyerPathwaysProps = {}) 
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
+          <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
             {sectionLabel}
             <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
-          </h3>
+          </p>
         </motion.div>
 
         {/* Main heading */}

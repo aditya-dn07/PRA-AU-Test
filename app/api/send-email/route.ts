@@ -665,14 +665,12 @@ export async function POST(request: NextRequest) {
     const resend = getResendClient();
     if (!resend) {
       console.warn("Resend API key not configured. Email functionality disabled.");
-      // Return success but log that email wasn't sent
+      // Never report success when no email can be delivered.
       return NextResponse.json(
         {
-          message: "Form submitted successfully (email service not configured)",
-          data: null,
-          confirmationSent: false,
+          error: "Email service is temporarily unavailable. Please try again later.",
         },
-        { status: 200 }
+        { status: 503 }
       );
     }
 

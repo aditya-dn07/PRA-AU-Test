@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
@@ -34,9 +36,9 @@ export default function HomeContactSection({
     "Contact us today to book a visit and take the first step towards discovering your perfect house.";
   const email = contactData?.email || "paiman@pradevelopments.com.au";
   const phone = contactData?.phone || "+61 424 715 722";
-  const contactImage = contactData?.image
-    ? getSanityImageUrl(contactData.image)
-    : "/hero/Elizabeth_Quay_Pedestrian_Bridge_April_2017-1.webp";
+  const contactImage =
+    getSanityImageUrl(contactData?.image) ||
+    "/homepage/contactus/elizabeth-quay-bridge.webp";
 
   return (
     <section
@@ -62,7 +64,7 @@ export default function HomeContactSection({
 
             {/* Main Call-to-Action Text */}
             <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-white urw-bold mb-12 md:mb-16 leading-tight text-left">
-              {content}
+              {<RichContent value={getRichField(contactData, "content")} fallback={content} />}
             </p>
 
             {/* Contact Information - left aligned */}
@@ -100,10 +102,11 @@ export default function HomeContactSection({
         <div className="order-2 md:order-1 relative w-full md:w-1/2 h-64 md:h-full min-h-[320px] md:min-h-[600px] lg:min-h-[700px]">
           <Image
             src={contactImage}
-            alt="Contact Us"
+            alt={contactData?.image?.alt || "Elizabeth Quay pedestrian bridge in Perth"}
             fill
             className="object-cover"
             priority
+            sizes="(min-width: 910px) 50vw, 100vw"
           />
         </div>
       </div>

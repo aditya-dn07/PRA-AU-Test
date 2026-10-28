@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface PropertiesSectionData {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   showProperties?: boolean;
 }
 

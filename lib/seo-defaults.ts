@@ -1,5 +1,13 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au"
+).trim().replace(/^http:\/\//i, "https://").replace(/^https:\/\/www\./i, "https://").replace(/\/+$/, "");
+
+export function canonicalUrl(path: string, override?: string): string {
+  const url = new URL(override || path, SITE_URL);
+  url.protocol = "https:";
+  url.hostname = url.hostname.replace(/^www\./i, "");
+  return `${url.origin}${url.pathname === "/" ? "" : url.pathname.replace(/\/+$/, "")}`;
+}
 
 export const SITE_NAME = "PRA Developments";
 

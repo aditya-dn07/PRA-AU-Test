@@ -8,6 +8,15 @@ export default defineType({
   validation: false as any,
   fields: [
     {
+      name: "relatedLinks",
+      title: "Related pages",
+      type: "array",
+      of: [{
+        type: "reference",
+        to: [{ type: "property" }, { type: "blog" }, { type: "seoAndOtherPages" }],
+      }],
+    },
+    {
       name: "slug",
       title: "Slug",
       type: "slug",
@@ -458,7 +467,7 @@ export default defineType({
           name: "ctaLabel",
           title: "CTA Label",
           type: "string",
-          initialValue: "INQUIRE NOW",
+          initialValue: "Contact Us",
         },
         {
           name: "ctaUrl",
@@ -1099,7 +1108,7 @@ export default defineType({
           name: "ctaLabel",
           title: "CTA Label",
           type: "string",
-          initialValue: "INQUIRE NOW",
+          initialValue: "Contact Us",
         },
         {
           name: "ctaUrl",
@@ -1424,7 +1433,7 @@ export default defineType({
           name: "secondaryCtaText",
           title: "Secondary CTA Text",
           type: "string",
-          initialValue: "👉 Contact PRA Developments",
+          initialValue: "Contact Us",
         },
         {
           name: "secondaryCtaLink",

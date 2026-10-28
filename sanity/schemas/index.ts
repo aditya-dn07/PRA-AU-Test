@@ -1,3 +1,4 @@
+import { withRichTextFields } from "./richTextFields";
 import { SchemaTypeDefinition } from "sanity";
 import siteSettings from "./siteSettings";
 import sitemapSettings from "./sitemapSettings";
@@ -245,4 +246,4 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   blogBodyDivider,
   blogBodyCodeBlock,
   blog,
-];
+ ].map(withRichTextFields);

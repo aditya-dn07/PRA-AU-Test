@@ -12,7 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "FAQs | PRA Developments",
-    "Frequently asked questions about PRA Developments and our Perth property projects."
+    "Frequently asked questions about PRA Developments and our Perth property projects.",
+    "/faqs"
   );
 }
 

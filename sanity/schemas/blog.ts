@@ -8,6 +8,15 @@ export default defineType({
     "Blog posts appear on the website in this exact order: 1) Hero (title + image), 2) Intro (excerpt), 3) Content (all blocks below, in list order), 4) Key Benefits, 5) Key Features, 6) Limitations, 7) Tips, 8) Conclusion, 9) Author. Content blocks appear exactly as you order them — drag to reorder.",
   fields: [
     {
+      name: "relatedLinks",
+      title: "Related pages",
+      type: "array",
+      of: [{
+        type: "reference",
+        to: [{ type: "property" }, { type: "blog" }, { type: "seoAndOtherPages" }],
+      }],
+    },
+    {
       name: "title",
       title: "Title",
       type: "string",

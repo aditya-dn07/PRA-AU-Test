@@ -4,6 +4,7 @@ export interface PropertiesHeroSectionData {
   title?: string;
   highlightedText?: string;
   subheading?: string;
+  subheadingRich?: import("sanity").PortableTextBlock[];
   supportingLine?: string;
   primaryCtaText?: string;
   primaryCtaLink?: string;

@@ -1,3 +1,5 @@
+import RelatedPages from "@/components/RelatedPages";
+import { getRelatedLinks } from "@/lib/related-links";
 import Navbar from "@/components/Navbar";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 import SEOSlugPageContent from "@/components/seo-pages/SEOSlugPageContent";
@@ -127,6 +129,8 @@ export default async function SEOSlugPage({ params }: PageParams) {
       ? (await getOffPlanConfidenceSection())?.image ?? null
       : null;
 
+  const relatedPages = await getRelatedLinks("seoAndOtherPages", slug);
+
   return (
     <div>
       <PageStructuredData
@@ -144,6 +148,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
         testimonialsData={testimonialsData}
         offPlanConfidenceImageFallback={offPlanConfidenceImageFallback}
       />
+          <RelatedPages links={relatedPages} />
     </div>
   );
 }

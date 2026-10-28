@@ -3,7 +3,9 @@ import { client } from "@/sanity/lib/client";
 export interface WarrantiesGuaranteesBannerSection {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   intro?: string;
+  introRich?: import("sanity").PortableTextBlock[];
   backgroundImage?: {
     asset?: {
       _id?: string;
@@ -17,12 +19,14 @@ export interface WarrantiesGuaranteesBannerSection {
 export interface WarrantiesGuaranteesContentSectionItem {
   heading?: string;
   content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[];
   items?: string[];
 }
 
 export interface WarrantiesGuaranteesFAQItem {
   question?: string;
   answer?: string;
+  answerRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface WarrantiesGuaranteesCTAButton {
@@ -34,6 +38,7 @@ export interface WarrantiesGuaranteesContentSection {
   quickAnswerLabel?: string;
   quickAnswerQuestion?: string;
   quickAnswerAnswer?: string;
+  quickAnswerAnswerRich?: import("sanity").PortableTextBlock[];
   sections?: WarrantiesGuaranteesContentSectionItem[];
   faqTitle?: string;
   faqItems?: WarrantiesGuaranteesFAQItem[];
@@ -47,6 +52,7 @@ export interface WarrantiesGuaranteesContentSection {
   warrantyQuestions?: {
     question?: string;
     answer?: string;
+  answerRich?: import("sanity").PortableTextBlock[];
   }[];
   legalWarrantyPoints?: string[];
   developerGuaranteePoints?: string[];

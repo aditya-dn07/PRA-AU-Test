@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface PropertiesOffPlanTurnkeySectionData {
   heading: string;
   content: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   keyAssurances: string[];
   buyingOffPlanText: string;
   buyingOffPlanLink: string;

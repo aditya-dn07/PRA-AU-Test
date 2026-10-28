@@ -1,3 +1,4 @@
+import { useHeaderSettings } from "@/components/HeaderSettingsProvider";
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,13 +9,18 @@ const SLIDESHOW_INTERVAL_MS = 4000;
 const EMPTY_NAV_LINKS: any[] = [];
 
 const Sidebar = () => {
-  const [sidebarSettings, setSidebarSettings] = useState<SidebarSettings | null>(null);
+  const initialHeaderSettings = useHeaderSettings();
+  const [sidebarSettings, setSidebarSettings] = useState<SidebarSettings | null>(initialHeaderSettings?.sidebar ?? null);
   const [hoveredLinkIndex, setHoveredLinkIndex] = useState<number | null>(null);
   const [lastHoveredLinkIndex, setLastHoveredLinkIndex] = useState<number | null>(null);
   const [slideshowIndex, setSlideshowIndex] = useState(0);
 
   // Fetch header settings on mount to get sidebar data
   useEffect(() => {
+    if (initialHeaderSettings !== undefined) {
+      setSidebarSettings(initialHeaderSettings?.sidebar ?? null);
+      return;
+    }
     const fetchSidebarSettings = async () => {
       try {
         const headerSettings = await getHeaderSettings();
@@ -26,7 +32,7 @@ const Sidebar = () => {
       }
     };
     fetchSidebarSettings();
-  }, []);
+  }, [initialHeaderSettings]);
 
   // Fallback values (current hardcoded data)
   const defaultSettings: SidebarSettings = useMemo(

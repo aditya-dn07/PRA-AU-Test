@@ -4,6 +4,7 @@ export interface BlogsBannerSection {
   title?: string;
   /** Hero intro paragraph (2–3 lines). Shown under H1 when set. */
   introText?: string;
+  introTextRich?: import("sanity").PortableTextBlock[];
   backgroundImage?: {
     asset?: {
       _id?: string;
@@ -27,6 +28,7 @@ export interface BlogFeaturedArticleItem {
   title?: string;
   url?: string;
   excerpt?: string;
+  excerptRich?: import("sanity").PortableTextBlock[];
   image?: {
     asset?: { _id?: string; _ref?: string; url?: string };
   };
@@ -37,6 +39,7 @@ export type FeaturedArticleDisplay = {
   title?: string;
   url?: string;
   excerpt?: string;
+  excerptRich?: import("sanity").PortableTextBlock[];
   image?: string | { asset?: { _id?: string; _ref?: string; url?: string } };
 };
 
@@ -48,6 +51,7 @@ export interface BlogsFeaturedArticlesSection {
 export interface BlogsInternalCtaSection {
   title?: string;
   text?: string;
+  textRich?: import("sanity").PortableTextBlock[];
   primaryButtonLabel?: string;
   primaryButtonUrl?: string;
   secondaryButtonLabel?: string;
@@ -67,6 +71,7 @@ export interface BlogsSidebarSection {
 export interface BlogsFooterCtaSection {
   heading?: string;
   text?: string;
+  textRich?: import("sanity").PortableTextBlock[];
   buttonLabel?: string;
   buttonUrl?: string;
 }

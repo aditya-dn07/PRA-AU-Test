@@ -1,9 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import type { FooterSettingsData } from "@/lib/footer-settings";
 import FooterContent from "./FooterContent";
 
-export default function FooterWrapper() {
+export default function FooterWrapper({ footerData }: { footerData: FooterSettingsData | null }) {
   const pathname = usePathname();
   
   // Don't render Footer in Sanity Studio routes
@@ -12,6 +13,6 @@ export default function FooterWrapper() {
     return null;
   }
 
-  return <FooterContent />;
+  return <FooterContent footerData={footerData} />;
 }
 

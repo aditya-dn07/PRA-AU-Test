@@ -36,7 +36,7 @@ export default defineType({
       name: "secondaryCtaText",
       title: "Secondary CTA Text",
       type: "string",
-            initialValue: "👉 Contact PRA Developments",
+            initialValue: "Contact Us",
     },
     {
       name: "secondaryCtaLink",

@@ -1,3 +1,4 @@
+import { getRichField } from "@/lib/rich-text";
 import { client } from "@/sanity/lib/client";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
@@ -157,7 +158,8 @@ export interface Property {
   bannerBackground?: string;
   brochureUrl?: string;
   buildUpdatesSection?: {
-    content?: any[]; // Portable text blocks
+    content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[]; // Portable text blocks
     images?: Array<{
       image?: string;
       category?: string;
@@ -252,7 +254,8 @@ interface SanityProperty {
         url?: string;
       };
     };
-    text?: string; // Legacy field for backward compatibility
+    text?: string;
+  textRich?: import("sanity").PortableTextBlock[]; // Legacy field for backward compatibility
   };
   distancesSection?: {
     restaurantsImage?: {
@@ -284,7 +287,8 @@ interface SanityProperty {
     };
   };
   buildUpdatesSection?: {
-    content?: any[]; // Portable text blocks
+    content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[]; // Portable text blocks
     images?: Array<{
       image?: {
         asset?: {
@@ -604,6 +608,7 @@ export async function getPropertyBySlug(
       buildUpdatesSection: sanityProperty.buildUpdatesSection
         ? {
             content: sanityProperty.buildUpdatesSection.content || undefined,
+      contentRich: getRichField(sanityProperty.buildUpdatesSection, "content"),
             images:
               sanityProperty.buildUpdatesSection.images?.map((img) => ({
                 image: img.image?.asset?.url || "",

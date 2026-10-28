@@ -74,10 +74,10 @@ export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                 {smallTitle}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
-              </h3>
+              </p>
             </motion.div>
 
             {/* Main Heading */}
@@ -152,7 +152,7 @@ export default function WhyWorkWithUs({ data }: WhyWorkWithUsProps) {
                 src={rightImageSrc}
                 alt="Team Working Together"
                 fill
-                className="object-cover"
+                className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
             </motion.div>
           </div>

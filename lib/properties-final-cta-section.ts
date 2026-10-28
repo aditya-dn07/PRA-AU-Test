@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface PropertiesFinalCTASectionData {
   heading: string;
   content: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   primaryCtaText: string;
   primaryCtaLink: string;
   secondaryCtaText: string;
@@ -37,6 +38,6 @@ export const fallbackFinalCTAData: PropertiesFinalCTASectionData = {
     "Tell us what you're looking for and our team will guide you through available and upcoming properties in Belmont and surrounding suburbs.",
   primaryCtaText: "👉 View Available Properties",
   primaryCtaLink: "#properties-grid",
-  secondaryCtaText: "👉 Contact PRA Developments",
+  secondaryCtaText: "Contact Us",
   secondaryCtaLink: "/contact-us",
 };

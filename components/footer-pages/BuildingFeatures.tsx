@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -12,6 +14,7 @@ interface BuildingFeaturesProps {
     sectionTitle?: string;
     heading?: string;
     subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
     features?: Array<{
       icon?: string;
       title: string;
@@ -53,11 +56,11 @@ export default function BuildingFeatures({
             <h3 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal text-black leading-[1.1] tracking-tight urw-bold lg:text-left">
               {heading}
             </h3>
-            {subtitle && (
+            {<RichContent value={getRichField(initialData, "subtitle")} fallback={subtitle && (
               <p className="mt-6 text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed lg:text-left">
                 {subtitle}
               </p>
-            )}
+            )} />}
           </div>
         </div>
 

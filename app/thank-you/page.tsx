@@ -1,6 +1,30 @@
+import type { Metadata } from "next";
+import { DEFAULT_SOCIAL_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo-defaults";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { MdMarkEmailRead } from "react-icons/md";
+
+export const metadata: Metadata = {
+  title: "Thank You | PRA Developments",
+  description: "Thank you for contacting PRA Developments.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: `${SITE_URL}/thank-you` },
+  openGraph: {
+    title: "Thank You | PRA Developments",
+    description: "Thank you for contacting PRA Developments.",
+    url: `${SITE_URL}/thank-you`,
+    siteName: SITE_NAME,
+    locale: "en_AU",
+    type: "website",
+    images: [DEFAULT_SOCIAL_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thank You | PRA Developments",
+    description: "Thank you for contacting PRA Developments.",
+    images: [DEFAULT_SOCIAL_IMAGE.url],
+  },
+};
 
 export default function ThankYouPage() {
   return (

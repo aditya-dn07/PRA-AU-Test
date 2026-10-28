@@ -75,7 +75,7 @@ export default defineType({
       ], initialValue: "If your question isn't answered here, our team is happy to help." },
         { name: "primaryButtonText", title: "Primary Button Text", type: "string", initialValue: "View Properties" },
         { name: "primaryButtonUrl", title: "Primary Button URL", type: "string", initialValue: "/properties" },
-        { name: "secondaryButtonText", title: "Secondary Button Text", type: "string", initialValue: "Contact Our Team" },
+        { name: "secondaryButtonText", title: "Secondary Button Text", type: "string", initialValue: "Contact Us" },
         { name: "secondaryButtonUrl", title: "Secondary Button URL", type: "string", initialValue: "/contact-us" },
       ],
     },

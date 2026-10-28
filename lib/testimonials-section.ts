@@ -6,6 +6,7 @@ export interface TestimonialsSectionData {
     name?: string;
     role?: string;
     content?: string;
+  contentRich?: import("sanity").PortableTextBlock[];
     image?: {
       asset?: {
         _id?: string;

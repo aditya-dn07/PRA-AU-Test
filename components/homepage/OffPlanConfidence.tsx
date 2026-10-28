@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -65,10 +67,10 @@ export default function OffPlanConfidence({
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
                 {sectionLabel}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
-              </h3>
+              </p>
             </motion.div>
 
             {/* Main heading */}
@@ -88,7 +90,7 @@ export default function OffPlanConfidence({
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
               transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
             >
-              {copy}
+              {<RichContent value={getRichField(display, "copy")} fallback={copy} />}
             </motion.p>
 
             {/* CTA: How we build */}

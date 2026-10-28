@@ -1,4 +1,5 @@
 "use client";
+import AccessibleField from "@/components/AccessibleField";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -12,9 +13,10 @@ interface FormData {
 
 interface ContactFormProps {
   formTitle?: string;
+  onSuccess?: () => void | Promise<void>;
 }
 
-export default function ContactForm({ formTitle = "We Love to Hear from You" }: ContactFormProps) {
+export default function ContactForm({ formTitle = "We Love to Hear from You", onSuccess }: ContactFormProps) {
   const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -74,6 +76,7 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
       });
 
       // Redirect to thank you page
+      await onSuccess?.();
       router.push("/thank-you");
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -110,13 +113,13 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
                 : "bg-red-50 text-red-800 border border-red-200"
             }`}
           >
-            <p className="text-sm font-medium">{submitStatus.message}</p>
+            <p className="text-sm font-medium" role="alert" aria-live="polite">{submitStatus.message}</p>
           </div>
         )}
 
         {/* Name Field */}
         <div>
-          <input
+          <AccessibleField label="Name"><input
             type="text"
             name="name"
             value={formData.name}
@@ -124,12 +127,12 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
             placeholder="Name*"
             required
             className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-          />
+          /></AccessibleField>
         </div>
 
         {/* Phone Field */}
         <div>
-          <input
+          <AccessibleField label="Phone"><input
             type="tel"
             name="phone"
             value={formData.phone}
@@ -137,12 +140,12 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
             placeholder="Phone*"
             required
             className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-          />
+          /></AccessibleField>
         </div>
 
         {/* Email Field */}
         <div>
-          <input
+          <AccessibleField label="Email"><input
             type="email"
             name="email"
             value={formData.email}
@@ -150,19 +153,19 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
             placeholder="Email*"
             required
             className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-          />
+          /></AccessibleField>
         </div>
 
         {/* Message Field */}
         <div>
-          <textarea
+          <AccessibleField label="Message"><textarea
             name="message"
             value={formData.message}
             onChange={handleInputChange}
             placeholder="Message"
             rows={4}
             className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent resize-none placeholder-gray-500"
-          />
+          /></AccessibleField>
         </div>
 
         {/* Required Fields Note and Submit Button */}
@@ -173,7 +176,7 @@ export default function ContactForm({ formTitle = "We Love to Hear from You" }: 
             disabled={isSubmitting}
             className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
           >
-            {isSubmitting ? "SENDING..." : "SUBMIT"}
+            {isSubmitting ? "Submitting..." : "Submit"}
             {!isSubmitting && (
               <svg
                 className="ml-2 w-5 h-5"

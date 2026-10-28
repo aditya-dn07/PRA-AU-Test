@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Link from "next/link";
 import type {
@@ -77,11 +79,11 @@ export default function WhoInvestmentForSection({
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-700 text-center mb-4 urw-bold">
           {section.sectionHeading}
         </h2>
-        {section.sectionIntro && (
+        {<RichContent value={getRichField(section, "sectionIntro")} fallback={section.sectionIntro && (
           <p className="text-zinc-600 sentient-light text-center text-lg mb-12 max-w-2xl mx-auto">
             {section.sectionIntro}
           </p>
-        )}
+        )} />}
 
         {/* Cards grid – 2 cols md, 3 cols lg (3+2 for 5 items) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
@@ -109,11 +111,11 @@ export default function WhoInvestmentForSection({
         </div>
 
         {/* Closing text */}
-        {section.closingText && (
+        {<RichContent value={getRichField(section, "closingText")} fallback={section.closingText && (
           <p className="text-zinc-600 sentient-light text-center text-base md:text-lg max-w-2xl mx-auto">
             {section.closingText}
           </p>
-        )}
+        )} />}
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { getRichField } from "@/lib/rich-text";
 import { client } from "@/sanity/lib/client";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
@@ -5,6 +6,7 @@ export interface OffPlanConfidenceSectionData {
   sectionLabel: string;
   heading: string;
   copy: string;
+  copyRich?: import("sanity").PortableTextBlock[];
   buttonText: string;
   buttonLink: string;
   secondaryLinkText: string;
@@ -42,6 +44,7 @@ export async function getOffPlanConfidenceSection(): Promise<OffPlanConfidenceSe
         data.heading ??
         "Buying off the plan should feel structured, not risky",
       copy: data.copy ?? "",
+      copyRich: getRichField(data, "copy"),
       buttonText:
         data.buttonText ?? "Learn about buying off the plan",
       buttonLink: data.buttonLink ?? "/how-we-build#off-the-plan",

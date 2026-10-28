@@ -56,7 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Property Developers in Perth | PRA Developments",
-    "Welcome to PRA Developments – premium property development in Perth, Western Australia."
+    "Welcome to PRA Developments – premium property development in Perth, Western Australia.",
+    "/"
   );
 }
 

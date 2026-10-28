@@ -38,7 +38,7 @@ export default defineType({
       name: "secondaryButtonLabel",
       title: "Secondary Button Label",
       type: "string",
-      initialValue: "Contact PRA",
+      initialValue: "Contact Us",
     },
     {
       name: "secondaryButtonUrl",

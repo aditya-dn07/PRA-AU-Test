@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -20,6 +22,7 @@ interface PropertiesProps {
   smallHeading?: string;
   mainHeading?: string;
   bodyText?: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   initialSectionData?: PropertiesSectionData | null;
   initialProperties?: HomeProperty[];
 }
@@ -27,7 +30,7 @@ interface PropertiesProps {
 export default function Properties({
   smallHeading,
   mainHeading,
-  bodyText,
+  bodyText, bodyTextRich,
   initialSectionData,
   initialProperties,
 }: PropertiesProps = {} as PropertiesProps) {
@@ -139,10 +142,10 @@ export default function Properties({
         <div className="mb-16">
           {/* Small Title - Centered */}
           <div className="mb-6 flex flex-col items-center">
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
+            <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
               {smallHeading || propertiesSection?.subtitle || "Properties"}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2 mx-auto"></span>
-            </h3>
+            </p>
           </div>
 
           {/* Main Heading - Centered */}
@@ -153,11 +156,11 @@ export default function Properties({
                 "Explore Our Properties"}
             </h2>
           </div>
-          {bodyText && (
+          {<RichContent value={bodyTextRich} fallback={bodyText && (
             <p className="mt-6 text-center text-lg text-zinc-600 sentient-light max-w-3xl mx-auto leading-relaxed">
               {bodyText}
             </p>
-          )}
+          )} />}
         </div>
 
         {/* Properties Carousel */}

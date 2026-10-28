@@ -1,3 +1,6 @@
+import RichContent from "@/components/RichContent";
+import { getRichField } from "@/lib/rich-text";
+import { internalReferenceHref } from "@/lib/rich-text";
 import { PortableText } from "@portabletext/react";
 import React from "react";
 
@@ -42,7 +45,7 @@ export default function RichTextRenderer({
     return (
       <div className="space-y-4">
         {content.map((item: any, idx: number) => (
-          <p key={idx} className={paragraphClassName}>{item.text}</p>
+          <p key={idx} className={paragraphClassName}><RichContent value={getRichField(item, "text")} fallback={item.text} /></p>
         ))}
       </div>
     );
@@ -71,6 +74,10 @@ export default function RichTextRenderer({
       ),
     },
     marks: {
+      internalLink: ({ children, value }: any) => {
+        const href = internalReferenceHref(value || {});
+        return href ? <a href={href} className={linkClassName}>{children}</a> : <>{children}</>;
+      },
       strong: ({ children }: any) => <span className="font-bold">{children}</span>,
       em: ({ children }: any) => <span className="italic">{children}</span>,
       link: ({ children, value }: any) => {

@@ -25,7 +25,7 @@ export default defineType({
       title: "First CTA Text",
       type: "string",
       description: "e.g. Speak with our investment team",
-      initialValue: "Speak with our investment team",
+      initialValue: "Contact Us",
     },
     {
       name: "cta1Link",
@@ -39,7 +39,7 @@ export default defineType({
       title: "Second CTA Text",
       type: "string",
       description: "e.g. Register your interest in upcoming opportunities",
-      initialValue: "Register your interest in upcoming opportunities",
+      initialValue: "Contact Us",
     },
     {
       name: "cta2Link",

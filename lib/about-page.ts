@@ -33,6 +33,7 @@ export interface AboutTwoImageSection {
 
 export interface AboutContentParagraph {
   text: string;
+  textRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface AboutContentSection {
@@ -74,6 +75,7 @@ export interface AboutSalesProcessSection {
 export interface AboutPromiseSection {
   heading?: string;
   content?: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   image?: {
     asset?: {
       _id?: string;

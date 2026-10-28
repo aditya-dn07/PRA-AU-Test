@@ -9,7 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Work With Us | PRA Developments",
-    "Join PRA Developments as a contractor or partner. Work with us to build exceptional properties across Australia."
+    "Join PRA Developments as a contractor or partner. Work with us to build exceptional properties across Australia.",
+    "/work-with-us"
   );
 }
 

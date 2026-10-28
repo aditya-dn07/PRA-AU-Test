@@ -104,7 +104,7 @@ export default function CostValueInterest({
           alt="Perth Cityscape"
           fill
           className="object-cover"
-          priority
+          priority sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/50"></div>
       </div>

@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
@@ -40,6 +42,7 @@ function featuredBlogsToDisplayItems(featuredBlogs: BlogSummary[]): FeaturedArti
     title: b.title,
     url: `/blogs/${b.slug ?? ""}`,
     excerpt: b.excerpt,
+      excerptRich: getRichField(b, "excerpt"),
     image: b.image ?? undefined,
   }));
 }
@@ -61,6 +64,7 @@ export default function BlogCategoryFiltersAndGrid({
           title: a.title,
           url: a.url,
           excerpt: a.excerpt,
+      excerptRich: getRichField(a, "excerpt"),
           image: a.image,
         }))
       : [];
@@ -182,11 +186,11 @@ export default function BlogCategoryFiltersAndGrid({
                         <h2 className="text-lg md:text-xl font-bold text-zinc-800 urw-bold leading-tight mb-2 line-clamp-2 group-hover:text-[#ffcb05] transition-colors">
                           {blog.title}
                         </h2>
-                        {blog.excerpt && (
+                        {<RichContent value={getRichField(blog, "excerpt")} fallback={blog.excerpt && (
                           <p className="text-zinc-600 text-sm md:text-base sentient-light line-clamp-2 mb-4 flex-1">
                             {blog.excerpt}
                           </p>
-                        )}
+                        )} />}
                         <span className="inline-flex items-center gap-1.5 text-zinc-700 group-hover:text-[#ffcb05] transition-colors sentient-bold text-sm">
                           Read more
                           <GoArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

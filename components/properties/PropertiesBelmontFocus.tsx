@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
@@ -62,7 +64,7 @@ export default function PropertiesBelmontFocus() {
           alt="Belmont Properties Background"
           fill
           className="object-cover"
-          priority
+          priority sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
         />
         {/* Dark overlay for text readability */}
         <div className="absolute inset-0 bg-black/50"></div>
@@ -83,7 +85,7 @@ export default function PropertiesBelmontFocus() {
 
           {/* Content */}
           <p className="text-lg md:text-xl text-white/90 sentient-light leading-relaxed mb-8">
-            {content}
+            {<RichContent value={getRichField(belmontData, "content")} fallback={content} />}
           </p>
 
           {/* Bullet Points */}
@@ -115,10 +117,10 @@ export default function PropertiesBelmontFocus() {
             transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
           >
             <Link href={ctaLink}>
-              <button className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm md:text-base flex items-center justify-center gap-2 group mx-auto">
+              <span className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-sm md:text-base flex items-center justify-center gap-2 group mx-auto">
                 <span>{ctaText}</span>
                 <GoArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </span>
             </Link>
           </motion.div>
         </motion.div>

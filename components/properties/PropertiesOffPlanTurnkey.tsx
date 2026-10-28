@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
@@ -59,7 +61,7 @@ export default function PropertiesOffPlanTurnkey() {
   return (
     <section
       ref={ref}
-      className="relative h-auto bg-white py-16 px-4 sm:px-6 lg:px-8"
+      className="overflow-x-clip relative h-auto bg-white py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         {/* Heading & Content */}
@@ -73,7 +75,7 @@ export default function PropertiesOffPlanTurnkey() {
             {heading}
           </h2>
           <p className="text-lg md:text-xl text-zinc-600 sentient-light leading-relaxed mb-8">
-            {content}
+            {<RichContent value={getRichField(offPlanData, "content")} fallback={content} />}
           </p>
         </motion.div>
 
@@ -124,7 +126,7 @@ export default function PropertiesOffPlanTurnkey() {
                 src={offPlanImage}
                 alt={buyingOffPlanText}
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                className="object-cover transition-transform duration-500 group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
               {/* Dark overlay */}
               <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors"></div>
@@ -150,7 +152,7 @@ export default function PropertiesOffPlanTurnkey() {
                   src={turnkeyImage}
                   alt={turnkeyHomesText}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                 />
                 {/* Dark overlay */}
                 <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors"></div>

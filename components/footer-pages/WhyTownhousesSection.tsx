@@ -1,3 +1,5 @@
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 import Link from "next/link";
 
 interface Stat {
@@ -9,8 +11,10 @@ interface LandmarkSectionProps {
   smallHeading: string;
   heading: string;
   bodyText: string;
+  bodyTextRich?: import("sanity").PortableTextBlock[];
   /** Optional closing paragraph below bodyText. */
   closingText?: string;
+  closingTextRich?: import("sanity").PortableTextBlock[];
   /** Use stats when provided (value + label per column). */
   stats?: Stat[];
   /** When stats is not provided, benefits (strings) are shown as 1, 2, 3… with label = benefit. */
@@ -22,8 +26,8 @@ interface LandmarkSectionProps {
 const LandmarkSection = ({
   smallHeading,
   heading,
-  bodyText,
-  closingText,
+  bodyText, bodyTextRich,
+  closingText, closingTextRich,
   stats: statsProp,
   benefits = [],
   ctaLabel = "Explore Residences",
@@ -53,11 +57,11 @@ const LandmarkSection = ({
             </h3>
             
             <p className="text-base md:text-lg text-zinc-600 leading-relaxed mb-4 sentient-light">
-              {bodyText}
+              {<RichContent value={bodyTextRich} fallback={bodyText} />}
             </p>
             {closingText ? (
               <p className="text-base md:text-lg text-zinc-600 leading-relaxed mb-6 sentient-light">
-                {closingText}
+                {<RichContent value={closingTextRich} fallback={closingText} />}
               </p>
             ) : (
               <div className="mb-6" />

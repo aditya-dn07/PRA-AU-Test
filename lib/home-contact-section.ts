@@ -3,9 +3,11 @@ import { client } from "@/sanity/lib/client";
 export interface HomeContactSectionData {
   heading: string;
   content: string;
+  contentRich?: import("sanity").PortableTextBlock[];
   email: string;
   phone: string;
   image?: {
+    alt?: string;
     asset?: {
       _id?: string;
       _ref?: string;
@@ -20,6 +22,7 @@ const HOME_CONTACT_QUERY = `*[_type == "homeContactSection" && _id == "homeConta
   email,
   phone,
   image{
+    alt,
     asset->{
       _id,
       _ref,

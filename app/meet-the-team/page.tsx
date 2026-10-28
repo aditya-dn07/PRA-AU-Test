@@ -12,7 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Meet The Team | PRA Developments",
-    "Meet the team behind PRA Developments, dedicated to delivering exceptional real estate experiences."
+    "Meet the team behind PRA Developments, dedicated to delivering exceptional real estate experiences.",
+    "/meet-the-team"
   );
 }
 

@@ -5,6 +5,7 @@ import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_TWITTER_SITE,
   SITE_URL,
+  canonicalUrl,
 } from "./seo-defaults";
 
 export interface PageSEOSettings {
@@ -74,8 +75,10 @@ export async function getPageSEOSettings(
 export function convertSEOSettingsToMetadata(
   seoSettings: PageSEOSettings | null,
   fallbackTitle?: string,
-  fallbackDescription?: string
+  fallbackDescription?: string,
+  fallbackPath: string = "/"
 ): Metadata {
+  const canonical = canonicalUrl(fallbackPath, seoSettings?.canonicalUrl);
   const title = seoSettings?.metaTitle || fallbackTitle;
   const description = seoSettings?.metaDescription || fallbackDescription;
   const ogImageUrl = seoSettings?.ogImage
@@ -94,9 +97,9 @@ export function convertSEOSettingsToMetadata(
   return {
     title: title || undefined,
     description: description || undefined,
-    alternates: seoSettings?.canonicalUrl
+    alternates: canonical
       ? {
-          canonical: seoSettings.canonicalUrl,
+          canonical,
         }
       : undefined,
     robots: {
@@ -108,10 +111,11 @@ export function convertSEOSettingsToMetadata(
         seoSettings?.robotsFollow === undefined,
     },
     openGraph: {
+      locale: "en_AU",
       title: seoSettings?.ogTitle || title || undefined,
       description: seoSettings?.ogDescription || description || undefined,
       images: [socialImage],
-      url: seoSettings?.canonicalUrl || SITE_URL,
+      url: canonical,
       type: "website",
       siteName: "PRA Developments",
     },

@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Link from "next/link";
 import { HiMail, HiPhone } from "react-icons/hi";
@@ -75,7 +77,7 @@ export default function HowWeBuildCTA({ data }: HowWeBuildCTAProps) {
           {heading}
         </h2>
         <p className="text-lg md:text-xl text-zinc-700 sentient-light mb-10 md:mb-12 max-w-2xl mx-auto">
-          {subtitle}
+          {<RichContent value={getRichField(data, "subtitle")} fallback={subtitle} />}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-10">

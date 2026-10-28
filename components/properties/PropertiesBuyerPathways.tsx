@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
@@ -91,7 +93,7 @@ export default function PropertiesBuyerPathways() {
                   src={firstHomeBuyerImage}
                   alt={firstHomeBuyerTitle}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                 />
               </div>
 
@@ -101,7 +103,7 @@ export default function PropertiesBuyerPathways() {
                   {firstHomeBuyerTitle}
                 </h3>
                 <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed flex-grow">
-                  {firstHomeBuyerDescription}
+                  {<RichContent value={getRichField(pathwaysData, "firstHomeBuyerDescription")} fallback={firstHomeBuyerDescription} />}
                 </p>
               </div>
             </div>
@@ -121,7 +123,7 @@ export default function PropertiesBuyerPathways() {
                   src={investorImage}
                   alt={investorTitle}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                 />
               </div>
 
@@ -131,7 +133,7 @@ export default function PropertiesBuyerPathways() {
                   {investorTitle}
                 </h3>
                 <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed flex-grow">
-                  {investorDescription}
+                  {<RichContent value={getRichField(pathwaysData, "investorDescription")} fallback={investorDescription} />}
                 </p>
               </div>
             </div>

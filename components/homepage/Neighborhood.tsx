@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
@@ -114,8 +116,8 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
             </span>
           </h2>
           <h3 className="text-2xl font-semibold text-[#ffcb05] mb-6 urw-bold">
-            {neighborhoodSection?.subtitle ||
-              "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"}
+            {<RichContent value={getRichField(neighborhoodSection, "subtitle")} fallback={neighborhoodSection?.subtitle ||
+              "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"} />}
           </h3>
           {neighborhoodSection?.description ? (
             <RichTextRenderer content={neighborhoodSection.description} paragraphClassName="text-sm md:text-base text-zinc-800 leading-relaxed text-center mb-4 last:mb-0" />
@@ -174,8 +176,8 @@ export default function Neighborhood({ initialData }: NeighborhoodProps = {}) {
             </span>
           </h2>
           <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#ffcb05] mb-6 md:mb-8 urw-bold">
-            {neighborhoodSection?.subtitle ||
-              "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"}
+            {<RichContent value={getRichField(neighborhoodSection, "subtitle")} fallback={neighborhoodSection?.subtitle ||
+              "Uncover the Hidden Gems of Perth: Where Every Day Feels Like a New Adventure"} />}
           </h3>
           {neighborhoodSection?.description ? (
             <RichTextRenderer content={neighborhoodSection.description} paragraphClassName="text-sm md:text-base text-zinc-800 leading-relaxed text-center mb-4 last:mb-0" />

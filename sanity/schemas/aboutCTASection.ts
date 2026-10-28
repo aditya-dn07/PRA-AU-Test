@@ -9,6 +9,7 @@ export default defineType({
       name: "buttonText",
       title: "Button Text",
       type: "string",
+      initialValue: "Contact Us",
       description: "Text displayed on the CTA button",
           },
     {

@@ -51,6 +51,7 @@ export default defineType({
       title: "Secondary CTA Button Text",
       description: "Text for the secondary call-to-action button",
       type: "string",
+      initialValue: "Contact Us",
           },
     {
       name: "secondaryCtaLink",

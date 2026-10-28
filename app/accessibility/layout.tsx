@@ -9,7 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Accessibility | PRA Developments",
-    "Learn about PRA Developments' commitment to digital and physical accessibility."
+    "Learn about PRA Developments' commitment to digital and physical accessibility.",
+    "/accessibility"
   );
 }
 

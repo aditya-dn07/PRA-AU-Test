@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -69,10 +71,10 @@ export default function BuildingPhilosophy() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
+            <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
               {sectionTitle}
               <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
-            </h3>
+            </p>
           </motion.div>
 
           {/* Main Heading */}
@@ -92,7 +94,7 @@ export default function BuildingPhilosophy() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
           >
-            {bodyText}
+            {<RichContent value={getRichField(philosophyData, "bodyText")} fallback={bodyText} />}
           </motion.p>
         </div>
 
@@ -123,7 +125,7 @@ export default function BuildingPhilosophy() {
                       src={feature.icon}
                       alt={feature.title}
                       fill
-                      className="object-cover"
+                      className="object-cover" sizes="80px"
                     />
                   </div>
                 ) : (

@@ -14,13 +14,15 @@ export interface PrivacyPolicyBannerSection {
 
 export interface PrivacyPolicyContentSectionItem {
   heading?: string;
-  content?: any[]; // Block content
+  content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[]; // Block content
   items?: string[]; // List items
 }
 
 export interface PrivacyPolicyContentSection {
   lastUpdated?: string;
   introText?: string;
+  introTextRich?: import("sanity").PortableTextBlock[];
   sections?: PrivacyPolicyContentSectionItem[];
 }
 

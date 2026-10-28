@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface FAQItem {
   question: string;
   answer: string;
+  answerRich?: import("sanity").PortableTextBlock[];
 }
 
 export interface PropertiesFAQsSectionData {

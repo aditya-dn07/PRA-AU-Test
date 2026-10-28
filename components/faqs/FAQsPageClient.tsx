@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
@@ -15,6 +17,7 @@ interface FAQItem {
   id: number;
   question: string;
   answer: string | PortableTextBlock[];
+  answerRich?: import("sanity").PortableTextBlock[];
 }
 
 function toFAQItems(faqs: FAQQuestion[] | undefined): FAQItem[] {
@@ -23,6 +26,7 @@ function toFAQItems(faqs: FAQQuestion[] | undefined): FAQItem[] {
     id: i + 1,
     question: q.question,
     answer: q.answer,
+      answerRich: getRichField(q, "answer"),
   }));
 }
 
@@ -75,7 +79,7 @@ export default function FAQsPageClient({
             alt="FAQ Background"
             fill
             className="object-cover"
-            priority
+            priority sizes="100vw"
           />
           <div className="absolute inset-0 bg-black/50" />
         </div>
@@ -186,12 +190,12 @@ export default function FAQsPageClient({
                       <div className="pb-6 pt-2">
                         {typeof item.answer === "string" ? (
                           <p className="text-zinc-700 leading-relaxed sentient-light md:text-[18px]">
-                            {item.answer}
+                            {<RichContent value={getRichField(item, "answer")} fallback={item.answer} />}
                           </p>
                         ) : (
                           <div className="faq-answer-content">
                             <RichTextRenderer 
-                              content={item.answer} 
+                              content={(getRichField(item, "answer") || item.answer)} 
                               paragraphClassName="text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 last:mb-0"
                               listClassName="list-inside space-y-2 text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 ml-4"
                               listItemClassName="text-zinc-700 leading-relaxed sentient-light md:text-[18px]"

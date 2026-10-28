@@ -1,4 +1,5 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
 
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -355,7 +356,7 @@ export default function HowWeBuildPage() {
                     {phases[0]?.title?.replace(/^Phase 1:\s*/, "") || "Phase 1"}
                   </h2>
                   <RichTextRenderer
-                    content={phases[0]?.text}
+                    content={(getRichField(phases[0], "text") || phases[0]?.text)}
                     paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
                   />
                 </div>
@@ -373,7 +374,7 @@ export default function HowWeBuildPage() {
                         src={src}
                         alt={`Phase 1 - Selecting the Finest Land - Image ${index + 1}`}
                         fill
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                       />
                     </div>
                   ))}
@@ -400,7 +401,7 @@ export default function HowWeBuildPage() {
                     {phases[1]?.title?.replace(/^Phase 2:\s*/, "") || "Phase 2"}
                   </h2>
                   <RichTextRenderer
-                    content={phases[1]?.text}
+                    content={(getRichField(phases[1], "text") || phases[1]?.text)}
                     paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
                   />
                 </div>
@@ -418,7 +419,7 @@ export default function HowWeBuildPage() {
                         src={src}
                         alt={`Phase 2 - From Ideas to Blueprints - Image ${index + 1}`}
                         fill
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                       />
                     </div>
                   ))}
@@ -445,7 +446,7 @@ export default function HowWeBuildPage() {
                     {phases[2]?.title?.replace(/^Phase 3:\s*/, "") || "Phase 3"}
                   </h2>
                   <RichTextRenderer
-                    content={phases[2]?.text}
+                    content={(getRichField(phases[2], "text") || phases[2]?.text)}
                     paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
                   />
                 </div>
@@ -463,7 +464,7 @@ export default function HowWeBuildPage() {
                         src={src}
                         alt={`Phase 3 - From Build to Finish - Image ${index + 1}`}
                         fill
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                       />
                     </div>
                   ))}
@@ -490,7 +491,7 @@ export default function HowWeBuildPage() {
                     {phases[3]?.title?.replace(/^Phase 4:\s*/, "") || "Phase 4"}
                   </h2>
                   <RichTextRenderer
-                    content={phases[3]?.text}
+                    content={(getRichField(phases[3], "text") || phases[3]?.text)}
                     paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
                   />
                 </div>
@@ -508,7 +509,7 @@ export default function HowWeBuildPage() {
                         src={src}
                         alt={`Phase 4 - Inspection and Handover to Happy Owner - Image ${index + 1}`}
                         fill
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                       />
                     </div>
                   ))}
@@ -535,7 +536,7 @@ export default function HowWeBuildPage() {
                     {phases[4]?.title?.replace(/^Phase 5:\s*/, "") || "Phase 5"}
                   </h2>
                   <RichTextRenderer
-                    content={phases[4]?.text}
+                    content={(getRichField(phases[4], "text") || phases[4]?.text)}
                     paragraphClassName="text-gray-700 leading-relaxed sentient-light text-base md:text-[22px]"
                   />
                 </div>
@@ -553,7 +554,7 @@ export default function HowWeBuildPage() {
                         src={src}
                         alt={`Phase 5 - Staying in Touch for Ultimate Customer Satisfaction - Image ${index + 1}`}
                         fill
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
                       />
                     </div>
                   ))}

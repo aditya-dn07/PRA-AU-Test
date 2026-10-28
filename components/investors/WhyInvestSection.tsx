@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import Image from "next/image";
 import type {
@@ -72,11 +74,11 @@ export default function WhyInvestSection({ data }: WhyInvestSectionProps) {
         </h2>
 
         {/* Intro paragraph */}
-        {section.introParagraph && (
+        {<RichContent value={getRichField(section, "introParagraph")} fallback={section.introParagraph && (
           <p className="text-zinc-600 sentient-light text-base md:text-lg text-center max-w-3xl mx-auto mb-12">
             {section.introParagraph}
           </p>
-        )}
+        )} />}
 
         {/* Benefits grid – 2x2 on md+, stacked on mobile */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
@@ -97,11 +99,11 @@ export default function WhyInvestSection({ data }: WhyInvestSectionProps) {
         </div>
 
         {/* Closing paragraph */}
-        {section.closingParagraph && (
+        {<RichContent value={getRichField(section, "closingParagraph")} fallback={section.closingParagraph && (
           <p className="text-zinc-600 sentient-light text-base md:text-lg text-center max-w-3xl mx-auto mb-12">
             {section.closingParagraph}
           </p>
-        )}
+        )} />}
 
         {/* Optional: image (left) + dark panel (right) */}
         {showPanel && (
@@ -123,11 +125,11 @@ export default function WhyInvestSection({ data }: WhyInvestSectionProps) {
                   {section.panelHeading}
                 </h3>
               )}
-              {section.panelText && (
+              {<RichContent value={getRichField(section, "panelText")} fallback={section.panelText && (
                 <p className="sentient-light text-white/90 leading-relaxed whitespace-pre-line">
                   {section.panelText}
                 </p>
-              )}
+              )} />}
             </div>
           </div>
         )}

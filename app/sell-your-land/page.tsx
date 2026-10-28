@@ -1,4 +1,5 @@
 "use client";
+import AccessibleField from "@/components/AccessibleField";
 
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -268,7 +269,7 @@ export default function SellYourLandPage() {
                 src={mainImageSrc}
                 alt="Modern residential development by PRA Developments"
                 fill
-                className="object-cover"
+                className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
             </motion.div>
           </div>
@@ -379,7 +380,7 @@ export default function SellYourLandPage() {
                 src={contactFormImageSrc}
                 alt="Modern residential development by PRA Developments"
                 fill
-                className="object-cover"
+                className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
               />
             </motion.div>
 
@@ -459,7 +460,7 @@ export default function SellYourLandPage() {
                         : "bg-red-50 text-red-800 border border-red-200"
                     }`}
                   >
-                    <p className="text-sm font-medium">
+                    <p className="text-sm font-medium" role="alert" aria-live="polite">
                       {submitStatus.message}
                     </p>
                   </div>
@@ -467,7 +468,7 @@ export default function SellYourLandPage() {
 
                 {/* Name Field */}
                 <div>
-                  <input
+                  <AccessibleField label="Name"><input
                     type="text"
                     name="name"
                     value={formData.name}
@@ -477,12 +478,12 @@ export default function SellYourLandPage() {
                     placeholder="Name*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
 
                 {/* Phone Field */}
                 <div>
-                  <input
+                  <AccessibleField label="Phone"><input
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -492,12 +493,12 @@ export default function SellYourLandPage() {
                     placeholder="Phone*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
 
                 {/* Email Field */}
                 <div>
-                  <input
+                  <AccessibleField label="Email"><input
                     type="email"
                     name="email"
                     value={formData.email}
@@ -507,12 +508,12 @@ export default function SellYourLandPage() {
                     placeholder="Email*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
 
                 {/* Message Field */}
                 <div>
-                  <textarea
+                  <AccessibleField label="Message"><textarea
                     name="message"
                     value={formData.message}
                     onChange={(e) =>
@@ -521,7 +522,7 @@ export default function SellYourLandPage() {
                     placeholder="Message"
                     rows={3}
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  ></textarea>
+                  ></textarea></AccessibleField>
                 </div>
 
                 {/* Required Fields Note and Submit Button */}
@@ -532,7 +533,7 @@ export default function SellYourLandPage() {
                     disabled={isSubmitting}
                     className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                   >
-                    {isSubmitting ? "SENDING..." : "SUBMIT"}
+                    {isSubmitting ? "Submitting..." : "Submit"}
                     {!isSubmitting && (
                       <svg
                         className="ml-2 w-5 h-5"

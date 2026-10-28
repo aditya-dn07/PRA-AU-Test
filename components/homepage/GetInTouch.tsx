@@ -1,4 +1,5 @@
 "use client";
+import AccessibleField from "@/components/AccessibleField";
 
 import React, { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
@@ -211,14 +212,14 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                       : "bg-red-50 text-red-800 border border-red-200"
                   }`}
                 >
-                  <p className="text-sm font-medium">{submitStatus.message}</p>
+                  <p className="text-sm font-medium" role="alert" aria-live="polite">{submitStatus.message}</p>
                 </div>
               )}
 
               {/* Name Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <input
+                  <AccessibleField label="First Name"><input
                     type="text"
                     name="firstName"
                     value={formData.firstName}
@@ -226,10 +227,10 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                     placeholder="First Name*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
                 <div>
-                  <input
+                  <AccessibleField label="Last Name"><input
                     type="text"
                     name="lastName"
                     value={formData.lastName}
@@ -237,13 +238,13 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                     placeholder="Last Name*"
                     required
                     className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                  />
+                  /></AccessibleField>
                 </div>
               </div>
 
               {/* Phone Field */}
               <div>
-                <input
+                <AccessibleField label="Phone"><input
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -251,12 +252,12 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                   placeholder="Phone*"
                   required
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                />
+                /></AccessibleField>
               </div>
 
               {/* Email Field */}
               <div>
-                <input
+                <AccessibleField label="Email"><input
                   type="email"
                   name="email"
                   value={formData.email}
@@ -264,7 +265,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                   placeholder="Email*"
                   required
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                />
+                /></AccessibleField>
               </div>
 
               {/* Residence Type Radio Buttons */}
@@ -319,14 +320,14 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
 
               {/* Message Field */}
               <div>
-                <textarea
+                <AccessibleField label="Message"><textarea
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
                   placeholder="Message"
                   rows={1}
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
-                />
+                /></AccessibleField>
               </div>
 
               {/* Required Fields Note and Submit Button */}
@@ -337,7 +338,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                   disabled={isSubmitting}
                   className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase group disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
                 >
-                  <span>{isSubmitting ? "SENDING..." : "SUBMIT"}</span>
+                  <span>{isSubmitting ? "Submitting..." : "Submit"}</span>
                   {!isSubmitting && (
                     <div className="relative overflow-hidden ml-2">
                       <svg
@@ -414,10 +415,10 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
                 }
                 transition={{ duration: 0.6, delay: 0 }}
               >
-                <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold w-full max-w-full break-words">
+                <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold w-full max-w-full break-words">
                   {getInTouchSection?.smallTitle || "GET IN TOUCH"}
                   <span className="block h-1 w-20 bg-[#ffcb05] mt-2"></span>
-                </h3>
+                </p>
               </motion.div>
 
               {/* Main Heading */}

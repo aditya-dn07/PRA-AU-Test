@@ -1,4 +1,6 @@
 "use client";
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
@@ -43,7 +45,7 @@ export default function PropertiesTypesExplainer() {
   return (
     <section
       ref={ref}
-      className="relative h-auto bg-white py-16 px-4 sm:px-6 lg:px-8"
+      className="overflow-x-clip relative h-auto bg-white py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
@@ -71,7 +73,7 @@ export default function PropertiesTypesExplainer() {
               Townhouses
             </h3>
             <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed">
-              {townhousesDescription}
+              {<RichContent value={getRichField(typesData, "townhousesDescription")} fallback={townhousesDescription} />}
             </p>
           </motion.div>
 
@@ -86,7 +88,7 @@ export default function PropertiesTypesExplainer() {
               Houses
             </h3>
             <p className="text-base md:text-lg text-zinc-600 sentient-light leading-relaxed">
-              {housesDescription}
+              {<RichContent value={getRichField(typesData, "housesDescription")} fallback={housesDescription} />}
             </p>
           </motion.div>
         </div>
@@ -99,7 +101,7 @@ export default function PropertiesTypesExplainer() {
           className="text-center"
         >
           <p className="text-sm md:text-base text-zinc-500 sentient-light italic">
-            {availabilityNote}
+            {<RichContent value={getRichField(typesData, "availabilityNote")} fallback={availabilityNote} />}
           </p>
         </motion.div>
       </div>

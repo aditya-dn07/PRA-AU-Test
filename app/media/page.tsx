@@ -12,7 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return convertSEOSettingsToMetadata(
     seoSettings,
     "Media | PRA Developments",
-    "View our latest media coverage, press releases, and news about PRA Developments."
+    "View our latest media coverage, press releases, and news about PRA Developments.",
+    "/media"
   );
 }
 

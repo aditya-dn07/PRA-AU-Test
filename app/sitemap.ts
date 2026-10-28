@@ -1,171 +1,112 @@
 import type { MetadataRoute } from "next";
-
 import { getAllBlogs } from "@/lib/blogs";
 import { getAllSEOPageSlugs } from "@/lib/seo-pages";
 import { getSitemapSettings } from "@/lib/sitemap-sanity";
 import { client } from "@/sanity/lib/client";
+import { SITE_URL } from "@/lib/seo-defaults";
 import propertiesData from "@/data/properties.json";
 
 export const dynamic = "force-dynamic";
 
-function normalizeSiteBase(url: string): string {
-  const trimmed = url.trim().replace(/\/+$/, "");
-  return trimmed.replace(/^https:\/\/www\./i, "https://");
-}
+const staticPages: Record<string, string> = {
+  "/": "homeSEOSettings",
+  "/about": "aboutSEOSettings",
+  "/meet-the-team": "teamSEOSettings",
+  "/media": "mediaSEOSettings",
+  "/properties": "propertiesSEOSettings",
+  "/portfolio": "portfolioSEOSettings",
+  "/blogs": "blogsSEOSettings",
+  "/work-with-us": "workWithUsSEOSettings",
+  "/resources": "resourcesSEOSettings",
+  "/how-we-build": "howWeBuildSEOSettings",
+  "/sell-your-land": "sellYourLandSEOSettings",
+  "/investors": "investorsSEOSettings",
+  "/faqs": "faqPageSEOSettings",
+  "/accessibility": "accessibilitySEOSettings",
+  "/warranties-guarantees": "warrantiesGuaranteesSEOSettings",
+  "/legal": "legalSEOSettings",
+  "/privacy-policy": "privacyPolicySEOSettings",
+  "/contact-us": "contactUsSEOSettings",
+};
 
-function resolveBaseUrl(sanityBase: string | null | undefined): string {
-  return "https://pradevelopments.com.au";
-}
+const excludedPaths = new Set([
+  "/thank-you", "/studio", "/structure", "/investment-properties-in-perth",
+  "/properties-in-perth", "/townhouses-in-perth", "/new-developments-in-perth",
+]);
 
-function normalizeRoutePrefix(path: string | undefined, fallback: string): string {
-  const raw = (path ?? fallback).trim() || fallback;
-  const withSlash = raw.startsWith("/") ? raw : `/${raw}`;
-  return withSlash.replace(/\/+$/, "") || fallback;
-}
+type PageDocument = {
+  _type: string;
+  _updatedAt?: string;
+  slug?: string;
+  robotsIndex?: string | null;
+  hasSEO?: boolean;
+  isPublished?: boolean;
+};
 
-async function getAllPropertySlugs(): Promise<string[]> {
-  try {
-    const sanityProperties = await client.fetch<Array<{ slug: string }>>(
-      `*[_type == "property" && defined(slug.current)]{
-        "slug": slug.current
-      }`,
-      {},
-      { next: { revalidate: 0 } }
-    );
-
-    if (sanityProperties && sanityProperties.length > 0) {
-      const slugs = sanityProperties
-        .map((p) => p.slug)
-        .filter((slug): slug is string => typeof slug === "string" && slug.length > 0);
-      return [...new Set(slugs)];
-    }
-
-    const jsonProperties =
-      (propertiesData as { properties: Array<{ title: string }> }).properties || [];
-    const slugs = jsonProperties.map((p) =>
-      p.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, "")
-    );
-    return [...new Set(slugs)];
-  } catch (error) {
-    console.error("Error fetching property slugs:", error);
-    const jsonProperties =
-      (propertiesData as { properties: Array<{ title: string }> }).properties || [];
-    const slugs = jsonProperties.map((p) =>
-      p.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, "")
-    );
-    return [...new Set(slugs)];
-  }
+function modifiedDate(value: unknown): string | undefined {
+  return typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : undefined;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const sitemapSettings = await getSitemapSettings();
-  const baseUrl = resolveBaseUrl(sitemapSettings?.baseUrl);
-
-  const nowIso = new Date().toISOString();
-
-  // Static URLs come only from `staticPages` in Sanity (no hardcoded fallback).
-  const staticPages = Array.isArray(sitemapSettings?.staticPages)
-    ? sitemapSettings.staticPages.filter(
-      (page: { enabled?: boolean }) => page.enabled !== false
-    )
-    : [];
-
-  const staticRoutes: MetadataRoute.Sitemap = staticPages.map((page: Record<string, unknown>) => {
-    const route = typeof page.url === "string" ? page.url : "";
-    const priority =
-      typeof page.priority === "number" ? page.priority : 0.7;
-    const changeFrequency =
-      (page.changeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"]) ??
-      "monthly";
-    return {
-      url: `${baseUrl}${route}`,
-      lastModified: nowIso,
-      changeFrequency,
-      priority,
-    };
-  });
-
-  const propertySlugs = await getAllPropertySlugs();
-  const propertyBase = normalizeRoutePrefix(
-    sitemapSettings?.propertyBasePath,
-    "/properties"
-  );
-  const propertyPriority = sitemapSettings?.propertyPriority ?? 0.8;
-  const propertyChangeFrequency =
-    (sitemapSettings?.propertyChangeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"]) ??
-    "weekly";
-
-  const propertyRoutes: MetadataRoute.Sitemap = propertySlugs.map((slug) => ({
-    url: `${baseUrl}${propertyBase}/${slug}`,
-    lastModified: nowIso,
-    changeFrequency: propertyChangeFrequency,
-    priority: propertyPriority,
-  }));
-
-  const blogs = await getAllBlogs();
-  const blogBase = normalizeRoutePrefix(sitemapSettings?.blogBasePath, "/blogs");
-  const blogPriority = sitemapSettings?.blogPriority ?? 0.7;
-  const blogChangeFrequency =
-    (sitemapSettings?.blogChangeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"]) ??
-    "monthly";
-
-  const blogUrls = new Set<string>();
-  const blogRoutes: MetadataRoute.Sitemap = blogs
-    .filter((blog) => {
-      const slug = typeof blog.slug === "string" ? blog.slug.trim() : "";
-      if (!slug) return false;
-      const url = `${baseUrl}${blogBase}/${slug}`;
-      if (blogUrls.has(url)) return false;
-      blogUrls.add(url);
-      return true;
-    })
-    .map((blog) => {
-      const slug = typeof blog.slug === "string" ? blog.slug.trim() : "";
-      return {
-        url: `${baseUrl}${blogBase}/${slug}`,
-        lastModified: nowIso,
-        changeFrequency: blogChangeFrequency,
-        priority: blogPriority,
-      };
-    });
-
-  const seoPriority = sitemapSettings?.seoPriority ?? 0.6;
-  const seoChangeFrequency =
-    (sitemapSettings?.seoChangeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"]) ??
-    "monthly";
-
-  const staticPathnames = new Set(
-    staticRoutes.map(
-      (r) => r.url.replace(baseUrl, "").replace(/^\//, "") || "index"
-    )
-  );
-  const seoPageSlugs = await getAllSEOPageSlugs();
-  const seoUrls = new Set<string>();
-  const seoPageRoutes: MetadataRoute.Sitemap = seoPageSlugs
-    .filter((slug): slug is string => typeof slug === "string" && slug.length > 0)
-    .filter((slug) => {
-      if (staticPathnames.has(slug)) return false;
-      const url = `${baseUrl}/${slug}`;
-      if (seoUrls.has(url)) return false;
-      seoUrls.add(url);
-      return true;
-    })
-    .map((slug) => ({
-      url: `${baseUrl}/${slug}`,
-      lastModified: nowIso,
-      changeFrequency: seoChangeFrequency,
-      priority: seoPriority,
-    }));
-
-  const allEntries = [...staticRoutes, ...propertyRoutes, ...blogRoutes, ...seoPageRoutes];
-  const seenUrls = new Set<string>();
-  const deduped: MetadataRoute.Sitemap = [];
-  for (const entry of allEntries) {
-    const url = entry.url?.toString?.() ?? String(entry.url);
-    if (!url || seenUrls.has(url)) continue;
-    seenUrls.add(url);
-    deduped.push(entry);
+  const [settings, documents, blogs, seoSlugs] = await Promise.all([
+    getSitemapSettings(),
+    client.fetch<PageDocument[]>(`*[
+      !(_id in path("drafts.**")) &&
+      (_type in ["property", "blog", "seoAndOtherPages"] || _type in $staticTypes)
+    ]{
+      _type, _updatedAt, "slug": slug.current, isPublished,
+      "hasSEO": defined(seoSettings) || defined(seo),
+      "robotsIndex": coalesce(seoSettings.robotsIndex, seo.robotsIndex, robotsIndex)
+    }`, { staticTypes: Object.values(staticPages) }, { next: { revalidate: 0 } }),
+    getAllBlogs(),
+    getAllSEOPageSlugs(),
+  ]);
+  const baseUrl = SITE_URL.replace(/\/+$/, "");
+  const rows = Array.isArray(documents) ? documents : [];
+  const entries = new Map<string, MetadataRoute.Sitemap[number]>();
+  const noindex = new Set<string>();
+  const documentPath = (doc: PageDocument): string | undefined => {
+    if (doc._type === "property" && doc.slug) return `/properties/${doc.slug}`;
+    if (doc._type === "blog" && doc.slug) return `/blogs/${doc.slug}`;
+    if (doc._type === "seoAndOtherPages" && doc.slug) return `/${doc.slug}`;
+    return Object.keys(staticPages).find((route) => staticPages[route] === doc._type);
+  };
+  for (const doc of rows) {
+    const route = documentPath(doc);
+    const usesSEO = doc.hasSEO || Object.values(staticPages).includes(doc._type);
+    const isNoindex = usesSEO && doc.robotsIndex !== "index";
+    if (route && (isNoindex || doc.isPublished === false)) noindex.add(route);
   }
-
-  return deduped;
+  const add = (route: string, options: Partial<MetadataRoute.Sitemap[number]> = {}) => {
+    let url: URL;
+    try { url = new URL(route, baseUrl); } catch { return; }
+    if (url.origin !== new URL(baseUrl).origin) return;
+    const pathname = url.pathname.replace(/\/+$/, "") || "/";
+    if (excludedPaths.has(pathname) || noindex.has(pathname) || /^\/(api|structure|studio)(\/|$)/.test(pathname)) return;
+    const canonical = pathname === "/" ? baseUrl : `${baseUrl}${pathname}`;
+    const lastModified = modifiedDate(options.lastModified);
+    entries.set(pathname, {
+      ...entries.get(pathname), ...options, url: canonical,
+      ...(lastModified ? { lastModified } : {}),
+    });
+  };
+  for (const route of Object.keys(staticPages)) add(route, { priority: route === "/" ? 1 : 0.7 });
+  for (const page of settings?.staticPages || []) {
+    if (page.enabled !== false && page.url) add(page.url, {
+      priority: page.priority ?? 0.7,
+      changeFrequency: page.changeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"],
+      ...(modifiedDate(page.lastModified) ? { lastModified: page.lastModified } : {}),
+    });
+  }
+  const propertyDocs = rows.filter((doc) => doc._type === "property" && doc.slug);
+  const propertySlugs = propertyDocs.length ? propertyDocs.map((doc) => doc.slug!) :
+    propertiesData.properties.map((property) => property.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, ""));
+  for (const slug of propertySlugs) add(`/properties/${slug}`, { priority: settings?.propertyPriority ?? 0.8 });
+  for (const blog of blogs) if (blog.slug) add(`/blogs/${blog.slug}`, { priority: settings?.blogPriority ?? 0.7 });
+  for (const slug of seoSlugs) if (slug) add(`/${slug}`, { priority: settings?.seoPriority ?? 0.6 });
+  for (const doc of rows) {
+    const route = documentPath(doc);
+    if (route) add(route, modifiedDate(doc._updatedAt) ? { lastModified: doc._updatedAt } : {});
+  }
+  return [...entries.values()];
 }

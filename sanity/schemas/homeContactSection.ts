@@ -39,6 +39,14 @@ export default defineType({
         hotspot: true,
       },
       description: "Image displayed on the left side of the contact section",
+      fields: [
+        {
+          name: "alt",
+          title: "Alt Text",
+          type: "string",
+          description: "Describe the image for visitors using screen readers",
+        },
+      ],
     },
   ],
   preview: {

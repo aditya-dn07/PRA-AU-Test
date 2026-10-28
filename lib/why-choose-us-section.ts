@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 export interface WhyChooseUsSectionData {
   title?: string;
   subtitle?: string;
+  subtitleRich?: import("sanity").PortableTextBlock[];
   features?: Array<{
     title?: string;
     description?: string;

@@ -2,7 +2,8 @@ import { client } from "@/sanity/lib/client";
 
 export interface PropertiesIntroSectionData {
   heading?: string;
-  content?: any[]; // Portable text blocks
+  content?: any[];
+  contentRich?: import("sanity").PortableTextBlock[]; // Portable text blocks
   image?: {
     asset?: {
       _id?: string;

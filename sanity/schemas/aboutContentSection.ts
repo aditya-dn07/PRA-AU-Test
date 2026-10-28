@@ -69,6 +69,7 @@ export default defineType({
       name: "ctaButtonText",
       title: "CTA Button Text",
       type: "string",
+      initialValue: "Contact Us",
       description: "Text shown on the call-to-action button",
     },
     {

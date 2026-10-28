@@ -1,13 +1,16 @@
+import { getRichField } from "@/lib/rich-text";
+import RichContent from "@/components/RichContent";
 interface QuickAnswerSectionProps {
   smallHeading: string;
   heading: string;
   text: string;
+  textRich?: import("sanity").PortableTextBlock[];
 }
 
 const QuickAnswerSection = ({
   smallHeading,
   heading,
-  text,
+  text, textRich,
 }: QuickAnswerSectionProps) => {
   return (
     <div className="bg-[#303030] py-16 px-4 sm:px-6 lg:px-8">
@@ -16,9 +19,9 @@ const QuickAnswerSection = ({
           {/* Left Side - Small label (e.g. QUICK ANSWER) */}
           <div className="lg:col-span-3">
             <div className="text-white">
-              <h3 className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium urw-bold">
                 {smallHeading}
-              </h3>
+              </p>
               <div className="w-16 h-1 bg-[#ffcb05] mt-4"></div>
             </div>
           </div>
@@ -36,7 +39,7 @@ const QuickAnswerSection = ({
 
               {/* Body Text */}
               <p className="text-lg md:text-[22px] leading-relaxed text-white sentient-light">
-                {text}
+                {<RichContent value={textRich} fallback={text} />}
               </p>
             </div>
           </div>

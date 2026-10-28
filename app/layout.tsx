@@ -1,3 +1,8 @@
+import SkipLink from "@/components/SkipLink";
+import HeaderSettingsProvider from "@/components/HeaderSettingsProvider";
+import StickyEnquiryCTA from "@/components/StickyEnquiryCTA";
+import { getHeaderSettings } from "@/lib/header-settings";
+import { getFooterSettings } from "@/lib/footer-settings";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
@@ -244,6 +249,7 @@ export async function generateMetadata(): Promise<Metadata> {
       };
     })(),
     openGraph: {
+      locale: "en_AU",
       title,
       description,
       images: ogImageUrl
@@ -275,7 +281,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const siteSettings = await getSiteSettings();
+  const [siteSettings, headerSettings, footerSettings] = await Promise.all([
+    getSiteSettings(), getHeaderSettings(), getFooterSettings(),
+  ]);
   let structuredData: unknown = null;
   if (
     siteSettings?.structuredData &&
@@ -371,10 +379,14 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${sentient.variable} ${urwGothic.variable} antialiased`}
       >
+        <SkipLink />
         <HeadScripts rawHeader={rawHeader} />
         <BodyScripts gtmBodyScript={gtmBodyScript} />
-        {children}
-        <FooterWrapper />
+        <HeaderSettingsProvider settings={headerSettings}>
+          <main id="main-content" tabIndex={-1}>{children}</main>
+          <FooterWrapper footerData={footerSettings} />
+          <StickyEnquiryCTA />
+        </HeaderSettingsProvider>
       </body>
     </html>
   );
