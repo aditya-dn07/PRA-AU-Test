@@ -144,6 +144,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
         },
         body: JSON.stringify({
           formType: "contact",
+          formSource: "get-in-touch",
           ...formData,
         }),
       });

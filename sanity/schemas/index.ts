@@ -1,4 +1,5 @@
 import { withRichTextFields } from "./richTextFields";
+import formSubmission from "./formSubmission";
 import { SchemaTypeDefinition } from "sanity";
 import siteSettings from "./siteSettings";
 import sitemapSettings from "./sitemapSettings";
@@ -247,3 +248,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   blogBodyCodeBlock,
   blog,
  ].map(withRichTextFields);
+
+// Append after the content-field transform so stored submission fields stay exact.
+schemaTypes.push(formSubmission);

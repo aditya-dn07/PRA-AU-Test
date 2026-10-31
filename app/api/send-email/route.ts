@@ -1,5 +1,7 @@
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
+import { after } from "next/server";
+import { saveSubmission } from "@/lib/forms/saveSubmission";
 
 // Lazy initialization - only create Resend instance when needed
 function getResendClient() {
@@ -646,6 +648,16 @@ export async function POST(request: NextRequest) {
     if (!validation.valid) {
       return NextResponse.json({ error: validation.error }, { status: 400 });
     }
+
+    const submissionData = { ...formData };
+    const sourcePage = request.headers.get("referer");
+    after(async () => {
+      try {
+        await saveSubmission({ ...submissionData, sourcePage });
+      } catch {
+        console.error("[forms] save failed");
+      }
+    });
 
     // Get email configuration from environment variables
     const fromEmail =

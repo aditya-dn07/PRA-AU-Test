@@ -110,6 +110,7 @@ export default function InvestmentOpportunitiesSection({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           formType: "contact",
+          formSource: "investment-enquiry",
           ...formData,
         }),
       });

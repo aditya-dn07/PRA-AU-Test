@@ -1,6 +1,8 @@
 import { StructureBuilder } from "sanity/structure";
+import type { StructureResolverContext } from "sanity/structure";
+import { formSubmissionsStructure } from "./structure/formSubmissionsStructure";
 
-export const structure = (Sapi: StructureBuilder) =>
+export const structure = (Sapi: StructureBuilder, context: StructureResolverContext) =>
   Sapi.list()
     .title("Content")
     .items([
@@ -1336,4 +1338,5 @@ export const structure = (Sapi: StructureBuilder) =>
       //   .title("Blogs")
       //   .schemaType("blog")
       //   .child(Sapi.documentTypeList("blog").title("Blog Posts")),
+      formSubmissionsStructure(Sapi, context),
     ]);
