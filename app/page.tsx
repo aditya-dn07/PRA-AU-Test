@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "../components/homepage/Hero";
+import HolidayPopup from "../components/homepage/HolidayPopup";
 import Welcome from "../components/homepage/Welcome";
 import WhatWeDo from "../components/homepage/WhatWeDo";
 import AboutUs from "../components/homepage/AboutUs";
@@ -90,6 +91,7 @@ export default async function Home() {
 
   return (
     <div className="sentient-light">
+      <HolidayPopup />
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Hero initialHeroData={heroData} initialHeaderData={headerData} />
       <Welcome initialData={welcomeData} />
