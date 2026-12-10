@@ -46,15 +46,23 @@ export default function HolidayPopup() {
         tabIndex={-1}
         className="relative max-w-[800px] overflow-hidden rounded-lg shadow-2xl"
       >
-        <Image
-          src="/images/holiday-greeting.webp"
-          alt="Merry Christmas and a Happy New Year — festive homes illuminated with Christmas lights."
-          width={2048}
-          height={1280}
-          sizes="(max-width: 832px) calc(100vw - 32px), 800px"
-          className="block h-auto max-h-[calc(100dvh-2rem)] w-auto max-w-full object-contain"
-          loading="eager"
-        />
+        <picture className="block">
+          <source
+            media="(max-width: 767px)"
+            srcSet="/images/holiday-greeting-mobile.webp"
+            width={780}
+            height={1400}
+          />
+          <Image
+            src="/images/holiday-greeting.webp"
+            alt="Merry Christmas and a Happy New Year — festive homes illuminated with Christmas lights."
+            width={2048}
+            height={1280}
+            sizes="(max-width: 832px) calc(100vw - 32px), 800px"
+            className="block h-auto max-h-[calc(100dvh-2rem)] w-auto max-w-full object-contain"
+            loading="eager"
+          />
+        </picture>
         <button
           type="button"
           aria-label="Close holiday popup"
