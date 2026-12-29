@@ -2,7 +2,9 @@ import RelatedPages from "@/components/RelatedPages";
 import { getRelatedLinks } from "@/lib/related-links";
 import Link from "next/link";
 import Banner from "@/components/footer-pages/Banner";
+import BoldVision from "@/components/footer-pages/BoldVision";
 import PropertyGrid from "@/components/properties/PropertyGrid";
+import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
 import OffPlanConfidence from "@/components/homepage/OffPlanConfidence";
 import { offPlanPreviewEnabled, offPlanPreviewPath } from "@/lib/off-plan-preview";
@@ -35,6 +37,7 @@ import {
   type TestimonialsSectionData,
 } from "@/lib/testimonials-section";
 import { getOffPlanConfidenceSection } from "@/lib/off-plan-confidence-section";
+import { getGetInTouchSection } from "@/lib/get-in-touch-section";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
@@ -88,23 +91,55 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const { slug } = await params;
 
   if (`/${slug}` === offPlanPreviewPath && offPlanPreviewEnabled()) {
-    const [inventory, guidance] = await Promise.all([getAustralianInventory(), getOffPlanConfidenceSection()]);
+    const [inventory, guidance, enquiry] = await Promise.all([
+      getAustralianInventory(),
+      getOffPlanConfidenceSection(),
+      getGetInTouchSection(),
+    ]);
     const properties = filterAustralianProperties(
       inventory?.filter((property) => property.status !== "sold-out") ?? [], { city: "Perth", offPlan: true }
     );
     return (
       <>
         <Navbar />
-        <Banner compact heading="Off-the-Plan Properties in Perth" breadcrumbLabel="Off the Plan"
+        <Banner heading="Off-the-Plan Properties in Perth" breadcrumbLabel="Off the Plan"
           backgroundImage="/wth/prop/5 Perman Place - PRA Development_files/Perman_Exterior_07-1.webp" />
+        <BoldVision
+          heading="Explore Off-the-Plan Projects in Perth"
+          text="Ask our Perth team about available projects, plans, inclusions and the steps from enquiry to handover."
+        />
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
-          <h2 className="mb-5 text-3xl urw-bold">Perth Projects</h2>
-          {properties.length > 0 ? <PropertyGrid properties={properties} /> :
-            <p>{inventory === null ? "Listings are temporarily unavailable." : "No off-the-plan projects are currently listed."}</p>}
-          <Link className="mt-5 inline-block underline" href="#get-in-touch">Enquire About Off-the-Plan Projects</Link>
+          <h2 className="mb-6 text-center text-3xl urw-bold md:text-5xl">Off-the-Plan Properties for You</h2>
+          {properties.length > 0 ? <PropertyGrid properties={properties} /> : (
+            <p className="text-center">
+              {inventory === null ? "Listings are temporarily unavailable." : "No off-the-plan projects are currently listed."}
+            </p>
+          )}
+          <div className="mt-6 text-center">
+            <Link className="inline-block rounded-full bg-[#ffcb05] px-6 py-3 text-black urw-bold" href="#get-in-touch">
+              Enquire About Off-the-Plan Projects
+            </Link>
+          </div>
         </section>
         <OffPlanConfidence initialData={guidance} />
-        <GetInTouch purpose="property-enquiry" />
+        <FAQ
+          initialData={null}
+          customQuestions={[
+            {
+              question: "How do I check which projects are available off the plan?",
+              answer: "View the projects listed above or contact the Perth team for current availability.",
+            },
+            {
+              question: "What can I ask for before choosing a property?",
+              answer: "Ask the team which plans, specifications, inclusions and project documents are available for the home you are considering.",
+            },
+            {
+              question: "How can I get an estimated completion date?",
+              answer: "Ask the team for the current milestones and estimated handover date for your chosen development.",
+            },
+          ]}
+        />
+        <GetInTouch initialData={enquiry} heading="Enquire About Off-the-Plan Properties" purpose="property-enquiry" />
       </>
     );
   }

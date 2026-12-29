@@ -303,6 +303,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean } = {}
             <Link
               href={link.url}
               data-nav-trigger
+              aria-expanded={!!openDropdowns[index]}
               className={`${navLinkClass} cursor-pointer`}
             >
               <span className="block transition-transform duration-300 group-hover:-translate-y-full">
@@ -516,7 +517,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean } = {}
                 isAnimating ? "translate-y-0" : "-translate-y-full"
               }`}
             >
-              <Sidebar />
+              <Sidebar headerLinks={navigationLinks} onNavigate={handleSidebarToggle} />
             </div>
           </div>
 

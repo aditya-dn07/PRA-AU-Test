@@ -1,7 +1,9 @@
 "use client";
+
+import { enquiryPhonePattern } from "@/lib/forms/phone";
 import AccessibleField from "@/components/AccessibleField";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 interface FormData {
@@ -33,6 +35,7 @@ export default function ContactForm({ formTitle = "We Love to Hear from You", on
     }));
   };
 
+  const submissionInFlight = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "error" | null;
@@ -41,6 +44,8 @@ export default function ContactForm({ formTitle = "We Love to Hear from You", on
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
+    submissionInFlight.current = true;
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: "" });
 
@@ -93,6 +98,7 @@ export default function ContactForm({ formTitle = "We Love to Hear from You", on
         setSubmitStatus({ type: null, message: "" });
       }, 5000);
     } finally {
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   };
@@ -134,6 +140,8 @@ export default function ContactForm({ formTitle = "We Love to Hear from You", on
         <div>
           <AccessibleField label="Phone"><input
             type="tel"
+            pattern={enquiryPhonePattern}
+            title="Enter a valid phone number"
             name="phone"
             value={formData.phone}
             onChange={handleInputChange}

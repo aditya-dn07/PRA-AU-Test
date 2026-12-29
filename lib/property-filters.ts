@@ -12,10 +12,17 @@ const establishedProperties = new Map<string, {
   ["5-perman-place", { suburb: "Kewdale" }],
 ]);
 
+const historicalNewZealandProperties = new Set([
+  "3-holmes-hanover-lane-halswell",
+  "5-holmes-hanover-lane-halswell",
+  "7-holmes-hanover-lane-halswell",
+]);
+
 const normalize = (value?: string | null) =>
   value?.trim().toLowerCase().replace(/[‐‑–—]/g, "-").replace(/\s+/g, "-") ?? "";
 
-export function isAustralianProperty(property: HomeProperty) {
+export function isAustralianProperty(property: Pick<HomeProperty, "slug" | "market">) {
+  if (historicalNewZealandProperties.has(normalize(property.slug))) return false;
   const market = normalize(property.market);
   return market ? ["au", "australia"].includes(market) : establishedProperties.has(property.slug);
 }
@@ -101,10 +108,15 @@ const belmont = { suburb: "Belmont" };
 
 export const categoryPropertyCriteria: Readonly<Record<string, PropertyCriteria>> = {
   "perth-townhouse-developers": { ...perth, propertyType: "townhouse" },
+  "perth-townhouses": { ...perth, propertyType: "townhouse" },
+  "perth-apartment-developers": { ...perth, propertyType: "apartment" },
+  "perth-apartments": { ...perth, propertyType: "apartment" },
   "perth-homes": perth,
+  "perth-1-bedroom-properties": { ...perth, bedrooms: "1" },
   "perth-2-bedroom-properties": { ...perth, bedrooms: "2" },
   "perth-3-bedroom-properties": { ...perth, bedrooms: "3" },
   "perth-4-bedroom-properties": { ...perth, bedrooms: "4" },
+  "perth-5-bedroom-properties": { ...perth, bedrooms: "5" },
   "perth-investment-properties": { ...perth, buyerType: "investor" },
   "perth-developments": perth,
   "perth-homes-developers": perth,
@@ -114,6 +126,15 @@ export const categoryPropertyCriteria: Readonly<Record<string, PropertyCriteria>
   "belmont-townhouse-developers": { ...belmont, propertyType: "townhouse" },
   "belmont-apartment-developers": { ...belmont, propertyType: "apartment" },
   "belmont-investment-property-developers": { ...belmont, buyerType: "investor" },
+  "belmont-investment-properties": { ...belmont, buyerType: "investor" },
+  "belmont-turnkey-homes-developers": { ...belmont, turnkey: true },
+  "belmont-1-bedroom-properties": { ...belmont, bedrooms: "1" },
+  "belmont-2-bedroom-properties": { ...belmont, bedrooms: "2" },
+  "belmont-3-bedroom-properties": { ...belmont, bedrooms: "3" },
+  "belmont-4-bedroom-properties": { ...belmont, bedrooms: "4" },
+  "belmont-5-bedroom-properties": { ...belmont, bedrooms: "5" },
+  "belmont-homes": belmont,
+  "belmont-homes-developers": belmont,
   "belmont-townhouses": { ...belmont, propertyType: "townhouse" },
   "belmont-apartments": { ...belmont, propertyType: "apartment" },
   "belmont-developments": belmont,

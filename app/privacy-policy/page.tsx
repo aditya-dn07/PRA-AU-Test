@@ -1,38 +1,28 @@
-"use client";
 import { AU_GENERAL_ENQUIRY_PHONE, AU_PUBLIC_ENQUIRY_CONTACTS, australianTelHref, getAustralianPolicyContact } from "@/lib/link-url";
 import PolicyContactLinks from "@/components/footer-pages/PolicyContactLinks";
 import { getRichField } from "@/lib/rich-text";
 import RichContent from "@/components/RichContent";
 
-import { useState, useEffect } from "react";
 import Banner from "@/components/footer-pages/Banner";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import {
   getPrivacyPolicyPageData,
   extractTextFromBlocks,
-  PrivacyPolicyPageData,
   PrivacyPolicyContentSectionItem,
 } from "@/lib/privacy-policy-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import { getPageSEOSettings } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 
-export default function PrivacyPolicyPage() {
-  const [pageData, setPageData] = useState<PrivacyPolicyPageData | null>(null);
-  const [seoSettings, setSeoSettings] = useState<any>(null);
+const normalizedSectionHeading = (heading?: string | null) =>
+  heading?.trim().replace(/\s+/g, " ").toLowerCase() ?? "";
 
-  useEffect(() => {
-    async function fetchData() {
-      const [data, seoData] = await Promise.all([
-        getPrivacyPolicyPageData(),
-        getPageSEOSettings("privacyPolicySEOSettings"),
-      ]);
-      setPageData(data);
-      setSeoSettings(seoData);
-    }
-    fetchData();
-  }, []);
+export default async function PrivacyPolicyPage() {
+  const [pageData, seoSettings] = await Promise.all([
+    getPrivacyPolicyPageData(),
+    getPageSEOSettings("privacyPolicySEOSettings"),
+  ]);
 
   const bannerTitle = pageData?.bannerSection?.title || "Privacy Policy";
   const breadcrumbLabel =
@@ -41,18 +31,14 @@ export default function PrivacyPolicyPage() {
     ? getSanityImageUrl(pageData.bannerSection.backgroundImage)
     : "/about/banner-bg.webp";
 
-  // Format last updated date
-  const lastUpdatedDate = pageData?.contentSection?.lastUpdated
-    ? new Date(pageData.contentSection.lastUpdated).toLocaleDateString("en-NZ", {
+  const policyDate = pageData?.contentSection?.lastUpdated;
+  const lastUpdatedDate = policyDate && Number.isFinite(Date.parse(policyDate))
+    ? new Date(policyDate).toLocaleDateString("en-AU", {
         year: "numeric",
         month: "long",
         day: "numeric",
       })
-    : new Date().toLocaleDateString("en-NZ", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+    : null;
 
   // Fallback sections matching the original structure
   const fallbackSections = [
@@ -153,12 +139,14 @@ export default function PrivacyPolicyPage() {
   const configuredSections =
     pageData?.contentSection?.sections && pageData.contentSection.sections.length > 0
       ? pageData.contentSection.sections
-      : fallbackSections;
+      : fallbackSections.filter((section) => section.heading);
 
   const seenSections = new Set<string>();
   const rawSections = configuredSections.filter((section) => {
     const identity = JSON.stringify(section, function (key, value) {
-      return key === "_key" && (this === section || ["block", "span"].includes(this._type)) ? undefined : value;
+      if (key === "_key" && (this === section || ["block", "span"].includes(this._type))) return undefined;
+      if (this === section && key === "heading") return normalizedSectionHeading(value);
+      return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : value;
     });
     if (seenSections.has(identity)) return false;
     seenSections.add(identity);
@@ -218,6 +206,7 @@ export default function PrivacyPolicyPage() {
   }
 
   const sections = processedSections;
+  const renderedContactHeadings = new Set<string>();
 
   return (
     <>
@@ -233,9 +222,11 @@ export default function PrivacyPolicyPage() {
           <div className="space-y-8">
             {/* Last Updated and Intro */}
             <div>
-              <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
-                <strong>Last Updated:</strong> {lastUpdatedDate}
-              </p>
+              {lastUpdatedDate && (
+                <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light mb-4">
+                  <strong>Last Updated:</strong> {lastUpdatedDate}
+                </p>
+              )}
               {/* Intro paragraph from Sanity */}
               <p className="text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light">
                 {<RichContent value={getRichField(pageData?.contentSection, "introText")} fallback={pageData?.contentSection?.introText ||
@@ -246,8 +237,11 @@ export default function PrivacyPolicyPage() {
             {/* All sections from Sanity (starting from index 0, not 1) */}
             {sections.map((section, index) => {
               const actualIndex = index;
-              const sectionHeading = section.heading || "";
+              const sectionHeading = section.heading?.trim() || "";
               const isContactSection = /\bcontact\b/i.test(sectionHeading);
+              const headingKey = normalizedSectionHeading(sectionHeading);
+              const showHeading = sectionHeading && (!isContactSection || !renderedContactHeadings.has(headingKey));
+              if (isContactSection) renderedContactHeadings.add(headingKey);
               const HeadingTag = "h2";
               const headingClasses =
                 "text-3xl md:text-4xl font-bold text-zinc-700 urw-bold mb-4";
@@ -259,7 +253,9 @@ export default function PrivacyPolicyPage() {
               if (section.items && section.items.length > 0) {
                 listItems = section.items;
               } else if (section.content) {
-                const extractedText = extractTextFromBlocks(section.content);
+                const extractedText = section.content.every((entry) => typeof entry === "string")
+                  ? section.content.join("\n\n")
+                  : extractTextFromBlocks(section.content);
                 if (extractedText) {
                   // Split by sentences for better formatting
                   contentTexts = extractedText
@@ -268,9 +264,10 @@ export default function PrivacyPolicyPage() {
                 }
               }
 
-              // Fallback to hardcoded content if no Sanity data
-              // Note: actualIndex + 1 because fallbackSections[0] is the intro, so Sanity sections start at fallbackSections[1]
-              const fallbackSection = fallbackSections[actualIndex + 1];
+              // Match the heading so a missing CMS section cannot inherit another section's wording.
+              const fallbackSection = headingKey && fallbackSections.find(
+                ({ heading }) => normalizedSectionHeading(heading) === headingKey
+              );
               if (contentTexts.length === 0 && !listItems && fallbackSection) {
                 if (fallbackSection.items) {
                   listItems = fallbackSection.items || [];
@@ -317,7 +314,7 @@ export default function PrivacyPolicyPage() {
 
               return (
                 <div key={actualIndex}>
-                  {sectionHeading && (
+                  {showHeading && (
                     <HeadingTag className={headingClasses}>{sectionHeading}</HeadingTag>
                   )}
                   {listItems ? (

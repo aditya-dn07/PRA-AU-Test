@@ -2,8 +2,9 @@
 import AccessibleField from "@/components/AccessibleField";
 import { getRichField } from "@/lib/rich-text";
 import RichContent from "@/components/RichContent";
+import { enquiryPhonePattern } from "@/lib/forms/phone";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { InvestorsOpportunitiesSection } from "@/lib/investors-page";
 
@@ -81,6 +82,7 @@ export default function InvestmentOpportunitiesSection({
     residenceType: RESIDENCE_TYPES[0],
     buyerType: BUYER_TYPES[0],
   });
+  const submissionInFlight = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "error" | null;
@@ -101,6 +103,8 @@ export default function InvestmentOpportunitiesSection({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
+    submissionInFlight.current = true;
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: "" });
 
@@ -138,6 +142,7 @@ export default function InvestmentOpportunitiesSection({
       });
       setTimeout(() => setSubmitStatus({ type: null, message: "" }), 5000);
     } finally {
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   };
@@ -288,6 +293,8 @@ export default function InvestmentOpportunitiesSection({
             <div>
               <AccessibleField label="Phone"><input
                 type="tel"
+                pattern={enquiryPhonePattern}
+                title="Enter a valid phone number"
                 name="phone"
                 value={formData.phone}
                 onChange={handleInputChange}

@@ -8,7 +8,7 @@ export interface BannerProps {
   backgroundImage?: string;
   /** Optional trust signals shown with checkmarks. */
   trustSignals?: string[];
-  /** Shown as "Home • {breadcrumbLabel}" at bottom. If empty, breadcrumb is hidden. */
+  /** The current page label. Omit it to hide the breadcrumb. */
   breadcrumbLabel?: string;
 }
 
@@ -23,7 +23,7 @@ const Banner = ({
   const showBreadcrumb = Boolean(breadcrumbLabel?.trim());
 
   return (
-    <div className="relative flex w-full flex-col">
+    <section className="relative flex w-full flex-col">
       {/* Background Image – absolute layer */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -43,7 +43,7 @@ const Banner = ({
       />
 
       {/* Content */}
-      <div className={`relative z-10 flex flex-col ${compact ? "min-h-[18rem] md:min-h-[26rem]" : "min-h-screen"}`}>
+      <div className={`relative z-10 flex flex-col ${compact ? "min-h-[30vh] md:min-h-[50vh]" : "min-h-screen"}`}>
         {/* Main hero content – centered in upper portion */}
         <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center">
           {title ? (
@@ -82,20 +82,20 @@ const Banner = ({
 
         {/* Breadcrumb at bottom center */}
         {showBreadcrumb ? (
-          <div className="flex justify-center pb-8 md:pb-10">
-            <nav aria-label="Breadcrumb" className="sentient-light text-sm md:text-base text-white/90">
+          <div className="border-t border-white/30 px-4 pb-8 pt-6 text-center">
+            <nav aria-label="Breadcrumb" className="sentient-light text-sm text-white/90">
               <Link href="/" className="hover:text-white underline-offset-2 hover:underline">
                 Home
               </Link>
               <span className="mx-2" aria-hidden>
-                •
+                /
               </span>
               <span className="text-white" aria-current="page">{breadcrumbLabel?.trim()}</span>
             </nav>
           </div>
         ) : null}
       </div>
-    </div>
+    </section>
   );
 };
 

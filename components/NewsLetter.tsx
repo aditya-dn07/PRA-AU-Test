@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 export default function Newsletter() {
   const router = useRouter();
   const [email, setEmail] = useState("");
+  const submissionInFlight = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "error" | null;
@@ -21,6 +22,8 @@ export default function Newsletter() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
+    submissionInFlight.current = true;
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: "" });
 
@@ -67,6 +70,7 @@ export default function Newsletter() {
         setSubmitStatus({ type: null, message: "" });
       }, 5000);
     } finally {
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   };

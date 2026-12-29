@@ -6,6 +6,7 @@ import AboutUs from "../components/homepage/AboutUs";
 import Marquee from "../components/homepage/Marquee";
 import WhyChooseUs from "../components/homepage/WhyChooseUs";
 import Neighborhood from "../components/homepage/Neighborhood";
+import BuyingSections from "../components/homepage/BuyingSections";
 import CostValueInterest from "../components/homepage/CostValueInterest";
 import Properties from "../components/homepage/Properties";
 import HomeContactSection from "../components/homepage/HomeContactSection";
@@ -80,13 +81,19 @@ export default async function Home() {
         initialSectionData={propertiesSectionData}
         initialProperties={inventory?.filter(({ status }) => status !== "sold-out") ?? []}
       />
-      <InteriorShowcase settings={showcase} />
-      {featured && featuredDetails?.image && (
-        <FeaturedAustralianProperty listing={featured} details={featuredDetails} description={featuredIntro} />
-      )}
+      <div className={featured && featuredDetails?.image
+        ? "grid gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] lg:gap-16 lg:py-16"
+        : "mx-auto max-w-7xl px-4 py-12 sm:px-8 lg:py-16"}
+      >
+        <InteriorShowcase settings={showcase} />
+        {featured && featuredDetails?.image && (
+          <FeaturedAustralianProperty listing={featured} details={featuredDetails} description={featuredIntro} />
+        )}
+      </div>
       <HomeContactSection initialData={homeContactData} />
       <Neighborhood initialData={neighborhoodData} />
       <WhyChooseUs initialData={whyChooseUsData} />
+      <BuyingSections />
       <Marquee initialData={marqueeData} />
       <AboutUs initialData={aboutUsData} />
       <Testimonials initialData={testimonialsData} />

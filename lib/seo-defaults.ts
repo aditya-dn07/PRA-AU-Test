@@ -1,12 +1,22 @@
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au"
-).trim().replace(/^http:\/\//i, "https://").replace(/^https:\/\/www\./i, "https://").replace(/\/+$/, "");
+// Preview hosts serve the Australian pages under their original public canonicals.
+export const SITE_URL = "https://pradevelopments.com.au";
 
 export function canonicalUrl(path: string, override?: string): string {
-  const url = new URL(override || path, SITE_URL);
-  url.protocol = "https:";
-  url.hostname = url.hostname.replace(/^www\./i, "");
-  return `${url.origin}${url.pathname === "/" ? "" : url.pathname.replace(/\/+$/, "")}`;
+  const site = new URL(SITE_URL);
+  const fallback = new URL(path, site);
+  let pathname = fallback.pathname;
+  if (override) {
+    try {
+      const candidate = new URL(override, site);
+      const hostname = candidate.hostname.replace(/^www\./i, "");
+      if (/^https?:$/.test(candidate.protocol) && hostname === site.hostname && !candidate.port) {
+        pathname = candidate.pathname;
+      }
+    } catch {
+      // Use the page's own URL when a CMS override is malformed.
+    }
+  }
+  return `${site.origin}${pathname === "/" ? "" : pathname.replace(/\/+$/, "")}`;
 }
 
 export const SITE_NAME = "PRA Developments";

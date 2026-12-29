@@ -1,4 +1,6 @@
 "use client";
+
+import { enquiryPhonePattern } from "@/lib/forms/phone";
 import { australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import AccessibleField from "@/components/AccessibleField";
 
@@ -68,6 +70,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
     }));
   };
 
+  const submissionInFlight = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "error" | null;
@@ -76,6 +79,8 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
+    submissionInFlight.current = true;
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: "" });
 
@@ -134,6 +139,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
         setSubmitStatus({ type: null, message: "" });
       }, 5000);
     } finally {
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   };
@@ -141,7 +147,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
   return (
     <section className="py-16 px-4 bg-gray-100">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] gap-12 lg:gap-0">
           {/* Left Column - Contractor Form */}
           <div className="pra-form-panel order-2 lg:order-1">
             <h2 className="text-xl md:text-2xl font-bold mb-8 text-zinc-700 urw-bold">
@@ -219,6 +225,8 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 <div>
                   <AccessibleField label="Phone"><input
                     type="tel"
+                    pattern={enquiryPhonePattern}
+                    title="Enter a valid phone number"
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}

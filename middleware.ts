@@ -12,7 +12,14 @@ export function middleware(request: NextRequest) {
   if (!host || !host.startsWith("www.")) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-pathname", request.nextUrl.pathname);
-    return NextResponse.next({ request: { headers: requestHeaders } });
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    const hostname = host?.split(":")[0].toLowerCase();
+    const isTestHost = hostname === "pra-au-test.vercel.app" ||
+      Boolean(hostname?.startsWith("pra-au-test-") && hostname.endsWith(".vercel.app"));
+    if (isTestHost || process.env.VERCEL_ENV === "preview") {
+      response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    return response;
   }
 
   const nonWwwHost = host.replace(/^www\./, "");

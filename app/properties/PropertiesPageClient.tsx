@@ -42,19 +42,21 @@ export default async function PropertiesPageClient({ bannerSection, inventory, c
         backgroundImage={backgroundImage || PERTH_LISTINGS_IMAGE}
         breadcrumbLabel="Properties"
       />
-      <section id="properties-grid" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 min-[360px]:px-8">
-        <h2 className="mb-6 text-3xl urw-bold md:text-5xl">Available &amp; Upcoming Properties</h2>
-        {isFiltered && <Link className="mb-5 inline-block underline" href="/properties">Clear property filters</Link>}
-        {inventory === null ? (
-          <p>Listings are temporarily unavailable. <Link className="underline" href="/contact-us">Contact the team</Link> for current availability.</p>
-        ) : available.length ? (
-          <PropertyGrid properties={available} action={bannerSection?.viewPropertyButtonText} />
-        ) : (
-          <p>No available properties match this search. <Link className="underline" href="/contact-us">Enquire about upcoming homes</Link>.</p>
-        )}
+      <section id="properties-grid" className="scroll-mt-24 px-4 py-12 min-[360px]:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-6 text-3xl urw-bold md:text-5xl">Available &amp; Upcoming Properties</h2>
+          {isFiltered && <Link className="mb-5 inline-block underline" href="/properties">Clear property filters</Link>}
+          {inventory === null ? (
+            <p>Listings are temporarily unavailable. <Link className="underline" href="/contact-us">Contact the team</Link> for current availability.</p>
+          ) : available.length ? (
+            <PropertyGrid properties={available} action={bannerSection?.viewPropertyButtonText} />
+          ) : (
+            <p>No available properties match this search. <Link className="underline" href="/contact-us">Enquire about upcoming homes</Link>.</p>
+          )}
+        </div>
       </section>
-      <section id="portfolio" className="bg-zinc-50">
-        <div className="mx-auto max-w-7xl px-4 py-12 min-[360px]:px-8">
+      <section id="portfolio" className="bg-zinc-50 px-4 py-12 min-[360px]:px-8">
+        <div className="mx-auto max-w-7xl">
           <h2 className="mb-6 text-3xl urw-bold md:text-5xl">Sold Properties</h2>
           {inventory === null ? <p>Sold listings are temporarily unavailable.</p> : sold.length ? (
             <PropertyGrid properties={sold} action={bannerSection?.viewPropertyButtonText} />

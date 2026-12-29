@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { after } from "next/server";
 import { saveSubmission } from "@/lib/forms/saveSubmission";
 import { AU_GENERAL_ENQUIRY_EMAIL } from "@/lib/link-url";
+import { isValidEnquiryPhone } from "@/lib/forms/phone";
 
 // Lazy initialization - only create Resend instance when needed
 function getResendClient() {
@@ -639,6 +640,10 @@ function validateFormData(formData: any): { valid: boolean; error?: string } {
     }
     default:
       return { valid: false, error: "Invalid form type" };
+  }
+
+  if (formData.formType !== "newsletter" && !isValidEnquiryPhone(formData.phone)) {
+    return { valid: false, error: "Enter a valid phone number." };
   }
 
   return { valid: true };

@@ -1,34 +1,21 @@
-"use client";
 
 import { AU_GENERAL_ENQUIRY_PHONE, AU_PUBLIC_ENQUIRY_CONTACTS, australianTelHref, getAustralianPolicyContact } from "@/lib/link-url";
-import { useState, useEffect } from "react";
 import Banner from "@/components/footer-pages/Banner";
 import PolicyContactLinks from "@/components/footer-pages/PolicyContactLinks";
 import Navbar from "@/components/Navbar";
 import {
   getLegalPageData,
   extractTextFromBlocks,
-  LegalPageData,
 } from "@/lib/legal-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import { getPageSEOSettings } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 
-export default function LegalPage() {
-  const [pageData, setPageData] = useState<LegalPageData | null>(null);
-  const [seoSettings, setSeoSettings] = useState<any>(null);
-
-  useEffect(() => {
-    async function fetchData() {
-      const [data, seoData] = await Promise.all([
-        getLegalPageData(),
-        getPageSEOSettings("legalSEOSettings"),
-      ]);
-      setPageData(data);
-      setSeoSettings(seoData);
-    }
-    fetchData();
-  }, []);
+export default async function LegalPage() {
+  const [pageData, seoSettings] = await Promise.all([
+    getLegalPageData(),
+    getPageSEOSettings("legalSEOSettings"),
+  ]);
 
   const bannerTitle = pageData?.bannerSection?.title || "Legal";
   const breadcrumbLabel = pageData?.bannerSection?.breadcrumbLabel || "Legal";

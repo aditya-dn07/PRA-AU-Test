@@ -1,11 +1,15 @@
 export function normalizeTelHref(value?: string): string {
-  const number = value?.trim().replace(/^tel:/i, "").replace(/[^\d+]/g, "");
+  const number = value?.trim().replace(/^tel:/i, "").replace(/^\+61\s*\(0\)/, "+61").replace(/[^\d+]/g, "");
   return number && /^\+?\d+$/.test(number) ? `tel:${number}` : "";
+}
+
+export function isPlaceholderAustralianPhone(value?: string) {
+  return ["tel:+61812345678", "tel:0812345678", "tel:+61123456789", "tel:0123456789"].includes(normalizeTelHref(value));
 }
 
 export function australianTelHref(value?: string) {
   const href = normalizeTelHref(value);
-  if (href === "tel:+61812345678" || href === "tel:0812345678") return "";
+  if (isPlaceholderAustralianPhone(value)) return "";
   if (/^tel:\+61[23478]\d{8}$/.test(href)) return href;
   if (/^tel:0[23478]\d{8}$/.test(href)) return href.replace("tel:0", "tel:+61");
   if (/^tel:(?:13\d{4}|1[38]00\d{6})$/.test(href)) return href;

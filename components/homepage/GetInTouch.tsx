@@ -1,4 +1,6 @@
 "use client";
+
+import { enquiryPhonePattern } from "@/lib/forms/phone";
 import AccessibleField from "@/components/AccessibleField";
 
 import React, { useState, useEffect } from "react";
@@ -39,6 +41,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
   const router = useRouter();
   const [getInTouchSection, setGetInTouchSection] =
     useState<GetInTouchSectionData | null>(initialData ?? null);
+  const submissionInFlight = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "error" | null;
@@ -137,6 +140,8 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
+    submissionInFlight.current = true;
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: "" });
 
@@ -194,6 +199,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
         setSubmitStatus({ type: null, message: "" });
       }, 5000);
     } finally {
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   };
@@ -201,7 +207,7 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
   return (
     <section id="get-in-touch" className="py-16 px-4 sm:px-6 md:px-8 bg-gray-100 overflow-x-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] gap-4 sm:gap-6 lg:gap-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] gap-4 sm:gap-6 lg:gap-0 w-full">
           {/* Left Column - Contact Form */}
           <div className="pra-form-panel order-2 lg:order-1">
             <h2 className="text-xl md:text-2xl font-bold mb-8 text-zinc-700 urw-bold">
@@ -253,6 +259,8 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
               <div>
                 <AccessibleField label="Phone"><input
                   type="tel"
+                pattern={enquiryPhonePattern}
+                title="Enter a valid phone number"
                   name="phone"
                   value={formData.phone}
                   onChange={handleInputChange}

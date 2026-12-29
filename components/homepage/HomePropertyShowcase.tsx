@@ -16,24 +16,24 @@ const rooms = [
 
 export function InteriorShowcase({ settings }: { settings: FeaturedPropertiesSectionData | null }) {
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-8 md:space-y-20">
-      {rooms.map((room, index) => {
+    <div className="space-y-12">
+      {rooms.map((room) => {
         const configured = settings?.interiors?.find((item) => item.room === room.title);
         if (configured?.enabled === false) return null;
         const src = getSanityImageUrl(configured?.image);
         const description = src ? configured?.description : room.description;
 
         return (
-          <section key={room.title} className="grid items-center gap-5 md:grid-cols-2 md:gap-12">
-            <div className={`relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[3/2] ${index % 2 ? "md:order-2" : ""}`}>
+          <section key={room.title} className="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-0">
+            <div className="relative order-2 h-64 overflow-hidden md:order-1 md:h-96">
               <PropertyImageSlot src={src || `${permanPhotos}/${room.file}${photoSuffix}`}
                 alt={configured?.alt || room.title}
-                sizes="(max-width: 767px) 100vw, 610px"
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 36vw"
                 imageClassName="object-cover object-center" />
             </div>
-            <div className={index % 2 ? "md:order-1" : undefined}>
-              <h2 className="text-3xl urw-bold md:text-5xl">{room.title}</h2>
-              {description && <p className="mt-3 text-lg text-zinc-700">{description}</p>}
+            <div className="order-1 md:order-2 md:border-l md:border-zinc-300 md:py-4 md:pl-8">
+              <h2 className="text-3xl urw-bold md:text-4xl">{room.title}</h2>
+              {description && <p className="mt-4 text-base leading-relaxed text-zinc-700 md:text-lg">{description}</p>}
             </div>
           </section>
         );
@@ -47,38 +47,35 @@ export function FeaturedAustralianProperty({ listing, details, description }: {
   details: Property;
   description?: string;
 }) {
-  const gallery = [...new Set(details.images?.filter((image) => image !== details.image))].slice(0, 3);
+  const gallery = [...new Set(details.images?.filter((image) => image !== details.image))].slice(0, 4);
   return (
-    <section className="bg-zinc-50">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[3/2]">
-            <PropertyImageSlot src={details.image} alt={listing.title}
-              sizes="(max-width: 1023px) 100vw, 720px" />
-          </div>
-          {gallery.length > 0 && (
-            <div className="mt-3 grid grid-cols-3 gap-3">
-              {gallery.map((image, index) => (
-                <div key={image} className="relative aspect-[4/3] overflow-hidden rounded-md">
-                  <PropertyImageSlot src={image} alt={`${listing.title}, view ${index + 2}`}
-                    sizes="(max-width: 1023px) 33vw, 240px" />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-        <div>
-          <p className="mb-3 text-sm urw-bold">Featured Property</p>
-          <h2 className="mb-4 text-3xl urw-bold md:text-5xl">{listing.title}</h2>
-          <span className={`inline-block rounded-full px-3 py-1 text-sm urw-bold ${getPropertyStatusBadgeClasses(listing.status)}`}>
-            {getPropertyStatusLabel(listing.status)}
-          </span>
-          {description && <p className="mt-4 text-lg text-zinc-700">{description}</p>}
-          <Link href={`/properties/${listing.slug}`} className="mt-5 block underline underline-offset-4 urw-bold">
-            View Property
-          </Link>
-        </div>
+    <section className="order-first self-start lg:order-none lg:sticky lg:top-8">
+      <p className="mb-5 text-xs uppercase tracking-[0.2em] urw-bold">
+        Featured Property
+        <span aria-hidden className="mt-2 block h-1 w-20 bg-[#ffcb05]" />
+      </p>
+      <h2 className="mb-4 text-4xl leading-tight text-zinc-700 urw-bold md:text-5xl lg:text-6xl">{listing.title}</h2>
+      <span className={`inline-block rounded-full px-3 py-1 text-sm urw-bold ${getPropertyStatusBadgeClasses(listing.status)}`}>
+        {getPropertyStatusLabel(listing.status)}
+      </span>
+      {description && <p className="mt-4 text-lg leading-relaxed text-zinc-700">{description}</p>}
+      <Link href={`/properties/${listing.slug}`} className="my-5 inline-block underline underline-offset-4 urw-bold">
+        View Property
+      </Link>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[3/2]">
+        <PropertyImageSlot src={details.image} alt={listing.title}
+          sizes="(max-width: 1023px) 100vw, 35vw" />
       </div>
+      {gallery.length > 0 && (
+        <div className="mt-3 grid grid-cols-4 gap-2">
+          {gallery.map((image, index) => (
+            <div key={image} className="relative aspect-[4/3] overflow-hidden rounded-md">
+              <PropertyImageSlot src={image} alt={`${listing.title}, view ${index + 2}`}
+                sizes="(max-width: 1023px) 25vw, 9vw" />
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

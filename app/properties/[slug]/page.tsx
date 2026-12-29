@@ -214,7 +214,7 @@ export default async function PropertyPage({
       
       {/* Banner Section */}
       <section
-        className="relative min-h-64 h-[35vh] md:h-[45vh] w-full bg-cover bg-center bg-no-repeat"
+        className="relative min-h-64 h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url('${bannerBackground}')`,
         }}

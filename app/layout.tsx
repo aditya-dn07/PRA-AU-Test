@@ -215,10 +215,6 @@ export async function generateMetadata(): Promise<Metadata> {
     ];
   }
 
-  // Get base URL for Open Graph
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au";
-
   // Parse rawHeader HTML to extract meta tags
   const rawHeader =
     siteSettings?.rawHeader && typeof siteSettings.rawHeader === "string"
@@ -261,7 +257,7 @@ export async function generateMetadata(): Promise<Metadata> {
             },
           ]
         : undefined,
-      url: baseUrl,
+      url: SITE_URL,
       type: "website",
       siteName: SITE_NAME,
     },

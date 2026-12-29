@@ -15,8 +15,12 @@ export function useDialog(open: boolean, onClose: () => void) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const focusable = () => [...dialog.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
-    )].filter((element) => element.getClientRects().length && getComputedStyle(element).visibility !== "hidden");
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), details > summary:first-of-type, [tabindex="0"]'
+    )].filter((element) => {
+      const closedDetails = element.closest("details:not([open])");
+      return (!closedDetails || closedDetails.firstElementChild === element) &&
+        element.getClientRects().length && getComputedStyle(element).visibility !== "hidden";
+    });
     const focusFirst = () => (focusable()[0] || dialog).focus();
     focusFirst();
     const onKeyDown = (event: KeyboardEvent) => {

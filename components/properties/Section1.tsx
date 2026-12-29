@@ -8,6 +8,7 @@ import type { Property } from "@/lib/properties";
 import { confirmedSpec, formatPropertyPrice } from "@/lib/property-filters";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { isValidEnquiryPhone } from "@/lib/forms/phone";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 const primaryAction = "inline-flex min-h-11 items-center rounded-full bg-[#ffcb05] px-5 py-2 text-sm text-black urw-bold hover:bg-[#e6b800]";
@@ -46,6 +47,7 @@ export default function Section1({ property }: { property: Property }) {
     preference1: "",
     preference2: "",
   });
+  const bookVisitInFlight = useRef(false);
   const [bookVisitSubmitting, setBookVisitSubmitting] = useState(false);
   const [bookVisitError, setBookVisitError] = useState<string | null>(null);
   const openDownloadModal = () => {
@@ -70,16 +72,11 @@ export default function Section1({ property }: { property: Property }) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   };
 
-  const isValidPhone = (phone: string) => {
-    const digits = phone.replace(/[^\d]/g, "");
-    return digits.length >= 7 && digits.length <= 15;
-  };
-
   const isDownloadFormValid = () => {
     return (
       downloadForm.name.trim() !== "" &&
       isValidEmail(downloadForm.email) &&
-      isValidPhone(downloadForm.phone)
+      isValidEnquiryPhone(downloadForm.phone)
     );
   };
 
@@ -186,7 +183,7 @@ export default function Section1({ property }: { property: Property }) {
   const isBookVisitFormValid = () => {
     return (
       bookVisitForm.name.trim() !== "" &&
-      isValidPhone(bookVisitForm.phone) &&
+      isValidEnquiryPhone(bookVisitForm.phone) &&
       isValidEmail(bookVisitForm.email) &&
       bookVisitForm.date.trim() !== "" &&
       bookVisitForm.time.trim() !== ""
@@ -194,10 +191,11 @@ export default function Section1({ property }: { property: Property }) {
   };
 
   const handleBookVisit = async () => {
-    if (!isBookVisitFormValid() || bookVisitSubmitting) {
+    if (!isBookVisitFormValid() || bookVisitInFlight.current) {
       return;
     }
 
+    bookVisitInFlight.current = true;
     setBookVisitError(null);
     setBookVisitSubmitting(true);
 
@@ -230,6 +228,7 @@ export default function Section1({ property }: { property: Property }) {
       console.error("Error submitting book visit form:", error);
       setBookVisitError("Failed to submit your request. Please try again.");
     } finally {
+      bookVisitInFlight.current = false;
       setBookVisitSubmitting(false);
     }
   };
@@ -378,7 +377,7 @@ export default function Section1({ property }: { property: Property }) {
                   placeholder="Phone"
                 /></AccessibleField>
                 {downloadForm.phone &&
-                  !isValidPhone(downloadForm.phone) && (
+                  !isValidEnquiryPhone(downloadForm.phone) && (
                     <p className="mt-1 text-sm text-red-600">
                       Please enter a valid phone number.
                     </p>
@@ -522,7 +521,7 @@ export default function Section1({ property }: { property: Property }) {
                   className="w-full rounded-xl border-none bg-gray-100 p-4 text-sm md:text-base text-zinc-700 outline-none transition-all duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ffcb05]"
                 /></AccessibleField>
                 {bookVisitForm.phone &&
-                  !isValidPhone(bookVisitForm.phone) && (
+                  !isValidEnquiryPhone(bookVisitForm.phone) && (
                     <p className="mt-1 text-xs md:text-sm text-red-600">
                       Please enter a valid phone number.
                     </p>

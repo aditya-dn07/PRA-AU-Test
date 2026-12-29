@@ -1,6 +1,111 @@
 # PRA Australia local QA report
 
-The [Australian review site](http://127.0.0.1:3010) was compared with the public NZ reference on desktop and mobile. The final production-mode check ran on a separate loopback port from the same local workspace. Public NZ, public AU and Sanity source checks were read-only.
+## Current developer follow-up
+
+Local release verification used a production build on loopback. The [development preview](http://localhost:3000/) runs separately for review. Before editing, the branch was `feature/pra-au-nz-layout-alignment` at `8063411` with a clean working tree.
+
+At 390 and 1440 px the local and Vercel test builds already shared the updated Australian header, footer and homepage structure. The AU live and NZ reference reads confirmed the shared design direction and the Australian destinations and copy. The initial comparison found 14 further category pages outside the shared listing template, historical New Zealand URLs in the sitemap and placeholder article contact details.
+
+The Vercel test hostname received a Sanity CORS refusal for direct browser queries. The published AU hostname and localhost are permitted. Accessibility, Legal, Privacy Policy, Resources, Work With Us, How We Build and Sell Your Land now load that existing data on the server. The two interactive pages retain their client-side forms and controls.
+
+| Result | Count |
+| --- | ---: |
+| Tracker rows reviewed | 92 |
+| Implemented and verified locally | 82 |
+| Already satisfied | 4 |
+| Partially implemented | 0 |
+| Client input required | 2 |
+| Production verification required | 4 |
+
+### Verification
+
+- **Production build and TypeScript.** Next.js production build passed and generated 40 static pages. A separate no-emit TypeScript check passed. The repository has no package-level automated test command.
+- **Lint.** The pre-implementation baseline and final repository scan both report 176 errors and 3,439 warnings. The 176 error rules and messages match by file, accounting for the two moved client components. Zero newly introduced lint errors.
+- **Responsive layout.** Chrome completed 192 layout checks across 24 routes at 320, 360, 375, 390, 768, 1024, 1280, 1440 px. Horizontal overflow or failed layout checks numbered 0. Desktop keyboard dropdowns passed. The drawer expanded via keyboard and returned focus after Escape at 320, 390, 768 and 1024 px.
+- **SEO and routes.** All 69 public AU sitemap URLs returned HTTP 200 locally. The local sitemap has 66 entries. The three omitted NZ paths remain reachable by direct URL. The crawl found 0 non-AU canonicals and 0 pages with a missing or duplicate H1. All 166 internal link and fragment checks passed (0 failures). The Vercel test response already sends `X-Robots-Tag: noindex, nofollow`. A local HTTP request using the staging Host header verified the same protection from the updated middleware. A request using the production AU Host header did not include a staging header.
+- **Property and UI interactions.** Checked the unchanged $909,000, 4.9% and 6.5% figures, the four room sections and first property listing section. The four room images loaded in 16 image checks across four widths. Verified the selected-unit Acton booking payload, Price on Enquiry, collapsed and expanded description and unavailable brochure display. Verified Knutsford Register Interest, the buying-guide and sales-process anchors, legacy property query filters and the separate Australian sold grid. Perman's gallery displayed five images and passed button, arrow-key and Escape checks, including return focus.
+- **Content and resources.** Verified all five building phases, the configured Perth map URL, 29 sequential FAQ entries without exact duplicate questions and a single Privacy Policy Contact Us heading. The six ordered Resources cards rendered with their existing destinations. Signed-out Chrome received HTTP 200 and the expected address in the page title from both Matterport links. All 3 media publisher links returned HTTP 200 and all 3 corresponding card images loaded.
+- **Forms.** Chrome intercepted 20 requests for success, errors, retry and duplicate-submit scenarios, including Acton booking, enquiries, both newsletter forms and the Investors enquiry. Standalone tests of the real handler with isolated providers passed nine valid scenarios and rejected six invalid payloads. Internal notifications route to Paiman. The user's production delivery checks are still due on rows 41, 54, 56 and 97.
+- **Browser console.** The final crawl recorded zero uncaught page errors. 9 of 9 targeted fresh-browser retests also passed without hydration errors.
+
+### Additional findings outside the 92 tracker rows
+
+All 14 routes below resolve using the shared listing-first template, retain their existing content and metadata, and have an enquiry option. Results reflect current published inventory.
+
+| Additional route | Confirmed criteria | Local listing result |
+| --- | --- | --- |
+| `/perth-1-bedroom-properties` | Perth, one bedroom | Empty state and enquiry CTA |
+| `/perth-5-bedroom-properties` | Perth, five bedrooms | 203 Acton Avenue |
+| `/perth-apartment-developers` | Perth, apartment | Empty state and enquiry CTA |
+| `/perth-apartments` | Perth, apartment | Empty state and enquiry CTA |
+| `/perth-townhouses` | Perth, townhouse | 203 Acton Avenue, 147–149 Knutsford Avenue |
+| `/belmont-1-bedroom-properties` | Belmont, one bedroom | Empty state and enquiry CTA |
+| `/belmont-2-bedroom-properties` | Belmont, two bedrooms | Empty state and enquiry CTA |
+| `/belmont-3-bedroom-properties` | Belmont, three bedrooms | Empty state and enquiry CTA |
+| `/belmont-4-bedroom-properties` | Belmont, four bedrooms | Empty state and enquiry CTA |
+| `/belmont-5-bedroom-properties` | Belmont, five bedrooms | Empty state and enquiry CTA |
+| `/belmont-homes` | Belmont, active listings | Empty state and enquiry CTA |
+| `/belmont-homes-developers` | Belmont, active listings | Empty state and enquiry CTA |
+| `/belmont-investment-properties` | Belmont, confirmed investment eligibility | Empty state and enquiry CTA |
+| `/belmont-turnkey-homes-developers` | Belmont, confirmed turnkey classification | Empty state and enquiry CTA |
+
+The existing live AU sitemap contains the following three New Zealand routes. The local sitemap and AU property inventory now omit those records.
+
+- `/properties/3-holmes-hanover-lane-halswell`
+- `/properties/5-holmes-hanover-lane-halswell`
+- `/properties/7-holmes-hanover-lane-halswell`
+
+All three detail pages still return HTTP 200 and retain their current `index, follow` metadata. A later release can use `noindex, follow` if PRA keeps the pages accessible as historical references. If PRA retires a detail URL, verify the corresponding NZ property URL and approve a one-to-one mapping before adding a permanent redirect.
+
+Replaced the displayed phone and dial link with Paiman's approved Australian number in the author contact on these three blog routes. Published Sanity records remain intact.
+
+- `/blogs/the-evolving-landscape-of-perth-homes`
+- `/blogs/from-blueprint-to-reality`
+- `/blogs/advantages-of-buying-your-next-property-with-pra-developments`
+
+### Remaining dependencies
+
+- Rows 84 and 85 share the optional future release approval for the AU Off the Plan page and its footer link. The normal footer currently omits it.
+- Rows 41, 54, 56 and 97 await authorised post-launch delivery verification. No emails or real enquiries were sent.
+- Missing genuine Acton PDFs, additional approved project media and automated newsletter list enrollment are future enhancements. Existing asset-dependent controls continue to reflect the approved data. The retained Perth market figures are unchanged. No new content claims or legal wording were added.
+
+### Changed source files
+
+- `app/accessibility/page.tsx`
+- `app/api/send-email/route.ts`
+- `app/blogs/[id]/page.tsx`
+- `app/how-we-build/page.tsx`
+- `app/layout.tsx`
+- `app/legal/page.tsx`
+- `app/privacy-policy/page.tsx`
+- `app/resources/page.tsx`
+- `app/robots.ts`
+- `app/sell-your-land/page.tsx`
+- `app/sitemap.ts`
+- `app/work-with-us/page.tsx`
+- `components/Navbar.tsx`
+- `components/NewsLetter.tsx`
+- `components/Sidebar.tsx`
+- `components/contact-us/ContactForm.tsx`
+- `components/faqs/FAQAccordion.tsx`
+- `components/homepage/GetInTouch.tsx`
+- `components/investors/InvestmentOpportunitiesSection.tsx`
+- `components/properties/Section1.tsx`
+- `components/workwithus/BecomeContractor.tsx`
+- `lib/link-url.ts`
+- `lib/property-filters.ts`
+- `lib/seo-defaults.ts`
+- `lib/use-dialog.ts`
+- `middleware.ts`
+- `app/how-we-build/HowWeBuildPageClient.tsx`
+- `app/sell-your-land/SellYourLandPageClient.tsx`
+- `lib/forms/phone.ts`
+
+No Git push, Vercel deployment, environment setting change, CMS publication, or production write took place.
+
+## Earlier implementation QA
+
+The Australian review site from the earlier implementation pass was compared with the public NZ reference on desktop and mobile. The final production-mode check ran on a separate loopback port from the same local workspace. Public NZ, public AU and Sanity source checks were read-only.
 
 ## Final closeout
 

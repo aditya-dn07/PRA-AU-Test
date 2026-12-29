@@ -117,7 +117,7 @@ export default async function ContactUsPage() {
       {/* Contact Form Section */}
       <section className="py-16 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] gap-12 lg:gap-0">
             {/* Left Column - Contact Form */}
             <ContactForm formTitle={formTitle} />
 

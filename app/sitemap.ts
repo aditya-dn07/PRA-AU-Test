@@ -4,7 +4,7 @@ import { getAllSEOPageSlugs } from "@/lib/seo-pages";
 import { getSitemapSettings } from "@/lib/sitemap-sanity";
 import { client } from "@/sanity/lib/client";
 import { SITE_URL } from "@/lib/seo-defaults";
-import propertiesData from "@/data/properties.json";
+import { isAustralianProperty } from "@/lib/property-filters";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +38,7 @@ type PageDocument = {
   _type: string;
   _updatedAt?: string;
   slug?: string;
+  market?: string;
   robotsIndex?: string | null;
   hasSEO?: boolean;
   isPublished?: boolean;
@@ -54,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       !(_id in path("drafts.**")) &&
       (_type in ["property", "blog", "seoAndOtherPages"] || _type in $staticTypes)
     ]{
-      _type, _updatedAt, "slug": slug.current, isPublished,
+      _type, _updatedAt, "slug": slug.current, market, isPublished,
       "hasSEO": defined(seoSettings) || defined(seo),
       "robotsIndex": coalesce(seoSettings.robotsIndex, seo.robotsIndex, robotsIndex)
     }`, { staticTypes: Object.values(staticPages) }, { next: { revalidate: 0 } }),
@@ -63,6 +64,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const baseUrl = SITE_URL.replace(/\/+$/, "");
   const rows = Array.isArray(documents) ? documents : [];
+  const australianPropertyPaths = new Set(
+    rows.flatMap((doc) => doc._type === "property" && doc.slug &&
+      isAustralianProperty({ slug: doc.slug, market: doc.market })
+      ? [`/properties/${doc.slug}`]
+      : [])
+  );
   const entries = new Map<string, MetadataRoute.Sitemap[number]>();
   const noindex = new Set<string>();
   const documentPath = (doc: PageDocument): string | undefined => {
@@ -83,6 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (url.origin !== new URL(baseUrl).origin) return;
     const pathname = url.pathname.replace(/\/+$/, "") || "/";
     if (excludedPaths.has(pathname) || noindex.has(pathname) || /^\/(api|structure|studio)(\/|$)/.test(pathname)) return;
+    if (pathname.startsWith("/properties/") && !australianPropertyPaths.has(pathname)) return;
     const canonical = pathname === "/" ? baseUrl : `${baseUrl}${pathname}`;
     const lastModified = modifiedDate(options.lastModified);
     entries.set(pathname, {
@@ -98,10 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(modifiedDate(page.lastModified) ? { lastModified: page.lastModified } : {}),
     });
   }
-  const propertyDocs = rows.filter((doc) => doc._type === "property" && doc.slug);
-  const propertySlugs = propertyDocs.length ? propertyDocs.map((doc) => doc.slug!) :
-    propertiesData.properties.map((property) => property.title.toLowerCase().replace(/\s+/g, "-").replace(/,/g, ""));
-  for (const slug of propertySlugs) add(`/properties/${slug}`, { priority: settings?.propertyPriority ?? 0.8 });
+  for (const route of australianPropertyPaths) add(route, { priority: settings?.propertyPriority ?? 0.8 });
   for (const blog of blogs) if (blog.slug) add(`/blogs/${blog.slug}`, { priority: settings?.blogPriority ?? 0.7 });
   for (const slug of seoSlugs) if (slug) add(`/${slug}`, { priority: settings?.seoPriority ?? 0.6 });
   for (const doc of rows) {

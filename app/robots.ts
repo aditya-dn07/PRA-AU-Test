@@ -1,12 +1,8 @@
 import { MetadataRoute } from "next";
 import { getSiteSettings } from "@/lib/site-settings";
+import { SITE_URL } from "@/lib/seo-defaults";
 
 export const dynamic = "force-dynamic";
-
-// Canonical non-www base URL (strip www if env is set to www)
-const baseUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://pradevelopments.com.au"
-).replace(/^https:\/\/www\./, "https://");
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const siteSettings = await getSiteSettings();
@@ -32,7 +28,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         ],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
 

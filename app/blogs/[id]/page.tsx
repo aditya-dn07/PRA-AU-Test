@@ -24,6 +24,7 @@ import BlogsFooterCta from "@/components/blogs/BlogsFooterCta";
 import BlogLimitationsAccordion from "@/components/blogs/BlogLimitationsAccordion";
 import BlogPortableBody from "@/components/blogs/BlogPortableBody";
 import RichTextRenderer from "@/components/RichTextRenderer";
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, isPlaceholderAustralianPhone, publishedAustralianPhone } from "@/lib/link-url";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_TWITTER_SITE,
@@ -289,12 +290,15 @@ export default async function BlogPage({
   const conclusionBody = conclusion?.body?.trim() ?? "";
 
   const authorBusiness = blog.authorBusinessBlock;
+  const authorPhone = isPlaceholderAustralianPhone(authorBusiness?.phone)
+    ? AU_GENERAL_ENQUIRY_PHONE
+    : publishedAustralianPhone(authorBusiness?.phone);
   const hasAuthorBusiness =
     authorBusiness &&
     (authorBusiness.companyName ||
       authorBusiness.address ||
       authorBusiness.email ||
-      authorBusiness.phone ||
+      authorPhone ||
       authorBusiness.servicesLinkUrl);
 
   const relatedLinks = (blog.relatedBlogLinks ?? []).filter(
@@ -659,12 +663,12 @@ export default async function BlogPage({
                     {authorBusiness.email}
                   </a>
                 )}
-                {authorBusiness!.phone && (
+                {authorPhone && (
                   <a
-                    href={`tel:${authorBusiness.phone.replace(/\s/g, "")}`}
+                    href={australianTelHref(authorPhone)}
                     className="text-zinc-700 hover:text-[#ffcb05] transition-colors"
                   >
-                    {authorBusiness.phone}
+                    {authorPhone}
                   </a>
                 )}
               </div>
@@ -696,6 +700,9 @@ export default async function BlogPage({
         aria-label="More blogs"
       >
         <div className="max-w-4xl mx-auto">
+          {(prevBlog || nextBlog) && (
+            <h2 className="mb-6 text-3xl text-zinc-700 urw-bold md:text-4xl">Read more</h2>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Previous Blog */}
             {prevBlog ? (

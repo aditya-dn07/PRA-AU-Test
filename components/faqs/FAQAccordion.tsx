@@ -11,8 +11,12 @@ interface FAQEntry {
   answerRich?: import("sanity").PortableTextBlock[];
 }
 
+function withoutQuestionNumber(question: string) {
+  return question.trim().replace(/^\d+[.)]\s*/, "");
+}
+
 function normalizeQuestion(question: string) {
-  return question.trim().replace(/^\d+\.\s*/, "").replace(/\s+/g, " ").toLowerCase();
+  return withoutQuestionNumber(question).replace(/\s+/g, " ").toLowerCase();
 }
 
 export default function FAQAccordion({ entries, standalone = false }: { entries: FAQEntry[]; standalone?: boolean }) {
@@ -46,7 +50,7 @@ export default function FAQAccordion({ entries, standalone = false }: { entries:
               <button type="button" aria-controls={answerId} aria-expanded={open}
                 onClick={() => setExpanded(open ? undefined : index)}
                 className={`flex w-full items-center justify-between gap-8 py-6 text-left text-lg font-medium text-zinc-800 urw-bold ${standalone ? "md:text-xl transition-colors hover:text-[#ffcb05]" : ""}`}>
-                <span>{item.question}</span>
+                <span>{standalone ? `${index + 1}. ${withoutQuestionNumber(item.question)}` : item.question}</span>
                 <Image src="/plus.svg" alt="" width={24} height={24}
                   className={`size-6 shrink-0 motion-safe:transition-transform ${open ? "rotate-45" : ""}`} />
               </button>
@@ -54,7 +58,7 @@ export default function FAQAccordion({ entries, standalone = false }: { entries:
             <div id={answerId} hidden={!open} className="pb-6 pt-2 text-zinc-700">
               {answers.map((answer, answerIndex) => (
                 <div key={answerIndex}>
-                  {answerIndex > 0 && <h4 className="mb-3 mt-5 font-medium urw-bold">{answer.question}</h4>}
+                  {answerIndex > 0 && <h4 className="mb-3 mt-5 font-medium urw-bold">{withoutQuestionNumber(answer.question)}</h4>}
                   <RichTextRenderer content={answer.answerRich ?? answer.answer}
                     paragraphClassName="mb-3 leading-relaxed sentient-light last:mb-0 md:text-lg"
                     listClassName="mb-3 list-inside leading-relaxed sentient-light md:text-lg"

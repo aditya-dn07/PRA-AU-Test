@@ -1,45 +1,21 @@
-"use client";
 
 import { getNewZealandWalkthroughLabel } from "@/lib/walkthroughs";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import {
   getResourcesPageData,
   type ResourcesBannerSection,
-  type ResourcesContentSection,
   type ResourceCard,
 } from "@/lib/resources-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import { getPageSEOSettings } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 
-export default function ResourcesPage() {
-  const [data, setData] = useState<{
-    bannerSection: ResourcesBannerSection | null;
-    contentSection: ResourcesContentSection | null;
-  } | null>(null);
-  const [seoSettings, setSeoSettings] = useState<any>(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [pageData, seoData] = await Promise.all([
-          getResourcesPageData(),
-          getPageSEOSettings("resourcesSEOSettings"),
-        ]);
-        setData({
-          bannerSection: pageData?.bannerSection || null,
-          contentSection: pageData?.contentSection || null,
-        });
-        setSeoSettings(seoData);
-      } catch (error) {
-        console.error("Failed to fetch Resources page data:", error);
-      }
-    };
-
-    fetchData();
-  }, []);
+export default async function ResourcesPage() {
+  const [data, seoSettings] = await Promise.all([
+    getResourcesPageData(),
+    getPageSEOSettings("resourcesSEOSettings"),
+  ]);
 
   const banner: ResourcesBannerSection | null | undefined = data?.bannerSection;
   const bannerTitle = banner?.title || "Resources";
@@ -144,7 +120,7 @@ export default function ResourcesPage() {
       
       {/* Banner Section */}
       <section 
-        className="relative h-[18rem] md:h-[26rem] w-full bg-cover bg-center bg-no-repeat"
+        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url('${bannerBackground}')`
         }}

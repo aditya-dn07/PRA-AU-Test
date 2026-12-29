@@ -781,39 +781,34 @@ export default function SEOSlugPageContent({
   const strengthsSmallHeading = pageData.strengthsSection?.smallHeading;
   const strengthsMainHeading = pageData.strengthsSection?.mainHeading;
   const strengthsCardsRaw = pageData.strengthsSection?.cards;
-  const DEFAULT_STRENGTHS_CARDS: Array<StrengthsCard> = [
-    { title: "Proven Experience", description: "Track record of delivering quality projects across Perth.", icon: "default" },
-    { title: "Quality Build", description: "Premium materials and craftsmanship in every project.", icon: "paint-house" },
-    { title: "Transparent Process", description: "Clear communication from concept to handover.", icon: "document-dollor" },
-    { title: "Strong Locations", description: "Developments in well-connected suburbs with growth potential.", icon: "magnify-money" },
-    { title: "Fixed-Price Certainty", description: "Clear pricing and defined inclusions for buyer confidence.", icon: "man-bulb" },
-    { title: "Australian Standards", description: "Construction that meets Australian building standards and warranties.", icon: "bulb-gear" },
-  ];
-  const rawStrengthsCards = strengthsCardsRaw
-    ? strengthsCardsRaw
-        .filter(
-          (card): card is StrengthsCard =>
-            card.title !== undefined &&
-            card.description !== undefined &&
-            card.description.trim().length > 0
-        )
-        .map((card) => ({
-          title: card.title!,
-          description: card.description!,
-          icon: card.icon || "default",
-        }))
-    : [];
-  const strengthsCards: Array<StrengthsCard> =
-    rawStrengthsCards.length > 0
-      ? Array.from({ length: 6 }, (_, i) => {
-          const src = rawStrengthsCards[i] ?? DEFAULT_STRENGTHS_CARDS[i];
-          return {
-            title: src.title,
-            description: src.description,
-            icon: src.icon ?? "default",
-          };
-        })
-      : [];
+  const strengthsCards = (strengthsCardsRaw ?? [])
+    .filter((card) => card.title?.trim() && card.description?.trim());
+  const developerStrengths = isDeveloperPage && strengthsMainHeading && strengthsCards.length > 0 ? (
+    <BenefitsProperties
+      smallHeading={strengthsSmallHeading || "WHAT SETS US APART"}
+      mainHeading={strengthsMainHeading}
+      cards={strengthsCards}
+      ctaLabel={pageData.strengthsSection?.ctaLabel}
+      ctaUrl={pageData.strengthsSection?.ctaUrl ?? "/contact-us"}
+    />
+  ) : null;
+  const developerWhyChooseUs = <WhyChooseUs initialData={whyChooseUsData ?? undefined} />;
+
+  const propertyStrengths =
+    pageData.pageVariant === "forSale" &&
+    whatMakesPRADifferentSection?.showSection !== false &&
+    whatMakesPRADifferentSection?.mainHeading &&
+    whatMakesPRADifferentCards?.length ? (
+      <BenefitsProperties
+        smallHeading={whatMakesPRADifferentSection.smallHeading || "BUILDING DREAMS, ONE HOME AT A TIME"}
+        mainHeading={whatMakesPRADifferentSection.mainHeading}
+        bodyText={whatMakesPRADifferentSection.bodyText}
+        bodyTextRich={getRichField(whatMakesPRADifferentSection, "bodyText")}
+        cards={whatMakesPRADifferentCards}
+        ctaLabel={whatMakesPRADifferentSection.ctaLabel}
+        ctaUrl={whatMakesPRADifferentSection.ctaUrl ?? "/contact-us"}
+      />
+    ) : null;
 
   const whyBuyHeading =
     pageData.whyBuySection?.heading || `Why Buy ${bannerHeading}`;
@@ -825,16 +820,12 @@ export default function SEOSlugPageContent({
         .filter(
           (card: SEOWhyBuyCard): card is SEOWhyBuyCard =>
             card != null &&
-            card.title !== undefined &&
-            card.description !== undefined
+            Boolean(card.title?.trim() && card.description?.trim())
         )
         .map((card: SEOWhyBuyCard) => ({
           title: card.title!,
           description: card.description!,
-          imageSrc:
-            card.image?.asset != null
-              ? getSanityImageUrl(card.image)
-              : "/footer/livingincc/townhouse.webp",
+          imageSrc: getSanityImageUrl(card.image) || PERTH_LISTINGS_IMAGE,
           imageAlt: card.imageAlt ?? card.title ?? "Card",
         }))
     : undefined;
@@ -880,7 +871,6 @@ export default function SEOSlugPageContent({
   return (
     <>
       <Banner
-        compact={isCategory}
         title={bannerTitle}
         heading={bannerHeading}
         backgroundImage={bannerBackground}
@@ -900,7 +890,7 @@ export default function SEOSlugPageContent({
       {isCategory && (
         <>
           <section id="properties-section" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-8">
-            <h2 className="mb-6 text-3xl urw-bold md:text-5xl">
+            <h2 className="mb-6 text-center text-3xl urw-bold md:text-5xl">
               {currentDevRaw?.heading || townhousesForYouSection?.heading || propertiesMainHeading || "Available & Upcoming Properties"}
             </h2>
             <RichContent value={getRichField(currentDevRaw, "bodyText")} fallback={
@@ -935,6 +925,18 @@ export default function SEOSlugPageContent({
             mapIframeUrl={livingInCCMapIframeUrl}
           />
         )}
+      {isCategory && (isDeveloperPage
+        ? developerStrengths ?? developerWhyChooseUs
+        : propertyStrengths)}
+      {isCategory && pageData.whyBuySection?.showSection !== false && whyBuyCards && whyBuyCards.length > 0 && (
+        <WhyBuy
+          heading={whyBuyHeading}
+          subHeading={whyBuySubHeading}
+          introText={whyBuyIntroText}
+          introTextRich={getRichField(pageData.whyBuySection, "introText")}
+          cards={whyBuyCards}
+        />
+      )}
       {pageData.pageVariant === "forSale" &&
         whyTownhousesPopularitySection?.showSection !== false &&
         whyTownhousesPopularitySection?.heading &&
@@ -1024,22 +1026,7 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "forSale" && howWeWorkForSaleData && (
         <HowWeWork initialData={howWeWorkForSaleData} />
       )}
-      {pageData.pageVariant === "forSale" &&
-        whatMakesPRADifferentSection?.showSection !== false &&
-        whatMakesPRADifferentSection?.mainHeading &&
-        (whatMakesPRADifferentCards?.length ?? 0) > 0 && (
-          <BenefitsProperties
-            smallHeading={
-              whatMakesPRADifferentSection.smallHeading ||
-              "BUILDING DREAMS, ONE HOME AT A TIME"
-            }
-            mainHeading={whatMakesPRADifferentSection.mainHeading}
-            bodyText={whatMakesPRADifferentSection.bodyText} bodyTextRich={getRichField(whatMakesPRADifferentSection, "bodyText")}
-            cards={whatMakesPRADifferentCards}
-            ctaLabel={whatMakesPRADifferentSection.ctaLabel}
-            ctaUrl={whatMakesPRADifferentSection.ctaUrl ?? "/contact-us"}
-          />
-        )}
+      {!isCategory && propertyStrengths}
       {pageData.pageVariant === "developer" &&
         whyTownhousesSection?.showSection !== false &&
         whyTownhousesSection?.heading &&
@@ -1130,24 +1117,7 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "developer" && howWeWorkInitialData && (
         <HowWeWork initialData={howWeWorkInitialData} />
       )}
-      {pageData.pageVariant === "developer" && (
-        <WhyChooseUs initialData={whyChooseUsData ?? undefined} />
-      )}
-      {/* What Sets Us Apart section removed from all developer pages */}
-      {/* {pageData.pageVariant === "developer" &&
-        strengthsMainHeading &&
-        strengthsCards.length > 0 && (
-          <BenefitsProperties
-            smallHeading={
-              strengthsSmallHeading || "WHAT SETS US APART"
-            }
-            mainHeading={strengthsMainHeading}
-            bodyText=""
-            cards={strengthsCards}
-            ctaLabel={pageData.strengthsSection?.ctaLabel}
-            ctaUrl={pageData.strengthsSection?.ctaUrl ?? "/contact-us"}
-          />
-        )} */}
+      {isDeveloperPage && (!isCategory || developerStrengths) && developerWhyChooseUs}
       {isCategory && isDeveloperPage && developerFinalCTA}
       {pageData.pageVariant === "developer" && (
         <>
