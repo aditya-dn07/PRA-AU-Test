@@ -4,31 +4,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 
-interface Property {
-  id: number;
-  title: string;
-  image: string;
-  status: string;
-  specs: {
-    beds: string;
-    baths: string;
-    carparks: string;
-  };
-  units: Array<{
-    name: string;
-    bedroom: number;
-    bathroom: number;
-    carpark: number;
-    floorArea: number;
-    price: number;
-  }>;
-  neighborhoodimage?: string;
-  neighborhoodtext?: string;
-  images?: string[];
-}
+import type { Property } from "@/lib/properties";
 
 interface NeighborhoodProps {
-  property: Property;
+  property: Pick<Property, "neighborhoodimage" | "neighborhoodtext">;
 }
 
 export default function Neighborhood({ property }: NeighborhoodProps) {

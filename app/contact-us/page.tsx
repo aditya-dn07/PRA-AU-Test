@@ -1,3 +1,4 @@
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { getContactUsPageData } from "@/lib/contact-us-page";
@@ -25,9 +26,10 @@ export default async function ContactUsPage() {
   // Banner data with fallbacks
   const bannerTitle = pageData?.bannerSection?.title || "Contact Us";
   const breadcrumbLabel = pageData?.bannerSection?.breadcrumbLabel || "Contact Us";
-  const bannerBackground = pageData?.bannerSection?.backgroundImage
+  const approvedBanner = pageData?.bannerSection?.backgroundImageApprovedForAustralia
     ? getSanityImageUrl(pageData.bannerSection.backgroundImage)
-    : "/contactus/banner-bg.webp";
+    : undefined;
+  const bannerBackground = approvedBanner || "/homepage/contactus/elizabeth-quay-bridge.webp";
 
   // Form data with fallback
   const formTitle = pageData?.formSection?.formTitle || "We Love to Hear from You";
@@ -41,7 +43,7 @@ export default async function ContactUsPage() {
     pageData?.infoSection?.generalInquiries?.label || "GENERAL INQUIRIES";
   const contacts = pageData?.infoSection?.generalInquiries?.contacts || [
     {
-      phone: "+61 424 715 722",
+      phone: AU_GENERAL_ENQUIRY_PHONE,
       email: "paiman@pradevelopments.com.au",
     },
     {
@@ -120,7 +122,7 @@ export default async function ContactUsPage() {
             <ContactForm formTitle={formTitle} />
 
             {/* Right Column - Contact Information */}
-            <div className="min-w-0 break-words flex flex-col justify-start space-y-8">
+            <div className="flex min-w-0 flex-col justify-start space-y-8 break-words">
               {/* Address */}
               <div>
                 <h3 className="text-xs tracking-[0.2em] uppercase font-medium text-gray-900 urw-bold mb-3">
@@ -139,12 +141,12 @@ export default async function ContactUsPage() {
                 <div className="space-y-3">
                   {contacts.map((contact, index) => (
                     <div key={index}>
-                      {contact.phone && (
+                      {australianTelHref(publishedAustralianPhone(contact.phone)) && (
                         <a
-                          href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+                          href={australianTelHref(publishedAustralianPhone(contact.phone))}
                           className="block text-xl md:text-2xl font-bold text-zinc-700 urw-bold underline hover:text-gray-500 transition-colors"
                         >
-                          {contact.phone}
+                          {publishedAustralianPhone(contact.phone)}
                         </a>
                       )}
                       {contact.email && (

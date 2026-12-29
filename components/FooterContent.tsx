@@ -1,4 +1,5 @@
 "use client";
+import { AU_PUBLIC_ENQUIRY_CONTACTS, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import { getRichField } from "@/lib/rich-text";
 import RichContent from "@/components/RichContent";
 
@@ -37,9 +38,10 @@ const renderSocialIcon = (platform: string) => {
 
 interface FooterContentProps {
   footerData?: FooterSettingsData | null;
+  showOffPlanPreview?: boolean;
 }
 
-function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
+function FooterContent({ footerData: initialFooterData, showOffPlanPreview }: FooterContentProps) {
   const [footerData, setFooterData] = useState<FooterSettingsData | null>(initialFooterData || null);
 
   // Fetch footer settings on mount if not provided as prop
@@ -61,10 +63,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
   const addressSection = footerData?.addressSection || {
     heading: "Address",
     location: "Perth, Australia",
-    contacts: [
-      { phoneNumber: "+61 424 715 722", email: "paiman@pradevelopments.com.au" },
-      { phoneNumber: "+61 412 040 520", email: "zia@pradevelopments.com.au" },
-    ],
+    contacts: AU_PUBLIC_ENQUIRY_CONTACTS,
     socialMediaLinks: [
       { platform: "facebook", url: "https://www.facebook.com/pradevelopments?mibextid=9R9pXO" },
       { platform: "instagram", url: "https://www.instagram.com/pra_developments/" },
@@ -72,7 +71,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
     ],
   };
 
-  const linkColumns = footerData?.linkColumns || [
+  const configuredColumns = footerData?.linkColumns || [
     {
       heading: "Quick Links",
       topMargin: false,
@@ -109,6 +108,15 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
     },
   ];
 
+  const previewColumnIndex = configuredColumns.findIndex(({ links }) => links.some(({ url }) =>
+    url === "/properties" || url === "/#properties-section" || url === "/perth-homes"
+  ));
+  const linkColumns = showOffPlanPreview ? configuredColumns.map((column, index) =>
+    index === (previewColumnIndex >= 0 ? previewColumnIndex : 0) && !column.links.some(({ url }) => url === "/off-the-plan")
+      ? { ...column, links: [...column.links, { label: "Off the Plan", url: "/off-the-plan", isExternal: false }] }
+      : column
+  ) : configuredColumns;
+
   const largeLogo = footerData?.largeLogo || { enabled: true, text: "pra" };
 
   const bottomSection = footerData?.bottomSection || {
@@ -127,17 +135,13 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
     ],
   };
 
-  // Calculate column spans based on number of columns
-  const addressColSpan = 2;
-  const linkColSpan = linkColumns.length > 0 ? Math.floor(3 / linkColumns.length) : 1;
-
   return (
     <footer className="bg-[#303030] text-white urw-bold">
-      <div className="max-w-full px-4 py-12">
+      <div className="mx-auto w-full px-4 py-12">
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8 relative">
+        <div className="relative mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
           {/* Column 1: Address */}
-          <div className="md:col-span-2 border-b border-gray-600 md:border-b-0 pb-6 md:pb-0">
+          <div className="min-w-0 border-b border-gray-600 pb-5 sm:col-span-2 lg:border-b-0 lg:pb-0">
             {addressSection.heading && (
               <h3 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
                 {addressSection.heading}
@@ -149,13 +153,13 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
               )}
               {addressSection.contacts?.map((contact, index) => (
                 <div key={index} className={index > 0 ? "mt-6 space-y-1" : "space-y-1"}>
-                  {contact.phoneNumber && (
+                  {australianTelHref(publishedAustralianPhone(contact.phoneNumber)) && (
                     <div>
                       <a
-                        href={`tel:${contact.phoneNumber}`}
+                        href={australianTelHref(publishedAustralianPhone(contact.phoneNumber))}
                         className="text-xl md:text-2xl font-bold hover:text-[#ffcb05] transition-colors block leading-tight"
                       >
-                        {contact.phoneNumber}
+                        {publishedAustralianPhone(contact.phoneNumber)}
                       </a>
                     </div>
                   )}
@@ -163,7 +167,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
                     <div>
                       <a
                         href={`mailto:${contact.email}`}
-                        className="text-base md:text-lg underline hover:text-[#ffcb05] transition-colors block leading-tight"
+                        className="text-base md:text-lg break-words underline hover:text-[#ffcb05] transition-colors block leading-tight"
                       >
                         {contact.email}
                       </a>
@@ -216,14 +220,14 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
           {linkColumns.map((column, colIndex) => (
             <div
               key={colIndex}
-              className={`md:col-span-1 space-y-4 border-b border-gray-600 md:border-b-0 pb-6 md:pb-0`}
+              className="min-w-0 space-y-4 border-b border-gray-600 pb-5 lg:border-b-0 lg:pb-0"
             >
               {column.heading && (
                 <h3 className="text-3xl md:text-3xl font-semibold mb-6">
                   {column.heading}
                 </h3>
               )}
-              <div className={`space-y-2 ${column.topMargin ? "md:mt-16" : ""}`}>
+              <div className={`space-y-2 ${column.topMargin ? "lg:mt-16" : ""}`}>
                 {column.links.map((link, linkIndex) => {
                   const isExternal =
                     link.isExternal ||
@@ -257,11 +261,13 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
               </div>
             </div>
           ))}
-
-          {/* Vertical Divider Lines */}
-          <div className="hidden md:block absolute top-0 left-2/5 w-px h-full bg-gray-600"></div>
-          <div className="hidden md:block absolute top-0 left-3/5 w-px h-full bg-gray-600"></div>
-          <div className="hidden md:block absolute top-0 left-4/5 w-px h-full bg-gray-600"></div>
+          {linkColumns.length === 3 && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+              <div className="absolute inset-y-0 left-2/5 w-px bg-gray-600" />
+              <div className="absolute inset-y-0 left-3/5 w-px bg-gray-600" />
+              <div className="absolute inset-y-0 left-4/5 w-px bg-gray-600" />
+            </div>
+          )}
         </div>
 
         {/* Divider Line */}
@@ -270,7 +276,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
         {/* Large Logo - equal padding above/below so text is visually centered between lines */}
         {largeLogo.enabled && largeLogo.text && (
           <div className="flex justify-center items-center w-full overflow-hidden py-8 md:py-10">
-            <div className="text-8xl md:text-[500px] select-none leading-none text-center w-full">
+            <div className="text-[clamp(5rem,25vw,25rem)] select-none leading-none text-center w-full">
               {<RichContent value={getRichField(largeLogo, "text")} fallback={largeLogo.text} />}
             </div>
           </div>
@@ -322,7 +328,7 @@ function FooterContent({ footerData: initialFooterData }: FooterContentProps) {
 
           {/* Right Side - Legal Links */}
           {bottomSection.legalLinks && bottomSection.legalLinks.length > 0 && (
-            <div className="flex space-x-4 text-sm">
+            <div className="flex flex-wrap justify-center gap-4 text-sm">
               {bottomSection.legalLinks.map((link, index) => (
                 <Link
                   key={index}

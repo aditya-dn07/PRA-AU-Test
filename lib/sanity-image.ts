@@ -3,6 +3,12 @@ export function hasValidImageUrl(src: string | undefined | null): boolean {
   return typeof src === "string" && src.trim().length > 0;
 }
 
+export const PERTH_LISTINGS_IMAGE = "/wth/prop/5 Perman Place - PRA Development_files/Perman_Exterior_07-1.webp";
+
+export function isSharedPropertyBannerImage(src?: string | null): boolean {
+  return src === "/properties/banner-bg.jpg" || Boolean(src?.includes("1f714394475771eccab3526923cde78d5be486d8-1920x1079.jpg"));
+}
+
 // Helper function to get Sanity image URL
 export function getSanityImageUrl(source: any): string {
   if (!source) {

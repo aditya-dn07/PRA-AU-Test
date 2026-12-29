@@ -5,6 +5,7 @@ export default defineType({
   title: "Home Cost Value Interest Section",
   type: "document",
   fields: [
+    { name: "sourceDetails", title: "Perth Market Figure Sources and Dates", type: "text", rows: 3 },
     {
       name: "backgroundImage",
       title: "Background Image",

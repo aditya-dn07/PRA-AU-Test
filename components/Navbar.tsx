@@ -4,7 +4,7 @@ import { useDialog } from "@/lib/use-dialog";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Sidebar from "./Sidebar";
 import {
   getHeaderSettings,
@@ -13,9 +13,11 @@ import {
   DropdownItem,
   SubDropdownItem,
 } from "@/lib/header-settings";
+import { getNewZealandWalkthroughLabel } from "@/lib/walkthroughs";
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-export default function Navbar() {
+export default function Navbar({ overHero = false }: { overHero?: boolean } = {}) {
   const initialHeaderSettings = useHeaderSettings();
   const [headerSettings, setHeaderSettings] =
     useState<HeaderSettingsData | null>(initialHeaderSettings ?? null);
@@ -25,9 +27,7 @@ export default function Navbar() {
   const [openSubDropdowns, setOpenSubDropdowns] = useState<{
     [key: string]: boolean;
   }>({});
-  const [dropdownTimeouts, setDropdownTimeouts] = useState<{
-    [key: string]: NodeJS.Timeout | null;
-  }>({});
+  const dropdownTimeouts = useRef<Partial<Record<string, ReturnType<typeof setTimeout>>>>({});
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -164,7 +164,16 @@ export default function Navbar() {
     ? getSanityImageUrl(settings.logo)
     : "/main-logo-black.png";
   const logoAlt = settings.logoAlt || "PRA Developments Logo";
-  const navigationLinks = settings.navigationLinks || [];
+  const links = settings.navigationLinks?.length ? settings.navigationLinks : defaultSettings.navigationLinks ?? [];
+  const hasContact = links.some((link) => link.url === "/contact-us" ||
+    link.dropdownItems?.some((item) => item.url === "/contact-us"));
+  const navigationLinks = hasContact ? links : links.map((link) => link.url === "/resources" && link.hasDropdown ? {
+    ...link,
+    dropdownItems: [
+      ...(link.dropdownItems ?? []),
+      { label: "Contact Us", url: "/contact-us", isExternal: false, hasSubDropdown: false },
+    ],
+  } : link);
   const callUsButton = settings.callUsButton || {
     enabled: true,
     actionType: "redirect" as const,
@@ -172,19 +181,23 @@ export default function Navbar() {
     url: "/contact-us",
   };
 
+  const callHref = australianTelHref(publishedAustralianPhone(callUsButton.phoneNumber ||
+    (callUsButton.url?.startsWith("tel:") ? callUsButton.url : undefined)))
+    || australianTelHref(AU_GENERAL_ENQUIRY_PHONE);
+
   // Dynamic dropdown handlers
   const handleDropdownMouseEnter = (index: number) => {
     const key = `dropdown-${index}`;
-    if (dropdownTimeouts[key]) {
-      clearTimeout(dropdownTimeouts[key]!);
-      setDropdownTimeouts((prev) => ({ ...prev, [key]: null }));
-    }
+    clearTimeout(dropdownTimeouts.current[key]);
+    delete dropdownTimeouts.current[key];
     setOpenDropdowns((prev) => ({ ...prev, [index]: true }));
   };
 
   const handleDropdownMouseLeave = (index: number) => {
     const key = `dropdown-${index}`;
-    const timeout = setTimeout(() => {
+    clearTimeout(dropdownTimeouts.current[key]);
+    dropdownTimeouts.current[key] = setTimeout(() => {
+      delete dropdownTimeouts.current[key];
       setOpenDropdowns((prev) => {
         const newState = { ...prev };
         delete newState[index];
@@ -200,7 +213,6 @@ export default function Navbar() {
         return newState;
       });
     }, 150);
-    setDropdownTimeouts((prev) => ({ ...prev, [key]: timeout }));
   };
 
   const handleSubDropdownMouseEnter = (
@@ -209,10 +221,8 @@ export default function Navbar() {
   ) => {
     const key = `${parentIndex}-${itemIndex}`;
     const timeoutKey = `subdropdown-${key}`;
-    if (dropdownTimeouts[timeoutKey]) {
-      clearTimeout(dropdownTimeouts[timeoutKey]!);
-      setDropdownTimeouts((prev) => ({ ...prev, [timeoutKey]: null }));
-    }
+    clearTimeout(dropdownTimeouts.current[timeoutKey]);
+    delete dropdownTimeouts.current[timeoutKey];
     setOpenSubDropdowns((prev) => ({ ...prev, [key]: true }));
   };
 
@@ -222,14 +232,15 @@ export default function Navbar() {
   ) => {
     const key = `${parentIndex}-${itemIndex}`;
     const timeoutKey = `subdropdown-${key}`;
-    const timeout = setTimeout(() => {
+    clearTimeout(dropdownTimeouts.current[timeoutKey]);
+    dropdownTimeouts.current[timeoutKey] = setTimeout(() => {
+      delete dropdownTimeouts.current[timeoutKey];
       setOpenSubDropdowns((prev) => {
         const newState = { ...prev };
         delete newState[key];
         return newState;
       });
     }, 150);
-    setDropdownTimeouts((prev) => ({ ...prev, [timeoutKey]: timeout }));
   };
 
   // Handle sidebar toggle with animation
@@ -249,16 +260,20 @@ export default function Navbar() {
 
   // Cleanup timeouts on unmount
   useEffect(() => {
+    const timeouts = dropdownTimeouts.current;
     return () => {
-      Object.values(dropdownTimeouts).forEach((timeout) => {
-        if (timeout) clearTimeout(timeout);
-      });
+      Object.values(timeouts).forEach((timeout) => clearTimeout(timeout));
     };
-  }, [dropdownTimeouts]);
+  }, []);
 
 
 
   const menuDialog = useDialog(isSidebarOpen, handleSidebarToggle);
+  const navLinkClass = `group relative block overflow-hidden uppercase ${overHero
+    ? "urw-bold text-sm tracking-wide text-white"
+    : "text-xs font-bold tracking-widest text-black"}`;
+  const dropdownPanelClass = "rounded-lg bg-white/95 py-2 shadow-lg";
+  const dropdownItemClass = "block px-4 py-3 text-sm leading-5 text-zinc-800 transition-colors duration-200 hover:bg-zinc-50 hover:text-black";
 
   const renderNavLink = (link: NavigationLink, index: number) => {
     if (
@@ -271,38 +286,46 @@ export default function Navbar() {
           key={index}
           className="relative"
           onMouseEnter={() => handleDropdownMouseEnter(index)}
-          onMouseLeave={() => handleDropdownMouseLeave(index)} onFocus={() => handleDropdownMouseEnter(index)}
+          onMouseLeave={() => handleDropdownMouseLeave(index)}
+          onFocus={() => handleDropdownMouseEnter(index)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) handleDropdownMouseLeave(index);
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            event.currentTarget.querySelector<HTMLElement>("[data-nav-trigger]")?.focus();
+            setOpenDropdowns({});
+            setOpenSubDropdowns({});
+          }}
         >
           {link.url ? (
             <Link
               href={link.url}
-              className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer block"
+              data-nav-trigger
+              className={`${navLinkClass} cursor-pointer`}
             >
               <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                 {link.label}
               </span>
-              <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+              <span aria-hidden="true" className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
                 {link.label}
               </span>
             </Link>
           ) : (
-            <button className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase cursor-pointer" type="button" aria-expanded={!!openDropdowns[index]} onFocus={() => handleDropdownMouseEnter(index)} onClick={() => handleDropdownMouseEnter(index)}>
+            <button className={`${navLinkClass} cursor-pointer`} type="button" data-nav-trigger aria-expanded={!!openDropdowns[index]} onFocus={() => handleDropdownMouseEnter(index)} onClick={() => handleDropdownMouseEnter(index)}>
               <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                 {link.label}
               </span>
-              <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+              <span aria-hidden="true" className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
                 {link.label}
               </span>
             </button>
           )}
 
           {openDropdowns[index] && (
-            <div
-              className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50 urw-bold"
-              onMouseEnter={() => handleDropdownMouseEnter(index)}
-              onMouseLeave={() => handleDropdownMouseLeave(index)} onFocus={() => handleDropdownMouseEnter(index)}
-            >
-              <div className="py-2">
+            <div className="absolute top-full left-0 z-50 w-48 pt-2 urw-bold">
+              <div className={dropdownPanelClass}>
                 {link.dropdownItems!.map(
                   (item: DropdownItem, itemIndex: number) => {
                     if (
@@ -321,35 +344,20 @@ export default function Navbar() {
                           onMouseLeave={() =>
                             handleSubDropdownMouseLeave(index, itemIndex)
                           }
+                          onFocus={() => handleSubDropdownMouseEnter(index, itemIndex)}
+                          onBlur={(event) => {
+                            if (!event.currentTarget.contains(event.relatedTarget)) {
+                              handleSubDropdownMouseLeave(index, itemIndex);
+                            }
+                          }}
                         >
-                          <button className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200 cursor-pointer" type="button" aria-expanded={!!openSubDropdowns[subKey]} onFocus={() => handleSubDropdownMouseEnter(index, itemIndex)}>
+                          <button className={`${dropdownItemClass} w-full cursor-pointer text-left`} type="button" aria-expanded={!!openSubDropdowns[subKey]} onClick={() => handleSubDropdownMouseEnter(index, itemIndex)}>
                             {item.label}
-                            <svg
-                              className="inline-block ml-2 w-4 h-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M9 5l7 7-7 7"
-                              />
-                            </svg>
                           </button>
 
                           {openSubDropdowns[subKey] && (
-                            <div
-                              className="absolute top-0 left-full ml-1 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50"
-                              onMouseEnter={() =>
-                                handleSubDropdownMouseEnter(index, itemIndex)
-                              }
-                              onMouseLeave={() =>
-                                handleSubDropdownMouseLeave(index, itemIndex)
-                              }
-                            >
-                              <div className="py-2">
+                            <div className="absolute top-0 right-full z-50 pr-1 min-[1440px]:right-auto min-[1440px]:left-full min-[1440px]:pr-0 min-[1440px]:pl-1">
+                              <div className={`${dropdownPanelClass} w-48`}>
                                 {item.subDropdownItems!.map(
                                   (
                                     subItem: SubDropdownItem,
@@ -368,9 +376,9 @@ export default function Navbar() {
                                           ? "noopener noreferrer"
                                           : undefined
                                       }
-                                      className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200"
+                                      className={dropdownItemClass}
                                     >
-                                      {subItem.label}
+                                      {getNewZealandWalkthroughLabel(subItem.url) ?? subItem.label}
                                     </Link>
                                   )
                                 )}
@@ -389,9 +397,9 @@ export default function Navbar() {
                         rel={
                           item.isExternal ? "noopener noreferrer" : undefined
                         }
-                        className="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-black transition-colors duration-200"
+                        className={dropdownItemClass}
                       >
-                        {item.label}
+                        {getNewZealandWalkthroughLabel(item.url) ?? item.label}
                       </Link>
                     );
                   }
@@ -407,17 +415,62 @@ export default function Navbar() {
       <Link
         key={index}
         href={link.url ?? "#"}
-        className="group relative overflow-hidden text-black font-bold tracking-widest text-xs uppercase"
+        className={navLinkClass}
       >
         <span className="block transition-transform duration-300 group-hover:-translate-y-full">
           {link.label}
         </span>
-        <span className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+        <span aria-hidden="true" className="block absolute inset-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
           {link.label}
         </span>
       </Link>
     );
   };
+
+  const logo = (
+    <Link href="/" className="flex items-center">
+      <Image
+        src={overHero ? "/main-logo.png" : logoUrl}
+        alt={logoAlt}
+        width={400}
+        height={400}
+        className={overHero ? "h-10 w-auto md:h-16" : "h-10 w-auto md:h-14"}
+      />
+    </Link>
+  );
+
+  const navLinks = (
+    <div data-nav-links className={`hidden items-center lg:flex ${overHero
+      ? "justify-center gap-6 xl:gap-10 2xl:gap-14"
+      : "gap-5 xl:gap-8"}`}>
+      {navigationLinks.map((link, index) => renderNavLink(link, index))}
+    </div>
+  );
+
+  const callAction = callUsButton.enabled !== false && (
+    <Link href={callHref || "/contact-us"} className={overHero
+      ? "group inline-flex min-h-11 items-center gap-2 justify-self-end whitespace-nowrap rounded-full bg-white px-5 text-xs uppercase tracking-[0.2em] text-black urw-bold transition-colors hover:bg-[#ffcb05] lg:min-h-12 lg:px-6"
+      : "hidden min-h-11 items-center whitespace-nowrap rounded-full bg-[#ffcb05] px-5 text-xs uppercase tracking-wide text-black urw-bold hover:bg-[#e6b800] md:inline-flex"}>
+      {callHref ? "Call Us" : "Contact Us"}
+      {overHero && (
+        <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+        </svg>
+      )}
+    </Link>
+  );
+
+  const menuButton = (
+    <button type="button" aria-label="Open navigation menu" aria-expanded={isSidebarOpen}
+      onClick={handleSidebarToggle}
+      className={`grid size-11 place-items-center transition-colors ${overHero
+        ? "text-white hover:text-zinc-200"
+        : "text-black hover:text-gray-600"}`}>
+      <svg aria-hidden="true" className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  );
 
   return (
     <>
@@ -469,7 +522,7 @@ export default function Navbar() {
 
           {/* Close button */}
           <button
-            aria-label="Open navigation menu"
+            aria-label="Close navigation menu"
                     aria-expanded={isSidebarOpen}
                     onClick={handleSidebarToggle}
             className={`absolute top-4 right-4 text-white hover:text-gray-300 transition-all duration-300 z-[10000] ${
@@ -496,106 +549,29 @@ export default function Navbar() {
         </div>
       )}
 
-      <nav className="bg-white border-b border-gray-200">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <div className="flex items-center">
-              <Link href="/" className="flex items-center space-x-3">
-                <Image
-                  src={logoUrl}
-                  alt={logoAlt}
-                  width={400}
-                  height={400}
-                  className="h-10 md:h-14 w-auto"
-                />
-              </Link>
+      <nav aria-label="Main navigation" data-hero-navigation={overHero || undefined}
+        className={overHero ? "text-white" : "border-b border-gray-200 bg-white"}>
+        {overHero ? (
+          <>
+            <div className="flex justify-center py-5 md:py-8">{logo}</div>
+            <div className="border-y border-white/30">
+              <div className="grid h-16 grid-cols-[1fr_auto] items-center px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
+                {menuButton}
+                {navLinks}
+                {callAction}
+              </div>
             </div>
-
-            {/* Navigation Links */}
-            <div className="hidden md:flex items-center space-x-8">
-              {navigationLinks.map((link, index) => renderNavLink(link, index))}
-            </div>
-
-            {/* Right Side - Contact Button and Hamburger */}
-            <div className="flex items-center space-x-4">
-              {/* Contact Button (redirect or call) */}
-              {callUsButton.enabled &&
-                (callUsButton.actionType === "call"
-                  ? callUsButton.phoneNumber && (
-                      <button
-                        onClick={() =>
-                          window.open(
-                            `tel:${callUsButton.phoneNumber}`,
-                            "_self"
-                          )
-                        }
-                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-[12px] font-semibold urw-bold uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
-                      >
-                        <span>{callUsButton.label || "CALL US"}</span>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          strokeWidth="2"
-                          stroke="currentColor"
-                          className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:translate-x-2 group-hover:opacity-0 group-hover:animate-[slideIn_0.3s_ease-in-out_0.3s_forwards]"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                          />
-                        </svg>
-                      </button>
-                    )
-                  : (callUsButton.url || "/contact-us") && (
-                      <Link
-                        href={callUsButton.url || "/contact-us"}
-                        className="hidden bg-[#ffcb05] text-black px-6 py-3 rounded-full text-[12px] font-semibold urw-bold uppercase transition-colors duration-200 md:flex items-center space-x-2 group tracking-[0.2em] hover:bg-[#e6b800]"
-                      >
-                        <span>{callUsButton.label || "Contact Us"}</span>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          strokeWidth="2"
-                          stroke="currentColor"
-                          className="w-4 h-4 text-black group-hover:text-white transition-all duration-300 group-hover:translate-x-2 group-hover:opacity-0 group-hover:animate-[slideIn_0.3s_ease-in-out_0.3s_forwards]"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                          />
-                        </svg>
-                      </Link>
-                    ))}
-
-              {/* Hamburger Menu */}
-              <button
-                aria-label="Open navigation menu"
-                    aria-expanded={isSidebarOpen}
-                    onClick={handleSidebarToggle}
-                className="text-black hover:text-gray-600 transition-colors"
-              >
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16"
-                  />
-                </svg>
-              </button>
+          </>
+        ) : (
+          <div className="mx-auto flex h-20 w-full max-w-[100rem] items-center justify-between px-4 sm:px-6 lg:px-8">
+            {logo}
+            {navLinks}
+            <div className="flex items-center gap-4">
+              {callAction}
+              {menuButton}
             </div>
           </div>
-        </div>
+        )}
       </nav>
     </>
   );

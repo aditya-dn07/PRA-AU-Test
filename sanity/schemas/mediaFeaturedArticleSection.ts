@@ -7,6 +7,10 @@ export default defineType({
   description:
     "Prominent featured article card displayed on the left side of the Media page.",
   fields: [
+    { name: "description", title: "Story Description", type: "text", rows: 3 },
+    { name: "market", title: "Coverage Market", type: "string", options: { list: [
+      { title: "Australia", value: "au" }, { title: "New Zealand", value: "nz" }, { title: "Company-wide", value: "company" },
+    ] } },
     {
       name: "showSection",
       title: "Show Section",

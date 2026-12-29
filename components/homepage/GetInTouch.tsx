@@ -15,6 +15,8 @@ export interface GetInTouchProps {
   heading?: string;
   description?: string | any[] | null;
   initialData?: GetInTouchSectionData | null;
+  propertyTitle?: string;
+  purpose?: "property-enquiry" | "register-interest";
 }
 
 interface FormData {
@@ -31,6 +33,8 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
   heading,
   description,
   initialData,
+  propertyTitle,
+  purpose,
 }) => {
   const router = useRouter();
   const [getInTouchSection, setGetInTouchSection] =
@@ -145,6 +149,8 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
         body: JSON.stringify({
           formType: "contact",
           formSource: "get-in-touch",
+          propertyTitle,
+          purpose,
           ...formData,
         }),
       });
@@ -195,9 +201,9 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
   return (
     <section id="get-in-touch" className="py-16 px-4 sm:px-6 md:px-8 bg-gray-100 overflow-x-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-4 sm:gap-6 lg:gap-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] gap-4 sm:gap-6 lg:gap-8 w-full">
           {/* Left Column - Contact Form */}
-          <div className="bg-white py-8 px-6 md:px-16 shadow-sm order-2 lg:order-1">
+          <div className="pra-form-panel order-2 lg:order-1">
             <h2 className="text-xl md:text-2xl font-bold mb-8 text-zinc-700 urw-bold">
               {getInTouchSection?.formTitle ||
                 "Don't Miss Out on the Perfect Property"}
@@ -332,14 +338,14 @@ const GetInTouch: React.FC<GetInTouchProps> = ({
               </div>
 
               {/* Required Fields Note and Submit Button */}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-y-3">
                 <p className="text-sm text-red-500">Field with * required</p>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase group disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
+                  className="pra-form-submit urw-bold group"
                 >
-                  <span>{isSubmitting ? "Submitting..." : "Submit"}</span>
+                  <span>{isSubmitting ? "Submitting..." : purpose === "register-interest" ? "Register Interest" : "Submit"}</span>
                   {!isSubmitting && (
                     <div className="relative overflow-hidden ml-2">
                       <svg

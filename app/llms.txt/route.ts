@@ -6,15 +6,15 @@ export async function GET() {
   const llmsTxt = `# PRA Developments - LLMs.txt
 
 ## About
-PRA Developments is a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, we specialize in creating high-quality property developments in Christchurch.
+PRA Developments is a dynamic, family-owned real estate development firm operating across New Zealand and Australia. Founded by Ali and his two sons, Paiman and Arman, our Australian team develops homes in Perth, Western Australia.
 
 ## Website
 ${baseUrl}
 
 ## Contact
 - Email: paiman@pradevelopments.com.au
-- Phone: +64 27 269 6357
-- Location: Christchurch, New Zealand
+- Australian contact details: ${baseUrl}/contact-us
+- Location: Perth, Western Australia
 
 ## Services
 - Property Development

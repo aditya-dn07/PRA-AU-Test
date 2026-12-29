@@ -1,5 +1,6 @@
 "use client";
 
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import type { WorkWithUsRaisingTheBarSection } from "@/lib/work-with-us-page";
@@ -20,7 +21,7 @@ const RaisingTheBar: React.FC<RaisingTheBarProps> = ({ data }) => {
     data?.description ||
     "Our team at PRA Developments believes in having partnerships with contractors and customers which is built on trust. Our vision is to create a more thriving landscape, ensuring attention to detail, and catering to the needs of both our clients and contractors.";
   const email = data?.email || "paiman@pradevelopments.com.au";
-  const phone = data?.phone || "+61 424 715 722";
+  const phone = publishedAustralianPhone(data?.phone || AU_GENERAL_ENQUIRY_PHONE) || AU_GENERAL_ENQUIRY_PHONE;
 
   return (
     <section ref={sectionRef} className="py-16 px-4 bg-[#f6f1ea]">
@@ -58,9 +59,9 @@ const RaisingTheBar: React.FC<RaisingTheBarProps> = ({ data }) => {
           {/* Email Contact */}
           <a
             href={`mailto:${email}`}
-            className="flex items-center gap-4 group cursor-pointer"
+            className="flex min-w-0 max-w-full items-center gap-3 group cursor-pointer"
           >
-            <div className="w-12 h-12 bg-[#ffcb05] rounded-full flex items-center justify-center group-hover:bg-zinc-800 transition-colors duration-300">
+            <div className="w-12 h-12 shrink-0 bg-[#ffcb05] rounded-full flex items-center justify-center group-hover:bg-zinc-800 transition-colors duration-300">
               <svg
                 className="w-6 h-6 text-zinc-800 group-hover:text-white transition-colors duration-300"
                 fill="none"
@@ -75,17 +76,17 @@ const RaisingTheBar: React.FC<RaisingTheBarProps> = ({ data }) => {
                 />
               </svg>
             </div>
-            <span className="text-lg text-zinc-700 urw-bold group-hover:text-zinc-800 transition-colors duration-300">
+            <span className="min-w-0 break-all text-base text-zinc-700 urw-bold transition-colors duration-300 group-hover:text-zinc-800 sm:text-lg">
               {email}
             </span>
           </a>
 
           {/* Phone Contact */}
           <a
-            href={`tel:${phone.replace(/\s/g, "")}`}
-            className="flex items-center gap-4 group cursor-pointer"
+            href={australianTelHref(phone)}
+            className="flex min-w-0 max-w-full items-center gap-3 group cursor-pointer"
           >
-            <div className="w-12 h-12 bg-[#ffcb05] rounded-full flex items-center justify-center group-hover:bg-zinc-800 transition-colors duration-300">
+            <div className="w-12 h-12 shrink-0 bg-[#ffcb05] rounded-full flex items-center justify-center group-hover:bg-zinc-800 transition-colors duration-300">
               <svg
                 className="w-6 h-6 text-zinc-800 group-hover:text-white transition-colors duration-300"
                 fill="none"
@@ -100,7 +101,7 @@ const RaisingTheBar: React.FC<RaisingTheBarProps> = ({ data }) => {
                 />
               </svg>
             </div>
-            <span className="text-lg text-zinc-700 urw-bold group-hover:text-zinc-800 transition-colors duration-300">
+            <span className="min-w-0 break-all text-base text-zinc-700 urw-bold transition-colors duration-300 group-hover:text-zinc-800 sm:text-lg">
               {phone}
             </span>
           </a>

@@ -1,8 +1,8 @@
 "use client";
 import { getRichField } from "@/lib/rich-text";
-import RichContent from "@/components/RichContent";
 
-import React, { useMemo, useState } from "react";
+import { useMemo } from "react";
+import FAQAccordion from "@/components/faqs/FAQAccordion";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -30,7 +30,6 @@ function toFAQItems(faqs: FAQQuestion[] | undefined): FAQItem[] {
   }));
 }
 
-import RichTextRenderer from "@/components/RichTextRenderer";
 
 export interface FAQsPageClientProps {
   initialData: FAQPageData;
@@ -41,8 +40,6 @@ export default function FAQsPageClient({
   initialData,
   initialSeo,
 }: FAQsPageClientProps) {
-  const [expandedItem, setExpandedItem] = useState<number | null>(null);
-
   const faqItems: FAQItem[] = useMemo(() => {
     const fromSanity = initialData?.contentSection?.faqs;
     if (fromSanity && fromSanity.length > 0) {
@@ -62,10 +59,6 @@ export default function FAQsPageClient({
   const backgroundImage =
     (banner?.backgroundImage && getSanityImageUrl(banner.backgroundImage)) ||
     "/footer/banner-bg.webp";
-
-  const toggleExpanded = (id: number) => {
-    setExpandedItem((prev) => (prev === id ? null : id));
-  };
 
   return (
     <>
@@ -133,83 +126,9 @@ export default function FAQsPageClient({
               </motion.div>
             </div>
 
-            <div className="space-y-0 col-span-2">
-              {faqItems.length === 0 ? (
-                <div className="py-6">
-                  <p className="text-zinc-700 sentient-light">
-                    No FAQs available. Please add FAQs in Sanity Studio.
-                  </p>
-                </div>
-              ) : (
-                faqItems.map((item, index) => (
-                  <div key={item.id}>
-                    <div
-                      className="py-6 cursor-pointer group"
-                      onClick={() => toggleExpanded(item.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          toggleExpanded(item.id);
-                        }
-                      }}
-                      role="button"
-                      tabIndex={0}
-                      aria-expanded={expandedItem === item.id}
-                    >
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-lg md:text-xl font-medium text-zinc-800 pr-8 urw-bold group-hover:text-[#ffcb05] transition-colors">
-                          {item.question}
-                        </h3>
-                        <div className="flex-shrink-0">
-                          <div
-                            className={`w-6 h-6 transition-all duration-200 ${
-                              expandedItem === item.id
-                                ? "rotate-45"
-                                : "group-hover:scale-110"
-                            }`}
-                          >
-                            <Image
-                              src="/plus.svg"
-                              alt={expandedItem === item.id ? "Collapse" : "Expand"}
-                              width={24}
-                              height={24}
-                              className="filter brightness-0"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                        expandedItem === item.id
-                          ? "max-h-[1000px] opacity-100"
-                          : "max-h-0 opacity-0"
-                      }`}
-                    >
-                      <div className="pb-6 pt-2">
-                        {typeof item.answer === "string" ? (
-                          <p className="text-zinc-700 leading-relaxed sentient-light md:text-[18px]">
-                            {<RichContent value={getRichField(item, "answer")} fallback={item.answer} />}
-                          </p>
-                        ) : (
-                          <div className="faq-answer-content">
-                            <RichTextRenderer 
-                              content={(getRichField(item, "answer") || item.answer)} 
-                              paragraphClassName="text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 last:mb-0"
-                              listClassName="list-inside space-y-2 text-zinc-700 leading-relaxed sentient-light md:text-[18px] mb-3 ml-4"
-                              listItemClassName="text-zinc-700 leading-relaxed sentient-light md:text-[18px]"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {index < faqItems.length - 1 && (
-                      <div className="border-t border-gray-200" />
-                    )}
-                  </div>
-                ))
+            <div className="min-w-0 lg:col-span-2">
+              {faqItems.length > 0 ? <FAQAccordion entries={faqItems} standalone /> : (
+                <p className="py-6 text-zinc-700">No FAQs are currently listed.</p>
               )}
             </div>
           </div>

@@ -13,6 +13,9 @@ export default defineType({
         {
           type: "object",
           fields: [
+            { name: "market", title: "Coverage Market", type: "string", options: { list: [
+              { title: "Australia", value: "au" }, { title: "New Zealand", value: "nz" }, { title: "Company-wide", value: "company" },
+            ] } },
             {
               name: "title",
               title: "Title",

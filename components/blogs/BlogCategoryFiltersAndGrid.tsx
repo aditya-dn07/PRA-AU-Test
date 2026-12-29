@@ -168,7 +168,7 @@ export default function BlogCategoryFiltersAndGrid({
                     className="bg-white overflow-hidden group rounded-lg border border-zinc-200 hover:border-zinc-300 hover:shadow-md transition-all duration-300 flex flex-col"
                   >
                     <Link href={`/blogs/${blog.slug}`} className="block flex-1 flex flex-col">
-                      <div className="relative aspect-[16/10] overflow-hidden">
+                      <div className="relative aspect-[3/2] overflow-hidden">
                         <Image
                           src={blog.image}
                           alt={blog.title}
@@ -177,7 +177,7 @@ export default function BlogCategoryFiltersAndGrid({
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                       </div>
-                      <div className="p-5 flex-1 flex flex-col">
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
                         {categoryLabel && (
                           <span className="text-xs tracking-[0.1em] uppercase text-zinc-500 urw-bold mb-2 inline-block">
                             {categoryLabel}
@@ -187,11 +187,11 @@ export default function BlogCategoryFiltersAndGrid({
                           {blog.title}
                         </h2>
                         {<RichContent value={getRichField(blog, "excerpt")} fallback={blog.excerpt && (
-                          <p className="text-zinc-600 text-sm md:text-base sentient-light line-clamp-2 mb-4 flex-1">
+                          <p className="text-zinc-600 text-sm md:text-base sentient-light line-clamp-3 mb-4">
                             {blog.excerpt}
                           </p>
                         )} />}
-                        <span className="inline-flex items-center gap-1.5 text-zinc-700 group-hover:text-[#ffcb05] transition-colors sentient-bold text-sm">
+                        <span className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#ffcb05] px-5 text-sm text-black urw-bold transition-colors group-hover:bg-[#e6b800]">
                           Read more
                           <GoArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                         </span>

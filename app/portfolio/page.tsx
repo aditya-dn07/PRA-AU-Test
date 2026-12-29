@@ -5,6 +5,7 @@ import {
   getPageSEOSettings,
   convertSEOSettingsToMetadata,
 } from "@/lib/page-seo";
+import { getAustralianInventory } from "@/lib/properties";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,9 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PortfolioPage() {
-  const [pageData, seoSettings] = await Promise.all([
+  const [pageData, seoSettings, inventory] = await Promise.all([
     getPortfolioPageData(),
     getPageSEOSettings("portfolioSEOSettings"),
+    getAustralianInventory(),
   ]);
 
   const bannerSection = pageData?.bannerSection || null;
@@ -28,7 +30,7 @@ export default async function PortfolioPage() {
   return (
     <>
       <PageStructuredData structuredData={seoSettings?.structuredData} />
-      <PortfolioPageClient bannerSection={bannerSection} />
+      <PortfolioPageClient bannerSection={bannerSection} inventory={inventory} />
     </>
   );
 }

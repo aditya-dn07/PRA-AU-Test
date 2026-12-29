@@ -1,6 +1,8 @@
 "use client";
 
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import Navbar from "@/components/Navbar";
+import NewsLetter from "@/components/NewsLetter";
 import Testimonials from "@/components/Testimonials";
 import { TeamPageData } from "@/lib/team-page";
 import Image from "next/image";
@@ -39,7 +41,7 @@ export default function MeetTheTeamPageClient({
                 url: "/meettheteam/ceo.webp",
               },
             },
-            phone: "+61 424 715 722",
+            phone: AU_GENERAL_ENQUIRY_PHONE,
             email: "paiman@pradevelopments.com.au",
           },
           {
@@ -115,11 +117,8 @@ export default function MeetTheTeamPageClient({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
             {teamMembers.map((member, index) => {
               const isLeft = index % 2 === 0;
-              const imageUrl =
-                member.image?.asset?.url ??
-                (member.name?.includes("Paiman")
-                  ? "/meettheteam/ceo.webp"
-                  : "/meettheteam/cfo.webp");
+              const imageUrl = member.image?.asset?.url ??
+                (member.name?.includes("Paiman") ? "/meettheteam/ceo.webp" : undefined);
 
               return (
                 <motion.div
@@ -135,30 +134,30 @@ export default function MeetTheTeamPageClient({
                     ease: "easeOut",
                     delay: isLeft ? 0.2 : 0.4,
                   }}
-                  className="text-center"
+                  className="overflow-hidden rounded-xl border border-zinc-200 bg-white"
                 >
-                  <div className="relative h-[400px] md:h-[450px] w-full mb-6 overflow-hidden rounded-lg">
+                  {imageUrl && <div className="relative aspect-[4/5] w-full overflow-hidden">
                     <Image
                       src={imageUrl}
                       alt={`${member.name ?? ""} - ${member.role ?? ""}`}
                       fill
-                      className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
+                      className="object-cover object-top" sizes="(max-width: 767px) 100vw, 420px"
                     />
-                  </div>
-                  <div className="space-y-1">
+                  </div>}
+                  <div className="space-y-1 p-5">
                     <h3 className="text-2xl md:text-3xl font-bold text-zinc-700 urw-bold text-left">
                       {member.name}
                     </h3>
                     <p className="text-lg md:text-xl text-zinc-600 urw-bold text-left">
                       {member.role}
                     </p>
-                    {member.phone && (
+                    {australianTelHref(publishedAustralianPhone(member.phone)) && (
                       <p className="text-base md:text-lg text-zinc-600 text-left urw-bold">
                         <a
-                          href={`tel:${member.phone.replace(/\s/g, "")}`}
-                          className="hover:text-zinc-800 hover:underline transition-colors"
+                          href={australianTelHref(publishedAustralianPhone(member.phone))}
+                          className="break-words hover:text-zinc-800 hover:underline transition-colors"
                         >
-                          {member.phone}
+                          {publishedAustralianPhone(member.phone)}
                         </a>
                       </p>
                     )}
@@ -166,7 +165,7 @@ export default function MeetTheTeamPageClient({
                       <p className="text-base md:text-lg text-zinc-600 text-left urw-bold">
                         <a
                           href={`mailto:${member.email}`}
-                          className="hover:text-zinc-800 hover:underline transition-colors"
+                          className="break-words hover:text-zinc-800 hover:underline transition-colors"
                         >
                           {member.email}
                         </a>
@@ -181,6 +180,7 @@ export default function MeetTheTeamPageClient({
       </section>
 
       <Testimonials />
+      <NewsLetter />
     </>
   );
 }

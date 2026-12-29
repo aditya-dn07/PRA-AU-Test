@@ -1,9 +1,8 @@
 "use client";
 import { getRichField } from "@/lib/rich-text";
-import RichContent from "@/components/RichContent";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import FAQAccordion from "@/components/faqs/FAQAccordion";
 import { motion } from "framer-motion";
 import faqData from "../data/faq.json";
 import { getFAQSection, FAQSectionData } from "@/lib/faq-section";
@@ -28,7 +27,6 @@ const FAQ: React.FC<FAQProps> = ({
   customQuestions,
   initialData,
 }) => {
-  const [expandedItem, setExpandedItem] = useState<number | null>(null);
   const [faqSection, setFAQSection] = useState<FAQSectionData | null>(
     initialData ?? null
   );
@@ -91,9 +89,6 @@ const FAQ: React.FC<FAQProps> = ({
   const faqItems: FAQItem[] = getFAQItems();
   const title = getTitle();
 
-  const toggleExpanded = (id: number) => {
-    setExpandedItem(expandedItem === id ? null : id);
-  };
 
   return (
     <section className="pt-8 pb-16 md:py-16 px-4 bg-white">
@@ -118,60 +113,8 @@ const FAQ: React.FC<FAQProps> = ({
           </div>
 
           {/* Right Column - FAQ Items */}
-          <div className="space-y-0 col-span-2">
-            {faqItems.map((item, index) => (
-              <div key={index}>
-                <div
-                  className="py-6 cursor-pointer group"
-                  onClick={() => toggleExpanded(item.id ?? index)}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={expandedItem === (item.id ?? index)}
-                  onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleExpanded(item.id ?? index); } }}
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-medium text-zinc-800 pr-8 urw-bold">
-                      {item.question}
-                    </h3>
-                    <div className="flex-shrink-0">
-                      <div
-                        className={`w-6 h-6 transition-transform duration-200 ${
-                          expandedItem === (item.id ?? index) ? "rotate-45" : ""
-                        }`}
-                      >
-                        <Image
-                          src="/plus.svg"
-                          alt="Expand"
-                          width={24}
-                          height={24}
-                          className="text-zinc-800"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Answer */}
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    expandedItem === (item.id ?? index)
-                      ? "max-h-[500px] opacity-100"
-                      : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="pb-6 pt-2">
-                    <p className="text-zinc-700 leading-relaxed sentient-light md:text-[18px]">
-                      {<RichContent value={getRichField(item, "answer")} fallback={item.answer} />}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Divider */}
-                {index < faqItems.length - 1 && (
-                  <div className="border-t border-gray-200" />
-                )}
-              </div>
-            ))}
+          <div className="min-w-0 lg:col-span-2">
+            <FAQAccordion entries={faqItems} />
           </div>
         </div>
       </div>

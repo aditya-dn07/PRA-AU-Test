@@ -308,7 +308,7 @@ export default function HowWeBuildPage() {
       {showPhaseIndicator && (
         <div
           className={`hidden lg:block fixed left-0 top-[calc(30vh+80px)] md:top-[calc(50vh+80px)] w-[10%] h-[50vh] bg-white z-50 mt-1 transition-opacity duration-500 ${
-            isScrolled ? "opacity-100" : "opacity-0"
+            isScrolled ? "opacity-100" : "invisible opacity-0"
           }`}
         >
           <div
@@ -318,19 +318,17 @@ export default function HowWeBuildPage() {
           >
             <div className="space-y-8">
               {phases.map((phase) => (
-                <div
+                <button
+                  type="button"
                   key={phase.id}
                   onClick={() => scrollToPhase(phase.id)}
-                  className={`text-center transition-all duration-300 cursor-pointer ${
-                    activePhase === phase.id
-                      ? "text-[#96796e] scale-110 font-bold underline"
-                      : "text-[#b8a8a8]/80 hover:text-[#b8a8a8] hover:scale-105"
-                  }`}
+                  aria-current={activePhase === phase.id ? "step" : undefined}
+                  className={`block w-full min-h-11 text-center text-base urw-bold motion-safe:transition-colors ${activePhase === phase.id
+                    ? "text-zinc-900 underline"
+                    : "text-zinc-600 hover:text-zinc-900"}`}
                 >
-                  <div className="text-lg font-semibold urw-bold tracking-wider">
-                    Phase {phase.id}
-                  </div>
-                </div>
+                  Phase {phase.id}
+                </button>
               ))}
             </div>
           </div>

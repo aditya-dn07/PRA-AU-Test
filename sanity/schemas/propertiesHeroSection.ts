@@ -5,6 +5,7 @@ export default defineType({
   title: "Properties Hero Section",
   type: "document",
   fields: [
+    { name: "backgroundImageApprovedForAustralia", title: "Background Image Approved for Australia", type: "boolean" },
     {
       name: "title",
       title: "Title",

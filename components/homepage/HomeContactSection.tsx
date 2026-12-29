@@ -1,4 +1,5 @@
 "use client";
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import { getRichField } from "@/lib/rich-text";
 import RichContent from "@/components/RichContent";
 
@@ -35,7 +36,7 @@ export default function HomeContactSection({
     contactData?.content ||
     "Contact us today to book a visit and take the first step towards discovering your perfect house.";
   const email = contactData?.email || "paiman@pradevelopments.com.au";
-  const phone = contactData?.phone || "+61 424 715 722";
+  const phone = publishedAustralianPhone(contactData?.phone || AU_GENERAL_ENQUIRY_PHONE) || AU_GENERAL_ENQUIRY_PHONE;
   const contactImage =
     getSanityImageUrl(contactData?.image) ||
     "/homepage/contactus/elizabeth-quay-bridge.webp";
@@ -84,7 +85,7 @@ export default function HomeContactSection({
 
               {/* Phone */}
               <a
-                href={`tel:${phone.replace(/\s/g, "")}`}
+                href={australianTelHref(phone)}
                 className="flex items-center gap-4 group"
               >
                 <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#ffcb05] transition-colors">

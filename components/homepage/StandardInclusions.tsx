@@ -1,17 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { GoArrowRight } from "react-icons/go";
 import {
   getStandardInclusionsSection,
   fallbackStandardInclusionsData,
   type StandardInclusionsSectionData,
 } from "@/lib/standard-inclusions-section";
 
-/** Images shown on the right (inclusions: kitchen, bathroom, living). */
 const RIGHT_IMAGES = [
   "/homepage/featuredproperties/kitchen.webp",
   "/homepage/featuredproperties/bathroom.webp",
@@ -43,8 +40,6 @@ export default function StandardInclusions({
     data?.bullets && data.bullets.length > 0
       ? data.bullets
       : fallbackStandardInclusionsData.bullets;
-  const ctaText = data?.ctaText ?? fallbackStandardInclusionsData.ctaText;
-  const ctaLink = data?.ctaLink ?? fallbackStandardInclusionsData.ctaLink;
   const rightSideImagesList = Array.isArray(data?.rightSideImages)
     ? data.rightSideImages
     : [];
@@ -56,11 +51,10 @@ export default function StandardInclusions({
   return (
     <section
       ref={ref}
-      className="overflow-x-clip relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white"
+      className="relative overflow-x-clip bg-white px-4 py-12 sm:px-6 md:py-16 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: label, heading, bullets, CTA */}
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12 xl:gap-16">
           <div>
             {/* Section label + yellow underline */}
             <motion.div
@@ -69,7 +63,7 @@ export default function StandardInclusions({
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold whitespace-nowrap">
+              <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold">
                 {sectionLabel}
                 <span className="block h-1 w-20 bg-[#ffcb05] mt-2" />
               </p>
@@ -77,7 +71,7 @@ export default function StandardInclusions({
 
             {/* Main heading */}
             <motion.h2
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-700 urw-bold leading-tight mb-10 md:mb-12 max-w-4xl"
+              className="mb-6 max-w-4xl text-4xl font-bold leading-tight text-zinc-700 urw-bold md:mb-8 md:text-5xl lg:text-6xl"
               initial={{ opacity: 1, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
               transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
@@ -87,7 +81,7 @@ export default function StandardInclusions({
 
             {/* Bullets with checkmarks */}
             <motion.ul
-              className="space-y-4 mb-10 md:mb-12 max-w-2xl"
+              className="max-w-2xl space-y-3"
               initial={{ opacity: 1, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 24 }}
               transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
@@ -106,50 +100,33 @@ export default function StandardInclusions({
                 </li>
               ))}
             </motion.ul>
-
-
           </div>
 
           {/* Right: images grid (from Sanity or defaults) */}
           <motion.div
-            className="grid grid-cols-2 gap-3 md:gap-4"
+            className={`mx-auto grid w-full max-w-xl items-start gap-3 sm:gap-4 ${rightImages.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
             initial={{ opacity: 0, x: 24 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
             transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
           >
-            {rightImages[0] && (
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-md">
+            {rightImages.map((src, index) => (
+              <div
+                key={index}
+                className={`relative overflow-hidden rounded-xl shadow-md ${rightImages.length === 3 && index === 1
+                  ? "row-span-2 aspect-[4/5] self-center"
+                  : "aspect-[4/3]"}`}
+              >
                 <Image
-                  src={rightImages[0]}
+                  src={src}
                   alt="Standard inclusions"
                   fill
                   className="object-cover"
-                  sizes="(max-width: 1024px) 50vw, 33vw"
+                  sizes={rightImages.length === 1
+                    ? "(max-width: 607px) 100vw, 36rem"
+                    : "(max-width: 607px) 50vw, 17.5rem"}
                 />
               </div>
-            )}
-            {rightImages[1] && (
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-md mt-6 md:mt-8">
-                <Image
-                  src={rightImages[1]}
-                  alt="Standard inclusions"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-            )}
-            {rightImages[2] && (
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-md col-span-2 max-w-[60%] mx-auto md:max-w-none md:col-span-1 md:mx-0 md:-mt-12">
-                <Image
-                  src={rightImages[2]}
-                  alt="Standard inclusions"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 80vw, (max-width: 1024px) 60vw, 33vw"
-                />
-              </div>
-            )}
+            ))}
           </motion.div>
         </div>
       </div>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HiMail, HiPhone } from "react-icons/hi";
 import { useHeaderSettings } from "@/components/HeaderSettingsProvider";
 import EnquiryPopup from "@/components/EnquiryPopup";
-import { normalizeTelHref } from "@/lib/link-url";
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 
 const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black";
 
@@ -18,8 +19,10 @@ export default function StickyEnquiryCTA() {
   const desktopRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
   const callSettings = settings?.callUsButton;
-  const phoneHref = normalizeTelHref(callSettings?.phoneNumber ||
-    (callSettings?.url?.startsWith("tel:") ? callSettings.url : undefined));
+  const phoneHref = callSettings?.enabled === false ? "" :
+    australianTelHref(publishedAustralianPhone(callSettings?.phoneNumber ||
+      (callSettings?.url?.startsWith("tel:") ? callSettings.url : undefined)))
+    || australianTelHref(AU_GENERAL_ENQUIRY_PHONE);
   const thankYou = pathname === "/thank-you" || pathname.startsWith("/thank-you/");
   const hidden = popupOpen || otherDialogOpen || thankYou;
 
@@ -69,9 +72,9 @@ export default function StickyEnquiryCTA() {
       <HiPhone aria-hidden="true" className="h-5 w-5" />Call
     </a>
   ) : (
-    <button type="button" disabled className={`${className} opacity-50`}>
-      <HiPhone aria-hidden="true" className="h-5 w-5" />Call
-    </button>
+    <Link href="/contact-us" className={className}>
+      <HiPhone aria-hidden="true" className="h-5 w-5" />Contact Details
+    </Link>
   );
 
   return (
@@ -96,9 +99,9 @@ export default function StickyEnquiryCTA() {
             <HiMail aria-hidden="true" className="h-5 w-5" />Connect with us
           </button>
         </div>
-        <div className="fixed inset-x-0 bottom-0 z-[8000] grid grid-cols-2 border-t border-zinc-700 bg-zinc-800 p-2 pb-[calc(8px+env(safe-area-inset-bottom))] min-[1024px]:hidden">
-          {callLink("flex min-h-12 items-center justify-center gap-2 border border-white/70 text-white urw-bold focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white")}
-          <button type="button" onClick={() => setPopupOpen(true)} className={`flex min-h-12 items-center justify-center gap-2 bg-[#ffcb05] px-4 text-black urw-bold hover:bg-[#e6b800] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-black`}>
+        <div className="fixed inset-x-0 bottom-0 z-[8000] grid grid-cols-2 gap-3 border-t border-zinc-200 bg-white px-4 py-2 pb-[calc(8px+env(safe-area-inset-bottom))] min-[1024px]:hidden">
+          {callLink("flex min-h-12 items-center justify-center gap-2 rounded-full bg-zinc-900 px-2 text-white urw-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900")}
+          <button type="button" onClick={() => setPopupOpen(true)} className={`flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#ffcb05] px-2 text-black urw-bold hover:bg-[#e6b800] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black`}>
             <HiMail aria-hidden="true" className="h-5 w-5" />Contact Us
           </button>
         </div>

@@ -1,3 +1,4 @@
+import { australianTelHref } from "../../lib/link-url";
 import { defineType } from "sanity";
 
 export default defineType({
@@ -223,7 +224,9 @@ export default defineType({
           title: "Phone Number",
           type: "string",
           description:
-            "Phone number for 'Call Us' action (e.g., '+64272696357')",
+            "Client-approved Australian phone number for the Call Us action.",
+          validation: (Rule) => Rule.custom((value) =>
+            !value || (typeof value === "string" && australianTelHref(value)) ? true : "Enter an approved Australian phone number."),
           hidden: ({ parent }) =>
             !parent?.enabled || parent?.actionType !== "call",
         },

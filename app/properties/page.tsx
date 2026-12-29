@@ -6,7 +6,8 @@ import {
   convertSEOSettingsToMetadata,
 } from "@/lib/page-seo";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
-import { getSoldOutProperties } from "@/lib/properties";
+import { getAustralianInventory } from "@/lib/properties";
+import { propertyCriteriaFromQuery } from "@/lib/property-filters";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seoSettings = await getPageSEOSettings("propertiesSEOSettings");
@@ -18,11 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
-export default async function PropertiesPage() {
-  const [pageData, seoSettings, soldOutProperties] = await Promise.all([
+export default async function PropertiesPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const [pageData, seoSettings, inventory, query] = await Promise.all([
     getPropertiesPageData(),
     getPageSEOSettings("propertiesSEOSettings"),
-    getSoldOutProperties(),
+    getAustralianInventory(),
+    searchParams,
   ]);
 
   const bannerSection = pageData?.bannerSection || null;
@@ -32,7 +36,8 @@ export default async function PropertiesPage() {
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <PropertiesPageClient
         bannerSection={bannerSection}
-        initialSoldOutProperties={soldOutProperties}
+        inventory={inventory}
+        criteria={propertyCriteriaFromQuery(query)}
       />
     </>
   );

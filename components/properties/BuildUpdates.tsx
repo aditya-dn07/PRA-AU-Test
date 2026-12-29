@@ -1,4 +1,5 @@
 "use client";
+import { hasValidImageUrl } from "@/lib/sanity-image";
 import { getRichField } from "@/lib/rich-text";
 import RichContent from "@/components/RichContent";
 
@@ -38,71 +39,21 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px -200px 0px" });
 
-  // Get images from Sanity or use fallback
-  const sanityImages = property.buildUpdatesSection?.images || [];
-  const allImages: BuildUpdateImage[] =
-    sanityImages.length > 0
-      ? sanityImages
-          .filter((img) => img.image && img.category)
-          .map((img, index) => ({
-            id: `sanity-${index}`,
-            category: (img.category as Category) || "Building",
-            image: img.image || "",
-            alt: img.alt || "Build update image",
-          }))
-      : [
-          // Fallback images
-          {
-            id: "1",
-            category: "Building" as Category,
-            image: "/properties/banner-bg.jpg",
-            alt: "Building exterior view",
-          },
-          {
-            id: "2",
-            category: "Building" as Category,
-            image: "/homepage/featuredproperties/house1.webp",
-            alt: "Building construction progress",
-          },
-          {
-            id: "3",
-            category: "Building" as Category,
-            image: "/homepage/featuredproperties/bedroom.webp",
-            alt: "Building facade",
-          },
-          {
-            id: "4",
-            category: "Interior" as Category,
-            image: "/homepage/featuredproperties/kitchen.webp",
-            alt: "Interior dining area",
-          },
-          {
-            id: "5",
-            category: "Interior" as Category,
-            image: "/homepage/featuredproperties/livingroom.webp",
-            alt: "Interior living space",
-          },
-          {
-            id: "6",
-            category: "Interior" as Category,
-            image: "/homepage/featuredproperties/bathroom.webp",
-            alt: "Interior bathroom",
-          },
-          {
-            id: "7",
-            category: "Environment" as Category,
-            image: "/homepage/neighborhood/1.webp",
-            alt: "Environment landscaping",
-          },
-        ];
-
-  const filteredImages = allImages.filter(
-    (img) => img.category === activeCategory
-  );
-
   const content = property.buildUpdatesSection?.content;
-
-  const categories: Category[] = ["Building", "Interior", "Environment"];
+  const richContent = getRichField(property.buildUpdatesSection, "content");
+  const allImages: BuildUpdateImage[] = (property.buildUpdatesSection?.images ?? []).flatMap((image, index) =>
+    image.image && hasValidImageUrl(image.image) ? [{
+      id: String(index),
+      category: (image.category || "Building") as Category,
+      image: image.image,
+      alt: image.alt || "Build update image",
+    }] : []
+  );
+  const categories = (["Building", "Interior", "Environment"] as const).filter((category) =>
+    allImages.some((image) => image.category === category));
+  const category = categories.includes(activeCategory) ? activeCategory : categories[0];
+  const filteredImages = allImages.filter((image) => image.category === category);
+  if (!categories.length && !content?.length && !richContent?.length) return null;
 
   return (
     <section
@@ -121,7 +72,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
         </motion.h2>
 
         {/* Text Content */}
-        {<RichContent value={getRichField(property.buildUpdatesSection, "content")} fallback={content && Array.isArray(content) && content.length > 0 && (
+        {<RichContent value={richContent} fallback={content && Array.isArray(content) && content.length > 0 && (
           <motion.div
             className="max-w-4xl mx-auto mb-12 md:mb-16"
             initial={{ opacity: 0, y: 20 }}
@@ -139,17 +90,19 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          {categories.map((category) => (
+          {categories.map((option) => (
             <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
+              key={option}
+              type="button"
+              aria-pressed={category === option}
+              onClick={() => setActiveCategory(option)}
               className={`px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-base md:text-lg transition-all duration-300 urw-bold ${
-                activeCategory === category
+                category === option
                   ? "bg-[#ffcb05] text-black shadow-lg"
                   : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
               }`}
             >
-              {category}
+              {option}
             </button>
           ))}
         </motion.div>
@@ -157,7 +110,7 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
         {/* Image Gallery */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeCategory}
+            key={category}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -189,19 +142,6 @@ export default function BuildUpdates({ property }: BuildUpdatesProps) {
           </motion.div>
         </AnimatePresence>
 
-        {/* Empty State */}
-        {filteredImages.length === 0 && (
-          <motion.div
-            className="text-center py-12"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-zinc-500 text-lg sentient-light">
-              No images available for this category.
-            </p>
-          </motion.div>
-        )}
       </div>
     </section>
   );

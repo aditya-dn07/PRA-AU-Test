@@ -2,6 +2,7 @@ import { client } from "@/sanity/lib/client";
 
 export interface ContactUsBannerSection {
   title?: string;
+  backgroundImageApprovedForAustralia?: boolean;
   backgroundImage?: {
     asset?: {
       _id?: string;
@@ -55,6 +56,7 @@ export interface ContactUsPageData {
 const CONTACT_US_PAGE_QUERY = `{
   "bannerSection": *[_type == "contactUsBannerSection" && _id == "contactUsBannerSection"][0]{
     title,
+    backgroundImageApprovedForAustralia,
     backgroundImage{
       asset->{
         _id,

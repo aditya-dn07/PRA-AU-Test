@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import type { FooterSettingsData } from "@/lib/footer-settings";
 import FooterContent from "./FooterContent";
 
-export default function FooterWrapper({ footerData }: { footerData: FooterSettingsData | null }) {
+export default function FooterWrapper({ footerData, showOffPlanPreview }: { footerData: FooterSettingsData | null; showOffPlanPreview?: boolean }) {
   const pathname = usePathname();
   
   // Don't render Footer in Sanity Studio routes
@@ -13,6 +13,6 @@ export default function FooterWrapper({ footerData }: { footerData: FooterSettin
     return null;
   }
 
-  return <FooterContent footerData={footerData} />;
+  return <FooterContent footerData={footerData} showOffPlanPreview={showOffPlanPreview} />;
 }
 

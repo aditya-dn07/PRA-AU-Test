@@ -13,6 +13,7 @@ export interface MediaBannerSection {
 }
 
 export interface MediaCardItem {
+  market?: string;
   title?: string;
   image?: {
     asset?: {
@@ -22,7 +23,7 @@ export interface MediaCardItem {
     };
   };
   link?: string;
-  description?: string;
+  description?: string | import("sanity").PortableTextBlock[];
 }
 
 export interface MediaCardsSection {
@@ -30,6 +31,8 @@ export interface MediaCardsSection {
 }
 
 export interface MediaFeaturedArticleSection {
+  market?: string;
+  description?: string;
   showSection?: boolean;
   heading?: string;
   image?: {
@@ -64,6 +67,7 @@ const MEDIA_PAGE_QUERY = `{
   "cardsSection": *[_type == "mediaCardsSection" && _id == "mediaCardsSection"][0]{
     mediaItems[]{
       title,
+      market,
       image{
         asset->{
           _id,
@@ -78,6 +82,8 @@ const MEDIA_PAGE_QUERY = `{
   "featuredArticleSection": *[_type == "mediaFeaturedArticleSection" && _id == "mediaFeaturedArticleSection"][0]{
     showSection,
     heading,
+    description,
+    market,
     image{
       asset->{
         _id,

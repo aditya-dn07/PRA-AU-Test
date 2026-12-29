@@ -1,6 +1,17 @@
 import { client } from "@/sanity/lib/client";
 
+type ShowcaseImage = { asset?: { _id?: string; url?: string } };
+
 export interface FeaturedPropertiesSectionData {
+  propertySlug?: string;
+  propertyIntro?: string;
+  interiors?: Array<{
+    room?: string;
+    enabled?: boolean;
+    image?: ShowcaseImage;
+    description?: string;
+    alt?: string;
+  }>;
   smallTitle?: string;
   heading?: string;
   description?: string;
@@ -25,6 +36,9 @@ export interface FeaturedPropertiesSectionData {
 }
 
 const FEATURED_PROPERTIES_QUERY = `*[_type == "homeFeaturedPropertiesSection" && _id == "homeFeaturedPropertiesSection"][0]{
+  "propertySlug": featuredProperty->slug.current,
+  propertyIntro,
+  interiors[]{ room, enabled, description, alt, image{asset->{_id, url}} },
   smallTitle,
   heading,
   description,

@@ -11,6 +11,7 @@ export interface CostValueInterestSectionData {
   averagePropertyPrice?: string;
   annualValueGrowth?: string;
   currentMortgageRates?: string;
+  sourceDetails?: string;
 }
 
 const COST_VALUE_INTEREST_QUERY = `*[_type == "homeCostValueInterestSection" && _id == "homeCostValueInterestSection"][0]{
@@ -23,7 +24,8 @@ const COST_VALUE_INTEREST_QUERY = `*[_type == "homeCostValueInterestSection" && 
   },
   averagePropertyPrice,
   annualValueGrowth,
-  currentMortgageRates
+  currentMortgageRates,
+  sourceDetails
 }`;
 
 export async function getCostValueInterestSection(): Promise<

@@ -6,8 +6,6 @@ import NewsLetter from "@/components/NewsLetter";
 import Testimonials from "@/components/Testimonials";
 import {
   AboutPageData,
-  AboutContentParagraph,
-  type AboutSalesProcessStep,
 } from "@/lib/about-page";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,72 +24,11 @@ const DUMMY_PARAGRAPH_RIGHT =
 const DUMMY_PARAGRAPH_BELOW =
   "At PRA Developments, we specialize in developing premium quality homes in sought-after locations only. We meticulously select projects that offer the highest standards of living, ensuring that each home we build is a masterpiece of design and functionality. Our commitment to quality means we pay attention to every detail, from the materials we choose to the craftsmanship we employ. Join us at PRA Developments as we continue to shape the landscapes of Perth, Australia, delivering quality, integrity, and unparalleled service in all that we do.";
 
-const DEFAULT_SALES_PROCESS_STEPS: AboutSalesProcessStep[] = [
-  {
-    title: "Contact",
-    description:
-      "At this stage, you will be able to get in touch with us regarding any of our upcoming properties that are advertised. We have many upcoming projects that you can enquire about.",
-  },
-  {
-    title: "Sales Agreement",
-    description:
-      "Once you have decided on the right property for you, the next step is to write a sales agreement with our agent (offer). We recommend your solicitor to look over the agreement before you sign any documents to ensure that you fully understand the terms and conditions of the agreement. You can then ask the agent to add any conditions or alterations that your solicitor has recommended to your offer/agreement for us to consider.",
-  },
-  {
-    title: "Conditions Satisfied",
-    description:
-      "If you chose to add conditions to your agreement eg. Finance, Insurance or Due Diligence clauses. These will need to be satisfied by the agreed date in the sales agreement (offer). Once you have satisfied these conditions your solicitor will confirm the contract as unconditional with our solicitor. The agreed deposit amount in the sales agreement is now due to be paid.",
-  },
-  {
-    title: "Settlement Day",
-    description:
-      "This is the day that the remaining balance of funds for the property is paid. Once we have the confirmation, our agent will release the keys to you so you can move in and enjoy your new home. This generally happens 10 working days from the code of compliance and/or title being issued. You are also entitled to do a 'pre settlement inspection' within 3 working days of settlement taking place to make sure everything is as it should be.",
-  },
-];
-
-// Sales process step icon paths – from /properties/process and /properties/townhouse
-const SALES_PROCESS_ICON_PATHS: Record<string, string> = {
-  contact: "/properties/process/1.svg",
-  agreement: "/properties/townhouse/2.svg",
-  check: "/properties/townhouse/3.svg",
-  settlement: "/properties/process/4.svg",
-};
-
-function SalesProcessIcon({
-  name,
-  stepTitle,
-}: {
-  name?: string;
-  stepTitle?: string;
-}) {
-  const key = (name || "").toLowerCase();
-  const path =
-    SALES_PROCESS_ICON_PATHS[key] ??
-    (stepTitle === "Sales Agreement"
-      ? SALES_PROCESS_ICON_PATHS.agreement
-      : stepTitle === "Conditions Satisfied"
-        ? SALES_PROCESS_ICON_PATHS.check
-        : stepTitle === "Settlement Day"
-          ? SALES_PROCESS_ICON_PATHS.settlement
-          : SALES_PROCESS_ICON_PATHS.contact);
-  return (
-    <Image
-      src={path}
-      alt=""
-      width={96}
-      height={96}
-      className="w-20 h-20 md:w-24 md:h-24 object-contain text-zinc-700"
-      aria-hidden
-    />
-  );
-}
-
 // Removed renderParagraphs as we now use RichTextRenderer
 
 export default function AboutPageClient({ data }: AboutPageClientProps) {
   const firstSectionRef = useRef(null);
   const secondSectionRef = useRef(null);
-  const salesProcessRef = useRef(null);
   const promiseRef = useRef(null);
   const buttonRef = useRef(null);
 
@@ -100,10 +37,6 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
     margin: "-100px",
   });
   const secondSectionInView = useInView(secondSectionRef, {
-    once: true,
-    margin: "-100px",
-  });
-  const salesProcessInView = useInView(salesProcessRef, {
     once: true,
     margin: "-100px",
   });
@@ -119,13 +52,8 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
   const banner = data?.bannerSection;
   const twoImages = data?.twoImageSection;
   const content = data?.contentSection;
-  const salesProcess = data?.salesProcessSection;
   const promise = data?.promiseSection;
   const cta = data?.ctaSection;
-  const salesProcessSteps =
-    salesProcess?.steps?.length ?
-      salesProcess.steps
-    : DEFAULT_SALES_PROCESS_STEPS;
 
   const bannerBgUrl =
     banner?.backgroundImage?.asset?.url ?? "/about/banner-bg.webp";
@@ -266,28 +194,32 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
                   />
                 </div>
 
-                {/* Vertical Divider */}
-                <div className="w-[1px] h-32 md:h-40 bg-zinc-300 flex-shrink-0" />
+                {typeof content?.experienceNumber === "number" && content.experienceNumber > 0 && (
+                  <>
+                    {/* Vertical Divider */}
+                    <div className="w-[1px] h-32 md:h-40 bg-zinc-300 flex-shrink-0" />
 
-                {/* Experience Number */}
-                <div className="flex flex-col justify-center flex-shrink-0">
-                  <div className="flex items-start">
-                    <span className="text-5xl md:text-6xl lg:text-7xl font-bold text-zinc-800 leading-none">
-                      {content?.experienceNumber ?? 4}
-                    </span>
-                    <span className="text-2xl md:text-3xl font-bold text-zinc-800 mt-1">
-                      +
-                    </span>
-                  </div>
-                  <div className="mt-1">
-                    <p className="text-[10px] md:text-[11px] font-bold tracking-[0.25em] text-zinc-800 uppercase leading-tight">
-                      YEARS
-                    </p>
-                    <p className="text-[10px] md:text-[11px] font-bold tracking-[0.25em] text-zinc-800 uppercase leading-tight">
-                      EXPERIENCE
-                    </p>
-                  </div>
-                </div>
+                    {/* Experience Number */}
+                    <div className="flex flex-col justify-center flex-shrink-0">
+                      <div className="flex items-start">
+                        <span className="text-5xl md:text-6xl lg:text-7xl font-bold text-zinc-800 leading-none">
+                          {content.experienceNumber}
+                        </span>
+                        <span className="text-2xl md:text-3xl font-bold text-zinc-800 mt-1">
+                          +
+                        </span>
+                      </div>
+                      <div className="mt-1">
+                        <p className="text-[10px] md:text-[11px] font-bold tracking-[0.25em] text-zinc-800 uppercase leading-tight">
+                          YEARS
+                        </p>
+                        <p className="text-[10px] md:text-[11px] font-bold tracking-[0.25em] text-zinc-800 uppercase leading-tight">
+                          EXPERIENCE
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </motion.div>
 
@@ -345,58 +277,10 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
               href={content?.ctaButtonLink ?? cta?.buttonLink ?? "/contact-us"}
               className="bg-[#ffcb05] text-black px-8 py-4 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase flex items-center gap-2"
             >
-              {content?.ctaButtonText ?? cta?.buttonText ?? "Contact Us"}
+              {content?.ctaButtonText ?? cta?.buttonText ?? "Schedule an Appointment"}
               <GoArrowRight className="text-2xl mb-0.5" />
             </Link>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Sales Process Section */}
-      <section
-        ref={salesProcessRef}
-        className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white"
-      >
-        <div className="max-w-7xl mx-auto">
-          <motion.h2
-            className="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-800 mb-14 md:mb-20"
-            initial={{ y: 20, opacity: 0 }}
-            animate={salesProcessInView ? { y: 0, opacity: 1 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            {salesProcess?.heading ?? "Sales Process"}
-          </motion.h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-l border-r border-zinc-300">
-            {salesProcessSteps.map((step, index) => {
-              const isLastInRow4Col = (index + 1) % 4 === 0;
-              const isLastInRow2Col = (index + 1) % 2 === 0;
-              return (
-                <motion.div
-                  key={step.title ?? index}
-                  className={`flex flex-col items-center text-center p-6 md:p-10 ${
-                    !isLastInRow2Col ? "md:border-r border-zinc-300" : ""
-                  } ${!isLastInRow4Col ? "lg:border-r border-zinc-300" : ""}`}
-                  initial={{ y: 30, opacity: 0 }}
-                  animate={salesProcessInView ? { y: 0, opacity: 1 } : {}}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <div className="flex justify-center mb-5 md:mb-6">
-                    <SalesProcessIcon
-                      name={step.icon}
-                      stepTitle={step.title}
-                    />
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-bold text-zinc-800 mb-4">
-                    {step.title}
-                  </h3>
-                  <RichTextRenderer
-                    content={step.description}
-                    paragraphClassName="text-[1.0625rem] md:text-[1.25rem] leading-relaxed text-zinc-700 sentient-light text-center"
-                  />
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -454,6 +338,9 @@ export default function AboutPageClient({ data }: AboutPageClientProps) {
         </div>
       </section>
 
+      <div className="mx-auto max-w-7xl px-4 pb-8 text-center">
+        <Link className="underline underline-offset-4 urw-bold" href="/properties#sales-process">Explore Our Sales Process</Link>
+      </div>
       <Testimonials />
       <NewsLetter />
     </div>

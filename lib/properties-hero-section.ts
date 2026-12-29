@@ -10,6 +10,7 @@ export interface PropertiesHeroSectionData {
   primaryCtaLink?: string;
   secondaryCtaText?: string;
   secondaryCtaLink?: string;
+  backgroundImageApprovedForAustralia?: boolean;
   backgroundImage?: {
     asset?: {
       _id?: string;
@@ -28,6 +29,7 @@ const PROPERTIES_HERO_QUERY = `*[_type == "propertiesHeroSection" && _id == "pro
   primaryCtaLink,
   secondaryCtaText,
   secondaryCtaLink,
+  backgroundImageApprovedForAustralia,
   backgroundImage{
     asset->{
       _id,

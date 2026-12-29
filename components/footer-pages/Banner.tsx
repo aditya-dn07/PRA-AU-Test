@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export interface BannerProps {
   title?: string;
+  compact?: boolean;
   heading: string;
   backgroundImage?: string;
   /** Optional trust signals shown with checkmarks. */
@@ -13,18 +14,16 @@ export interface BannerProps {
 
 const Banner = ({
   title,
+  compact = false,
   heading,
   backgroundImage,
   trustSignals,
   breadcrumbLabel,
 }: BannerProps) => {
   const showBreadcrumb = Boolean(breadcrumbLabel?.trim());
-  const breadcrumbText = breadcrumbLabel?.trim()
-    ? `Home • ${breadcrumbLabel.trim()}`
-    : "";
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col">
+    <div className="relative flex w-full flex-col">
       {/* Background Image – absolute layer */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -44,7 +43,7 @@ const Banner = ({
       />
 
       {/* Content */}
-      <div className="relative z-10 flex min-h-screen flex-col">
+      <div className={`relative z-10 flex flex-col ${compact ? "min-h-[18rem] md:min-h-[26rem]" : "min-h-screen"}`}>
         {/* Main hero content – centered in upper portion */}
         <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center">
           {title ? (
@@ -91,7 +90,7 @@ const Banner = ({
               <span className="mx-2" aria-hidden>
                 •
               </span>
-              <span className="text-white">{breadcrumbLabel?.trim()}</span>
+              <span className="text-white" aria-current="page">{breadcrumbLabel?.trim()}</span>
             </nav>
           </div>
         ) : null}

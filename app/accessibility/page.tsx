@@ -1,6 +1,8 @@
 "use client";
 
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref } from "@/lib/link-url";
 import { useState, useEffect } from "react";
+import Banner from "@/components/footer-pages/Banner";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import {
@@ -100,39 +102,12 @@ export default function AccessibilityPage() {
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
 
-      {/* Banner Section */}
-      <section
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('${bannerBackground}')`,
-        }}
-      >
-        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            {bannerTitle}
-          </h1>
-        </div>
-
-        {/* Bottom Section with Divider and Breadcrumb */}
-        <div className="absolute bottom-0 left-0 right-0 pb-8">
-          {/* Divider Line */}
-          <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-
-          {/* Breadcrumb */}
-          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
-            <Link href="/" className="block relative group">
-              <span className="relative z-10">Home</span>
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <span className="text-gray-300">/</span>
-            <span>{breadcrumbLabel}</span>
-          </nav>
-        </div>
-      </section>
+      <Banner compact heading={bannerTitle} breadcrumbLabel={breadcrumbLabel}
+        backgroundImage={bannerBackground} />
 
       {/* Content Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
+      <section className="bg-white px-4 py-12 sm:px-8 md:py-16">
+        <div className="mx-auto max-w-3xl break-words">
           <div className="space-y-8">
             {sections.map((section, index) => {
               const isH2 = index === 0;
@@ -172,6 +147,11 @@ export default function AccessibilityPage() {
                   {section.items && section.items.length > 0 ? (
                     <ul className="space-y-3 text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light list-disc list-inside">
                       {section.items.map((item, itemIndex) => {
+                          if (/\+64\s*\d/.test(item)) {
+                            return <li key={itemIndex}><a className="underline" href={australianTelHref(AU_GENERAL_ENQUIRY_PHONE)}>
+                          Australian general enquiries ({AU_GENERAL_ENQUIRY_PHONE})
+                        </a></li>;
+                          }
                         // Check if item contains phone or email links
                         if (item.includes("Phone:") || item.includes("Email:")) {
                           const parts = item.split(/(\+64[^a-z]+|paiman@[^\s]+|arman@[^\s]+)/gi);
@@ -224,6 +204,7 @@ export default function AccessibilityPage() {
               );
             })}
           </div>
+          <p className="mt-8"><Link className="underline" href="/contact-us">Contact the Australian team about accessibility</Link></p>
         </div>
       </section>
 

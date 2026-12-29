@@ -5,6 +5,19 @@ export default defineType({
   title: "Home Featured Properties Section",
   type: "document",
   fields: [
+    { name: "featuredProperty", title: "Featured Australian Property", type: "reference", to: [{ type: "property" }] },
+    { name: "propertyIntro", title: "Australian Property Introduction", type: "text", rows: 3 },
+    {
+      name: "interiors", title: "Australian Interior Showcase", type: "array", of: [{
+        type: "object", fields: [
+          { name: "room", title: "Room", type: "string", options: { list: ["Living Rooms", "Bedrooms", "Kitchens", "Bathrooms"] } },
+          { name: "enabled", title: "Show This Room", type: "boolean", initialValue: true },
+          { name: "image", title: "Approved Australian Image", type: "image", options: { hotspot: true } },
+          { name: "alt", title: "Image Description", type: "string" },
+          { name: "description", title: "Room Description", type: "text", rows: 3 },
+        ],
+      }],
+    },
     {
       name: "smallTitle",
       title: "Small Title",

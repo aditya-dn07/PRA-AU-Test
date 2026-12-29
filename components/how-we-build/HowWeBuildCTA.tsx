@@ -1,4 +1,5 @@
 "use client";
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import { getRichField } from "@/lib/rich-text";
 import RichContent from "@/components/RichContent";
 
@@ -14,15 +15,15 @@ const DEFAULT_HEADING = "Ready to make the shift?";
 const DEFAULT_SUBTITLE =
   "Contact us and begin your journey towards owning your dream house today!";
 const DEFAULT_EMAIL = "paiman@pradevelopments.com.au";
-const DEFAULT_PHONE = "+61 424 715 722";
+const DEFAULT_PHONE = AU_GENERAL_ENQUIRY_PHONE;
 
 export default function HowWeBuildCTA({ data }: HowWeBuildCTAProps) {
   const heading = data?.heading ?? DEFAULT_HEADING;
   const subtitle = data?.subtitle ?? DEFAULT_SUBTITLE;
   const email = data?.email ?? DEFAULT_EMAIL;
-  const phone = data?.phone ?? DEFAULT_PHONE;
+  const phone = publishedAustralianPhone(data?.phone ?? DEFAULT_PHONE) || AU_GENERAL_ENQUIRY_PHONE;
   const mailto = email ? `mailto:${email}` : "#";
-  const tel = phone ? phone.replace(/\s/g, "") : "#";
+  const tel = australianTelHref(phone);
 
   return (
     <section
@@ -98,7 +99,7 @@ export default function HowWeBuildCTA({ data }: HowWeBuildCTAProps) {
           </Link>
 
           <Link
-            href={`tel:${tel}`}
+            href={tel}
             className="flex items-center gap-3 text-zinc-800 hover:text-zinc-900 transition-colors group"
             aria-label={`Call us at ${phone}`}
           >

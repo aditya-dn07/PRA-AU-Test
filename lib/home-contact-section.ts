@@ -1,3 +1,4 @@
+import { AU_GENERAL_ENQUIRY_PHONE } from "@/lib/link-url";
 import { client } from "@/sanity/lib/client";
 
 export interface HomeContactSectionData {
@@ -51,5 +52,5 @@ export const fallbackHomeContactData: HomeContactSectionData = {
   content:
     "Contact us today to book a visit and take the first step towards discovering your perfect house.",
   email: "paiman@pradevelopments.com.au",
-  phone: "+61 424 715 722",
+  phone: AU_GENERAL_ENQUIRY_PHONE,
 };

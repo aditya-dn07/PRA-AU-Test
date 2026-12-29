@@ -185,3 +185,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 3px;
   box-shadow: 0 0 0 2px #18181b;
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pra-form-panel {
+  @apply min-w-0 bg-white px-6 py-8 shadow-sm md:px-16;
+}
+
+.pra-form-panel-land {
+  @apply rounded-lg p-8 shadow-lg;
+}
+
+.pra-form-submit {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full bg-[#ffcb05] px-6 py-3 text-base font-semibold uppercase tracking-[0.2em] text-black transition-colors hover:bg-[#e6b800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.pra-form-submit-land {
+  @apply tracking-[0.1em];
+}
+
+.pra-form-submit-newsletter {
+  @apply min-h-11 gap-2 px-8 text-sm;
+}

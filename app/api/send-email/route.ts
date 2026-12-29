@@ -2,6 +2,7 @@ import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
 import { after } from "next/server";
 import { saveSubmission } from "@/lib/forms/saveSubmission";
+import { AU_GENERAL_ENQUIRY_EMAIL } from "@/lib/link-url";
 
 // Lazy initialization - only create Resend instance when needed
 function getResendClient() {
@@ -31,6 +32,8 @@ interface ContactFormData extends BaseFormData {
   firstName: string;
   lastName: string;
   phone: string;
+  propertyTitle?: string;
+  purpose?: "property-enquiry" | "register-interest";
   residenceType?: string;
   buyerType?: string;
   message?: string;
@@ -73,6 +76,7 @@ interface DownloadBrochureFormData extends BaseFormData {
   name: string;
   phone: string;
   propertyTitle?: string;
+  unitName?: string;
 }
 
 interface BookVisitFormData extends BaseFormData {
@@ -84,6 +88,7 @@ interface BookVisitFormData extends BaseFormData {
   preference1?: string;
   preference2?: string;
   propertyTitle?: string;
+  unitName?: string;
 }
 
 type FormData =
@@ -212,8 +217,10 @@ function generateNotificationEmailHtml(formData: FormData): string {
       `;
       content += createSection("Contact Information", contactInfo);
 
-      if (data.residenceType || data.buyerType) {
+      if (data.propertyTitle || data.residenceType || data.buyerType) {
         const preferences = `
+          ${data.propertyTitle ? createInfoRow("Property:", data.propertyTitle) : ""}
+          ${data.purpose === "register-interest" ? createInfoRow("Request:", "Register Interest") : ""}
           ${data.residenceType ? createInfoRow("Residence Type:", data.residenceType) : ""}
           ${data.buyerType ? createInfoRow("Buyer Type:", data.buyerType) : ""}
         `;
@@ -265,12 +272,7 @@ function generateNotificationEmailHtml(formData: FormData): string {
 
     case "newsletter": {
       const data = formData as NewsletterFormData;
-      content = `
-        <p style="margin: 0 0 30px 0; color: #333333; font-size: 16px; line-height: 1.6;">
-          A new subscriber has signed up for your newsletter.
-        </p>
-        ${createSection("Subscriber Information", createInfoRow("Email:", data.email, true))}
-      `;
+      content = createSection("Signup details", createInfoRow("Email:", data.email, true));
       break;
     }
 
@@ -343,6 +345,7 @@ function generateNotificationEmailHtml(formData: FormData): string {
         ${createInfoRow("Email:", data.email, true)}
         ${createInfoRow("Phone:", data.phone, true)}
         ${data.propertyTitle ? createInfoRow("Property:", data.propertyTitle) : ""}
+        ${data.unitName ? createInfoRow("Unit:", data.unitName) : ""}
       `;
       content += createSection("Contact Information", contactInfo);
       break;
@@ -355,6 +358,7 @@ function generateNotificationEmailHtml(formData: FormData): string {
         ${createInfoRow("Email:", data.email, true)}
         ${createInfoRow("Phone:", data.phone, true)}
         ${data.propertyTitle ? createInfoRow("Property:", data.propertyTitle) : ""}
+        ${data.unitName ? createInfoRow("Unit:", data.unitName) : ""}
       `;
       const visitDetails = `
         ${createInfoRow("Preferred Date:", data.date)}
@@ -370,7 +374,7 @@ function generateNotificationEmailHtml(formData: FormData): string {
 
   const introText =
     formData.formType === "newsletter"
-      ? "A new subscriber has signed up for your newsletter."
+      ? "You have received a newsletter signup request."
       : "You have received a new inquiry from your website contact form.";
 
   return createEmailWrapper(
@@ -410,13 +414,10 @@ function generateConfirmationEmailHtml(formData: FormData): string {
       greeting = "Hello,";
       message = `
         <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
-          Thank you for subscribing to our newsletter! You'll now receive the latest updates about our properties, new developments, and exclusive offers.
-        </p>
-        <p style="margin: 0 0 30px 0; color: #333333; font-size: 16px; line-height: 1.6;">
-          We're excited to share our journey with you and help you discover your perfect property.
+          Thank you for your interest in the PRA Developments newsletter. We have received your signup request.
         </p>
       `;
-      subject = "Welcome to PRA Developments Newsletter";
+      subject = getConfirmationSubject(formData);
       break;
     }
 
@@ -506,7 +507,7 @@ function getFormTitle(formType: FormType): string {
   const titles: Record<FormType, string> = {
     contact: "NEW CONTACT FORM SUBMISSION",
     "contact-us": "NEW CONTACT US FORM SUBMISSION",
-    newsletter: "NEW NEWSLETTER SUBSCRIPTION",
+    newsletter: "NEW NEWSLETTER SIGNUP REQUEST",
     "sell-your-land": "NEW LAND SALE INQUIRY",
     "become-contractor": "NEW CONTRACTOR APPLICATION",
     "download-brochure": "NEW BROCHURE DOWNLOAD REQUEST",
@@ -526,7 +527,7 @@ function getEmailSubject(formData: FormData): string {
       return `New Contact Us Form Submission from ${data.name}`;
     }
     case "newsletter": {
-      return "New Newsletter Subscription";
+      return "New Newsletter Signup Request";
     }
     case "sell-your-land": {
       const data = formData as SellYourLandFormData;
@@ -550,11 +551,15 @@ function getEmailSubject(formData: FormData): string {
 }
 
 function validateFormData(formData: any): { valid: boolean; error?: string } {
-  if (!formData.formType) {
+  if (!formData || typeof formData !== "object" || Array.isArray(formData)) {
+    return { valid: false, error: "Invalid form data" };
+  }
+
+  if (typeof formData.formType !== "string" || !formData.formType) {
     return { valid: false, error: "Form type is required" };
   }
 
-  if (!formData.email) {
+  if (typeof formData.email !== "string" || !formData.email) {
     return { valid: false, error: "Email is required" };
   }
 
@@ -562,6 +567,15 @@ function validateFormData(formData: any): { valid: boolean; error?: string } {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(formData.email)) {
     return { valid: false, error: "Invalid email format" };
+  }
+
+  if ((formData.propertyTitle !== undefined && typeof formData.propertyTitle !== "string") ||
+      (formData.unitName !== undefined && typeof formData.unitName !== "string")) {
+    return { valid: false, error: "Invalid property details" };
+  }
+  if (formData.formType === "contact" && formData.purpose !== undefined &&
+      formData.purpose !== "register-interest" && formData.purpose !== "property-enquiry") {
+    return { valid: false, error: "Invalid enquiry purpose" };
   }
 
   switch (formData.formType) {
@@ -663,10 +677,7 @@ export async function POST(request: NextRequest) {
     const fromEmail =
       process.env.RESEND_FROM_EMAIL ||
       "PRA Developments <no-reply@pradevelopments.com.au>";
-    const notificationEmail =
-      process.env.RESEND_NOTIFICATION_EMAIL ||
-      "paiman@pradevelopments.com.au";
-    const ccEmail = "arman@pradevelopments.com.au";
+    const notificationEmail = AU_GENERAL_ENQUIRY_EMAIL;
 
     // Check if we're using test mode (onboarding@resend.dev)
     const isTestMode =
@@ -688,14 +699,15 @@ export async function POST(request: NextRequest) {
 
     // Generate notification email HTML
     const notificationHtml = generateNotificationEmailHtml(formData);
-    const emailSubject = getEmailSubject(formData);
+    const emailSubject = formData.formType === "contact" && formData.purpose === "register-interest"
+      ? "Register Interest | PRA Developments Australia"
+      : getEmailSubject(formData);
 
     // Send notification email to your team first (this should always work)
     const { data: notificationData, error: notificationError } =
       await resend.emails.send({
         from: fromEmail,
         to: [notificationEmail],
-        cc: [ccEmail],
         subject: emailSubject,
         html: notificationHtml,
         replyTo: formData.email, // So you can reply directly to the customer
@@ -768,7 +780,7 @@ function getConfirmationSubject(formData: FormData): string {
     case "contact-us":
       return "Thank you for contacting PRA Developments";
     case "newsletter":
-      return "Welcome to PRA Developments Newsletter";
+      return "PRA Developments newsletter signup request received";
     case "sell-your-land":
       return "Thank you for your land sale inquiry - PRA Developments";
     case "become-contractor":

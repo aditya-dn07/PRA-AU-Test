@@ -6,6 +6,8 @@ import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import propertiesData from "@/data/properties.json";
 import { notFound } from "next/navigation";
+import PropertyVideo from "@/components/properties/PropertyVideo";
+import PropertyGrid from "@/components/properties/PropertyGrid";
 import Section1 from "@/components/properties/Section1";
 import BuildUpdates from "@/components/properties/BuildUpdates";
 import AboutProperty from "@/components/properties/AboutProperty";
@@ -16,12 +18,13 @@ import Process from "@/components/properties/Process";
 import GetInTouch from "@/components/homepage/GetInTouch";
 import Inquire from "@/components/properties/Inquire";
 import {
+  getPropertiesForSale,
   getPropertyBySlug,
   getPropertySEOSettings,
   Property,
 } from "@/lib/properties";
 import { getPropertiesInquireSection } from "@/lib/properties-inquire-section";
-import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getSanityImageUrl, isSharedPropertyBannerImage, PERTH_LISTINGS_IMAGE } from "@/lib/sanity-image";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 import {
   getPropertyStatusBadgeClasses,
@@ -109,6 +112,22 @@ export async function generateMetadata({
   };
 }
 
+// Rounded straight-line kilometres from the Acton address point and the midpoint
+// of both Knutsford address points. Source details are in the QA report.
+const rivervaleAmenityDistances = new Map([
+  ["203-acton-avenue", { forum: 0.9, oasis: 0.8, bus: 0.8 }],
+  ["147-149-knutsford-ave", { forum: 0.8, oasis: 0.5, bus: 0.7 }],
+]);
+
+function correctActonSuburb(about: Property["about"]): Property["about"] {
+  const correct = (text: string) => text.replace("in the heart of Belmont, Perth", "in Rivervale, Perth");
+  if (typeof about === "string") return correct(about);
+  return about?.map((block) => block._type === "block" && Array.isArray(block.children)
+    ? { ...block, children: block.children.map((child: { text?: string }) =>
+      typeof child.text === "string" ? { ...child, text: correct(child.text) } : child) }
+    : block);
+}
+
 export default async function PropertyPage({
   params,
 }: {
@@ -153,16 +172,40 @@ export default async function PropertyPage({
     };
   }
 
-  // Get banner background image from property or use default
-  const bannerBackground =
-    property.bannerBackground || "/properties/banner-bg.jpg";
+  if (isSharedPropertyBannerImage(property.image)) property = { ...property, image: "" };
+  const configuredBanner = property.bannerBackground;
+  const bannerBackground = configuredBanner && !isSharedPropertyBannerImage(configuredBanner)
+    ? configuredBanner : PERTH_LISTINGS_IMAGE;
 
   const [seoSettings, inquireSection] = await Promise.all([
     getPropertySEOSettings(slug),
     getPropertiesInquireSection(),
   ]);
 
-  const relatedPages = await getRelatedLinks("property", slug);
+  const [relatedPages, availableProperties] = await Promise.all([
+    getRelatedLinks("property", slug),
+    getPropertiesForSale(),
+  ]);
+  const relatedProperties = availableProperties.filter((item) => item.slug !== slug).slice(0, 3);
+  const comingSoon = property.status === "coming-soon";
+  const isRivervaleProject = rivervaleAmenityDistances.has(slug);
+  const mappedDistances = property.amenitiesVerified ? undefined : rivervaleAmenityDistances.get(slug);
+  const neighbourhoodProperty = isRivervaleProject ? {
+    ...property,
+    neighborhoodtext: property.neighborhoodtext?.replace(/^Belmont offers\b/, "The City of Belmont offers"),
+  } : property;
+  const distancesProperty = mappedDistances ? {
+    ...property,
+    Restaurants: undefined,
+    Shopping: [{ name: "Belmont Forum Shopping Centre", distance_km: mappedDistances.forum }],
+    Landmarks: undefined,
+    RecreationalActivities: [{ name: "Belmont Oasis Leisure Centre", distance_km: mappedDistances.oasis }],
+    CityLinksAndTransportation: [{ name: "Belmont Forum bus stops (Wright Street)", distance_km: mappedDistances.bus }],
+    distancesCardImages: undefined,
+  } : slug === "5-perman-place" ? {
+    ...property,
+    Restaurants: property.Restaurants?.filter(({ name }) => !/rogues of rotherham/i.test(name)),
+  } : property;
 
   return (
     <>
@@ -171,12 +214,12 @@ export default async function PropertyPage({
       
       {/* Banner Section */}
       <section
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
+        className="relative min-h-64 h-[35vh] md:h-[45vh] w-full bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url('${bannerBackground}')`,
         }}
       >
-        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center gap-4">
+        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-2 pb-16">
           <h1 className="text-3xl md:text-5xl lg:text-6xl urw-bold text-white text-center px-4">
             {property.title}
           </h1>
@@ -193,7 +236,7 @@ export default async function PropertyPage({
           <div className="w-full h-[1px] bg-white/30 mb-6"></div>
           
           {/* Breadcrumb */}
-          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-2 px-4 text-center text-sm text-white">
             <Link href="/" className="block relative group">
               <span className="relative z-10">Home</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
@@ -204,7 +247,7 @@ export default async function PropertyPage({
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
             </Link>
             <span className="text-gray-300">/</span>
-            <span className="text-gray-300">{property.title}</span>
+            <span className="text-gray-300" aria-current="page">{property.title}</span>
           </nav>
         </div>
       </section>
@@ -213,7 +256,11 @@ export default async function PropertyPage({
       <Section1 property={property} />
       
       {/* AboutProperty Component */}
-      <AboutProperty property={property} />
+      <AboutProperty property={slug === "203-acton-avenue"
+        ? { ...property, about: correctActonSuburb(property.about) }
+        : property} />
+
+      {property.video && <PropertyVideo title={property.title} video={property.video} mainImage={property.image} />}
 
       {/* Build Updates Section */}
       <BuildUpdates property={property} />
@@ -222,15 +269,16 @@ export default async function PropertyPage({
       <Townhouse />
 
       {/* Neighborhood Component */}
-      <Neighborhood property={property} />
+      <Neighborhood property={neighbourhoodProperty} />
 
       {/* Distances Component */}
-      <Distances property={property} />
+      <Distances property={distancesProperty} mappedDistances={Boolean(mappedDistances)} />
 
       {/* Process Component */}
       <Process />
 
-      <GetInTouch initialData={getInTouchData} />
+      <GetInTouch initialData={getInTouchData} propertyTitle={property.title}
+        purpose={comingSoon ? "register-interest" : "property-enquiry"} />
 
       <Inquire
         propertiesLabel={inquireSection.propertiesLabel}
@@ -240,7 +288,13 @@ export default async function PropertyPage({
         inquireEmail={inquireSection.inquireEmail}
       />
 
-          <RelatedPages links={relatedPages} />
+      {relatedProperties.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+          <h2 className="mb-6 text-3xl urw-bold">Related Australian Properties</h2>
+          <PropertyGrid properties={relatedProperties} />
+        </section>
+      )}
+      <RelatedPages links={relatedPages} />
     </>
   );
 }

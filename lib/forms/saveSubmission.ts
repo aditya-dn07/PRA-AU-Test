@@ -30,6 +30,8 @@ const EXTRA_LABELS = [
   ["healthSafetyPolicy", "Health and safety policy"],
   ["additionalNotes", "Additional notes"],
   ["propertyTitle", "Property"],
+  ["unitName", "Unit"],
+  ["purpose", "Enquiry purpose"],
   ["date", "Preferred date"],
   ["time", "Preferred time"],
   ["preference1", "Preference 1"],

@@ -1,115 +1,91 @@
-"use client";
-
+import RichTextRenderer from "@/components/RichTextRenderer";
 import Navbar from "@/components/Navbar";
-import { MediaPageData } from "@/lib/media-page";
-import Image from "next/image";
-import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import Banner from "@/components/footer-pages/Banner";
+import PropertyImageSlot from "@/components/PropertyImageSlot";
+import type { MediaPageData } from "@/lib/media-page";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
-interface MediaPageClientProps {
-  data: MediaPageData | null;
+// Australian releases issued by PRA Developments Limited.
+const australianAnnouncements = [
+  {
+    title: "PRA lists five-bedroom townhouses in Rivervale",
+    href: "https://www.todayinbusiness.com/article/961242123-pra-developments-lists-five-bedroom-townhouses-at-203-acton-avenue-rivervale",
+    description: "PRA announced the Acton Avenue listing and shared the townhouse layouts and features.",
+  },
+  {
+    title: "PRA announces upcoming Knutsford Avenue townhouses",
+    href: "https://www.todayinbusiness.com/article/963175655-pra-developments-to-release-two-and-three-bedroom-homes-for-first-home-buyers-in-rivervale",
+    description: "The Rivervale project includes two- and three-bedroom layouts.",
+  },
+];
+
+function MediaCard({ title, image, href, description, coverage, cta, announcement = false }: {
+  title: string;
+  image: string;
+  href: string;
+  description?: string | import("sanity").PortableTextBlock[];
+  coverage?: string;
+  cta?: string;
+  announcement?: boolean;
+}) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <div className="relative aspect-[3/2]">
+        <PropertyImageSlot src={image} alt={announcement ? "PRA Developments logo" : title}
+          imageClassName={announcement ? "object-contain p-10" : undefined}
+          sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 400px" />
+      </div>
+      <div className="flex flex-1 flex-col items-start p-5">
+        {coverage && <p className="mb-2 text-sm text-zinc-600">{coverage}</p>}
+        <h2 className="mb-3 text-xl urw-bold md:text-2xl">{title}</h2>
+        {description && <RichTextRenderer content={description} paragraphClassName="mb-4 text-zinc-700" />}
+        <a href={href} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center rounded-full bg-[#ffcb05] px-5 text-black urw-bold">
+          {cta || "Read at the Publisher"}
+        </a>
+      </div>
+    </article>
+  );
 }
 
-export default function MediaPageClient({ data }: MediaPageClientProps) {
-  const cardSectionRef = useRef(null);
-  const cardSectionInView = useInView(cardSectionRef, {
-    once: true,
-    margin: "-100px",
-  });
+const coverageFor = (href: string, market?: string) => {
+  if (market === "au") return "Australian coverage";
+  if (market === "nz") return "New Zealand coverage";
+  if (market === "company") return "Company news";
+  try {
+    return new URL(href).hostname.endsWith(".co.nz") ? "New Zealand coverage" : undefined;
+  } catch {
+    return undefined;
+  }
+};
 
+export default function MediaPageClient({ data }: { data: MediaPageData | null }) {
   const banner = data?.bannerSection;
-  const featuredArticle = data?.featuredArticleSection;
+  const featured = data?.featuredArticleSection;
+  const showFeatured = featured?.showSection !== false && featured?.heading && featured?.link;
+  const cards = data?.cardsSection?.mediaItems?.filter((item) => item.link && item.title && item.link !== featured?.link) ?? [];
 
-  const bannerBgUrl =
-    banner?.backgroundImage?.asset?.url ?? "/media/banner-bg.webp";
-  const bannerTitle = banner?.title ?? "Media";
-  const breadcrumbLabel = banner?.breadcrumbLabel ?? "Media";
-
-  const featuredImageUrl = featuredArticle?.image
-    ? getSanityImageUrl(featuredArticle.image)
-    : "/DSC00416.webp";
-  const showFeaturedArticle =
-    featuredArticle &&
-    featuredArticle.showSection !== false &&
-    !!featuredArticle.heading &&
-    !!featuredArticle.link;
+  const coveredLinks = new Set([showFeatured ? featured.link : undefined, ...cards.map(({ link }) => link)]);
 
   return (
     <>
       <Navbar />
-
-      {/* Banner Section */}
-      <section
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('${bannerBgUrl}')`,
-        }}
-      >
-        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            {bannerTitle}
-          </h1>
-        </div>
-
-        {/* Bottom Section with Divider and Breadcrumb */}
-        <div className="absolute bottom-0 left-0 right-0 pb-8">
-          {/* Divider Line */}
-          <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-
-          {/* Breadcrumb */}
-          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
-            <Link href="/" className="block relative group">
-              <span className="relative z-10">Home</span>
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <span className="text-gray-300">/</span>
-            <span>{breadcrumbLabel}</span>
-          </nav>
-        </div>
-      </section>
-
-      {/* Media Content Section: Featured Article Card only */}
-      <section
-        ref={cardSectionRef}
-        className="overflow-x-clip py-16 px-4 sm:px-6 lg:px-8 bg-white"
-      >
-        <div className="max-w-7xl mx-auto">
-          {showFeaturedArticle && (
-            <div className="max-w-2xl mr-auto">
-                <motion.a
-                  href={featuredArticle.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block relative overflow-hidden rounded-2xl aspect-[4/3] min-h-[320px] group"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={
-                    cardSectionInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }
-                  }
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                >
-                  <Image
-                    src={featuredImageUrl}
-                    alt={featuredArticle.heading ?? "Featured article"}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 33vw, 420px"
-                  />
-                  <div className="absolute inset-0 bg-black/50" />
-                  <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 md:p-10">
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight urw-bold mb-8 max-w-lg">
-                      {featuredArticle.heading}
-                    </h2>
-                    <span className="inline-flex items-center justify-center w-fit bg-white text-zinc-900 px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase urw-bold group-hover:bg-[#ffcb05] transition-colors">
-                      {featuredArticle.ctaLabel ?? "KNOW MORE"}
-                    </span>
-                  </div>
-                </motion.a>
-            </div>
-          )}
-        </div>
+      <Banner compact heading={banner?.title || "Media"} breadcrumbLabel={banner?.breadcrumbLabel || "Media"}
+        backgroundImage={getSanityImageUrl(banner?.backgroundImage) || "/media/banner-bg.webp"} />
+      <section aria-label="Media stories" className="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+        {australianAnnouncements.filter(({ href }) => !coveredLinks.has(href)).map((announcement) => (
+          <MediaCard key={announcement.href} {...announcement} announcement
+            image="/main-logo-black.png" coverage="Australian company announcement" />
+        ))}
+        {showFeatured && featured?.heading && featured.link && (
+          <MediaCard title={featured.heading} href={featured.link}
+            image={getSanityImageUrl(featured.image) || "/DSC00416.webp"}
+            description={featured.description || data?.cardsSection?.mediaItems?.find(({ link }) => link === featured.link)?.description} coverage={coverageFor(featured.link, featured.market)} cta={featured.ctaLabel} />
+        )}
+        {cards.map((item) => item.title && item.link && (
+          <MediaCard key={item.link} title={item.title} href={item.link}
+            image={getSanityImageUrl(item.image)} description={item.description} coverage={coverageFor(item.link, item.market)} />
+        ))}
       </section>
     </>
   );
 }
-

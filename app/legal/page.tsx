@@ -1,8 +1,10 @@
 "use client";
 
+import { AU_GENERAL_ENQUIRY_PHONE, AU_PUBLIC_ENQUIRY_CONTACTS, australianTelHref, getAustralianPolicyContact } from "@/lib/link-url";
 import { useState, useEffect } from "react";
+import Banner from "@/components/footer-pages/Banner";
+import PolicyContactLinks from "@/components/footer-pages/PolicyContactLinks";
 import Navbar from "@/components/Navbar";
-import Link from "next/link";
 import {
   getLegalPageData,
   extractTextFromBlocks,
@@ -91,8 +93,8 @@ export default function LegalPage() {
       items: [
         "PRA Developments",
         "Perth, Western Australia",
-        "Phone: +64 27 269 6357 or +64 27 247 0511",
-        "Email: paiman@pradevelopments.com.au or arman@pradevelopments.com.au",
+        `Phone: ${AU_PUBLIC_ENQUIRY_CONTACTS.map(({ phoneNumber }) => phoneNumber).join(" or ")}`,
+        `Email: ${AU_PUBLIC_ENQUIRY_CONTACTS.map(({ email }) => email).join(" or ")}`,
       ],
     },
   ];
@@ -107,41 +109,16 @@ export default function LegalPage() {
       <PageStructuredData structuredData={seoSettings?.structuredData} />
       <Navbar />
 
-      {/* Banner Section */}
-      <section
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('${bannerBackground}')`,
-        }}
-      >
-        <div className="absolute inset-0 bg-black/40 bg-opacity-40 flex flex-col items-center justify-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl urw-bold text-white text-center">
-            {bannerTitle}
-          </h1>
-        </div>
-
-        {/* Bottom Section with Divider and Breadcrumb */}
-        <div className="absolute bottom-0 left-0 right-0 pb-8">
-          {/* Divider Line */}
-          <div className="w-full h-[1px] bg-white/30 mb-6"></div>
-
-          {/* Breadcrumb */}
-          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
-            <Link href="/" className="block relative group">
-              <span className="relative z-10">Home</span>
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <span className="text-gray-300">/</span>
-            <span>{breadcrumbLabel}</span>
-          </nav>
-        </div>
-      </section>
+      <Banner compact heading={bannerTitle} breadcrumbLabel={breadcrumbLabel}
+        backgroundImage={bannerBackground} />
 
       {/* Content Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
+      <section className="bg-white px-4 py-12 sm:px-8 md:py-16">
+        <div className="mx-auto max-w-3xl break-words">
           <div className="space-y-8">
             {sections.map((section, index) => {
+              const sectionHeading = section.heading || fallbackSections[index]?.heading || "";
+              const isContactSection = /\bcontact\b/i.test(sectionHeading);
               const isH2 = index === 0;
               const HeadingTag = isH2 ? "h2" : "h3";
               const headingClasses = isH2
@@ -176,7 +153,7 @@ export default function LegalPage() {
               return (
                 <div key={index}>
                   <HeadingTag className={headingClasses}>
-                    {section.heading || fallbackSections[index]?.heading || ""}
+                    {sectionHeading}
                   </HeadingTag>
                   {listItems ? (
                     <ul
@@ -185,6 +162,15 @@ export default function LegalPage() {
                       }`}
                     >
                       {listItems.map((item, itemIndex) => {
+                        const contact = isContactSection ? getAustralianPolicyContact(item) : null;
+                        if (contact) {
+                          return <li key={itemIndex}><PolicyContactLinks contact={contact} /></li>;
+                        }
+                        if (/\+64\s*\d/.test(item)) {
+                          return <li key={itemIndex}><a className="underline" href={australianTelHref(AU_GENERAL_ENQUIRY_PHONE)}>
+                          Australian general enquiries ({AU_GENERAL_ENQUIRY_PHONE})
+                        </a></li>;
+                        }
                         // Check if item contains phone or email links
                         if (
                           item.includes("Phone:") ||
@@ -228,16 +214,19 @@ export default function LegalPage() {
                       })}
                     </ul>
                   ) : (
-                    contentTexts.map((text, textIndex) => (
-                      <p
-                        key={textIndex}
-                        className={`text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light ${
-                          textIndex < contentTexts.length - 1 ? "mb-4" : ""
-                        }`}
-                      >
-                        {text}
-                      </p>
-                    ))
+                    contentTexts.map((text, textIndex) => {
+                      const contact = isContactSection ? getAustralianPolicyContact(text) : null;
+                      return (
+                        <p
+                          key={textIndex}
+                          className={`text-lg md:text-xl leading-relaxed text-zinc-700 sentient-light ${
+                            textIndex < contentTexts.length - 1 ? "mb-4" : ""
+                          }`}
+                        >
+                          {contact ? <PolicyContactLinks contact={contact} /> : text}
+                        </p>
+                      );
+                    })
                   )}
                 </div>
               );

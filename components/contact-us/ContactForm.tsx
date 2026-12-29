@@ -98,7 +98,7 @@ export default function ContactForm({ formTitle = "We Love to Hear from You", on
   };
 
   return (
-    <div className="bg-white py-8 px-6 md:px-16 shadow-sm rounded-lg">
+    <div className="pra-form-panel rounded-lg">
       <h2 className="text-3xl md:text-4xl font-bold mb-8 text-zinc-700 urw-bold">
         {formTitle}
       </h2>
@@ -169,12 +169,12 @@ export default function ContactForm({ formTitle = "We Love to Hear from You", on
         </div>
 
         {/* Required Fields Note and Submit Button */}
-        <div className="flex items-center justify-between pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-y-3 pt-4">
           <p className="text-sm text-red-500">Field with * required</p>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
+            className="pra-form-submit urw-bold group"
           >
             {isSubmitting ? "Submitting..." : "Submit"}
             {!isSubmitting && (

@@ -1,6 +1,11 @@
 "use client";
+import { AU_GENERAL_ENQUIRY_PHONE } from "@/lib/link-url";
+import RichContent from "@/components/RichContent";
 import { getRichField } from "@/lib/rich-text";
 
+import Link from "next/link";
+import PropertyGrid from "@/components/properties/PropertyGrid";
+import { filterAustralianProperties } from "@/lib/property-filters";
 import Banner from "@/components/footer-pages/Banner";
 import QuickAnswerSection from "@/components/footer-pages/QuickAnswerSection";
 import WhyTownhousesSection from "@/components/footer-pages/WhyTownhousesSection";
@@ -33,7 +38,7 @@ import type { StandardInclusionsSectionData } from "@/lib/standard-inclusions-se
 import type { HomeProperty } from "@/lib/properties";
 import type { WhyChooseUsSectionData } from "@/lib/why-choose-us-section";
 import type { HomeBuyerPathwaysSectionData } from "@/lib/buyer-pathways-section";
-import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getSanityImageUrl, isSharedPropertyBannerImage, PERTH_LISTINGS_IMAGE } from "@/lib/sanity-image";
 import faqData from "@/data/faq.json";
 
 /** Fallback Building Features subtitles when Sanity has none (e.g. before patch). */
@@ -81,6 +86,7 @@ type Props = {
   costValueData?: CostValueInterestSectionData | null;
   /** Properties for developer pages (Current Townhouse Developments section). */
   initialProperties?: HomeProperty[];
+  categoryProperties?: HomeProperty[] | null;
   /** Standard Inclusions section data (developer pages). Same as homepage – homeStandardInclusionsSection in Sanity. */
   standardInclusionsData?: StandardInclusionsSectionData | null;
   /** Why Choose Us section data (developer pages). Uses global homeWhyChooseUsSection. */
@@ -100,12 +106,14 @@ export default function SEOSlugPageContent({
   showHomeownersAndInvestorsTable = false,
   costValueData = null,
   initialProperties,
+  categoryProperties,
   standardInclusionsData = null,
   whyChooseUsData = null,
   buyerPathwaysData = null,
   testimonialsData = null,
   offPlanConfidenceImageFallback = null,
 }: Props) {
+  const isCategory = categoryProperties !== undefined;
   const isDeveloperPage = pageData.pageVariant === "developer";
   // Developer/sales pages: title (small) = "The PRA Standard", heading (big) = page-specific title
   const STANDARD_HERO_SUBTITLE = "The PRA Standard";
@@ -130,9 +138,11 @@ export default function SEOSlugPageContent({
         ? DEFAULT_DEVELOPER_TRUST_SIGNALS
         : undefined;
   const bannerBreadcrumbLabel = pageData.bannerSection?.breadcrumbLabel;
-  const bannerBackground = pageData.bannerSection?.backgroundImage
+  const configuredBanner = pageData.bannerSection?.backgroundImage
     ? getSanityImageUrl(pageData.bannerSection.backgroundImage)
-    : "/footer/banner-bg.webp";
+    : undefined;
+  const bannerBackground = isCategory && (!configuredBanner || isSharedPropertyBannerImage(configuredBanner))
+    ? PERTH_LISTINGS_IMAGE : configuredBanner || "/footer/banner-bg.webp";
 
   // Quick Answer: use Sanity data when present; show default when missing for both developer and sales pages
   const quickAnswerSectionRaw = pageData.quickAnswerSection;
@@ -333,10 +343,8 @@ export default function SEOSlugPageContent({
       specs: p.specs,
     }));
   // Use propertyRefs when set; otherwise fall back to initialProperties (forSale pages)
-  const townhousesForYouProperties: HomeProperty[] =
-    townhousesForYouFromRefs.length > 0
-      ? townhousesForYouFromRefs
-      : (initialProperties ?? []);
+  const curatedProperties = filterAustralianProperties(townhousesForYouFromRefs);
+  const townhousesForYouProperties = curatedProperties.length ? curatedProperties : (initialProperties ?? []);
   const townhousesForYouSection =
     townhousesForYouRaw?.heading != null
       ? {
@@ -516,7 +524,7 @@ export default function SEOSlugPageContent({
     smallHeading: "Contact Us",
     heading: "Contact us to book a visit.",
     email: "paiman@pradevelopments.com.au",
-    phone: "+61 424 715 722",
+    phone: AU_GENERAL_ENQUIRY_PHONE,
   };
   const contactUsResolved =
     contactUsRaw?.heading != null || contactUsRaw?.email != null
@@ -850,9 +858,29 @@ export default function SEOSlugPageContent({
     }
   }
 
+  const viewingInvitation = (
+    <ContactUs
+      smallHeading={contactUsSmallHeading}
+      heading={contactUsHeading}
+      email={contactUsEmail}
+      phone={contactUsPhone}
+      images={contactUsImages}
+    />
+  );
+  const developerFinalCTA = finalCtaSection?.showSection !== false && (
+            <DeveloperFinalCTA
+              heading={finalCtaSection?.heading}
+              content={finalCtaSection?.content} contentRich={getRichField(finalCtaSection, "content")}
+              primaryCtaText={finalCtaSection?.primaryCtaText}
+              primaryCtaLink={finalCtaSection?.primaryCtaLink}
+              secondaryCtaText={finalCtaSection?.secondaryCtaText}
+              secondaryCtaLink={finalCtaSection?.secondaryCtaLink}
+            />
+          );
   return (
     <>
       <Banner
+        compact={isCategory}
         title={bannerTitle}
         heading={bannerHeading}
         backgroundImage={bannerBackground}
@@ -867,6 +895,44 @@ export default function SEOSlugPageContent({
             }
             heading={(quickAnswerSection.heading || "").replace(/\.+$/, "")}
             text={quickAnswerSection.text || ""} textRich={getRichField(quickAnswerSection, "text")}
+          />
+        )}
+      {isCategory && (
+        <>
+          <section id="properties-section" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-8">
+            <h2 className="mb-6 text-3xl urw-bold md:text-5xl">
+              {currentDevRaw?.heading || townhousesForYouSection?.heading || propertiesMainHeading || "Available & Upcoming Properties"}
+            </h2>
+            <RichContent value={getRichField(currentDevRaw, "bodyText")} fallback={
+              currentDevRaw?.bodyText && <p className="mb-5">{currentDevRaw.bodyText}</p>
+            } />
+            {categoryProperties?.length ? (
+              <PropertyGrid properties={categoryProperties} />
+            ) : (
+              <p>{categoryProperties === null ? "Listings are temporarily unavailable." : "No matching properties are currently listed."}</p>
+            )}
+            <Link href="#get-in-touch" className="mt-6 inline-block rounded-full bg-[#ffcb05] px-6 py-3 text-black urw-bold">
+              {categoryProperties?.length ? "Enquire About a Viewing" : "Enquire About Upcoming Properties"}
+            </Link>
+          </section>
+          {viewingInvitation}
+        </>
+      )}
+      {(pageData.pageVariant === "forSale" || (isCategory && pageData.livingInCCSection?.mainHeading)) &&
+        pageData.livingInCCSection?.showSection !== false && (
+          <LivingInCC
+            smallHeading={livingInCCSmallHeading}
+            mainHeading={livingInCCMainHeading}
+            bodyText={livingInCCBodyText} bodyTextRich={getRichField(pageData.livingInCCSection, "bodyText")}
+            listItems={livingInCCListItems}
+            closingText={livingInCCClosingText} closingTextRich={getRichField(pageData.livingInCCSection, "closingText")}
+            ctaLabel={livingInCCCtaLabel}
+            ctaUrl={livingInCCCtaUrl}
+            displayType={livingInCCDisplayType}
+            imageSrc={livingInCCImageSrc}
+            imageSrc2={livingInCCImageSrc2}
+            imageAlt={livingInCCImageAlt}
+            mapIframeUrl={livingInCCMapIframeUrl}
           />
         )}
       {pageData.pageVariant === "forSale" &&
@@ -927,7 +993,7 @@ export default function SEOSlugPageContent({
             }}
           />
         )}
-      {pageData.pageVariant === "forSale" &&
+      {!isCategory && pageData.pageVariant === "forSale" &&
         townhousesForYouSection?.showSection !== false &&
         townhousesForYouSection?.heading &&
         townhousesForYouProperties.length > 0 && (
@@ -954,15 +1020,7 @@ export default function SEOSlugPageContent({
             ctaUrl={townhousesIdealForSection.ctaUrl ?? "/contact-us"}
           />
         )}
-      {pageData.pageVariant === "forSale" && (
-        <ContactUs
-          smallHeading={contactUsSmallHeading}
-          heading={contactUsHeading}
-          email={contactUsEmail}
-          phone={contactUsPhone}
-          images={contactUsImages}
-        />
-      )}
+      {!isCategory && pageData.pageVariant === "forSale" && viewingInvitation}
       {pageData.pageVariant === "forSale" && howWeWorkForSaleData && (
         <HowWeWork initialData={howWeWorkForSaleData} />
       )}
@@ -980,23 +1038,6 @@ export default function SEOSlugPageContent({
             cards={whatMakesPRADifferentCards}
             ctaLabel={whatMakesPRADifferentSection.ctaLabel}
             ctaUrl={whatMakesPRADifferentSection.ctaUrl ?? "/contact-us"}
-          />
-        )}
-      {pageData.pageVariant === "forSale" &&
-        pageData.livingInCCSection?.showSection !== false && (
-          <LivingInCC
-            smallHeading={livingInCCSmallHeading}
-            mainHeading={livingInCCMainHeading}
-            bodyText={livingInCCBodyText} bodyTextRich={getRichField(pageData.livingInCCSection, "bodyText")}
-            listItems={livingInCCListItems}
-            closingText={livingInCCClosingText} closingTextRich={getRichField(pageData.livingInCCSection, "closingText")}
-            ctaLabel={livingInCCCtaLabel}
-            ctaUrl={livingInCCCtaUrl}
-            displayType={livingInCCDisplayType}
-            imageSrc={livingInCCImageSrc}
-            imageSrc2={livingInCCImageSrc2}
-            imageAlt={livingInCCImageAlt}
-            mapIframeUrl={livingInCCMapIframeUrl}
           />
         )}
       {pageData.pageVariant === "developer" &&
@@ -1033,7 +1074,7 @@ export default function SEOSlugPageContent({
       {pageData.pageVariant === "developer" && (
         <BuildingFeatures initialData={buildingFeaturesSection ?? undefined} />
       )}
-      {pageData.pageVariant === "developer" &&
+      {!isCategory && pageData.pageVariant === "developer" &&
         (currentTownhouseDevelopmentsSection?.showSection !== false ? (
           <Properties
             smallHeading={
@@ -1053,15 +1094,7 @@ export default function SEOSlugPageContent({
             mainHeading={propertiesMainHeading}
           />
         ))}
-      {pageData.pageVariant === "developer" && (
-        <ContactUs
-          smallHeading={contactUsSmallHeading}
-          heading={contactUsHeading}
-          email={contactUsEmail}
-          phone={contactUsPhone}
-          images={contactUsImages}
-        />
-      )}
+      {!isCategory && pageData.pageVariant === "developer" && viewingInvitation}
       {pageData.pageVariant === "developer" &&
         !["belmont-investment-property-developers", "perth-investment-property-developers"].includes(
           pageData.slug?.current ?? ""
@@ -1115,7 +1148,7 @@ export default function SEOSlugPageContent({
             ctaUrl={pageData.strengthsSection?.ctaUrl ?? "/contact-us"}
           />
         )} */}
-      {/* Developer pages: Testimonials, FAQ + Final CTA then footer (no LivingInCC, Benefits, WhyBuy, GetInTouch) */}
+      {isCategory && isDeveloperPage && developerFinalCTA}
       {pageData.pageVariant === "developer" && (
         <>
           <Testimonials initialData={testimonialsData ?? undefined} />
@@ -1124,16 +1157,9 @@ export default function SEOSlugPageContent({
             customTitle={faqCustomTitle}
             customQuestions={faqCustomQuestions}
           />
-          {finalCtaSection?.showSection !== false && (
-            <DeveloperFinalCTA
-              heading={finalCtaSection?.heading}
-              content={finalCtaSection?.content} contentRich={getRichField(finalCtaSection, "content")}
-              primaryCtaText={finalCtaSection?.primaryCtaText}
-              primaryCtaLink={finalCtaSection?.primaryCtaLink}
-              secondaryCtaText={finalCtaSection?.secondaryCtaText}
-              secondaryCtaLink={finalCtaSection?.secondaryCtaLink}
-            />
-          )}
+          {isCategory ? (
+            <GetInTouch heading={getInTouchHeading} description={getInTouchDescription} />
+          ) : developerFinalCTA}
         </>
       )}
       {/* For-sale pages: only Testimonials, FAQ, GetInTouch CTA (sections you asked for; LivingInCC above after What Makes PRA) */}

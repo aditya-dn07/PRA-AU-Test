@@ -44,7 +44,7 @@ export default function Newsletter() {
       }
 
       if (!response.ok) {
-        throw new Error(data?.error || "Failed to subscribe");
+        throw new Error(data?.error || "Could not submit your newsletter request");
       }
 
       // Reset form
@@ -53,7 +53,7 @@ export default function Newsletter() {
       // Redirect to thank you page
       router.push("/thank-you");
     } catch (error) {
-      console.error("Error subscribing to newsletter:", error);
+      console.error("Error submitting newsletter signup request:", error);
       setSubmitStatus({
         type: "error",
         message:
@@ -83,7 +83,7 @@ export default function Newsletter() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <h2 className="text-4xl md:text-6xl font-bold text-zinc-800 urw-bold">
-              Subscribe to our Newsletter
+              Request Newsletter Updates
             </h2>
           </motion.div>
           
@@ -109,12 +109,12 @@ export default function Newsletter() {
                 placeholder="Enter your email address"
                 required
                 disabled={isSubmitting}
-                className="flex-1 px-4 py-3 rounded-full border-1 focus:outline-none focus:ring-2 focus:ring-black/50 text-gray-900 placeholder-gray-800 min-w-[250px] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-4 py-3 rounded-full border-1 focus:outline-none focus:ring-2 focus:ring-black/50 text-gray-900 placeholder-gray-800 min-h-11 min-w-0 disabled:opacity-50 disabled:cursor-not-allowed"
               /></AccessibleField>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#ffcb05] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e6b800] transition-colors urw-bold text-[12px] tracking-[0.2em] uppercase whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="pra-form-submit pra-form-submit-newsletter urw-bold whitespace-nowrap"
               >
                 {isSubmitting ? (
                   <>

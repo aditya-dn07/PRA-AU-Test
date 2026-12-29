@@ -1,5 +1,6 @@
 "use client";
 
+import { getNewZealandWalkthroughLabel } from "@/lib/walkthroughs";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -129,8 +130,12 @@ export default function ResourcesPage() {
     },
   ];
 
-  const cards: ResourceCard[] =
-    sanityCards && sanityCards.length ? sanityCards : fallbackCards;
+  const preferredOrder = fallbackCards.map(({ title }) => title?.trim().toLowerCase());
+  const rank = (card: ResourceCard) => {
+    const index = preferredOrder.indexOf(card.title?.trim().toLowerCase());
+    return index === -1 ? preferredOrder.length : index;
+  };
+  const cards = [...(sanityCards.length ? sanityCards : fallbackCards)].sort((left, right) => rank(left) - rank(right));
 
   return (
     <>
@@ -139,7 +144,7 @@ export default function ResourcesPage() {
       
       {/* Banner Section */}
       <section 
-        className="relative h-[30vh] md:h-[50vh] w-full bg-cover bg-center bg-no-repeat"
+        className="relative h-[18rem] md:h-[26rem] w-full bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url('${bannerBackground}')`
         }}
@@ -156,7 +161,7 @@ export default function ResourcesPage() {
           <div className="w-full h-[1px] bg-white/30 mb-6"></div>
           
           {/* Breadcrumb */}
-          <nav className="flex items-center justify-center space-x-2 text-white text-sm">
+          <nav aria-label="Breadcrumb" className="flex items-center justify-center space-x-2 text-white text-sm">
             <Link href="/" className="block relative group">
               <span className="relative z-10">Home</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
@@ -174,40 +179,44 @@ export default function ResourcesPage() {
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             {cards.map((card, index) => {
+              const fallback = fallbackCards.find(({ title }) => title?.trim().toLowerCase() === card.title?.trim().toLowerCase());
               const bgImage =
                 (card.backgroundImage &&
                   getSanityImageUrl(card.backgroundImage)) ||
-                (fallbackCards[index]?.backgroundImage &&
-                  getSanityImageUrl(fallbackCards[index].backgroundImage!)) ||
+                (fallback?.backgroundImage &&
+                  getSanityImageUrl(fallback.backgroundImage)) ||
                 "/resources/howwebuild.webp";
 
-              const title = card.title || fallbackCards[index]?.title || "";
-              const linkType = card.linkType || fallbackCards[index]?.linkType || "single";
+              const title = card.title || fallback?.title || "";
+              const linkType = card.linkType || fallback?.linkType || "single";
+              const links = card.multipleLinks?.length ? card.multipleLinks : fallback?.multipleLinks ?? [];
+              const singleLink = card.singleLink?.url ? card.singleLink : fallback?.singleLink;
+              const hasNewZealandWalkthrough = linkType === "multiple"
+                ? links.some(({ url }) => getNewZealandWalkthroughLabel(url))
+                : Boolean(getNewZealandWalkthroughLabel(singleLink?.url));
 
               return (
                 <div
                   key={index}
-                  className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 p-8 border border-gray-100 h-[400px] flex flex-col items-center justify-center relative bg-cover bg-center bg-no-repeat"
+                  className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 p-5 sm:p-8 border border-gray-100 min-h-[23rem] flex flex-col items-center justify-center relative bg-cover bg-center bg-no-repeat"
                   style={{ backgroundImage: `url('${bgImage}')` }}
                 >
               <div className="absolute inset-0 bg-black/50 rounded-lg"></div>
               <h3 className="text-4xl md:text-6xl font-bold text-white urw-bold mb-8 text-center relative z-10">
                     {title}
               </h3>
+              {hasNewZealandWalkthrough && <p className="relative z-10 mb-4 text-center text-white">New Zealand project walkthroughs</p>}
                   {linkType === "multiple" ? (
-              <div className="flex gap-4 relative z-10">
-                      {(card.multipleLinks && card.multipleLinks.length
-                        ? card.multipleLinks
-                        : fallbackCards[index]?.multipleLinks || []
-                      ).map((link, linkIndex) => (
+              <div className="relative z-10 flex flex-wrap justify-center gap-3">
+                      {links.map((link, linkIndex) => (
                 <Link 
                           key={linkIndex}
                           href={link.url || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-[#ffcb05] transition-colors urw-bold text-sm tracking-wide uppercase"
+                  className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-[#ffcb05] transition-colors urw-bold text-sm tracking-wide uppercase text-center"
                 >
-                          {link.linkText}
+                          {getNewZealandWalkthroughLabel(link.url) ?? link.linkText}
                 </Link>
                       ))}
               </div>
@@ -215,25 +224,26 @@ export default function ResourcesPage() {
               <Link 
                       href={
                         card.singleLink?.url ||
-                        fallbackCards[index]?.singleLink?.url ||
+                        fallback?.singleLink?.url ||
                         "#"
                       }
                       target={
                         card.singleLink?.openInNewTab ||
-                        fallbackCards[index]?.singleLink?.openInNewTab
+                        fallback?.singleLink?.openInNewTab
                           ? "_blank"
                           : "_self"
                       }
                       rel={
                         card.singleLink?.openInNewTab ||
-                        fallbackCards[index]?.singleLink?.openInNewTab
+                        fallback?.singleLink?.openInNewTab
                           ? "noopener noreferrer"
                           : undefined
                       }
                 className="inline-block bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-[#ffcb05] transition-colors urw-bold text-sm tracking-wide uppercase relative z-10"
               >
-                      {card.singleLink?.linkText ||
-                        fallbackCards[index]?.singleLink?.linkText ||
+                      {getNewZealandWalkthroughLabel(singleLink?.url) ||
+                        card.singleLink?.linkText ||
+                        fallback?.singleLink?.linkText ||
                         "Know More"}
               </Link>
                   )}

@@ -2,64 +2,30 @@
 import AccessibleField from "@/components/AccessibleField";
 import { useDialog } from "@/lib/use-dialog";
 
-import Image from "next/image";
-import PropertyImageSlot from "@/components/PropertyImageSlot";
-import { hasValidImageUrl } from "@/lib/sanity-image";
+import Link from "next/link";
+import PropertyGallery from "@/components/properties/PropertyGallery";
+import type { Property } from "@/lib/properties";
+import { confirmedSpec, formatPropertyPrice } from "@/lib/property-filters";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
-import { FaArrowRight, FaPlus } from "react-icons/fa";
-import {
-  getPropertyStatusBadgeClasses,
-  getPropertyStatusLabel,
-} from "@/lib/property-status";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { FaArrowRight } from "react-icons/fa";
+const primaryAction = "inline-flex min-h-11 items-center rounded-full bg-[#ffcb05] px-5 py-2 text-sm text-black urw-bold hover:bg-[#e6b800]";
+const secondaryAction = "inline-flex min-h-11 items-center rounded-full border border-zinc-700 px-5 py-2 text-sm urw-bold hover:bg-zinc-100";
 
-interface Unit {
-  name: string;
-  bedroom: number;
-  bathroom: number;
-  carpark: number;
-  floorArea: number;
-  price: number;
-}
-
-interface Property {
-  id: number;
-  title: string;
-  image: string;
-  status: string;
-  specs: {
-    beds: string;
-    baths: string;
-    carparks: string;
-  };
-  units: Unit[];
-  images?: string[];
-  brochureUrl?: string;
-}
-
-interface Section1Props {
-  property: Property;
-}
-
-export default function Section1({ property }: Section1Props) {
-  const defaultUnit: Unit = {
-    name: "",
-    bedroom: 0,
-    bathroom: 0,
-    carpark: 0,
-    floorArea: 0,
-    price: 0,
-  };
+export default function Section1({ property }: { property: Property }) {
   const router = useRouter();
-
-  const [selectedUnit, setSelectedUnit] = useState<Unit>(
-    property.units && property.units.length > 0
-      ? property.units[0]
-      : defaultUnit
-  );
-  const [isCarouselOpen, setIsCarouselOpen] = useState(false);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const units = property.units.filter((unit) => unit.name.trim() && (
+    (unit.bedroom ?? 0) > 0 || (unit.bathroom ?? 0) > 0 || (unit.carpark ?? 0) > 0 ||
+    unit.zeroParkingConfirmed || (unit.floorArea ?? 0) > 0 || (unit.price ?? 0) > 0 ||
+    unit.brochureUrl || unit.bookingAvailable
+  ));
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedUnit = units[selectedIndex];
+  const brochureUrl = selectedUnit?.brochureUrl || property.brochureUrl;
+  const sold = property.status === "sold-out";
+  const comingSoon = property.status === "coming-soon";
+  const bookingAvailable = !sold && (selectedUnit?.bookingAvailable ?? property.bookingAvailable ?? !comingSoon);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
   const [downloadForm, setDownloadForm] = useState({
     name: "",
@@ -82,46 +48,6 @@ export default function Section1({ property }: Section1Props) {
   });
   const [bookVisitSubmitting, setBookVisitSubmitting] = useState(false);
   const [bookVisitError, setBookVisitError] = useState<string | null>(null);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "0px 0px -200px 0px" });
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-NZ", {
-      style: "currency",
-      currency: "NZD",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
-  const openCarousel = () => {
-    setIsCarouselOpen(true);
-  };
-
-  const closeCarousel = () => {
-    setIsCarouselOpen(false);
-  };
-
-  const nextImage = () => {
-    if (property.images) {
-      setCurrentImageIndex((prev) =>
-        prev === property.images!.length - 1 ? 0 : prev + 1
-      );
-    }
-  };
-
-  const prevImage = () => {
-    if (property.images) {
-      setCurrentImageIndex((prev) =>
-        prev === 0 ? property.images!.length - 1 : prev - 1
-      );
-    }
-  };
-
-  const goToImage = (index: number) => {
-    setCurrentImageIndex(index);
-  };
-
   const openDownloadModal = () => {
     setIsDownloadModalOpen(true);
   };
@@ -179,6 +105,7 @@ export default function Section1({ property }: Section1Props) {
           email: downloadForm.email,
           phone: downloadForm.phone,
           propertyTitle: property.title,
+          unitName: selectedUnit?.name,
         }),
       });
 
@@ -188,13 +115,16 @@ export default function Section1({ property }: Section1Props) {
       }
 
       // Try to download PDF if available
-      if (property.brochureUrl) {
+      if (brochureUrl) {
         try {
-          const response = await fetch(property.brochureUrl);
+          const response = await fetch(brochureUrl);
           if (!response.ok) {
             throw new Error("Brochure download failed");
           }
           const blob = await response.blob();
+          if (await blob.slice(0, 5).text() !== "%PDF-") {
+            throw new Error("Brochure response is not a PDF");
+          }
           const url = window.URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
@@ -285,6 +215,7 @@ export default function Section1({ property }: Section1Props) {
           preference1: bookVisitForm.preference1 || undefined,
           preference2: bookVisitForm.preference2 || undefined,
           propertyTitle: property.title,
+          unitName: selectedUnit?.name,
         }),
       });
 
@@ -303,371 +234,60 @@ export default function Section1({ property }: Section1Props) {
     }
   };
 
-  const galleryDialog = useDialog(isCarouselOpen, closeCarousel);
   const brochureDialog = useDialog(isDownloadModalOpen, closeDownloadModal);
   const bookingDialog = useDialog(isBookVisitModalOpen, closeBookVisitModal);
-
-  // Auto-advance the hero image slider on the right when multiple images exist
-  useEffect(() => {
-    if (!property.images || property.images.length <= 1 || isCarouselOpen) {
-      return;
-    }
-
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) =>
-        prev === property.images!.length - 1 ? 0 : prev + 1
-      );
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [property.images, isCarouselOpen]);
-
-  const hasGallery = Boolean(property.images && property.images.length > 0);
-  const heroSrc = hasGallery
-    ? (property.images![currentImageIndex] ?? "")
-    : (property.image ?? "");
-  const hasHeroImage = hasValidImageUrl(heroSrc);
 
   // Generate time options from 8 AM to 5 PM
   const generateTimeOptions = () => {
     const times = [];
     for (let hour = 8; hour <= 17; hour++) {
-      const timeString = hour <= 12 ? `${hour}:00 AM` : `${hour - 12}:00 PM`;
+      const timeString = `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`;
       times.push(timeString);
     }
     return times;
   };
 
+  const price = selectedUnit?.price;
+  const carpark = selectedUnit?.carpark;
+  const facts = [
+    ["Bedroom", selectedUnit ? (selectedUnit.bedroom || undefined) : confirmedSpec(property.specs.beds)],
+    ["Bathroom", selectedUnit ? (selectedUnit.bathroom || undefined) : confirmedSpec(property.specs.baths)],
+    ["Carpark", selectedUnit ? ((carpark || selectedUnit.zeroParkingConfirmed) ? carpark : undefined) : confirmedSpec(property.specs.carparks)],
+    ["Floor Area", selectedUnit?.floorArea ? `${selectedUnit.floorArea} m²` : undefined],
+    ["Price", price && price > 0 ? formatPropertyPrice(price) : sold || comingSoon ? undefined : "Price on Enquiry"],
+  ];
+
   return (
-    <section ref={ref} className="overflow-x-clip relative h-auto bg-white py-16 px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Unit Information - 50% (Left Side) */}
-          <motion.div
-            className="space-y-4"
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
-            {/* Property Title */}
-            <div>
-              <h2 className="text-4xl md:text-4xl font-bold text-zinc-700 mb-4 urw-bold">
-                {property.title}
-              </h2>
-            </div>
-
-            {/* Unit Selection Dropdown */}
-            <div className="relative">
-              <AccessibleField label="Select unit"><select
-                value={selectedUnit.name}
-                onChange={(e) => {
-                  const unit = property.units.find(
-                    (u) => u.name === e.target.value
-                  );
-                  if (unit) setSelectedUnit(unit);
-                }}
-                className="w-full p-3 pr-12 text-sm md:text-lg rounded-lg bg-[#b8a8a8] text-white urw-bold appearance-none cursor-pointer"
-                style={{
-                  paddingRight: "3.5rem",
-                }}
-              >
-                {property.units.map((unit, index) => (
-                  <option key={index} value={unit.name}>
-                    {unit.name}
-                  </option>
-                ))}
-              </select></AccessibleField>
-              {/* Custom Dropdown Arrow */}
-              <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <svg
-                  className="w-5 h-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-8 md:py-16">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <PropertyGallery title={property.title} mainImage={property.image} images={property.images} />
+        <div className="min-w-0">
+          <h2 className="mb-4 text-2xl urw-bold md:text-4xl">{property.title}</h2>
+          {units.length > 1 && (
+            <AccessibleField label="Select unit">
+              <select value={selectedIndex} onChange={(event) => setSelectedIndex(Number(event.target.value))}
+                className="w-full rounded-lg border border-zinc-300 p-3 text-zinc-800">
+                {units.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
+              </select>
+            </AccessibleField>
+          )}
+          <dl className="my-5" aria-live="polite">
+            {facts.map(([label, value]) => value != null && (
+              <div key={label} className="flex justify-between gap-3 border-b border-zinc-200 py-3">
+                <dt className="urw-bold">{label}</dt>
+                <dd>{value}</dd>
               </div>
-            </div>
-
-            {/* Selected Unit Details - List Structure */}
-            <div className="bg-white rounded-lg p-2">
-              <div className="space-y-2">
-                {/* Bedroom */}
-                <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Bedroom:
-                  </span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    {selectedUnit.bedroom}
-                  </span>
-                </div>
-
-                {/* Bathroom */}
-                <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Bathroom:
-                  </span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    {selectedUnit.bathroom}
-                  </span>
-                </div>
-
-                {/* Carpark */}
-                <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Carpark:
-                  </span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    {selectedUnit.carpark}
-                  </span>
-                </div>
-
-                {/* Floor Area */}
-                <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Floor Area:
-                  </span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    {selectedUnit.floorArea}m²
-                  </span>
-                </div>
-
-                {/* Price */}
-                <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Price:
-                  </span>
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    {formatPrice(selectedUnit.price)}
-                  </span>
-                </div>
-
-                {/* Brochure */}
-                <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Brochure:
-                  </span>
-                  <button
-                    onClick={openDownloadModal}
-                    className="bg-[#f0c000] text-white px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#d9ad00] transition-colors duration-200"
-                  >
-                    Download
-                  </button>
-                </div>
-
-                {/* Enquire Now */}
-                <div className="flex justify-between items-center py-3 border-b border-gray-200">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Enquire Now:
-                  </span>
-                  <a
-                    href="tel:+64272696357"
-                    className="bg-[#f0c000] text-white px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#d9ad00] transition-colors duration-200 inline-block"
-                  >
-                    Enquire Now
-                  </a>
-                </div>
-
-                {/* Book a Visit */}
-                <div className="flex justify-between items-center py-3">
-                  <span className="text-zinc-700 urw-bold text-sm md:text-lg">
-                    Book a Visit:
-                  </span>
-                  <button
-                    onClick={openBookVisitModal}
-                    className="bg-[#f0c000] text-white px-4 py-2 rounded-lg text-sm urw-bold hover:bg-[#d9ad00] transition-colors duration-200"
-                  >
-                    Book a Visit
-                  </button>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Property Image - 50% (Right Side) */}
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          >
-            <div
-              className={`group relative h-72 md:h-[520px] overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 ${
-                hasGallery
-                  ? "cursor-pointer hover:shadow-xl"
-                  : "cursor-default"
-              }`}
-              onClick={() => {
-                if (hasGallery) openCarousel();
-              }}
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentImageIndex}
-                  className="relative h-full w-full"
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -40 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                >
-                  <PropertyImageSlot
-                    src={heroSrc}
-                    alt={property.title}
-                    imageClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Center hover + icon with subtle zoom handled above */}
-              {hasHeroImage && hasGallery && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div className="opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-lg">
-                      <FaPlus className="h-5 w-5" />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Slider navigation (only when multiple images exist) */}
-              {property.images && property.images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      prevImage();
-                    }}
-                    className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
-                  >
-                    <FaArrowRight className="h-4 w-4 -rotate-180" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      nextImage();
-                    }}
-                    className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
-                  >
-                    <FaArrowRight className="h-4 w-4" />
-                  </button>
-                </>
-              )}
-              <div
-                className={`absolute top-6 left-6 px-4 py-2 rounded text-sm urw-bold ${getPropertyStatusBadgeClasses(property.status)}`}
-              >
-                {getPropertyStatusLabel(property.status)}
-              </div>
-
-              {/* Click to view more indicator */}
-              {property.images && property.images.length > 1 && (
-                <div className="absolute bottom-6 right-6 bg-black/70 text-white px-3 py-2 rounded text-sm urw-bold">
-                  Click to view {property.images.length} photos
-                </div>
-              )}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Carousel Modal */}
-      {isCarouselOpen && property.images && (
-        <div
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-          ref={galleryDialog}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Property gallery"
-          tabIndex={-1}
-          onClick={closeCarousel}
-        >
-          <div
-            className="relative max-w-6xl max-h-[90vh] w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
-            <button
-              aria-label="Close property gallery"
-              onClick={closeCarousel}
-              className="absolute top-4 right-4 z-10 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-colors duration-200"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-
-            {/* Main Image */}
-            <div className="relative h-[70vh] rounded-lg overflow-hidden">
-              <Image
-                src={property.images[currentImageIndex]}
-                alt={`${property.title} - Image ${currentImageIndex + 1}`}
-                fill
-                className="object-contain" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
-              />
-            </div>
-
-            {/* Navigation Buttons */}
-            <button
-              onClick={prevImage}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 rounded-full bg-white p-3 text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
-            >
-              <FaArrowRight className="h-5 w-5 -rotate-180" />
-            </button>
-
-            <button
-              onClick={nextImage}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 rounded-full bg-white p-3 text-black shadow-lg transition-colors duration-200 hover:bg-gray-100 cursor-pointer"
-            >
-              <FaArrowRight className="h-5 w-5" />
-            </button>
-
-            {/* Image Counter */}
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded text-sm urw-bold">
-              {currentImageIndex + 1} / {property.images.length}
-            </div>
-
-            {/* Thumbnail Strip */}
-            <div className="flex justify-center mt-4 space-x-2 overflow-x-auto pb-2">
-              {property.images.map((image, index) => (
-                <button
-                  key={index}
-                  onClick={() => goToImage(index)}
-                  className={`relative w-16 h-16 rounded overflow-hidden flex-shrink-0 transition-opacity duration-200 ${
-                    index === currentImageIndex
-                      ? "opacity-100 ring-2 ring-white"
-                      : "opacity-60 hover:opacity-80"
-                  }`}
-                >
-                  <Image
-                    src={image}
-                    alt={`Thumbnail ${index + 1}`}
-                    fill
-                    className="object-cover" sizes="64px"
-                  />
-                </button>
-              ))}
-            </div>
+            ))}
+          </dl>
+          <div className="flex flex-wrap gap-3">
+            <Link className={primaryAction} href={sold ? "/properties#properties-grid" : "#get-in-touch"}>
+              {sold ? "View Available Properties" : comingSoon ? "Register Interest" : "Enquire Now"}
+            </Link>
+            {bookingAvailable && <button type="button" className={secondaryAction} onClick={openBookVisitModal}>Book a Visit</button>}
+            {brochureUrl && <button type="button" className={secondaryAction} onClick={openDownloadModal}>Download Brochure</button>}
           </div>
         </div>
-      )}
+      </div>
 
       {/* Download Modal */}
       {isDownloadModalOpen && (
@@ -681,7 +301,7 @@ export default function Section1({ property }: Section1Props) {
           onClick={closeDownloadModal}
         >
           <motion.div
-            className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white rounded-2xl p-12 w-full max-w-2xl mx-auto relative shadow-2xl"
+            className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white rounded-2xl p-5 sm:p-12 w-full max-w-2xl mx-auto relative shadow-2xl"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}

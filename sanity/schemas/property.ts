@@ -182,6 +182,17 @@ export default defineType({
                   },
       ],
     },
+    { name: "market", title: "Market", type: "string", options: { list: [
+      { title: "Australia", value: "au" }, { title: "New Zealand", value: "nz" },
+    ] } },
+    { name: "city", title: "City", type: "string" },
+    { name: "suburb", title: "Suburb", type: "string" },
+    { name: "propertyType", title: "Property Type", type: "string",
+      options: { list: ["house", "townhouse", "apartment"] } },
+    { name: "buyerTypes", title: "Eligible Buyer Types", type: "array", of: [{ type: "string" }] },
+    { name: "investmentEligible", title: "Confirmed Investment Eligibility", type: "boolean" },
+    { name: "turnkey", title: "Confirmed Turnkey Home", type: "boolean" },
+    { name: "offPlan", title: "Confirmed Off-the-Plan Project", type: "boolean" },
     {
       name: "propertyDetails",
       title: "Property Details",
@@ -203,6 +214,16 @@ export default defineType({
           },
           initialValue: "for-sale",
           validation: (Rule) => Rule.required(),
+        },
+        { name: "underConstruction", title: "Under Construction", type: "boolean" },
+        { name: "bookingAvailable", title: "Visit Booking Available", type: "boolean" },
+        { name: "amenitiesVerified", title: "Amenity Names and Distances Verified", type: "boolean" },
+        {
+          name: "video", title: "Approved Property Video", type: "object", fields: [
+            { name: "file", title: "Video", type: "file", options: { accept: "video/mp4,video/webm" } },
+            { name: "poster", title: "Preview Image", type: "image", options: { hotspot: true } },
+            { name: "captions", title: "English Captions", type: "file", options: { accept: ".vtt" } },
+          ],
         },
         {
           name: "mainImage",
@@ -292,10 +313,13 @@ export default defineType({
                 },
                 {
                   name: "price",
-                  title: "Price (NZD)",
+                  title: "Price in Property Market Currency",
                   type: "number",
                   validation: (Rule) => Rule.min(0),
                 },
+                { name: "zeroParkingConfirmed", title: "Confirmed No Carpark", type: "boolean" },
+                { name: "bookingAvailable", title: "Visit Booking Available for This Unit", type: "boolean" },
+                { name: "brochure", title: "Unit Brochure", type: "file", options: { accept: ".pdf" } },
               ],
               preview: {
                 select: {

@@ -11,6 +11,7 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 import HeadScripts from "@/components/SEO/HeadScripts";
 import BodyScripts from "@/components/SEO/BodyScripts";
+import { offPlanPreviewEnabled } from "@/lib/off-plan-preview";
 import FooterWrapper from "@/components/FooterWrapper";
 import { parseRawHTMLForMetadata } from "@/lib/parse-raw-html";
 import { headers } from "next/headers";
@@ -386,7 +387,7 @@ export default async function RootLayout({
         <BodyScripts gtmBodyScript={gtmBodyScript} />
         <HeaderSettingsProvider settings={headerSettings}>
           <main id="main-content" tabIndex={-1}>{children}</main>
-          <FooterWrapper footerData={footerSettings} />
+          <FooterWrapper footerData={footerSettings} showOffPlanPreview={offPlanPreviewEnabled()} />
           {!isStudioRoute && <StickyEnquiryCTA />}
         </HeaderSettingsProvider>
       </body>

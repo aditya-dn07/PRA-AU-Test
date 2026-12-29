@@ -1,5 +1,6 @@
 "use client";
 
+import { australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
@@ -189,9 +190,9 @@ export default function ContactUs(
                 )}
 
                 {/* Phone */}
-                {(phone || contactUsSection?.contactInfo?.phone) && (
+                {australianTelHref(publishedAustralianPhone(phone || contactUsSection?.contactInfo?.phone)) && (
                   <motion.a
-                    href={`tel:${(phone || contactUsSection?.contactInfo?.phone || "").replace(/\s/g, "")}`}
+                    href={australianTelHref(publishedAustralianPhone(phone || contactUsSection?.contactInfo?.phone))}
                     className="group flex items-center space-x-4"
                     initial={{ opacity: 0, x: 50 }}
                     animate={
@@ -217,7 +218,7 @@ export default function ContactUs(
                       </svg>
                     </div>
                     <span className="text-white text-lg">
-                      {phone || contactUsSection?.contactInfo?.phone}
+                      {publishedAustralianPhone(phone || contactUsSection?.contactInfo?.phone)}
                     </span>
                   </motion.a>
                 )}
@@ -258,7 +259,7 @@ export default function ContactUs(
                         </span>
                       </motion.a>
                       <motion.a
-                        href="tel:+64272696357"
+                        href="/contact-us"
                         className="group flex items-center space-x-4"
                         initial={{ opacity: 0, x: 50 }}
                         animate={
@@ -284,7 +285,7 @@ export default function ContactUs(
                           </svg>
                         </div>
                         <span className="text-white text-lg">
-                          +64 27 269 6357
+                          Contact the Perth team
                         </span>
                       </motion.a>
                     </>

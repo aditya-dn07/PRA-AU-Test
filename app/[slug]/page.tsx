@@ -1,5 +1,11 @@
 import RelatedPages from "@/components/RelatedPages";
 import { getRelatedLinks } from "@/lib/related-links";
+import Link from "next/link";
+import Banner from "@/components/footer-pages/Banner";
+import PropertyGrid from "@/components/properties/PropertyGrid";
+import GetInTouch from "@/components/homepage/GetInTouch";
+import OffPlanConfidence from "@/components/homepage/OffPlanConfidence";
+import { offPlanPreviewEnabled, offPlanPreviewPath } from "@/lib/off-plan-preview";
 import Navbar from "@/components/Navbar";
 import PageStructuredData from "@/components/SEO/PageStructuredData";
 import SEOSlugPageContent from "@/components/seo-pages/SEOSlugPageContent";
@@ -14,7 +20,8 @@ import {
   convertPageStandardInclusionsToSectionData,
 } from "@/lib/standard-inclusions-section";
 import type { StandardInclusionsSectionData } from "@/lib/standard-inclusions-section";
-import { getPropertiesForSale } from "@/lib/properties";
+import { getAustralianInventory, getPropertiesForSale } from "@/lib/properties";
+import { categoryPropertyCriteria, filterAustralianProperties } from "@/lib/property-filters";
 import {
   getWhyChooseUsSection,
   type WhyChooseUsSectionData,
@@ -56,6 +63,14 @@ export async function generateMetadata({
   noStore();
   const { slug } = await params;
 
+  if (`/${slug}` === offPlanPreviewPath && offPlanPreviewEnabled()) {
+    return {
+      title: process.env.PRA_AU_OFF_PLAN_TITLE || "Off-the-Plan Properties in Perth | PRA Developments",
+      description: process.env.PRA_AU_OFF_PLAN_DESCRIPTION || "Explore off-the-plan projects and buying information in Perth.",
+      robots: { index: false, follow: false },
+    };
+  }
+
   const pageData = await getSEOPageBySlug(slug);
 
   const fallbackTitle = pageData?.bannerSection?.heading;
@@ -71,6 +86,28 @@ export async function generateMetadata({
 export default async function SEOSlugPage({ params }: PageParams) {
   noStore();
   const { slug } = await params;
+
+  if (`/${slug}` === offPlanPreviewPath && offPlanPreviewEnabled()) {
+    const [inventory, guidance] = await Promise.all([getAustralianInventory(), getOffPlanConfidenceSection()]);
+    const properties = filterAustralianProperties(
+      inventory?.filter((property) => property.status !== "sold-out") ?? [], { city: "Perth", offPlan: true }
+    );
+    return (
+      <>
+        <Navbar />
+        <Banner compact heading="Off-the-Plan Properties in Perth" breadcrumbLabel="Off the Plan"
+          backgroundImage="/wth/prop/5 Perman Place - PRA Development_files/Perman_Exterior_07-1.webp" />
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+          <h2 className="mb-5 text-3xl urw-bold">Perth Projects</h2>
+          {properties.length > 0 ? <PropertyGrid properties={properties} /> :
+            <p>{inventory === null ? "Listings are temporarily unavailable." : "No off-the-plan projects are currently listed."}</p>}
+          <Link className="mt-5 inline-block underline" href="#get-in-touch">Enquire About Off-the-Plan Projects</Link>
+        </section>
+        <OffPlanConfidence initialData={guidance} />
+        <GetInTouch purpose="property-enquiry" />
+      </>
+    );
+  }
 
   const pageData = await getSEOPageBySlug(slug);
 
@@ -90,10 +127,16 @@ export default async function SEOSlugPage({ params }: PageParams) {
       : null;
 
   // Properties: developer pages use for "Current Townhouse Developments"; forSale pages use for "Home for you" (Properties Listing Cards) when propertyRefs is empty.
+  const criteria = Object.hasOwn(categoryPropertyCriteria, slug)
+    ? categoryPropertyCriteria[slug]
+    : undefined;
+  const inventory = criteria ? await getAustralianInventory() : undefined;
+  const categoryProperties = inventory === undefined ? undefined : inventory === null ? null
+    : filterAustralianProperties(inventory.filter((property) => property.status !== "sold-out"), criteria);
   const initialProperties =
-    pageData.pageVariant === "developer" ||
+    !criteria && (pageData.pageVariant === "developer" ||
     (pageData.pageVariant === "forSale" &&
-      pageData.townhousesForYouSection?.showSection !== false)
+      pageData.townhousesForYouSection?.showSection !== false))
       ? await getPropertiesForSale()
       : undefined;
 
@@ -142,6 +185,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
         showHomeownersAndInvestorsTable={showHomeownersAndInvestorsTable}
         costValueData={costValueData}
         initialProperties={initialProperties}
+        categoryProperties={categoryProperties}
         standardInclusionsData={standardInclusionsData}
         whyChooseUsData={whyChooseUsData}
         buyerPathwaysData={buyerPathwaysData}

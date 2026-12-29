@@ -1,4 +1,5 @@
 "use client";
+import { australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import AccessibleField from "@/components/AccessibleField";
 
 import React, { useState } from "react";
@@ -53,7 +54,7 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
     data?.description ||
     "At PRA Developments we are continuously looking for dedicated and skilled builders and contractors to help us bring our visions to life. So, if you are a construction professional committed to excellence and quality, we invite you to register your company's interest with us. Please take a moment to complete the form below, and our team will get back to you soon.";
   const buttonText = data?.callToActionButtonText || "CALL NOW";
-  const phoneNumber = data?.phoneNumber;
+  const phoneHref = australianTelHref(publishedAustralianPhone(data?.phoneNumber));
 
   const handleInputChange = (
     e: React.ChangeEvent<
@@ -140,9 +141,9 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
   return (
     <section className="py-16 px-4 bg-gray-100">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] gap-12 lg:gap-16">
           {/* Left Column - Contractor Form */}
-          <div className="bg-white py-8 px-6 md:px-16 shadow-sm order-2 lg:order-1">
+          <div className="pra-form-panel order-2 lg:order-1">
             <h2 className="text-xl md:text-2xl font-bold mb-8 text-zinc-700 urw-bold">
               Apply Now
             </h2>
@@ -254,12 +255,11 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
 
               {/* Team Size Field */}
               <div>
-                <AccessibleField label="What's your team size and current availability?"><input
+                <AccessibleField label="What's your team size and current availability?" visible><input
                   type="text"
                   name="teamSize"
                   value={formData.teamSize}
                   onChange={handleInputChange}
-                  placeholder="What's your team size and current availability?*"
                   required
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
                 /></AccessibleField>
@@ -267,26 +267,25 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
 
               {/* Years Trading Field */}
               <div>
-                <AccessibleField label="How many years has the company been trading?"><input
+                <AccessibleField label="How many years has the company been trading?" visible><input
                   type="text"
                   name="yearsTrading"
                   value={formData.yearsTrading}
                   onChange={handleInputChange}
-                  placeholder="How many years has the company been trading?"
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent placeholder-gray-500"
                 /></AccessibleField>
               </div>
 
               {/* Health & Safety Policy Dropdown */}
               <div>
-                <AccessibleField label="health Safety Policy"><select
+                <AccessibleField label="Does your company have a Health & Safety Policy?" visible><select
                   name="healthSafetyPolicy"
                   value={formData.healthSafetyPolicy}
                   onChange={handleInputChange}
                   className="w-full px-0 py-2 border-0 border-b border-gray-300 focus:border-gray-500 focus:outline-none bg-transparent text-gray-500 appearance-none"
                 >
                   <option value="">
-                    Does your company have a Health & Safety Policy?
+                    Select an option
                   </option>
                   <option value="yes">Yes</option>
                   <option value="no">No</option>
@@ -307,12 +306,12 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
               </div>
 
               {/* Required Fields Note and Submit Button */}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm text-red-500">Field with * required</p>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.2em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
+                  className="pra-form-submit urw-bold group"
                 >
                   {isSubmitting ? "Submitting..." : "Submit"}
                   {!isSubmitting && (
@@ -414,13 +413,12 @@ const BecomeContractor: React.FC<BecomeContractorProps> = ({ data }) => {
                 }
                 transition={{ duration: 0.6, delay: 0.6 }}
               >
-                {phoneNumber && (
-                  <button
-                    onClick={() => window.open(`tel:${phoneNumber}`, "_self")}
+                {phoneHref && (
+                  <a href={phoneHref}
                     className="bg-[#ffcb05] text-black hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-200 urw-bold tracking-[0.2em] uppercase cursor-pointer hover:bg-[#e6b800]"
                   >
                     {buttonText}
-                  </button>
+                  </a>
                 )}
               </motion.div>
             </div>

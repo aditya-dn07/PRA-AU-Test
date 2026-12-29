@@ -6,6 +6,11 @@ export default defineType({
   type: "document",
   fields: [
     {
+      name: "backgroundImageApprovedForAustralia",
+      title: "Background image approved for Australia",
+      type: "boolean",
+    },
+    {
       name: "title",
       title: "Banner Title",
       type: "string",

@@ -1,4 +1,5 @@
 "use client";
+import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import AccessibleField from "@/components/AccessibleField";
 
 import Navbar from "@/components/Navbar";
@@ -83,7 +84,7 @@ export default function SellYourLandPage() {
     mainContent?.description ||
     "Are you looking to sell your land? Look no further! At PRA Developments we are actively seeking land for sale and would love to discuss opportunities with you. Reach out to us and start the conversation today.";
   const email = mainContent?.email || "paiman@pradevelopments.com.au";
-  const phone = mainContent?.phone || "+61 424 715 722";
+  const phone = publishedAustralianPhone(mainContent?.phone || AU_GENERAL_ENQUIRY_PHONE) || AU_GENERAL_ENQUIRY_PHONE;
   const mainImageSrc =
     (mainContent?.image && getSanityImageUrl(mainContent.image)) ||
     "/sellyourland/section1.webp";
@@ -247,7 +248,7 @@ export default function SellYourLandPage() {
                     </svg>
                   </div>
                   <a
-                    href={`tel:${phone.replace(/\s+/g, "")}`}
+                    href={australianTelHref(phone)}
                     className="text-lg md:text-xl text-zinc-700 hover:text-black transition-colors urw-bold"
                   >
                     {phone}
@@ -385,7 +386,7 @@ export default function SellYourLandPage() {
             </motion.div>
 
             {/* Right Side - Contact Form (no animation) */}
-            <div className="bg-white p-8 rounded-lg shadow-lg">
+            <div className="pra-form-panel pra-form-panel-land">
               {/* Form Title */}
               <h2 className="text-xl md:text-2xl font-bold text-zinc-700 urw-bold leading-tight mb-8">
                 {contactFormTitle}
@@ -526,12 +527,12 @@ export default function SellYourLandPage() {
                 </div>
 
                 {/* Required Fields Note and Submit Button */}
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm text-red-500">Field with * required</p>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-[#ffcb05] text-zinc-800 hover:text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 flex items-center justify-center urw-bold tracking-[0.1em] uppercase disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#e6b800]"
+                    className="pra-form-submit pra-form-submit-land urw-bold group"
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                     {!isSubmitting && (

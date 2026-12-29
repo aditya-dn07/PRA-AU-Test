@@ -31,9 +31,12 @@ export default function PropertiesIntro() {
     fetchIntroData();
   }, []);
 
-  const imageUrl = introData?.image
-    ? getSanityImageUrl(introData.image)
-    : "/properties/intro-image.jpg";
+  const configuredImage = getSanityImageUrl(introData?.image);
+  const imageUrl = configuredImage || "/wth/prop/5 Perman Place - PRA Development_files/Perman_Exterior_04-1.webp";
+  const configuredAlt = introData?.imageAlt?.trim();
+  const imageAlt = configuredImage
+    ? (configuredAlt && configuredAlt.toLowerCase() !== "whatever" ? configuredAlt : "PRA Developments properties in Perth")
+    : "Exterior of 5 Perman Place in Kewdale, Perth";
 
   return (
     <section
@@ -87,7 +90,7 @@ export default function PropertiesIntro() {
           >
             <Image
               src={imageUrl}
-              alt={introData?.imageAlt?.trim().toLowerCase() === "whatever" ? "PRA Developments properties in Perth" : introData?.imageAlt || "PRA Developments properties in Perth"}
+              alt={imageAlt}
               fill
               className="object-cover" sizes="(max-width: 910px) 100vw, (max-width: 1280px) 50vw, 640px"
             />

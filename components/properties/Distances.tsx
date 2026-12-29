@@ -5,11 +5,11 @@ import { motion } from "framer-motion";
 interface Property {
   id: number;
   title: string;
-  CityLinksAndTransportation?: Array<{ name: string; distance_km: number }>;
-  Shopping?: Array<{ name: string; distance_km: number }>;
-  Restaurants?: Array<{ name: string; distance_km: number }>;
-  Landmarks?: Array<{ name: string; distance_km: number }>;
-  RecreationalActivities?: Array<{ name: string; distance_km: number }>;
+  CityLinksAndTransportation?: Array<{ name: string; distance_km?: number }>;
+  Shopping?: Array<{ name: string; distance_km?: number }>;
+  Restaurants?: Array<{ name: string; distance_km?: number }>;
+  Landmarks?: Array<{ name: string; distance_km?: number }>;
+  RecreationalActivities?: Array<{ name: string; distance_km?: number }>;
   distancesCardImages?: {
     restaurants?: string;
     shopping?: string;
@@ -21,9 +21,10 @@ interface Property {
 
 interface DistancesProps {
   property: Property;
+  mappedDistances?: boolean;
 }
 
-export default function Distances({ property }: DistancesProps) {
+export default function Distances({ property, mappedDistances = false }: DistancesProps) {
   // Check if property has any distance-related data
   const hasDistanceData =
     property.Restaurants?.length ||
@@ -47,7 +48,7 @@ export default function Distances({ property }: DistancesProps) {
         "/properties/distances/1.webp",
       entries:
         property.Restaurants?.map(
-          (item) => `${item.name} - ${item.distance_km}km`
+          (item) => item.distance_km != null ? `${item.name} - ${item.distance_km} km` : item.name
         ) || [],
     },
     {
@@ -58,7 +59,7 @@ export default function Distances({ property }: DistancesProps) {
         "/properties/distances/2.webp",
       entries:
         property.Shopping?.map(
-          (item) => `${item.name} - ${item.distance_km}km`
+          (item) => item.distance_km != null ? `${item.name} - ${item.distance_km} km` : item.name
         ) || [],
     },
     {
@@ -69,7 +70,7 @@ export default function Distances({ property }: DistancesProps) {
         "/properties/distances/3.webp",
       entries:
         property.Landmarks?.map(
-          (item) => `${item.name} - ${item.distance_km}km`
+          (item) => item.distance_km != null ? `${item.name} - ${item.distance_km} km` : item.name
         ) || [],
     },
     {
@@ -80,7 +81,7 @@ export default function Distances({ property }: DistancesProps) {
         "/properties/distances/4.webp",
       entries:
         property.RecreationalActivities?.map(
-          (item) => `${item.name} - ${item.distance_km}km`
+          (item) => item.distance_km != null ? `${item.name} - ${item.distance_km} km` : item.name
         ) || [],
     },
     {
@@ -91,10 +92,35 @@ export default function Distances({ property }: DistancesProps) {
         "/properties/distances/5.webp",
       entries:
         property.CityLinksAndTransportation?.map(
-          (item) => `${item.name} - ${item.distance_km}km`
+          (item) => item.distance_km != null ? `${item.name} - ${item.distance_km} km` : item.name
         ) || [],
     },
-  ];
+  ].filter(({ entries }) => entries.length > 0);
+
+  if (mappedDistances) {
+    return (
+      <section aria-labelledby="nearby-places" className="bg-gray-50 px-4 py-12 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="nearby-places" className="mb-2 text-2xl urw-bold">Nearby Places</h2>
+          <p className="mb-5 text-sm text-zinc-700">Approximate straight-line distances from the mapped project site.</p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {categoryCards.map(({ id, title, entries }) => (
+              <div key={id} className="rounded-xl border border-zinc-200 bg-white p-5">
+                <h3 className="mb-2 text-lg urw-bold">{title}</h3>
+                <ul className="list-disc pl-5">{entries.map((entry) => <li key={entry}>{entry}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-zinc-600">
+            Incorporates G-NAF © <a className="underline" href="https://geoscape.com.au/legal/data-copyright-and-disclaimer/">Geoscape Australia</a>, licensed by the Commonwealth of Australia under the{" "}
+            <a className="underline" href="https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf/resource/09f74802-08b1-4214-a6ea-3591b2753d30">Open G-NAF End User Licence Agreement</a>. Bus stop data from the{" "}
+            <a className="underline" href="https://catalogue.data.wa.gov.au/dataset/public-transport-authority-stops-bus-stops">WA Public Transport Authority</a>.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">

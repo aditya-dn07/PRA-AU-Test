@@ -1,6 +1,7 @@
+import { filterAustralianProperties } from "@/lib/property-filters";
 import { getRichField } from "@/lib/rich-text";
 import { client } from "@/sanity/lib/client";
-import { getSanityImageUrl } from "@/lib/sanity-image";
+import { getSanityImageUrl, isSharedPropertyBannerImage } from "@/lib/sanity-image";
 
 // Helper to extract plain text from block content or return string as-is
 function extractTextFromPortableText(value: any): string | undefined {
@@ -48,6 +49,17 @@ export interface HomeProperty {
   slug: string;
   title: string;
   status: "for-sale" | "sold-out" | "coming-soon";
+  market?: string;
+  city?: string;
+  suburb?: string;
+  propertyType?: string;
+  buyerTypes?: string[];
+  investmentEligible?: boolean;
+  underConstruction?: boolean;
+  turnkey?: boolean;
+  offPlan?: boolean;
+  bedroomOptions?: number[];
+  zeroParkingConfirmed?: boolean;
   mainImage?: {
     asset?: {
       _id?: string;
@@ -67,6 +79,10 @@ const BASE_PROPERTIES_PROJECTION = `{
   "slug": slug.current,
   "title": bannerSection.title,
   "status": propertyDetails.status,
+  market, city, suburb, propertyType, buyerTypes, investmentEligible, turnkey, offPlan,
+  "underConstruction": propertyDetails.underConstruction,
+  "bedroomOptions": propertyDetails.units[bedroom > 0].bedroom,
+  "zeroParkingConfirmed": count(propertyDetails.units[carpark == 0 && zeroParkingConfirmed == true]) > 0,
   "mainImage": propertyDetails.mainImage{
     asset->{
       _id,
@@ -77,47 +93,50 @@ const BASE_PROPERTIES_PROJECTION = `{
   "specs": propertyDetails.specs
 }`;
 
-/** Live listings: for sale and coming soon (full detail pages, not sold). */
-const PROPERTIES_ACTIVE_LISTINGS_QUERY = `*[_type == "property" && propertyDetails.status in ["for-sale", "coming-soon"]]${BASE_PROPERTIES_PROJECTION} | order(_createdAt desc)`;
+const AU_INVENTORY_QUERY = `*[_type == "property" && defined(slug.current) && propertyDetails.status in ["for-sale", "coming-soon", "sold-out"]]${BASE_PROPERTIES_PROJECTION} | order(_createdAt desc)`;
 
-const PROPERTIES_SOLD_OUT_QUERY = `*[_type == "property" && propertyDetails.status == "sold-out"]${BASE_PROPERTIES_PROJECTION} | order(_createdAt desc)`;
-
-/** Completed (sold) and upcoming (coming soon) for the dedicated portfolio page. */
-const PORTFOLIO_PROPERTIES_QUERY = `*[_type == "property" && propertyDetails.status in ["sold-out", "coming-soon"]]${BASE_PROPERTIES_PROJECTION} | order(_createdAt desc)`;
+export async function getAustralianInventory(): Promise<HomeProperty[] | null> {
+  try {
+    const properties = await client.fetch<HomeProperty[] | null>(AU_INVENTORY_QUERY);
+    return properties === null ? null : filterAustralianProperties(properties).map((property) =>
+      isSharedPropertyBannerImage(getSanityImageUrl(property.mainImage))
+        ? { ...property, mainImage: undefined }
+        : property
+    );
+  } catch (error) {
+    console.error("Error fetching Australian property inventory:", error);
+    return null;
+  }
+}
 
 export async function getPropertiesForSale(): Promise<HomeProperty[]> {
-  try {
-    const data = await client.fetch<HomeProperty[]>(
-      PROPERTIES_ACTIVE_LISTINGS_QUERY
-    );
-    return data || [];
-  } catch (error) {
-    console.error("Error fetching properties for sale:", error);
-    return [];
-  }
+  return (await getAustralianInventory() ?? []).filter((property) => property.status !== "sold-out");
 }
 
 export async function getSoldOutProperties(): Promise<HomeProperty[]> {
-  try {
-    const data = await client.fetch<HomeProperty[]>(PROPERTIES_SOLD_OUT_QUERY);
-    return data || [];
-  } catch (error) {
-    console.error("Error fetching sold out properties:", error);
-    return [];
-  }
+  return filterAustralianProperties(await getAustralianInventory() ?? [], { status: "sold-out" });
 }
 
-/** Portfolio page: sold-out and coming-soon developments. */
-export async function getPortfolioProperties(): Promise<HomeProperty[]> {
-  try {
-    const data = await client.fetch<HomeProperty[]>(
-      PORTFOLIO_PROPERTIES_QUERY
-    );
-    return data || [];
-  } catch (error) {
-    console.error("Error fetching portfolio properties:", error);
-    return [];
-  }
+export interface PropertyUnit {
+  name: string;
+  bedroom?: number;
+  bathroom?: number;
+  carpark?: number;
+  floorArea?: number;
+  price?: number;
+  zeroParkingConfirmed?: boolean;
+  brochureUrl?: string;
+  bookingAvailable?: boolean;
+}
+
+type Amenity = { name: string; distance_km?: number };
+
+function mapAmenities(entries?: Array<{ name?: string; distance_km?: number }>): Amenity[] | undefined {
+  return entries?.flatMap(({ name, distance_km }) => {
+    const label = name?.trim();
+    if (!label || /^(?:landmarks?|restaurants?|shopping|recreation|transport(?:ation)?|tbd|coming soon|n\/?a)$/i.test(label)) return [];
+    return [{ name: label, distance_km: typeof distance_km === "number" && distance_km > 0 ? distance_km : undefined }];
+  });
 }
 
 // Full property interface matching the JSON structure
@@ -131,23 +150,19 @@ export interface Property {
     baths: string;
     carparks: string;
   };
-  units: Array<{
-    name: string;
-    bedroom: number;
-    bathroom: number;
-    carpark: number;
-    floorArea: number;
-    price: number;
-  }>;
+  units: PropertyUnit[];
+  bookingAvailable?: boolean;
+  video?: { url: string; poster?: string; captions?: string };
+  amenitiesVerified?: boolean;
   about?: string | any[]; // Can be string (legacy) or array of blocks (rich text)
   neighborhoodimage?: string;
   neighborhoodtext?: string;
   images?: string[];
-  Restaurants?: Array<{ name: string; distance_km: number }>;
-  Shopping?: Array<{ name: string; distance_km: number }>;
-  Landmarks?: Array<{ name: string; distance_km: number }>;
-  RecreationalActivities?: Array<{ name: string; distance_km: number }>;
-  CityLinksAndTransportation?: Array<{ name: string; distance_km: number }>;
+  Restaurants?: Amenity[];
+  Shopping?: Amenity[];
+  Landmarks?: Amenity[];
+  RecreationalActivities?: Amenity[];
+  CityLinksAndTransportation?: Amenity[];
   distancesCardImages?: {
     restaurants?: string;
     shopping?: string;
@@ -212,6 +227,10 @@ interface SanityProperty {
   };
   propertyDetails?: {
     status?: string;
+    bookingAvailable?: boolean;
+    amenitiesVerified?: boolean;
+    video?: { url?: string; poster?: string; captions?: string };
+
     mainImage?: {
       asset?: {
         _id?: string;
@@ -238,6 +257,9 @@ interface SanityProperty {
       carpark?: number;
       floorArea?: number;
       price?: number;
+      zeroParkingConfirmed?: boolean;
+      brochure?: { url?: string; mimeType?: string };
+      bookingAvailable?: boolean;
     }>;
   };
   aboutSection?: {
@@ -284,6 +306,7 @@ interface SanityProperty {
       _id?: string;
       _ref?: string;
       url?: string;
+      mimeType?: string;
     };
   };
   buildUpdatesSection?: {
@@ -331,6 +354,13 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
   },
   propertyDetails{
     status,
+    bookingAvailable,
+    amenitiesVerified,
+    video{
+      "url": file.asset->url,
+      "poster": poster.asset->url,
+      "captions": captions.asset->url
+    },
     mainImage{
       asset->{
         _id,
@@ -356,7 +386,10 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
       bathroom,
       carpark,
       floorArea,
-      price
+      price,
+      zeroParkingConfirmed,
+      bookingAvailable,
+      "brochure": brochure.asset->{url, mimeType}
     }
   },
   aboutSection{
@@ -433,7 +466,8 @@ const PROPERTY_BY_SLUG_QUERY = `*[_type == "property" && slug.current == $slug][
     asset->{
       _id,
       _ref,
-      url
+      url,
+      mimeType
     }
   },
   buildUpdatesSection{
@@ -492,19 +526,44 @@ export async function getPropertySEOSettings(
   }
 }
 
+// These three Acton construction references match the existing 3 Holmes Hanover Lane,
+// Halswell archive. Keep the source records and exclude the reused photos from Acton.
+const actonHalswellImageIds = new Set([
+  "image-12408205ce7a727aae73c024c3b385d1e4477da1-600x500-webp",
+  "image-931bd70a141dd2fe2059558caec15be712bcc9c2-600x500-webp",
+  "image-3116baa46bd24640dd316cfdd16d8a12d592f03a-600x500-webp",
+]);
+
+function getSanityBrochureUrl(asset?: { url?: string; mimeType?: string }): string | undefined {
+  const url = asset?.url?.trim();
+  if (!url) return undefined;
+
+  try {
+    const { protocol, pathname, username, password } = new URL(url);
+    if (protocol !== "https:" || username || password) return undefined;
+    const mimeType = asset?.mimeType?.trim().toLowerCase();
+    const isPdf = mimeType ? mimeType === "application/pdf" : /\.pdf$/i.test(pathname);
+    return isPdf ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function getPropertyBySlug(
   slug: string
 ): Promise<Property | null> {
   try {
     const sanityProperty = await client.fetch<SanityProperty | null>(
       PROPERTY_BY_SLUG_QUERY,
-      { slug }
+      { slug },
+      { next: { revalidate: 0 } }
     );
 
     if (!sanityProperty) {
       return null;
     }
 
+    const video = sanityProperty.propertyDetails?.video;
     // Map Sanity data to Property interface
     const property: Property = {
       id: parseInt(sanityProperty._id.replace(/[^0-9]/g, "")) || 0,
@@ -520,14 +579,20 @@ export async function getPropertyBySlug(
         baths: sanityProperty.propertyDetails?.specs?.baths || "",
         carparks: sanityProperty.propertyDetails?.specs?.carparks || "",
       },
+      bookingAvailable: sanityProperty.propertyDetails?.bookingAvailable,
+      video: video?.url ? { url: video.url, poster: video.poster, captions: video.captions } : undefined,
+      amenitiesVerified: sanityProperty.propertyDetails?.amenitiesVerified,
       units:
         sanityProperty.propertyDetails?.units?.map((unit) => ({
           name: unit.name || "",
-          bedroom: unit.bedroom || 0,
-          bathroom: unit.bathroom || 0,
-          carpark: unit.carpark || 0,
-          floorArea: unit.floorArea || 0,
-          price: unit.price || 0,
+          bedroom: unit.bedroom ?? undefined,
+          bathroom: unit.bathroom ?? undefined,
+          carpark: unit.carpark ?? undefined,
+          floorArea: unit.floorArea ?? undefined,
+          price: unit.price ?? undefined,
+          zeroParkingConfirmed: unit.zeroParkingConfirmed,
+          brochureUrl: getSanityBrochureUrl(unit.brochure),
+          bookingAvailable: unit.bookingAvailable ?? undefined,
         })) || [],
       about: sanityProperty.aboutSection?.about
         ? Array.isArray(sanityProperty.aboutSection.about)
@@ -546,41 +611,11 @@ export async function getPropertyBySlug(
         sanityProperty.propertyDetails?.images
           ?.map((img) => img.asset?.url || "")
           .filter((url) => url) || undefined,
-      Restaurants:
-        sanityProperty.distancesSection?.restaurants
-          ?.map((r) => ({
-            name: r.name || "",
-            distance_km: r.distance_km || 0,
-          }))
-          .filter((r) => r.name) || undefined,
-      Shopping:
-        sanityProperty.distancesSection?.shopping
-          ?.map((s) => ({
-            name: s.name || "",
-            distance_km: s.distance_km || 0,
-          }))
-          .filter((s) => s.name) || undefined,
-      Landmarks:
-        sanityProperty.distancesSection?.landmarks
-          ?.map((l) => ({
-            name: l.name || "",
-            distance_km: l.distance_km || 0,
-          }))
-          .filter((l) => l.name) || undefined,
-      RecreationalActivities:
-        sanityProperty.distancesSection?.recreationalActivities
-          ?.map((r) => ({
-            name: r.name || "",
-            distance_km: r.distance_km || 0,
-          }))
-          .filter((r) => r.name) || undefined,
-      CityLinksAndTransportation:
-        sanityProperty.distancesSection?.cityLinksAndTransportation
-          ?.map((c) => ({
-            name: c.name || "",
-            distance_km: c.distance_km || 0,
-          }))
-          .filter((c) => c.name) || undefined,
+      Restaurants: mapAmenities(sanityProperty.distancesSection?.restaurants),
+      Shopping: mapAmenities(sanityProperty.distancesSection?.shopping),
+      Landmarks: mapAmenities(sanityProperty.distancesSection?.landmarks),
+      RecreationalActivities: mapAmenities(sanityProperty.distancesSection?.recreationalActivities),
+      CityLinksAndTransportation: mapAmenities(sanityProperty.distancesSection?.cityLinksAndTransportation),
       distancesCardImages: {
         restaurants: sanityProperty.distancesSection?.restaurantsImage
           ? getSanityImageUrl(sanityProperty.distancesSection.restaurantsImage)
@@ -604,17 +639,19 @@ export async function getPropertyBySlug(
               )
             : undefined,
       },
-      brochureUrl: sanityProperty.brochure?.asset?.url || undefined,
+      brochureUrl: getSanityBrochureUrl(sanityProperty.brochure?.asset),
       buildUpdatesSection: sanityProperty.buildUpdatesSection
         ? {
             content: sanityProperty.buildUpdatesSection.content || undefined,
       contentRich: getRichField(sanityProperty.buildUpdatesSection, "content"),
             images:
-              sanityProperty.buildUpdatesSection.images?.map((img) => ({
-                image: img.image?.asset?.url || "",
-                category: img.category || "Building",
-                alt: img.alt || img.image?.alt || "",
-              })) || undefined,
+              sanityProperty.buildUpdatesSection.images
+                ?.filter((img) => slug !== "203-acton-avenue" || !actonHalswellImageIds.has(img.image?.asset?._id ?? ""))
+                .map((img) => ({
+                  image: img.image?.asset?.url || "",
+                  category: img.category || "Building",
+                  alt: img.alt || img.image?.alt || "",
+                })) || undefined,
           }
         : undefined,
     };
