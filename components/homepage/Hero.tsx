@@ -37,7 +37,6 @@ export default function Hero({ initialHeroData }: { initialHeroData?: HeroSectio
     () => window.matchMedia(motionQuery).matches, () => true);
   const video = getVideoUrl(initialHeroData?.youtubeVideoUrl);
   const headline = initialHeroData?.title?.trim() || "The PRA Standard";
-  const lastSpace = headline.lastIndexOf(" ");
   const configuredLink = initialHeroData?.ctaLink;
   const propertyLink = configuredLink === "/properties" || configuredLink?.startsWith("/properties?") ||
     configuredLink === "#properties-section" ? configuredLink : "#properties-section";
@@ -57,15 +56,12 @@ export default function Hero({ initialHeroData }: { initialHeroData?: HeroSectio
       <div className="relative z-20">
         <Navbar overHero />
       </div>
-      <section className="relative grid flex-1 place-items-center px-4 pb-36 pt-8 text-center lg:pb-24 lg:pt-12">
-        <div>
-          <h1 className="urw-bold text-5xl leading-tight sm:text-7xl lg:text-8xl lg:leading-none xl:text-9xl">
-            {lastSpace > 0 ? <>
-              {headline.slice(0, lastSpace)}{" "}
-              <span className="lg:mt-2 lg:block">{headline.slice(lastSpace + 1)}</span>
-            </> : headline}
+      <section className="relative grid flex-1 justify-items-center items-end px-4 pb-[clamp(4rem,23svh,12rem)] pt-8 text-center lg:pb-8">
+        <div className="w-full max-w-[54rem]">
+          <h1 className="text-balance urw-bold text-5xl leading-none sm:text-7xl lg:text-8xl xl:text-9xl">
+            {headline}
           </h1>
-          <Link href={propertyLink} className="mt-8 inline-flex min-h-11 min-w-40 items-center justify-center rounded-full border-2 border-white bg-black/20 px-7 py-3 text-white urw-bold transition-colors hover:bg-white/20 lg:min-h-20 lg:min-w-64 lg:px-10 lg:text-2xl">
+          <Link href={propertyLink} className="mt-4 inline-flex min-h-24 min-w-64 items-center justify-center rounded-full border-2 border-white bg-black/20 px-8 text-lg text-white urw-bold transition-colors hover:bg-white/20 lg:text-2xl">
             {initialHeroData?.ctaText || "Explore Now"}
           </Link>
         </div>

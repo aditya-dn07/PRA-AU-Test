@@ -219,15 +219,17 @@ export default async function PropertyPage({
           backgroundImage: `url('${bannerBackground}')`,
         }}
       >
-        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-2 pb-16">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl urw-bold text-white text-center px-4">
-            {property.title}
-          </h1>
-          <span
-            className={`inline-flex px-4 py-1.5 rounded-full text-sm urw-bold ${getPropertyStatusBadgeClasses(property.status)}`}
-          >
-            {getPropertyStatusLabel(property.status)}
-          </span>
+        <div className="absolute inset-0 grid place-items-center bg-black/40 px-4 pb-4 md:pb-0">
+          <div className="relative flex flex-col items-center gap-2 text-center">
+            <h1 className="text-balance text-3xl leading-none text-white urw-bold md:text-5xl lg:text-6xl">
+              {property.title}
+            </h1>
+            <span
+              className={`inline-flex whitespace-nowrap rounded-full px-4 py-1.5 text-sm urw-bold md:absolute md:top-full md:mt-3 ${getPropertyStatusBadgeClasses(property.status)}`}
+            >
+              {getPropertyStatusLabel(property.status)}
+            </span>
+          </div>
         </div>
         
         {/* Bottom Section with Divider and Breadcrumb */}

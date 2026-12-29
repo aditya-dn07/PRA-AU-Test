@@ -21,9 +21,9 @@ export default function PortfolioPageClient({ bannerSection, inventory }: {
         backgroundImage={getSanityImageUrl(bannerSection?.backgroundImage) || "/portfolio/banner-bg.webp"}
         breadcrumbLabel={bannerSection?.breadcrumbLabel || "Portfolio"}
       />
-      <section className="px-4 py-12 sm:px-8">
+      <section className="px-4 py-16 min-[360px]:px-8">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-6 text-3xl urw-bold md:text-5xl">Sold Developments</h2>
+          <h2 className="sr-only">Sold Developments</h2>
           {sold.length > 0 && <PropertyGrid properties={sold} />}
           {sold.length === 0 && (
             <p>{inventory === null ? "Sold listings are temporarily unavailable." : "No sold projects are currently listed."}{" "}

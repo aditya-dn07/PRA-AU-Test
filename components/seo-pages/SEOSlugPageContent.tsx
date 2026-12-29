@@ -4,7 +4,6 @@ import RichContent from "@/components/RichContent";
 import { getRichField } from "@/lib/rich-text";
 
 import Link from "next/link";
-import PropertyGrid from "@/components/properties/PropertyGrid";
 import { filterAustralianProperties } from "@/lib/property-filters";
 import Banner from "@/components/footer-pages/Banner";
 import QuickAnswerSection from "@/components/footer-pages/QuickAnswerSection";
@@ -889,22 +888,21 @@ export default function SEOSlugPageContent({
         )}
       {isCategory && (
         <>
-          <section id="properties-section" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-8">
-            <h2 className="mb-6 text-center text-3xl urw-bold md:text-5xl">
-              {currentDevRaw?.heading || townhousesForYouSection?.heading || propertiesMainHeading || "Available & Upcoming Properties"}
-            </h2>
-            <RichContent value={getRichField(currentDevRaw, "bodyText")} fallback={
-              currentDevRaw?.bodyText && <p className="mb-5">{currentDevRaw.bodyText}</p>
-            } />
-            {categoryProperties?.length ? (
-              <PropertyGrid properties={categoryProperties} />
-            ) : (
-              <p>{categoryProperties === null ? "Listings are temporarily unavailable." : "No matching properties are currently listed."}</p>
-            )}
-            <Link href="#get-in-touch" className="mt-6 inline-block rounded-full bg-[#ffcb05] px-6 py-3 text-black urw-bold">
-              {categoryProperties?.length ? "Enquire About a Viewing" : "Enquire About Upcoming Properties"}
-            </Link>
-          </section>
+          <Properties
+            smallHeading={currentDevRaw?.smallHeading || townhousesForYouSection?.smallHeading || propertiesSmallHeading}
+            mainHeading={currentDevRaw?.heading || townhousesForYouSection?.heading || propertiesMainHeading || "Available & Upcoming Properties"}
+            bodyText={currentDevRaw?.bodyText}
+            bodyTextRich={getRichField(currentDevRaw, "bodyText")}
+            initialSectionData={null}
+            initialProperties={categoryProperties ?? []}
+            emptyMessage={categoryProperties === null ? "Listings are temporarily unavailable." : "No matching properties are currently listed."}
+          >
+            <div className="mt-6 text-center">
+              <Link href="#get-in-touch" className="inline-block rounded-full bg-[#ffcb05] px-6 py-3 text-black urw-bold">
+                {categoryProperties?.length ? "Enquire About a Viewing" : "Enquire About Upcoming Properties"}
+              </Link>
+            </div>
+          </Properties>
           {viewingInvitation}
         </>
       )}

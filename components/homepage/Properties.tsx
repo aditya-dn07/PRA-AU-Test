@@ -1,14 +1,14 @@
 "use client";
 import RichContent from "@/components/RichContent";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import {
   getPropertiesSection,
   PropertiesSectionData,
 } from "@/lib/properties-section";
 import { getPropertiesForSale, HomeProperty } from "@/lib/properties";
-import PropertyGrid from "@/components/properties/PropertyGrid";
+import PropertyCarousel from "@/components/properties/PropertyCarousel";
 
 interface PropertiesProps {
   smallHeading?: string;
@@ -17,6 +17,8 @@ interface PropertiesProps {
   bodyTextRich?: import("sanity").PortableTextBlock[];
   initialSectionData?: PropertiesSectionData | null;
   initialProperties?: HomeProperty[];
+  emptyMessage?: string;
+  children?: ReactNode;
 }
 
 export default function Properties({
@@ -25,6 +27,8 @@ export default function Properties({
   bodyText, bodyTextRich,
   initialSectionData,
   initialProperties,
+  emptyMessage = "Contact us to find out about upcoming Australian properties.",
+  children,
 }: PropertiesProps = {} as PropertiesProps) {
   const [propertiesSection, setPropertiesSection] =
     useState<PropertiesSectionData | null>(initialSectionData ?? null);
@@ -51,7 +55,7 @@ export default function Properties({
     >
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="mb-8">
+        <div className="mb-12">
           {/* Small Title - Centered */}
           <div className="mb-6 flex flex-col items-center">
             <p className="text-[12px] tracking-[0.2em] uppercase font-medium text-zinc-900 urw-bold text-center">
@@ -75,9 +79,10 @@ export default function Properties({
           )} />}
         </div>
 
-        {properties.length > 0 ? <PropertyGrid properties={properties} /> : (
-          <p className="text-center">Contact us to find out about upcoming Australian properties.</p>
+        {properties.length > 0 ? <PropertyCarousel properties={properties} /> : (
+          <p className="text-center">{emptyMessage}</p>
         )}
+        {children}
         {!mainHeading && (
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link href="/properties" className="underline underline-offset-4 urw-bold">View All Properties</Link>

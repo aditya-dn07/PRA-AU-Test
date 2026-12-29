@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getHeaderSettings, type NavigationLink, type SidebarNavigationLink, type SidebarSettings } from '@/lib/header-settings';
 import { getSanityImageUrl } from '@/lib/sanity-image';
-import { getNewZealandWalkthroughLabel } from '@/lib/walkthroughs';
+import { getWalkthroughUnitLabel } from '@/lib/walkthroughs';
 
 const SLIDESHOW_INTERVAL_MS = 4000;
 const EMPTY_NAV_LINKS: SidebarNavigationLink[] = [];
@@ -192,7 +192,7 @@ const Sidebar = ({ headerLinks = [], onNavigate }: { headerLinks?: NavigationLin
                                     <Link href={subItem.url} target={subItem.isExternal ? "_blank" : undefined}
                                       rel={subItem.isExternal ? "noopener noreferrer" : undefined}
                                       className="block min-h-11 py-3 hover:underline" onNavigate={onNavigate}>
-                                      {getNewZealandWalkthroughLabel(subItem.url) ?? subItem.label}
+                                      {getWalkthroughUnitLabel(subItem.url) ?? subItem.label}
                                     </Link>
                                   </li>
                                 ))}

@@ -13,7 +13,7 @@ import {
   DropdownItem,
   SubDropdownItem,
 } from "@/lib/header-settings";
-import { getNewZealandWalkthroughLabel } from "@/lib/walkthroughs";
+import { getWalkthroughUnitLabel } from "@/lib/walkthroughs";
 import { AU_GENERAL_ENQUIRY_PHONE, australianTelHref, publishedAustralianPhone } from "@/lib/link-url";
 import { getSanityImageUrl } from "@/lib/sanity-image";
 
@@ -379,7 +379,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean } = {}
                                       }
                                       className={dropdownItemClass}
                                     >
-                                      {getNewZealandWalkthroughLabel(subItem.url) ?? subItem.label}
+                                      {getWalkthroughUnitLabel(subItem.url) ?? subItem.label}
                                     </Link>
                                   )
                                 )}
@@ -400,7 +400,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean } = {}
                         }
                         className={dropdownItemClass}
                       >
-                        {getNewZealandWalkthroughLabel(item.url) ?? item.label}
+                        {getWalkthroughUnitLabel(item.url) ?? item.label}
                       </Link>
                     );
                   }

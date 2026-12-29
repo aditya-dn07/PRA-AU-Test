@@ -3,7 +3,7 @@ import { getRelatedLinks } from "@/lib/related-links";
 import Link from "next/link";
 import Banner from "@/components/footer-pages/Banner";
 import BoldVision from "@/components/footer-pages/BoldVision";
-import PropertyGrid from "@/components/properties/PropertyGrid";
+import Properties from "@/components/homepage/Properties";
 import FAQ from "@/components/FAQ";
 import GetInTouch from "@/components/homepage/GetInTouch";
 import OffPlanConfidence from "@/components/homepage/OffPlanConfidence";
@@ -38,6 +38,7 @@ import {
 } from "@/lib/testimonials-section";
 import { getOffPlanConfidenceSection } from "@/lib/off-plan-confidence-section";
 import { getGetInTouchSection } from "@/lib/get-in-touch-section";
+import { getRichField } from "@/lib/rich-text";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
@@ -102,25 +103,24 @@ export default async function SEOSlugPage({ params }: PageParams) {
     return (
       <>
         <Navbar />
-        <Banner heading="Off-the-Plan Properties in Perth" breadcrumbLabel="Off the Plan"
+        <Banner title="The PRA Standard" heading="Off-the-Plan Properties in Perth" breadcrumbLabel="Off the Plan"
           backgroundImage="/wth/prop/5 Perman Place - PRA Development_files/Perman_Exterior_07-1.webp" />
         <BoldVision
           heading="Explore Off-the-Plan Projects in Perth"
           text="Ask our Perth team about available projects, plans, inclusions and the steps from enquiry to handover."
         />
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
-          <h2 className="mb-6 text-center text-3xl urw-bold md:text-5xl">Off-the-Plan Properties for You</h2>
-          {properties.length > 0 ? <PropertyGrid properties={properties} /> : (
-            <p className="text-center">
-              {inventory === null ? "Listings are temporarily unavailable." : "No off-the-plan projects are currently listed."}
-            </p>
-          )}
+        <Properties
+          mainHeading="Off-the-Plan Properties for You"
+          initialSectionData={null}
+          initialProperties={properties}
+          emptyMessage={inventory === null ? "Listings are temporarily unavailable." : "No off-the-plan projects are currently listed."}
+        >
           <div className="mt-6 text-center">
             <Link className="inline-block rounded-full bg-[#ffcb05] px-6 py-3 text-black urw-bold" href="#get-in-touch">
               Enquire About Off-the-Plan Projects
             </Link>
           </div>
-        </section>
+        </Properties>
         <OffPlanConfidence initialData={guidance} />
         <FAQ
           initialData={null}
@@ -165,7 +165,19 @@ export default async function SEOSlugPage({ params }: PageParams) {
   const criteria = Object.hasOwn(categoryPropertyCriteria, slug)
     ? categoryPropertyCriteria[slug]
     : undefined;
-  const inventory = criteria ? await getAustralianInventory() : undefined;
+  const lifestyle = pageData.livingInCCSection;
+  const useBelmontLifestyle = criteria?.suburb === "Belmont" &&
+    slug !== "belmont-property-developers" && pageData.pageVariant === "developer" &&
+    lifestyle?.showSection !== false && !lifestyle?.mainHeading?.trim() &&
+    !lifestyle?.bodyText && !getRichField(lifestyle, "bodyText") && !lifestyle?.image && !lifestyle?.mapIframeUrl;
+  const [inventory, belmontPage] = await Promise.all([
+    criteria ? getAustralianInventory() : undefined,
+    useBelmontLifestyle ? getSEOPageBySlug("belmont-property-developers") : undefined,
+  ]);
+  const belmontLifestyle = belmontPage?.livingInCCSection;
+  const displayPageData = belmontLifestyle?.mainHeading && belmontLifestyle.showSection !== false
+    ? { ...pageData, livingInCCSection: belmontLifestyle }
+    : pageData;
   const categoryProperties = inventory === undefined ? undefined : inventory === null ? null
     : filterAustralianProperties(inventory.filter((property) => property.status !== "sold-out"), criteria);
   const initialProperties =
@@ -216,7 +228,7 @@ export default async function SEOSlugPage({ params }: PageParams) {
       />
       <Navbar />
       <SEOSlugPageContent
-        pageData={pageData}
+        pageData={displayPageData}
         showHomeownersAndInvestorsTable={showHomeownersAndInvestorsTable}
         costValueData={costValueData}
         initialProperties={initialProperties}

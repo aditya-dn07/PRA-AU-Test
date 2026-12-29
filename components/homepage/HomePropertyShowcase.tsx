@@ -24,15 +24,15 @@ export function InteriorShowcase({ settings }: { settings: FeaturedPropertiesSec
         const description = src ? configured?.description : room.description;
 
         return (
-          <section key={room.title} className="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-0">
+          <section key={room.title} className="relative grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-8">
             <div className="relative order-2 h-64 overflow-hidden md:order-1 md:h-96">
               <PropertyImageSlot src={src || `${permanPhotos}/${room.file}${photoSuffix}`}
                 alt={configured?.alt || room.title}
                 sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 36vw"
                 imageClassName="object-cover object-center" />
             </div>
-            <div className="order-1 md:order-2 md:border-l md:border-zinc-300 md:py-4 md:pl-8">
-              <h2 className="text-3xl urw-bold md:text-4xl">{room.title}</h2>
+            <div className="order-1 md:order-2 md:py-4 md:before:absolute md:before:inset-y-0 md:before:left-[60%] md:before:w-px md:before:bg-zinc-300">
+              <h2 className="text-3xl text-[#ffcb05] urw-bold md:text-4xl">{room.title}</h2>
               {description && <p className="mt-4 text-base leading-relaxed text-zinc-700 md:text-lg">{description}</p>}
             </div>
           </section>

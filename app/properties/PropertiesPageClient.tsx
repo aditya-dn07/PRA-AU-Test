@@ -42,9 +42,9 @@ export default async function PropertiesPageClient({ bannerSection, inventory, c
         backgroundImage={backgroundImage || PERTH_LISTINGS_IMAGE}
         breadcrumbLabel="Properties"
       />
-      <section id="properties-grid" className="scroll-mt-24 px-4 py-12 min-[360px]:px-8">
+      <section id="properties-grid" className="scroll-mt-24 px-4 py-16 min-[360px]:px-8">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-6 text-3xl urw-bold md:text-5xl">Available &amp; Upcoming Properties</h2>
+          <h2 className="sr-only">Available &amp; Upcoming Properties</h2>
           {isFiltered && <Link className="mb-5 inline-block underline" href="/properties">Clear property filters</Link>}
           {inventory === null ? (
             <p>Listings are temporarily unavailable. <Link className="underline" href="/contact-us">Contact the team</Link> for current availability.</p>
