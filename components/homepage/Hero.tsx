@@ -26,6 +26,7 @@ function getVideoUrl(value?: string) {
     url.searchParams.set("loop", "1");
     url.searchParams.set("playlist", url.pathname.split("/").at(-1) ?? "");
     url.searchParams.set("controls", "0");
+    url.searchParams.set("playsinline", "1");
     return url.toString();
   } catch {
     return null;
@@ -43,14 +44,9 @@ export default function Hero({ initialHeroData }: { initialHeroData?: HeroSectio
 
   return (
     <div className="relative isolate flex min-h-svh flex-col bg-zinc-900 text-white">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden [container-type:size]">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <Image src={getSanityImageUrl(initialHeroData?.image) || "/homepage/hero.webp"}
           alt="" fill priority sizes="100vw" className="object-cover object-center" />
-        {video && !reduceMotion && (
-          <iframe title="Property video background" src={video} tabIndex={-1} aria-hidden="true"
-            allow="autoplay; encrypted-media"
-            className="absolute left-1/2 top-1/2 h-[max(100cqh,56.25cqw)] w-[max(100cqw,177.7778cqh)] -translate-x-1/2 -translate-y-1/2" />
-        )}
         <div className="absolute inset-0 bg-black/50" />
       </div>
       <div className="relative z-20">
@@ -61,9 +57,19 @@ export default function Hero({ initialHeroData }: { initialHeroData?: HeroSectio
           <h1 className="text-balance urw-bold text-5xl leading-none sm:text-7xl lg:text-8xl xl:text-9xl">
             {headline}
           </h1>
-          <Link href={propertyLink} className="mt-4 inline-flex min-h-24 min-w-64 items-center justify-center rounded-full border-2 border-white bg-black/20 px-8 text-lg text-white urw-bold transition-colors hover:bg-white/20 lg:text-2xl">
-            {initialHeroData?.ctaText || "Explore Now"}
-          </Link>
+          <div className="relative isolate mt-4 inline-flex overflow-hidden rounded-full border-2 border-white bg-black/20">
+            {video && !reduceMotion && (
+              <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                <iframe title="Property video background" src={video} tabIndex={-1}
+                  allow="autoplay; encrypted-media"
+                  className="absolute left-1/2 top-1/2 h-[250%] w-[250%] -translate-x-1/2 -translate-y-1/2" />
+                <div className="absolute inset-0 bg-black/40" />
+              </div>
+            )}
+            <Link href={propertyLink} className="relative inline-flex min-h-24 min-w-64 items-center justify-center rounded-full px-8 text-2xl text-white urw-bold transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+              {initialHeroData?.ctaText || "Explore Now"}
+            </Link>
+          </div>
         </div>
       </section>
     </div>
